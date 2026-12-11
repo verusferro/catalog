@@ -1,0 +1,30 @@
+name: Pane
+summary: Beige retro desktop with blue title-bar panes, bevelled buttons and a dotted backdrop.
+status: published
+version: 1
+palette:
+  - { name: Desk, hex: "#ddd7c8", role: "page background" }
+  - { name: Pane face, hex: "#f7f3e9", role: "raised surfaces" }
+  - { name: Shade, hex: "#cdc6b4", role: "sunken areas, tracks" }
+  - { name: Ink, hex: "#1c1b22", role: "text, borders, hard shadows" }
+  - { name: Title blue, hex: "#1f4fd0", role: "accent, title bars, primary action" }
+  - { name: Title yellow, hex: "#f2b705", role: "second accent, title-bar square, hover" }
+  - { name: Idle grey, hex: "#7f869c", role: "inactive title bar" }
+tags:
+  mood: [retro, tactile, calm]
+  movement: [pixel-art, terminal]
+  palette: [beige, blue, yellow]
+good_for:
+  - utility and tool-window apps
+  - retro-desktop and nostalgia pages
+  - editors and creative tools
+sources:
+  - id: x-2129033440440017207
+    role: primary
+    note: "The desktop app (0:18-0:20): beige dotted desktop, overlapping panes with blue and grey title bars, yellow square, paint, globe, clock and bar-chart windows, a cursor dragging the clock pane."
+coverage:
+  scene: sourced
+history:
+  - version: 1
+    date: 2026-12-11
+    summary: "Split from the tui video's desktop app."

@@ -1,23 +1,76 @@
 name: Pixel Terminal
-summary: Terminal apps on deep navy, with pixel display type, block-cell bars, braille-dot charts and a light window bar.
+summary: Terminal apps in a macOS window with pixel display type, block-cell bars and dotted charts, on deep navy, plus five palettes and a beige-pane variant.
 status: published
-version: 1
+version: 2
 created: 2026-12-11
 updated: 2026-12-11
+dark: true
 palette:
-  - { name: Void, hex: "#05080f", role: page background }
-  - { name: Panel, hex: "#0a111d", role: raised surfaces }
-  - { name: Trace navy, hex: "#0e1829", role: sunken areas, hover rows, chips }
-  - { name: Text, hex: "#e9edf5", role: body text }
-  - { name: Dim, hex: "#8f9ab0", role: secondary text, dim half of two-tone titles }
-  - { name: Line, hex: "#243049", role: borders, dashed rules }
-  - { name: Chip, hex: "#e8ecf2", role: inverted hover and selected chips }
-  - { name: Green, hex: "#3ee08f", role: accent, primary action, progress fill }
-  - { name: Amber, hex: "#f6b24c", role: second accent, p99, counters, selection }
-  - { name: Red, hex: "#f2604f", role: danger, failing pod }
-  - { name: Cyan, hex: "#62cdf5", role: focus ring, chart line }
-  - { name: Selection blue, hex: "#3b82f6", role: left selection bar on rows and inputs }
-  - { name: Window chrome, hex: "#f4f5f7", role: light title bar with traffic lights }
+  - { name: Void, hex: "#05080f", role: "page background" }
+  - { name: Panel, hex: "#0a111d", role: "raised surfaces" }
+  - { name: Trace navy, hex: "#0e1829", role: "sunken areas, hover rows, chips" }
+  - { name: Text, hex: "#e9edf5", role: "body text" }
+  - { name: Dim, hex: "#8f9ab0", role: "secondary text, dim half of two-tone titles" }
+  - { name: Line, hex: "#243049", role: "borders, dashed rules" }
+  - { name: Chip, hex: "#e8ecf2", role: "inverted hover and selected chips" }
+  - { name: Green, hex: "#3ee08f", role: "accent, primary action, progress fill" }
+  - { name: Amber, hex: "#f6b24c", role: "second accent, counters, selection" }
+  - { name: Red, hex: "#f2604f", role: "danger" }
+  - { name: Cyan, hex: "#62cdf5", role: "focus ring, first chart series" }
+  - { name: Selection blue, hex: "#3b82f6", role: "left selection bar on rows and inputs" }
+  - { name: Window chrome, hex: "#f4f5f7", role: "light title bar around every app" }
+palettes:
+  - id: ink
+    name: Ink
+    palette:
+    - { name: Paper, hex: "#f2ecdb", role: "page background" }
+    - { name: Card, hex: "#faf6ea", role: "raised surfaces" }
+    - { name: Fibre, hex: "#e7dfc8", role: "sunken areas" }
+    - { name: Navy ink, hex: "#131a5c", role: "text, accent, primary action" }
+    - { name: Orange ink, hex: "#f0900a", role: "second accent, hover, selection" }
+    - { name: Periwinkle, hex: "#565b86", role: "secondary text" }
+  - id: vault
+    name: Vault
+    dark: true
+    palette:
+    - { name: Cellar, hex: "#1b140e", role: "page background" }
+    - { name: Stone, hex: "#281e15", role: "raised surfaces" }
+    - { name: Sand, hex: "#f2e3c3", role: "text, chips" }
+    - { name: Dust, hex: "#b8a07a", role: "secondary text" }
+    - { name: Gold, hex: "#e8b04a", role: "accent, primary action, score" }
+    - { name: Drone teal, hex: "#2bb9b4", role: "second accent, focus, selection bar" }
+  - id: koi
+    name: Koi
+    dark: true
+    palette:
+    - { name: Deep water, hex: "#050b4a", role: "page background" }
+    - { name: Pool, hex: "#0a1470", role: "raised surfaces" }
+    - { name: Shallows, hex: "#0e1c86", role: "sunken areas, hover rows" }
+    - { name: Pearl, hex: "#f6f1e8", role: "text, chips" }
+    - { name: Mist, hex: "#a9b8f2", role: "secondary text" }
+    - { name: Koi red, hex: "#ff6a3d", role: "accent, primary action" }
+    - { name: Gold koi, hex: "#ffc23a", role: "second accent, focus, selection" }
+  - id: radar
+    name: Radar
+    dark: true
+    palette:
+    - { name: Map slate, hex: "#0e141c", role: "page background" }
+    - { name: Panel, hex: "#16202b", role: "raised surfaces" }
+    - { name: Range ring, hex: "#1e2a39", role: "sunken areas, rings" }
+    - { name: Text, hex: "#eaf0f7", role: "body text" }
+    - { name: Rain blue, hex: "#3d8ef2", role: "accent, primary action" }
+    - { name: Amber, hex: "#f2a02e", role: "second accent, readouts" }
+    - { name: Rain yellow, hex: "#f0e040", role: "warning, ramp" }
+    - { name: Rain red, hex: "#ea4338", role: "danger, ramp end" }
+  - id: runner
+    name: Runner
+    palette:
+    - { name: Floor, hex: "#dde4ee", role: "page background" }
+    - { name: Panel, hex: "#f3f6fb", role: "raised surfaces" }
+    - { name: Rack grey, hex: "#c9d3e2", role: "sunken areas" }
+    - { name: Rack navy, hex: "#131b34", role: "text, hard shadows" }
+    - { name: Diamond pink, hex: "#d42a78", role: "accent, primary action" }
+    - { name: Edge blue, hex: "#1f6fd6", role: "second accent, focus" }
 fonts:
   display: Departure Mono 400 (self-hosted, OFL), lowercase, stand-in for the video's pixel display face
   body: JetBrains Mono 400-700 (self-hosted, OFL), stand-in for the video's small UI mono
@@ -25,7 +78,7 @@ fonts:
 tags:
   mood: [technical, nocturnal, playful, crisp]
   movement: [pixel-art, terminal, retro-game]
-  palette: [deep-navy, green, amber]
+  palette: [navy, green, amber]
 good_for:
   - developer tools and CLIs
   - games and demo-scene pages
@@ -34,7 +87,7 @@ good_for:
 sources:
   - id: x-2129033440440017207
     role: primary
-    note: The whole look. Light macOS window bar around dark terminal screens, chunky pixel display titles with a bright word and a dim word, per-scene accents, block progress bars, braille-dot ridgeline chart, white and coloured label chips, 60 fps counter, pixelated art with a cell grid.
+    note: "The shared parts: window bar, display type with a bright and a dim word, block-cell bars, dotted charts, 60 fps readout, step motion. Each palette is one of the apps."
 coverage:
   palette: sourced
   typography: sourced
@@ -54,3 +107,6 @@ history:
   - version: 1
     date: 2026-12-11
     summary: First version from the tui launch video.
+  - version: 2
+    date: 2026-12-11
+    summary: "Six more palettes from the video's other apps (pane, ink, vault, koi, radar, runner), each with its own hero scene; components written against helper tokens so a palette sets tokens and a few scoped rules."
