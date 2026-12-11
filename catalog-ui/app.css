@@ -417,5 +417,9 @@ td[data-inherited] a { opacity: .55; }
 .palettes[hidden] { display: none; }
 .palettes button { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
 .palettes button[aria-pressed=true] { background: var(--fg); color: var(--bg); }
-.palettes .dot { inline-size: 9px; block-size: 9px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(127 127 127 / .5); }
-.palettes .dot:last-of-type { margin-inline-end: 4px; }
+/* a palette as a tiny page: page colour, an accent heading bar, a text line */
+.palettes .pv {
+  inline-size: 26px; block-size: 18px; margin-inline-end: 4px; border-radius: 4px;
+  background: linear-gradient(var(--a) 0 0) 4px 4px / 12px 4px no-repeat, linear-gradient(var(--t) 0 0) 4px 11px / 18px 2px no-repeat, var(--p);
+  box-shadow: 0 0 0 1px rgb(127 127 127 / .5);
+}

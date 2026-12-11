@@ -252,9 +252,8 @@ const json = (path, data) => write(path, `${JSON.stringify(data, null, 2)}\n`);
 const frameUrl = (slug, still, palette) => `/template/?style=${encodeURIComponent(slug).replace(/%2F/g, '/')}${still ? '&static=1' : ''}${palette ? `&palette=${palette}` : ''}`;
 // for the catalog's palette picker: [id, name, swatch colours]
 const toOklch = converter('oklch');
-// three dots per palette, picked by role: its light end, its signature colour, its dark end.
-// Light and dark are the page and text colours (whichever is lighter goes first); the signature colour is the
-// primary/main accent role, else another accent, else the most saturated colour that is neither page nor text.
+// a palette is drawn as a tiny page: [page, text, accent], picked by role. The accent is the primary/main
+// accent role, else another accent, else the most saturated colour that is neither page nor text.
 function swatch(list) {
   const cs = (list ?? []).map((c) => ({ hex: c.hex, role: String(c.role ?? '').toLowerCase(), ...toOklch(c.hex) })).filter((c) => c.l != null);
   if (cs.length < 3) return cs.map((c) => c.hex);
@@ -265,8 +264,7 @@ function swatch(list) {
   const rest = cs.filter((c) => c !== page && c !== text);
   const vivid = rest.find((c) => /^accent|primary/.test(c.role)) ?? rest.find((c) => /accent/.test(c.role) && !/second/.test(c.role))
     ?? rest.find((c) => /accent/.test(c.role)) ?? [...rest].sort((x, y) => (y.c ?? 0) - (x.c ?? 0))[0];
-  const [light, dark] = page.l >= text.l ? [page, text] : [text, page];
-  return [light.hex, vivid.hex, dark.hex];
+  return [page.hex, text.hex, vivid.hex];
 }
 // first entry is the base look (id null)
 const paletteData = (s) => esc(JSON.stringify(s.palettes.length ? [[null, 'Base', swatch(s.palette)], ...s.palettes.map((p) => [p.id, p.name, swatch(p.palette)])] : []));

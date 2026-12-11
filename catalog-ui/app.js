@@ -210,7 +210,7 @@ function catalog() {
         sync();
         if (loaded) post(current, 'forward');
       },
-    }, ...sw.map((hex) => h('span', { className: 'dot', style: `background:${hex}` })), name)));
+    }, sw.length === 3 ? h('span', { className: 'pv', style: `--p:${sw[0]};--t:${sw[1]};--a:${sw[2]}` }) : '', name)));
   }
   const pageList = JSON.parse(frame.dataset.pages); // [[key, path]]
   const pages = pageList.map(([key]) => key);
