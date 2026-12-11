@@ -1,7 +1,7 @@
 name: Ember Hex
 summary: A black room glowing orange at one side, with hexagon cells in a square lattice and an orange asset-viewer panel with a cut corner.
 status: published
-version: 1
+version: 2
 dark: true
 palette:
   - { name: Ember, hex: "#ff7912", role: "line colour, accent (theme-primary in the source CSS)" }
@@ -39,3 +39,6 @@ history:
   - version: 1
     date: 2026-12-11
     summary: First version from the files captures.
+  - version: 2
+    date: 2026-12-12
+    summary: Improved button state contrast and made focus visible on cut-corner cards.

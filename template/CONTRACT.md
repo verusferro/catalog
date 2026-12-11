@@ -78,6 +78,8 @@ Motion demos (`data-section="motion"`, specimen) read only the motion tokens, so
 
 The `interaction` section (specimen) puts every micro-interaction side by side: icon buttons, dropdown (`.menu`), toggles, segmented control, toast trigger, press-and-hold, accordion. The default micro-interactions are all behind `prefers-reduced-motion: no-preference` and absent under `.is-static`; a style's own must be too.
 
+The template page switch includes the shared Pause motion button. It remembers the choice across pages and is hidden in static thumbnails. The system's reduced-motion preference always takes precedence. Leave form focus outlines intact in forced-colors mode.
+
 ## 3. Loading a style
 
 - `template/index.html?style=<slug>` (also `app.html`, `specimen.html`) loads `/styles/<slug>/style.css` after `base.css`. Links between the three pages keep `?style=` and `&static=1`, and follow the style after a swap.
@@ -102,6 +104,8 @@ export default function mount({ root, doc, reducedMotion, isStatic }) {
 Rules: no third-party network requests (a style may bundle libraries such as three.js in its own `assets/` and import them relatively), no new content (only decoration and behaviour on existing elements), do nothing heavy when `isStatic` (grid thumbnails; render at most one still frame), respect `reducedMotion`. The same module runs on all three pages, so check for the elements it needs (`canvas.scene` exists only on `index.html`).
 
 The template finds a style's `style.js` through the `js` field of `/styles.json` (built from the presence of the file) and imports it on the initial load and after every swap, calling the previous style's teardown first. After teardown it replaces `canvas.scene` with a fresh, empty canvas, so a style may take any context type (`webgl2`, `2d`) and need not clear it. Size the canvas from its CSS box and `devicePixelRatio`, and stop animation frames and observers in the teardown.
+
+Changing the system motion preference or Pause motion setting remounts the current style with the updated `reducedMotion` value. Teardown must leave content visible without running an exit animation.
 
 ## 5. Coverage categories
 

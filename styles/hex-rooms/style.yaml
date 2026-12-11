@@ -1,9 +1,9 @@
 name: Hex Rooms
 summary: "One chrome, five colour rooms: wide thin caps, hard offset shadows, hexagon frames and a yellow sprite pointer."
 status: published
-version: 2
+version: 3
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 default_variant: home
 palette:
   - { name: Mint, hex: "#a1c8bc", role: "home backdrop, primary-button text" }
@@ -54,3 +54,6 @@ history:
   - version: 2
     date: 2026-12-11
     summary: Renamed Hex Rooms. The shared chrome stays in the parent; the mint look and its beam scene became the home variant; blog, shop, files and network added as variants from live captures.
+  - version: 3
+    date: 2026-12-12
+    summary: Improved field error, danger button, and focus contrast across the rooms.

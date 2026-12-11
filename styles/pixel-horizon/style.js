@@ -179,7 +179,7 @@ function planet(canvas, w, h, hue) {
 export default function mount({ doc, reducedMotion, isStatic }) {
   const targets = [];
   const hero = doc.querySelector('canvas.scene');
-  if (hero) targets.push({ canvas: hero, hue: 329, host: hero.parentElement });
+  if (hero) targets.push({ canvas: hero, hue: doc.documentElement.dataset.palette === 'omp' ? 41 : 329, host: hero.parentElement });
   const band = doc.querySelector('.band');
   if (band) {
     const canvas = doc.createElement('canvas');
@@ -203,6 +203,7 @@ export default function mount({ doc, reducedMotion, isStatic }) {
     draw(now - t0);
   };
   const build = (x) => {
+    x.dirty = false;
     const r = x.host.getBoundingClientRect();
     // the limb is tuned for 16:9: a wider box gets a 16:9 canvas and a tall one a square, anchored to the bottom edge so the planet keeps its size
     const cw = Math.max(320, r.width), tall = r.height > cw, ch = Math.max(240, tall ? cw : Math.max(r.height, (cw * 9) / 16));
@@ -214,13 +215,22 @@ export default function mount({ doc, reducedMotion, isStatic }) {
   const ro = new ResizeObserver((entries) => {
     for (const e of entries) {
       const x = targets.find((t) => t.host === e.target);
-      if (x.frame) { clearTimeout(x.wait); x.wait = setTimeout(() => build(x), 150); } // visible planets only; the others build on first sight
+      x.dirty = true;
+      clearTimeout(x.wait);
+      if (x.frame && live.has(x)) x.wait = setTimeout(() => { if (x.dirty && live.has(x)) build(x); }, 150);
     }
   });
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       const x = targets.find((t) => t.host === e.target);
-      if (e.isIntersecting) { live.add(x); if (!x.frame) fonts.then(() => !gone && !x.frame && build(x)); } else live.delete(x);
+      if (e.isIntersecting) {
+        live.add(x);
+        if (!x.frame || x.dirty) fonts.then(() => {
+          if (!gone && live.has(x) && (!x.frame || x.dirty)) build(x);
+        });
+      } else {
+        live.delete(x);
+      }
     }
     if (animate && live.size && !raf) raf = requestAnimationFrame(tick);
   });

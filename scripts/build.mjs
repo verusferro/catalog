@@ -281,9 +281,12 @@ const strip = (palette = []) => `<span class="strip" aria-hidden="true">${palett
 // A variant with neither its own cover nor its own palette shows the parent's cover.
 // versioned by content hash: the CDN and browsers cache for hours, so a redrawn cover needs a new URL
 const coverUrl = (s) => (s.cover ? `/styles/${s.slug}/${s.cover}?v=${createHash('sha256').update(readFileSync(join(s.dir, s.cover))).digest('hex').slice(0, 10)}` : s.parent && !s.ownPalette ? coverUrl(s.parent) : null);
-const art = (s, size) => (coverUrl(s)
-  ? `<img class="art" src="${coverUrl(s)}" alt="" width="${size}" height="${size}" loading="lazy">`
-  : `<span class="art" aria-hidden="true"${s.palette?.length ? ` style="background:linear-gradient(135deg, ${s.palette.map((p, i, a) => `${esc(p.hex)} ${(i * 100) / a.length}% ${((i + 1) * 100) / a.length}%`).join(', ')})"` : ''}></span>`);
+const art = (s, size) => {
+  const url = coverUrl(s);
+  return url
+    ? `<img class="art" src="${url}" data-cover="${url}" alt="" width="${size}" height="${size}" loading="lazy">`
+    : `<span class="art" aria-hidden="true"${s.palette?.length ? ` style="background:linear-gradient(135deg, ${s.palette.map((p, i, a) => `${esc(p.hex)} ${(i * 100) / a.length}% ${((i + 1) / s.palette.length) * 100}%`).join(', ')})"` : ''}></span>`;
+};
 const chips = (s) => (sourced(s).length ? `<span class="chips">${sourced(s).map((c) => `<span class="chip">${c}</span>`).join('')}</span>` : '');
 const firstLine = (t = '') => { const l = t.split('\n')[0].trim(); return l.length > 90 ? `${l.slice(0, 89)}…` : l; };
 
@@ -323,9 +326,11 @@ const ICONS = {
 };
 const ic = (name) => `<svg class="i i-${name}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 
+const pauseButton = '<button type="button" id="motion-toggle" aria-label="Pause motion" title="Pause motion" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>';
 const topbar = (here) => `<header class="topbar">
   ${[['catalog', '/', 'Style catalog', 'switch'], ['coverage', '/coverage/', 'Coverage', 'matrix'], ['sources', '/sources/', 'Sources', 'picture'], ['board', '/board/', 'Board', 'pin']]
     .map(([key, href, label, i]) => `<a href="${href}"${here === key ? ' aria-current="page"' : ''}>${ic(i)}${label}</a>`).join('\n  ')}
+  ${pauseButton}
 </header>`;
 
 // Post form for the inbox API (wired by app.js). title: show a style name field (new board submission).
@@ -433,6 +438,7 @@ function renderCatalog() {
       <button type="button" id="mix" aria-pressed="false">${ic('mix')}<span id="mix-label">Mix</span></button>
       <button type="button" id="mix-cancel" hidden>${ic('close')}Cancel</button>
     </div>
+    ${pauseButton}
     <button type="button" id="menu-btn" popovertarget="tools">${ic('dots')}Menu</button>
   </div>
   <ul class="list" id="list" aria-label="Styles">${all.map(row).join('\n')}</ul>
@@ -737,6 +743,10 @@ write('styles/default/style.css', '');
 for (const s of every) {
   for (const f of ['style.css', 'style.js', 'DESIGN.md', 'assets', 'versions', s.cover].filter(Boolean)) {
     if (existsSync(join(s.dir, f))) cpSync(join(s.dir, f), join(OUT, 'styles', s.slug, f), { recursive: true });
+  }
+  if (s.cover) {
+    const svg = readFileSync(join(s.dir, s.cover), 'utf8');
+    write(`styles/${s.slug}/cover-still.svg`, svg.replace(/<svg\b[^>]*>/, '$&<style>*{animation:none!important;transition:none!important}</style>'));
   }
   for (const [name, css] of s.parts) write(`styles/${s.slug}/parts/${name}.css`, `/* ${s.slug}: ${name} part of style.css */\n${rebase(css)}`);
   for (const sec of s.design?.sections ?? []) write(`styles/${s.slug}/sections/${sec.slug}.md`, `${sec.md.trimEnd()}\n`);

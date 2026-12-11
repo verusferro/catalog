@@ -1,9 +1,9 @@
 name: Snow Y2K
 summary: A bright snowy room of CRTs and blue cables, with skewed glossy pill buttons and chrome italic lettering.
 status: published
-version: 2
+version: 3
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 palette:
   - { name: Snow, hex: "#eef2fb", role: "page background" }
   - { name: Frost, hex: "#e4e8f4", role: "sunken areas, sidebar, scene haze" }
@@ -53,3 +53,6 @@ history:
   - version: 2
     date: 2026-12-11
     summary: Phone recapture - scroll focus on stacked CRTs, CRT switch-on press and dialog open, frosted app card with back link and blue-rim snap carousel.
+  - version: 3
+    date: 2026-12-12
+    summary: Improved success badge and scrollbar contrast, exposed the phone carousel scrollbar, and tied the CRT effect to button activation.

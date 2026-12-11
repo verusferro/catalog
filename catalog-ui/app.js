@@ -2,6 +2,36 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+const motion = $('#motion-toggle');
+if (motion) {
+  const key = 'catalog-motion-paused';
+  const system = matchMedia('(prefers-reduced-motion: reduce)');
+  const covers = $$('img[data-cover]');
+  const saved = () => { try { return localStorage.getItem(key) === '1'; } catch { return false; } };
+  let paused = saved();
+  const render = () => {
+    const muted = paused || system.matches;
+    motion.setAttribute('aria-pressed', String(muted));
+    motion.disabled = system.matches;
+    for (const cover of covers) {
+      const src = muted ? cover.dataset.cover.replace('/cover.svg?', '/cover-still.svg?') : cover.dataset.cover;
+      if (cover.getAttribute('src') !== src) cover.src = src;
+    }
+  };
+  motion.addEventListener('click', () => {
+    paused = !paused;
+    try { localStorage.setItem(key, paused ? '1' : '0'); } catch {}
+    render();
+  });
+  addEventListener('storage', (event) => {
+    if (event.key !== key && event.key !== null) return;
+    paused = saved();
+    render();
+  });
+  system.addEventListener('change', render);
+  render();
+}
+
 const timers = new WeakMap();
 function say(status, message) {
   clearTimeout(timers.get(status));
@@ -204,9 +234,10 @@ function catalog() {
     picker.hidden = !list.length;
     const on = shownPalette(current);
     picker.replaceChildren(...list.map(([id, name, sw]) => h('button', {
-      type: 'button', ariaPressed: String(id === on), onclick: () => {
+      type: 'button', ariaPressed: String(id === on), onclick: (event) => {
         palette = id;
-        renderPicker();
+        picker.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+        event.currentTarget.setAttribute('aria-pressed', 'true');
         sync();
         if (loaded) post(current, 'forward');
       },

@@ -5,28 +5,60 @@ const CELL = 5; // css px per photo pixel (matches --pt-cell in style.css)
 export const PX = (n = 4) => (innerWidth < 500 ? Math.max(2, n - 1) : n); // css px per scene pixel
 export const mulberry = (a) => () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
-// Low-res canvas loop. setup(W, H, ctx) runs on every resize; frame(t, dt, ctx, W, H, ptr) draws.
-// Static or reduced motion: `warm` silent steps, then one drawn frame. Paused while offscreen or hidden.
+// Leave no frame queued while the canvas is offscreen or the document is hidden.
+export function animateVisible(canvas, frame) {
+  const doc = canvas.ownerDocument;
+  let onscreen = false, raf = 0, last = 0;
+  const tick = (now) => {
+    raf = 0;
+    if (!onscreen || doc.hidden) return;
+    const dt = last ? Math.min(64, now - last) : 16;
+    last = now;
+    frame(dt);
+    raf = requestAnimationFrame(tick);
+  };
+  const sync = () => {
+    if (!onscreen || doc.hidden) {
+      cancelAnimationFrame(raf);
+      raf = last = 0;
+    } else if (!raf) {
+      raf = requestAnimationFrame(tick);
+    }
+  };
+  const observer = new IntersectionObserver(([entry]) => {
+    onscreen = entry.isIntersecting;
+    sync();
+  });
+  observer.observe(canvas);
+  doc.addEventListener('visibilitychange', sync);
+  return () => {
+    observer.disconnect();
+    doc.removeEventListener('visibilitychange', sync);
+    cancelAnimationFrame(raf);
+  };
+}
+
+// Low-res canvas loop. setup(W, H, ctx) runs when the backing size changes; frame(t, dt, ctx, W, H, ptr) draws.
+// Static or reduced motion: prepare a still, optionally after `warm` steps. Animated scenes pause offscreen or hidden.
 // ptr (hero pointer in canvas pixels): { x, y, vx, vy, down, over, moved }, clear `moved` after reading.
 export function runScene(canvas, { px = 4, isStatic, reducedMotion, ctxType = '2d', warm = 0, setup, frame }) {
   const ctx = canvas.getContext(ctxType);
   const hero = canvas.parentElement;
   const still = isStatic || reducedMotion;
   const ptr = { x: 0, y: 0, vx: 0, vy: 0, down: false, over: false, moved: false };
-  let W = 0, H = 0, raf = 0, last = 0, t = 0, visible = true;
+  let W = 0, H = 0, t = 0, needsSize = true;
 
   function size() {
-    const r = canvas.getBoundingClientRect();
-    const p = PX(px);
-    W = Math.max(40, Math.ceil(r.width / p)); H = Math.max(30, Math.ceil(r.height / p));
-    canvas.width = W; canvas.height = H;
+    needsSize = false;
+    const r = canvas.getBoundingClientRect(), p = PX(px);
+    const width = Math.max(40, Math.ceil(r.width / p)), height = Math.max(30, Math.ceil(r.height / p));
+    if (width === W && height === H) return;
+    canvas.width = W = width; canvas.height = H = height;
     setup?.(W, H, ctx);
     if (still) { t = 0; for (let i = 0; i < warm; i++) frame(t += 16, 16, ctx, W, H, ptr); frame(t += 16, 16, ctx, W, H, ptr); }
   }
-  const loop = (now) => {
-    raf = requestAnimationFrame(loop);
-    if (!visible || document.hidden) { last = 0; return; }
-    const dt = last ? Math.min(64, now - last) : 16; last = now;
+  const draw = (dt) => {
+    if (needsSize) size();
     t += dt;
     frame(t, dt, ctx, W, H, ptr);
     ptr.vx = ptr.vy = 0;
@@ -44,14 +76,15 @@ export function runScene(canvas, { px = 4, isStatic, reducedMotion, ctxType = '2
     pointercancel: () => { ptr.down = false; },
     pointerleave: () => { ptr.over = false; ptr.down = false; },
   };
-  size();
-  const ro = new ResizeObserver(size); ro.observe(canvas);
-  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }); io.observe(canvas);
-  if (!still) {
-    for (const k in on) hero.addEventListener(k, on[k]);
-    raf = requestAnimationFrame(loop);
+  const ro = new ResizeObserver(() => { if (still) size(); else needsSize = true; });
+  ro.observe(canvas);
+  if (still) {
+    size();
+    return () => ro.disconnect();
   }
-  return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); for (const k in on) hero.removeEventListener(k, on[k]); };
+  for (const k in on) hero.addEventListener(k, on[k]);
+  const stop = animateVisible(canvas, draw);
+  return () => { stop(); ro.disconnect(); for (const k in on) hero.removeEventListener(k, on[k]); };
 }
 
 // 3x5 pixel glyphs (rows as 3-bit numbers) for the few words a scene writes into its own canvas.
@@ -81,14 +114,14 @@ function pixelFilter(doc) {
   return () => holder.remove();
 }
 
-function fpsCounter(doc, isStatic) {
+function fpsCounter(doc, still) {
   const el = doc.createElement('div');
   el.setAttribute('aria-hidden', 'true');
   el.textContent = '60 fps';
-  el.style.cssText = 'position:fixed;right:12px;bottom:10px;z-index:40;padding:1px 6px;pointer-events:none;color:var(--pt-dim);background:color-mix(in srgb,var(--c-bg) 78%,transparent);font:13px "Departure Mono",monospace';
+  el.style.cssText = 'position:fixed;right:12px;bottom:10px;z-index:40;padding:1px 6px;pointer-events:none;color:var(--pt-dim);background:color-mix(in srgb,var(--c-bg) 94%,transparent);font:13px "Departure Mono",monospace';
   doc.body.append(el);
   let raf = 0;
-  if (!isStatic) {
+  if (!still) {
     let n = 0, t0 = performance.now();
     const tick = (t) => {
       n++;
@@ -101,7 +134,7 @@ function fpsCounter(doc, isStatic) {
 }
 
 export default function mount({ doc, reducedMotion, isStatic }) {
-  const undo = [pixelFilter(doc), fpsCounter(doc, isStatic)];
+  const undo = [pixelFilter(doc), fpsCounter(doc, isStatic || reducedMotion)];
   let gone = false;
   // a variant (e.g. pane) draws its own scene
   if (!doc.getElementById('skin-variant')) import(`./assets/scenes/${doc.documentElement.dataset.palette ?? 'navy'}.js`).then((m) => {

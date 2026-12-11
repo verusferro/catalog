@@ -73,13 +73,17 @@ Measured from the live CSS custom properties (`--st-*`) and screenshots.
 
 - **Void `#050507`** page, with grain. The blog uses pure `#000000`; the landing pages `#050507`-`#0d0e0f` under noise. [src: site-omp-sh-20261210]
 - **Panel `#0a0a0a`, Panel 2 `#0f0f10`, `#19191b`** raised levels (`--st-surface-1..3`). Terminal mockups use a navy-tinted `#0b101b`. [src: site-stencil-so-blog-the-harness-problem-20261210] [src: site-stencil-so-tern-20261210]
-- **Text `#ededed` / `#a1a1a1` / `#757575`** primary, secondary (prose body is secondary), tertiary (labels, meta). [src: site-stencil-so-blog-the-harness-problem-20261210]
+- **Text `#ededed` / `#a1a1a1` / `#96969c`** primary, secondary, and label text. The label and placeholder shade is lifted from the reference's `#757575` for small-text contrast. [src: site-stencil-so-blog-the-harness-problem-20261210]
 - **Hairlines** white at 6% / 9% / 14% / 22% (`--st-border-subtle/default/strong/heavy`).
 - **Cyan `#44cfff`** the blog's app accent: links, section numbers, active TOC tick, focus ring (`0 0 0 1px cyan, 0 0 0 4px cyan/20%`), `::selection` at 35% with white text. [src: site-stencil-so-blog-the-harness-problem-20261210]
 - **Teal `#34e4c9` → Periwinkle `#8f9bff`** the Tern gradient (100deg) on the primary pill and headline line one; teal on mono kickers. [src: site-stencil-so-tern-20261210]
 - **Magenta `#f84fcc`** omp's accent: third headline line, active install tab underline, `$` prompt. Used here as `--c-accent-2`. [src: site-omp-sh-20261210]
 - **Signal blue `#3b6cff`** second app colour (`--st-app-b`), the rim of the magenta horizon.
 - **Green `#4ade80`, Coral `#f4644a`** positive and negative deltas, patch series in the benchmark chart. [src: site-stencil-so-blog-the-harness-problem-20261210]
+
+### Magenta palette
+
+`?palette=omp` uses the omp.sh landing page's black and zinc surfaces, white-to-grey-to-magenta headline, magenta `#f84fcc` action signal, and cyan `#00dbe4` secondary signal. The existing planet uses the magenta horizon treatment in both its live canvas and still fallback. This palette keeps Pixel Horizon's typography and layout. [src: site-omp-sh-20261210]
 
 ## Typography
 

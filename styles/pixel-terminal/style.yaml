@@ -1,9 +1,9 @@
 name: Pixel Terminal
 summary: Terminal apps in a macOS window with pixel display type, block-cell bars and dotted charts, on deep navy, plus five palettes and a beige-pane variant.
 status: published
-version: 3
+version: 4
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 dark: true
 palette:
   - { name: Void, hex: "#05080f", role: "page background" }
@@ -16,8 +16,9 @@ palette:
   - { name: Green, hex: "#3ee08f", role: "accent, primary action, progress fill" }
   - { name: Amber, hex: "#f6b24c", role: "second accent, counters, selection" }
   - { name: Red, hex: "#f2604f", role: "danger" }
-  - { name: Cyan, hex: "#62cdf5", role: "focus ring, first chart series" }
+  - { name: Cyan, hex: "#62cdf5", role: "first chart series" }
   - { name: Selection blue, hex: "#3b82f6", role: "left selection bar on rows and inputs" }
+  - { name: Focus blue, hex: "#326ae1", role: "focus ring" }
   - { name: Window chrome, hex: "#f4f5f7", role: "light title bar around every app" }
 palettes:
   - id: ink
@@ -61,7 +62,8 @@ palettes:
     - { name: Rain blue, hex: "#3d8ef2", role: "accent, primary action" }
     - { name: Amber, hex: "#f2a02e", role: "second accent, readouts" }
     - { name: Rain yellow, hex: "#f0e040", role: "warning, ramp" }
-    - { name: Rain red, hex: "#ea4338", role: "danger, ramp end" }
+    - { name: Rain red, hex: "#ea4338", role: "rain ramp end" }
+    - { name: Alert red, hex: "#f46154", role: "danger" }
   - id: runner
     name: Runner
     palette:
@@ -113,3 +115,6 @@ history:
   - version: 3
     date: 2026-12-11
     summary: "Ink: full-strength ink across the hero (the wide cream fade is gone; a paper plate sits behind the copy) and smoother ink edges, as in the source."
+  - version: 4
+    date: 2026-12-12
+    summary: "Improved contrast in controls, charts, alerts and scrollbars; scenes pause offscreen, and loaders and the frame counter respect reduced motion."

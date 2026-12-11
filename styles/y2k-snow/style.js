@@ -30,18 +30,25 @@ export default function mount({ root, doc, reducedMotion, isStatic }) {
     doc.addEventListener('click', burst);
     undo.push(() => { doc.removeEventListener('click', burst); doc.querySelectorAll('.y2k-burst').forEach((b) => b.remove()); });
 
-    // ---- CRT switch-on: a pressed CRT button blacks out, then a bright band opens (phone CSS draws it)
+    // The phone's CRT effect follows native activation, including via keyboard.
+    const phone = matchMedia('(max-width: 480px)');
     const crtOn = (e) => {
+      if (!phone.matches) return;
       const t = e.target.closest?.(CRT);
-      if (!t || t.disabled || (e.type === 'click' && e.detail)) return;
-      t.classList.remove('y2k-crt-on');
-      void t.offsetWidth;
-      t.classList.add('y2k-crt-on');
-      t.addEventListener('animationend', (a) => { if (a.pseudoElement === '::after') t.classList.remove('y2k-crt-on'); }, { once: true });
+      if (t && !t.disabled) t.classList.add('y2k-crt-on');
     };
-    doc.addEventListener('pointerdown', crtOn);
+    const crtOff = (e) => {
+      if (e.animationName === 'y2k-band') e.target.classList.remove('y2k-crt-on');
+    };
     doc.addEventListener('click', crtOn);
-    undo.push(() => { doc.removeEventListener('pointerdown', crtOn); doc.removeEventListener('click', crtOn); doc.querySelectorAll('.y2k-crt-on').forEach((b) => b.classList.remove('y2k-crt-on')); });
+    doc.addEventListener('animationend', crtOff);
+    doc.addEventListener('animationcancel', crtOff);
+    undo.push(() => {
+      doc.removeEventListener('click', crtOn);
+      doc.removeEventListener('animationend', crtOff);
+      doc.removeEventListener('animationcancel', crtOff);
+      doc.querySelectorAll('.y2k-crt-on').forEach((b) => b.classList.remove('y2k-crt-on'));
+    });
 
     // ---- reveal: things spring up as they scroll in, siblings staggered
     if ('IntersectionObserver' in window) {

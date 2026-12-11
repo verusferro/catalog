@@ -1,7 +1,9 @@
 name: Pane
 summary: Beige retro desktop with blue title-bar panes, bevelled buttons and a dotted backdrop.
 status: published
-version: 1
+version: 2
+updated: 2026-12-12
+dark: false
 palette:
   - { name: Desk, hex: "#ddd7c8", role: "page background" }
   - { name: Pane face, hex: "#f7f3e9", role: "raised surfaces" }
@@ -28,3 +30,6 @@ history:
   - version: 1
     date: 2026-12-11
     summary: "Split from the tui video's desktop app."
+  - version: 2
+    date: 2026-12-12
+    summary: "Marked the beige desktop as light and improved contrast on fields, controls, and charts across its palettes."

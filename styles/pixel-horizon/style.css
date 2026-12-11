@@ -26,7 +26,7 @@
   --c-chart-4: #757575;
 
   /* local helpers (source: --st-text-tertiary, --st-border-*, Tern gradient) */
-  --ph-dim: #757575;
+  --ph-dim: #96969c;
   --ph-line-subtle: rgb(255 255 255 / 0.06);
   --ph-line-strong: rgb(255 255 255 / 0.16);
   --ph-surface-3: #19191b;
@@ -35,7 +35,13 @@
   --ph-violet: #8f9bff;
   --ph-blue: #3b6cff;
   --ph-gradient: linear-gradient(100deg, var(--ph-teal), var(--ph-violet));
-  --ph-dither: conic-gradient(rgb(68 207 255 / 0.25) 90deg, transparent 90deg 180deg, rgb(68 207 255 / 0.25) 180deg 270deg, transparent 270deg) 0 0 / 2px 2px;
+  --ph-title-first: var(--ph-gradient);
+  --ph-title-last: var(--c-fg);
+  --ph-hero-poster: url(/styles/pixel-horizon/assets/horizon-cyan.png);
+  --ph-field-border: #66666b;
+  --ph-focus-halo: color-mix(in srgb, var(--c-focus) 20%, transparent);
+  --ph-dither-ink: color-mix(in srgb, var(--c-accent) 25%, transparent);
+  --ph-dither: conic-gradient(var(--ph-dither-ink) 90deg, transparent 90deg 180deg, var(--ph-dither-ink) 180deg 270deg, transparent 270deg) 0 0 / 2px 2px;
   --ph-ruler: repeating-linear-gradient(to right, var(--c-border) 0 1px, transparent 1px 50px) top left / 100% 6px no-repeat;
   --ph-grain: url(/styles/pixel-horizon/assets/grain.png) 0 0 / 160px 160px;
 
@@ -73,7 +79,7 @@
 
   --shadow-1: inset 0 0 0 1px rgb(255 255 255 / 0.05);
   --shadow-2: 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 24px 60px -24px rgb(0 0 0 / 0.9);
-  --shadow-3: 0 0 0 1px rgb(255 255 255 / 0.11), inset 0 1px 0 rgb(255 255 255 / 0.07), 0 40px 100px -20px rgb(0 0 0 / 0.9), 0 0 120px -40px rgb(68 207 255 / 0.35);
+  --shadow-3: 0 0 0 1px rgb(255 255 255 / 0.11), inset 0 1px 0 rgb(255 255 255 / 0.07), 0 40px 100px -20px rgb(0 0 0 / 0.9), 0 0 120px -40px color-mix(in srgb, var(--c-accent) 35%, transparent);
 
   --sp: 0.25rem;
   --container: 71rem;
@@ -87,7 +93,7 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-emph: cubic-bezier(0.32, 0.72, 0, 1);
 
-  --texture: url(/styles/pixel-horizon/assets/horizon-cyan.png) right bottom / max(100%, 960px) auto no-repeat, var(--ph-grain), #050507;
+  --texture: var(--ph-hero-poster) right bottom / max(100%, 960px) auto no-repeat, var(--ph-grain), var(--c-bg);
   --media-scrim: linear-gradient(to bottom, rgb(5 5 7 / 0.7), transparent 30%);
   --c-on-media: #ededed;
   --media-filter: saturate(0.8) contrast(1.08) brightness(0.92);
@@ -96,14 +102,36 @@
   --pattern-fill: url(#pat-dither);
 
   --measure: 47.5rem;
-  --scrollbar-thumb: rgb(38 38 42);
-  --scrollbar-track: transparent;
-  --scrollbar-width: thin;
-  --selection-bg: color-mix(in oklab, #44cfff 35%, transparent);
+  --scrollbar-thumb: #626368;
+  --scrollbar-track: var(--c-bg);
+  --selection-bg: color-mix(in oklab, var(--c-accent) 35%, transparent);
   --selection-fg: #ffffff;
-  --caret: #44cfff;
+  --caret: var(--c-accent);
 
   --icon-stroke: 1.5;
+}
+
+/* @category palette */
+/* omp.sh: black around zinc surfaces, a pink signal and a cyan secondary. */
+:root[data-palette="omp"] {
+  --c-bg: #000000;
+  --c-surface: #09090b;
+  --c-surface-2: #17171b;
+  --c-fg: #f5f5f5;
+  --c-fg-muted: #c3c4c7;
+  --c-accent: #f84fcc;
+  --c-on-accent: #09090b;
+  --c-accent-2: #00dbe4;
+  --c-focus: #f84fcc;
+  --c-chart-1: #f84fcc;
+  --c-chart-3: #00dbe4;
+  --c-on-media: #f5f5f5;
+  --ph-teal: #00dbe4;
+  --ph-violet: #f84fcc;
+  --ph-title-first: linear-gradient(var(--c-fg), var(--c-fg));
+  --ph-title-last: var(--c-accent);
+  --ph-hero-poster: url(/styles/pixel-horizon/assets/horizon-magenta.png);
+  --ph-terminal: #09090b;
 }
 
 /* @category typography */
@@ -147,9 +175,9 @@ main .showcase:not([data-section="hero"]) { counter-increment: ph-section; }
 /* Three-tone headline: each line its own tone (gradient, grey, white). */
 .hero-title, .reading-title, .type-display[style*="--fs-display"] {
   background:
-    var(--ph-gradient) 0 0 / 100% 1lh no-repeat,
+    var(--ph-title-first) 0 0 / 100% 1lh no-repeat,
     linear-gradient(rgb(237 237 237 / 0.46), rgb(237 237 237 / 0.46)) 0 1lh / 100% 1lh no-repeat,
-    linear-gradient(var(--c-fg), var(--c-fg));
+    linear-gradient(var(--ph-title-last), var(--ph-title-last));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -245,7 +273,7 @@ main > .showcase:not([data-section="hero"], .band) .section-head,
 [data-section="hero"] {
   position: relative;
   isolation: isolate;
-  background: url(assets/horizon-cyan.png) right bottom / 1280px 800px no-repeat, var(--ph-grain);
+  background: var(--ph-hero-poster) right bottom / 1280px 800px no-repeat, var(--ph-grain);
   image-rendering: pixelated;
 }
 /* the horizon replaces the key art, as on the source landing pages */
@@ -257,7 +285,7 @@ main > .showcase:not([data-section="hero"], .band) .section-head,
   image-rendering: pixelated;
   border-block: 1px solid var(--ph-line-subtle);
 }
-.band::before { background: url(assets/horizon-magenta.png) right bottom / 1000px 625px no-repeat, var(--ph-grain), #050507; }
+.band::before { background: url(assets/horizon-magenta.png) right bottom / 1000px 625px no-repeat, var(--ph-grain), var(--c-bg); }
 .band-inner { image-rendering: auto; }
 .band .section-title { font-size: var(--fs-3xl); }
 .band .section-title::first-line { color: var(--c-fg); }
@@ -308,7 +336,7 @@ main > .showcase:not([data-section="hero"], .band) .section-head,
   text-underline-offset: 0.2em;
 }
 a.link:hover { color: color-mix(in oklab, var(--c-accent) 78%, #fff); }
-:focus-visible { outline: 1px solid var(--c-accent); outline-offset: 2px; box-shadow: 0 0 0 4px rgb(68 207 255 / 0.2); }
+:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; box-shadow: 0 0 0 4px var(--ph-focus-halo); }
 
 /* segmented and tabs: mono caps; active gets a cyan hairline + tint (the post's sort chips) */
 .segmented { background: transparent; border: 0; gap: 0.375rem; padding: 0; box-shadow: none; }
@@ -330,14 +358,14 @@ a.link:hover { color: color-mix(in oklab, var(--c-accent) 78%, #fff); }
 /* forms */
 :is(.input, .textarea, .select) {
   background-color: var(--c-surface);
-  border: 1px solid var(--c-border);
+  border: 1px solid var(--ph-field-border);
   border-radius: var(--r-md);
   color: var(--c-fg);
   box-shadow: none;
 }
-:is(.input, .textarea, .select):hover { border-color: var(--ph-line-strong); }
-:is(.input, .textarea, .select):focus-visible, :is(.input, .textarea, .select):focus { border-color: var(--c-accent); outline: none; box-shadow: 0 0 0 1px var(--c-accent), 0 0 0 4px rgb(68 207 255 / 0.2); }
-::placeholder { color: #4f4f4f; }
+:is(.input, .textarea, .select):hover { border-color: var(--c-fg-muted); }
+:is(.input, .textarea, .select):focus { border-color: var(--c-focus); box-shadow: 0 0 0 1px var(--c-focus), 0 0 0 4px var(--ph-focus-halo); }
+::placeholder { color: var(--ph-dim); opacity: 1; }
 .field-hint { color: var(--ph-dim); font-size: var(--fs-sm); }
 .field-error { color: var(--c-danger); font-family: var(--font-mono); font-size: var(--fs-xs); }
 :is(.check, .radio, .switch, .range) { accent-color: var(--c-accent); }
@@ -355,7 +383,7 @@ a.link:hover { color: color-mix(in oklab, var(--c-accent) 78%, #fff); }
 }
 a.card:hover, .card:has(a:hover) { box-shadow: inset 0 0 0 1px var(--ph-line-strong); }
 .card-title { font-size: var(--fs-xl); }
-.pricing.is-featured { box-shadow: inset 0 0 0 1px rgb(68 207 255 / 0.5), 0 0 120px -40px rgb(68 207 255 / 0.35); background: linear-gradient(var(--c-surface), var(--c-surface)) padding-box; }
+.pricing.is-featured { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-accent) 50%, transparent), 0 0 120px -40px color-mix(in srgb, var(--c-accent) 35%, transparent); background: linear-gradient(var(--c-surface), var(--c-surface)) padding-box; }
 .pricing.is-featured::before { content: ""; display: block; height: 4px; background: var(--ph-dither); border-bottom: 1px solid var(--c-border); }
 .price-amount { font-family: var(--font-mono); font-weight: 400; letter-spacing: -0.02em; }
 .price-period { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ph-dim); }
@@ -385,7 +413,7 @@ a.card:hover, .card:has(a:hover) { box-shadow: inset 0 0 0 1px var(--ph-line-str
 .accordion summary { font-weight: 500; }
 .accordion summary:hover { color: var(--c-accent); }
 .stepper .is-done .step-mark { background: var(--ph-dim); border-color: var(--ph-dim); }
-.stepper .is-current .step-mark { background: var(--c-accent); border-color: var(--c-accent); box-shadow: 0 0 0 4px rgb(68 207 255 / 0.2); }
+.stepper .is-current .step-mark { background: var(--c-accent); border-color: var(--c-accent); box-shadow: 0 0 0 4px var(--ph-focus-halo); }
 .stepper .is-current .step-label { color: var(--c-accent); }
 
 /* feedback */
@@ -471,13 +499,13 @@ kbd {
   padding: 0.1em 0.45em;
 }
 .bubble { background: var(--c-surface-2); border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--c-border); }
-.bubble-me { background: color-mix(in oklab, var(--c-accent) 14%, var(--c-surface)); box-shadow: inset 0 0 0 1px rgb(68 207 255 / 0.35); color: var(--c-fg); }
+.bubble-me { background: color-mix(in oklab, var(--c-accent) 14%, var(--c-surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-accent) 35%, transparent); color: var(--c-fg); }
 .avatar { border-radius: 0; box-shadow: 0 0 0 1px var(--c-border); }
 .avatar img { image-rendering: pixelated; }
 .calendar [aria-current], .calendar .is-today { background: color-mix(in oklab, var(--c-accent) 12%, transparent); color: var(--c-accent); box-shadow: inset 0 0 0 1px var(--c-accent); }
 .clock { font-family: var(--font-mono); }
 .phone { background: #000; border-radius: 36px; box-shadow: 0 0 0 1px var(--ph-line-strong), var(--shadow-3); }
-.phone-screen { background: var(--ph-grain), #050507; }
+.phone-screen { background: var(--ph-grain), var(--c-bg); }
 .phone-temp { font-family: var(--font-mono); font-weight: 400; letter-spacing: -0.03em; }
 .phone-tabs a[aria-current] { color: var(--c-accent); }
 

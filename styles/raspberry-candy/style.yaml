@@ -1,9 +1,9 @@
 name: Raspberry Candy
 summary: Fat rounded type, glossy raspberry pills on a hard wine shadow, scalloped edges and bouncy presses on a cream page.
 status: published
-version: 2
+version: 3
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 palette:
   - { name: Cream, hex: "#fff4ec", role: "page background" }
   - { name: Blush, hex: "#ffeadd", role: "sunken tiles, inputs, tracks" }
@@ -13,7 +13,8 @@ palette:
   - { name: Wine, hex: "#43001d", role: "text, press shadow, code chip, focus ring" }
   - { name: Highlighter, hex: "#e8ef00", role: "note chips, selection, timeline line, secondary accent" }
   - { name: Pale leaf, hex: "#e6edbd", role: "alternate section background" }
-  - { name: Leaf, hex: "#2f7a00", role: "success, third chart series" }
+  - { name: Leaf, hex: "#2c7400", role: "success text and icons" }
+  - { name: Chart leaf, hex: "#2f7a00", role: "third chart series" }
   - { name: Ember, hex: "#ff6a34", role: "headline gradient, second chart series" }
 palettes:
   - id: dark
@@ -69,3 +70,6 @@ history:
   - version: 2
     date: 2026-12-11
     summary: "Dark theme (night orchard: wine-black page, plum paper, candy pink with deep wine text, berry bands); colours moved into --rc-* tokens."
+  - version: 3
+    date: 2026-12-12
+    summary: "Cancel and success badges are easier to read; field focus survives forced colors and disabled buttons stay visually inactive."

@@ -14,7 +14,7 @@
   --c-accent-2: #fdb94d;
   --c-success: #3f9a63;
   --c-warning: #e0952a;
-  --c-danger: #f0506e;
+  --c-danger: #be3050;
   --c-focus: #333333;
   --c-chart-1: #333333;
   --c-chart-2: #fdb94d;
@@ -24,7 +24,7 @@
   /* house colours that have no contract token */
   --db-tile: #f8f8f8;
   --db-glyph: #c2c2c2;
-  --db-cocoa: #97785a;
+  --db-cocoa: #7e6044;
   --db-cream: #fff7ef;
   --db-sand: #d8c2ad;
   --db-peach: #f9dabd;
@@ -45,7 +45,7 @@
   --db-skel: #efefef;
   --db-kbd: #dddddd;
   --db-ink-press: #1f1f1f;
-  --db-danger-press: #d93d5c;
+  --db-danger-press: #a52543;
   --db-on-signal: #ffffff;
   --db-on-ink-muted: rgb(255 255 255 / 0.7);
   --db-gold: #9a6410;
@@ -62,7 +62,7 @@
   --db-edge: rgb(0 0 0 / 0.06);
   --db-edge-soft: rgb(0 0 0 / 0.04);
   --db-area: rgb(253 185 77 / 0.18);
-  --db-thumb: #d6d6d6;
+  --db-thumb: #838383;
   --db-veil: rgb(0 0 0 / 0.1);
 
   /* type: M PLUS 1p for display and labels, Noto Sans JP for reading, Yomogi for scribbles */
@@ -134,7 +134,7 @@
   --measure: 40em;
   --scrollbar-thumb: var(--db-thumb);
   --scrollbar-track: transparent;
-  --scrollbar-width: thin;
+  --scrollbar-width: auto;
   --selection-bg: var(--c-fg);
   --selection-fg: var(--c-on-accent);
   --caret: var(--c-accent-2);
@@ -198,7 +198,7 @@
   --db-edge: rgb(255 255 255 / 0.08);
   --db-edge-soft: rgb(255 255 255 / 0.05);
   --db-area: rgb(253 185 77 / 0.22);
-  --db-thumb: #46464d;
+  --db-thumb: #6b6b76;
   --db-veil: rgb(0 0 0 / 0.3);
 
   --shadow-1: 0 2px 6px rgb(0 0 0 / 0.4);
@@ -212,8 +212,42 @@
   --media-filter: brightness(0.92);
 }
 
+/* Study Pages' warm dotted paper and single amber mark, with Doodle's ink controls. */
+:root[data-palette="study"] {
+  color-scheme: light;
+  --c-bg: #f7f3ee;
+  --c-surface-2: #f2e9df;
+  --c-fg: #35302b;
+  --c-fg-muted: #655950;
+  --c-accent: #35302b;
+  --c-accent-2: #ffaa33;
+  --c-danger: #ab2346;
+  --c-focus: #8d5117;
+  --c-chart-1: #35302b;
+  --c-chart-2: #ffaa33;
+  --db-page: radial-gradient(#e6ddd2 1.2px, transparent 1.6px) 0 0 / 22px 22px, var(--c-bg);
+  --db-tile: #f2e9df;
+  --db-cocoa: #765438;
+  --db-cream: #eee3d8;
+  --db-sand: #e6ddd2;
+  --db-peach: #f8d7aa;
+  --db-ink: #35302b;
+  --db-hover: #f5eee7;
+  --db-press: #efe3d7;
+  --db-track: #ebe3d9;
+  --db-track-2: #e1d5c8;
+  --db-rule: #ebe3d9;
+  --db-axis: #e6ddd2;
+  --db-box: #998879;
+  --db-dash: #c0aa97;
+  --db-skel: #eee4d9;
+  --db-gold: #815014;
+  --db-area: rgb(255 170 51 / 0.18);
+  --db-thumb: #887669;
+}
+
 /* @category typography */
-body { letter-spacing: 0.03em; font-feature-settings: "palt"; }
+body { background: var(--db-page, var(--c-bg)); letter-spacing: 0.03em; font-feature-settings: "palt"; }
 h1, h2, h3, h4 { font-feature-settings: "palt"; }
 
 /* section titles: thin caps spaced wide in cocoa, with a marigold scribble under them */
@@ -855,7 +889,7 @@ kbd { background: var(--db-lit); border: 0; border-radius: 6px; box-shadow: 0 1p
 @media (prefers-reduced-motion: reduce) {
   .db-motion :not(.db-in) { opacity: 1; }
   .is-current .step-mark, .notifications .is-unread > .icon { animation: none; }
-  .spinner { animation: db-pulse 2s linear infinite; --db-y1: 50%; --db-y2: 50%; --db-y3: 50%; }
+  .spinner { --db-y1: 50%; --db-y2: 50%; --db-y3: 50%; }
 }
 
 /* @category interaction */

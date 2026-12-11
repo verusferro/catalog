@@ -1,18 +1,22 @@
 // Pixel Terminal / navy: a low-res fireworks harbor in the hero and a braille-dot ridgeline behind the band.
-import { PX, mulberry } from '../../style.js';
+import { PX, animateVisible, mulberry } from '../../style.js';
 
 // ---------------------------------------------------------------- fireworks over a pixel harbor
 function fireworks(canvas, { reducedMotion, isStatic }) {
   const ctx = canvas.getContext('2d');
-  let W = 0, H = 0, bg, rand = mulberry(7), parts = [], rockets = [], raf = 0, last = 0, acc = 0, nextLaunch = 0, ro;
+  const still = reducedMotion || isStatic;
+  const bg = canvas.ownerDocument.createElement('canvas'), g = bg.getContext('2d');
+  let W = 0, H = 0, rand = mulberry(7), parts = [], rockets = [], acc = 0, nextLaunch = 4, time = 0, needsSize = true;
   const SKY = ['#070f2b', '#0a1840', '#0e2252', '#132a62', '#1a3474'];
 
-  function build() {
-    const r = canvas.getBoundingClientRect();
-    W = Math.max(40, Math.ceil(r.width / PX())); H = Math.max(30, Math.ceil(r.height / PX()));
-    canvas.width = W; canvas.height = H;
-    const g = (bg = document.createElement('canvas')).getContext('2d');
-    bg.width = W; bg.height = H;
+  function size() {
+    needsSize = false;
+    const r = canvas.getBoundingClientRect(), px = PX();
+    const width = Math.max(40, Math.ceil(r.width / px)), height = Math.max(30, Math.ceil(r.height / px));
+    if (width === W && height === H) return false;
+    bg.width = canvas.width = W = width;
+    bg.height = canvas.height = H = height;
+    parts.length = rockets.length = 0;
     const r2 = mulberry(11), horizon = Math.floor(H * 0.78);
     // banded sky, dithered at the band edges
     const bands = SKY.length;
@@ -54,6 +58,15 @@ function fireworks(canvas, { reducedMotion, isStatic }) {
     // water
     for (let y = horizon; y < H; y++) { g.fillStyle = y % 2 ? '#09163a' : '#0b1b46'; g.fillRect(0, y, W, 1); }
     bg.horizon = horizon;
+    return true;
+  }
+
+  function stillFrame() {
+    if (!size()) return;
+    rand = mulberry(3);
+    nextLaunch = 4;
+    for (let i = 0; i < 150; i++) step();
+    draw(0);
   }
 
   function burst(x, y, kind) {
@@ -107,35 +120,32 @@ function fireworks(canvas, { reducedMotion, isStatic }) {
     ctx.globalAlpha = 1;
   }
 
-  const loop = (t) => {
-    if (!last) last = t;
-    acc += Math.min(100, t - last); last = t;
-    while (acc >= 1000 / 40) { step(); acc -= 1000 / 40; }
-    draw(t);
-    raf = requestAnimationFrame(loop);
-  };
-
-  build();
-  nextLaunch = 4;
-  if (isStatic || reducedMotion) {
-    rand = mulberry(3); for (let i = 0; i < 150; i++) step(); draw(0);
-  } else {
-    raf = requestAnimationFrame(loop);
-  }
-  ro = new ResizeObserver(() => { build(); parts = []; rockets = []; if (isStatic || reducedMotion) { rand = mulberry(3); nextLaunch = 4; for (let i = 0; i < 150; i++) step(); draw(0); } });
+  const ro = new ResizeObserver(() => { if (still) stillFrame(); else needsSize = true; });
   ro.observe(canvas);
-  return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  if (still) {
+    stillFrame();
+    return () => ro.disconnect();
+  }
+  const stop = animateVisible(canvas, (dt) => {
+    if (needsSize) size();
+    time += dt;
+    acc += dt;
+    while (acc >= 1000 / 40) { step(); acc -= 1000 / 40; }
+    draw(time);
+  });
+  return () => { stop(); ro.disconnect(); };
 }
 
 // ---------------------------------------------------------------- braille-dot ridgeline behind the band
 function ridgeline(band, { reducedMotion, isStatic }) {
-  const canvas = document.createElement('canvas');
+  const canvas = band.ownerDocument.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   canvas.style.cssText = 'position:absolute;inset:0;z-index:-1;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;opacity:.9';
   band.append(canvas);
   const ctx = canvas.getContext('2d');
   const ROWS = 24, STEP = 3;
-  let W = 0, H = 0, raf = 0, ro;
+  const still = isStatic || reducedMotion;
+  let W = 0, H = 0, time = 2000, needsSize = true;
   const noise = (row, x) => { const r = mulberry(row * 9973 + Math.floor(x * 40)); return r(); };
   const hump = (x, c, w) => Math.exp(-((x - c) ** 2) / (2 * w * w));
   const amp = (row, x) => {
@@ -143,7 +153,14 @@ function ridgeline(band, { reducedMotion, isStatic }) {
     return (hump(x, 0.38, 0.1) * (0.8 + n * 0.45) + hump(x, 0.78, 0.035) * (0.55 + n2 * 0.7) * 0.8 + n * 0.05) * (0.55 + 0.45 * Math.sin(row * 0.9));
   };
 
-  function size() { const r = canvas.getBoundingClientRect(); W = Math.ceil(r.width / STEP); H = Math.ceil(r.height / STEP); canvas.width = W; canvas.height = H; }
+  function size() {
+    needsSize = false;
+    const r = canvas.getBoundingClientRect();
+    const width = Math.ceil(r.width / STEP), height = Math.ceil(r.height / STEP);
+    if (width === W && height === H) return false;
+    canvas.width = W = width; canvas.height = H = height;
+    return true;
+  }
 
   function draw(t) {
     ctx.clearRect(0, 0, W, H);
@@ -171,12 +188,17 @@ function ridgeline(band, { reducedMotion, isStatic }) {
     }
   }
 
-  const loop = (t) => { draw(t); raf = requestAnimationFrame(loop); };
-  size();
-  if (isStatic || reducedMotion) draw(2000); else raf = requestAnimationFrame(loop);
-  ro = new ResizeObserver(() => { size(); if (isStatic || reducedMotion) draw(2000); });
+  const ro = new ResizeObserver(() => {
+    if (!still) needsSize = true;
+    else if (size()) draw(time);
+  });
   ro.observe(canvas);
-  return () => { cancelAnimationFrame(raf); ro.disconnect(); canvas.remove(); };
+  if (still && size()) draw(time);
+  const stop = still ? null : animateVisible(canvas, (dt) => {
+    if (needsSize) size();
+    draw(time += dt);
+  });
+  return () => { stop?.(); ro.disconnect(); canvas.remove(); };
 }
 
 export default function mount({ doc, reducedMotion, isStatic }) {

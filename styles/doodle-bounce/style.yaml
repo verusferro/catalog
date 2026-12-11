@@ -1,21 +1,22 @@
 name: Doodle Bounce
 summary: A white toy box of soft grey tiles, ink doodle lines and black pills, where everything pops in with squash and stretch.
 status: published
-version: 2
+version: 3
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 palette:
   - { name: White, hex: "#ffffff", role: "page, cards, speech bubbles" }
   - { name: Tile, hex: "#f8f8f8", role: "sunken tiles, inputs, skeletons, loader wells" }
   - { name: Tile glyph, hex: "#c2c2c2", role: "glyphs and type inside tiles, rails, idle tracks" }
   - { name: Ink, hex: "#333333", role: "text, doodle lines, primary pill, selection, focus" }
   - { name: Muted, hex: "#707070", role: "secondary text (darkened from the source's #999 for contrast)" }
-  - { name: Cocoa, hex: "#97785a", role: "spaced-out section titles, small labels" }
+  - { name: Cocoa, hex: "#7e6044", role: "section titles, small labels" }
   - { name: Cream, hex: "#fff7ef", role: "alternating section bands" }
   - { name: Sand, hex: "#d8c2ad", role: "intro curtain, tertiary chart series, warm rules" }
   - { name: Marigold, hex: "#fdb94d", role: "the one coloured stroke, secondary accent, progress" }
   - { name: Peach, hex: "#f9dabd", role: "soft fills inside loaders, warning wash" }
-  - { name: Like pink, hex: "#fe587a", role: "hearts and likes, danger" }
+  - { name: Like pink, hex: "#fe587a", role: "hearts and likes" }
+  - { name: Rose, hex: "#be3050", role: "danger actions and form errors" }
 palettes:
   - id: dark
     name: Dark
@@ -31,6 +32,15 @@ palettes:
       - { name: Cream band, hex: "#1f1c18", role: "alternating section bands" }
       - { name: Marigold, hex: "#fdb94d", role: "the coloured stroke, accent, progress, focus" }
       - { name: Like pink, hex: "#fe587a", role: "hearts, danger" }
+  - id: study
+    name: Study
+    palette:
+      - { name: Warm paper, hex: "#f7f3ee", role: "page background" }
+      - { name: Porcelain, hex: "#ffffff", role: "raised cards and bubbles" }
+      - { name: Oat, hex: "#f2e9df", role: "tiles and fields" }
+      - { name: Cocoa ink, hex: "#35302b", role: "body text and primary controls" }
+      - { name: Amber, hex: "#ffaa33", role: "accent and progress" }
+      - { name: Biscuit, hex: "#e6ddd2", role: "paper dots and rules" }
 fonts:
   display: M PLUS 1p 800 (rounded, heavy; the tile and title face)
   titles: M PLUS 1p 300, spaced 0.3em caps, cocoa (section titles)
@@ -50,6 +60,9 @@ sources:
   - id: site-yuidot-net-20261210
     role: primary
     note: "Everything: white page with margins of soft #f8f8f8 tiles each running a looping loader, the ink #333 pill CTA with its up-left lift, the white bubble and round social buttons, cream #fff7ef bands with spaced cocoa titles, the marigold stroke, M PLUS 1p / Noto Sans JP / Yomogi, and the live keyframes: pop-in with overshoot (0 → 1.22 → 0.91 → 1.04 → 1), jump-in squash (translateY 110% scale 1.15/0.9 → -8% 0.9/1.12 → 1), stepped stroke draw-on, side-split sand curtain with rounding corners, block-wipe titles, 60 ms staggers, 0.16 s ease-out hovers. Also the yui540/css-animations repo (linked from the site): #f1f1f1 panels at 18 px radius, like-burst particles in #fe587a, shutter blocks staggered 50 ms."
+  - id: site-study-verusferro-com-20261212
+    role: supporting
+    note: The Study alternate uses the course picker's light theme, cream dot grid, white cards, warm ink and amber accent.
 coverage:
   palette: sourced
   typography: sourced
@@ -72,3 +85,6 @@ history:
   - version: 2
     date: 2026-12-11
     summary: "Dark theme (charcoal tiles, paper-white pill, dark copies of the loader tiles and doodle sheet); colours moved into --db-* tokens; burst particles follow the theme and the invisible ink particles are fixed."
+  - version: 3
+    date: 2026-12-12
+    summary: Added the Study Pages palette and improved danger text and scrollbar contrast.

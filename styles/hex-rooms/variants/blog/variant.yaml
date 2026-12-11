@@ -1,7 +1,7 @@
 name: Grey Zine
 summary: Slate panels on a vignetted grey ground, warped white titles that flip to orange tiles, mono text and a ring of blocks turning behind.
 status: published
-version: 1
+version: 2
 dark: true
 palette:
   - { name: Ash, hex: "#bdc3c9", role: "backdrop before the vignette" }
@@ -40,3 +40,6 @@ history:
   - version: 1
     date: 2026-12-11
     summary: First version from the blog captures.
+  - version: 2
+    date: 2026-12-12
+    summary: Improved readability on the slate backdrop and on tabs, file upload, cards, and controls.

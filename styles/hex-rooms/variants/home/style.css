@@ -1,5 +1,6 @@
 /* @category tokens */
-:root { --hx-vignette: 0.08; }
+@property --hx-home-bg { syntax: "<color>"; inherits: true; initial-value: #a1c8bc; }
+:root { --c-bg: var(--hx-home-bg, var(--hx-mint)); --hx-vignette: 0.08; }
 
 /* @category layout */
 /* the 120px white grid that drifts across the ground (the source's scene grid, drawn in CSS for every page) */
@@ -15,7 +16,6 @@ body::before {
   background-size: var(--hx-grid) var(--hx-grid);
   background-position: 0 0;
   mask-image: linear-gradient(to bottom, var(--c-accent) 0%, rgb(0 0 0 / 0.15) 100%);
-  animation: hx-drift 8s linear infinite;
 }
 @keyframes hx-drift { to { background-position: var(--hx-grid) calc(var(--hx-grid) * -1); } }
 
@@ -30,14 +30,27 @@ body::before {
 [data-section="hero"] .btn-primary:focus-visible { outline-color: var(--c-accent); }
 [data-section="hero"] .btn-secondary { --btn-bg: rgb(var(--hx-line-rgb) / 0.2); --btn-fg: var(--hx-line); }
 [data-section="hero"] .btn-secondary:is(:hover, .is-hover):not(:disabled) { --btn-bg: rgb(var(--hx-line-rgb) / 0.35); }
+[data-section="hero"] .btn-secondary:is(:active, .is-active):not(:disabled) { --btn-bg: #4c4c4c; }
 [data-section="hero"] .hero-lede, [data-section="hero"] .hero-note { color: rgb(var(--hx-line-rgb) / 0.85); }
-.hero-season { --c-fg: var(--c-accent); --c-fg-muted: #24413a; --c-focus: var(--c-accent); --c-border: rgb(0 0 0 / 0.55); color: var(--c-accent); }
+.hero-season { --c-surface: color-mix(in srgb, var(--hx-home-bg, var(--hx-mint)) 66%, #fff); --c-fg: var(--c-accent); --c-fg-muted: #24413a; --c-focus: var(--c-accent); --c-border: rgb(0 0 0 / 0.55); color: var(--c-accent); }
 .hero-title { text-shadow: 0 0 24px rgb(0 0 0 / 0.6); }
 
 /* @category motion */
-/* each nav link tints the whole page: the source's per-page backdrops (mint home, leaf blog, violet shop, orange files, ash network) */
-:root:has(.page-switch a:nth-child(1):is(:hover, :focus-visible)), :root:has(.page-nav-links a:nth-child(5):is(:hover, :focus-visible)) { --c-bg: var(--c-on-accent); }
-:root:has(.page-switch a:nth-child(2):is(:hover, :focus-visible)), :root:has(.page-nav-links a:nth-child(1):is(:hover, :focus-visible)) { --c-bg: var(--hx-leaf); }
-:root:has(.page-switch a:nth-child(3):is(:hover, :focus-visible)), :root:has(.page-nav-links a:nth-child(2):is(:hover, :focus-visible)) { --c-bg: var(--hx-violet); --c-fg: var(--hx-line); --c-fg-muted: rgb(var(--hx-line-rgb) / 0.85); }
-:root:has(.page-nav-links a:nth-child(3):is(:hover, :focus-visible)) { --c-bg: var(--hx-orange); }
-:root:has(.page-nav-links a:nth-child(4):is(:hover, :focus-visible)) { --c-bg: var(--hx-ash); }
+/* The light backdrops slide under the ink; the violet room swaps both colors together. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { transition: --hx-home-bg var(--dur-2) var(--ease-out); }
+  body::before { animation: hx-drift 8s linear infinite; }
+}
+:root:has(.page-switch a:nth-child(2):is(:hover, :focus-visible)), :root:has(.page-nav-links a:nth-child(1):is(:hover, :focus-visible)) { --hx-home-bg: var(--hx-leaf); }
+:root:has(.page-switch a:nth-child(3):is(:hover, :focus-visible)), :root:has(.page-nav-links a:nth-child(2):is(:hover, :focus-visible)) {
+  --c-bg: var(--hx-violet);
+  --c-surface: #4c328d;
+  --c-surface-2: #261354;
+  --c-fg: var(--hx-line);
+  --c-fg-muted: rgb(var(--hx-line-rgb) / 0.85);
+  --c-danger: #ffc2c8;
+  --hx-danger-ink: #2a0f4a;
+  --c-focus: var(--hx-line);
+}
+:root:has(.page-nav-links a:nth-child(3):is(:hover, :focus-visible)) { --hx-home-bg: var(--hx-orange); }
+:root:has(.page-nav-links a:nth-child(4):is(:hover, :focus-visible)) { --hx-home-bg: var(--hx-ash); }

@@ -1,7 +1,7 @@
 name: Mint Grid
 summary: A mint ground under a drifting white grid, with a twisting grey beam on a black stage.
 status: published
-version: 2
+version: 3
 tags:
   mood: [crisp, playful, techno]
   movement: [grid, hard shadow, low-poly 3D]
@@ -21,3 +21,6 @@ history:
   - version: 2
     date: 2026-12-11
     summary: Became the home room of Hex Rooms; the shared chrome moved to the parent.
+  - version: 3
+    date: 2026-12-12
+    summary: Kept room colors paired during navigation and respected reduced motion on the drifting grid.

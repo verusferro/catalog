@@ -1,9 +1,9 @@
 name: Blue Dither
 summary: One ink blue on off-white paper, with dithered fills for charts, photos and texture.
 status: published
-version: 2
+version: 3
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 palette:
   - { name: Paper, hex: "#f8f8f5", role: "page background" }
   - { name: Ink blue, hex: "#1939ce", role: "headings, bars, rules, accent" }
@@ -67,3 +67,6 @@ history:
   - version: 2
     date: 2026-12-11
     summary: "Dark theme (indigo paper, periwinkle ink, signal blocks unchanged, live-recoloured photo dither); focus ring and shadows tokenised."
+  - version: 3
+    date: 2026-12-12
+    summary: "Community stats fit narrow screens; scrollbars use the default width and disabled buttons no longer show hover feedback."

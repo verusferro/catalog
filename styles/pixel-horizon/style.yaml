@@ -1,9 +1,10 @@
 name: Pixel Horizon
 summary: Near-black dev-tool pages with a dithered planet horizon, three-tone grotesk headlines and a tick-mark reading rail.
 status: published
-version: 1
+version: 2
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
+dark: true
 palette:
   - { name: Void, hex: "#050507", role: "page background (with grain)" }
   - { name: Panel, hex: "#0a0a0a", role: "raised surfaces, code blocks" }
@@ -11,7 +12,7 @@ palette:
   - { name: Terminal navy, hex: "#0b101b", role: "app and terminal mockups" }
   - { name: Text, hex: "#ededed", role: "body text, headings" }
   - { name: Mid grey, hex: "#a1a1a1", role: "secondary text, prose" }
-  - { name: Dim grey, hex: "#757575", role: "labels, meta, inactive TOC" }
+  - { name: Dim grey, hex: "#96969c", role: "labels, meta, inactive TOC" }
   - { name: Cyan, hex: "#44cfff", role: "accent, links, section numbers, active tick" }
   - { name: Teal, hex: "#34e4c9", role: "gradient start, horizon edge, mono kickers" }
   - { name: Periwinkle, hex: "#8f9bff", role: "gradient end, horizon body" }
@@ -19,6 +20,17 @@ palette:
   - { name: Signal blue, hex: "#3b6cff", role: "secondary accent, magenta horizon edge" }
   - { name: Green, hex: "#4ade80", role: "success, positive deltas" }
   - { name: Coral, hex: "#f4644a", role: "danger, negative deltas, first chart series" }
+palettes:
+  - id: omp
+    name: Magenta
+    dark: true
+    palette:
+      - { name: Black, hex: "#000000", role: "page background" }
+      - { name: Zinc, hex: "#09090b", role: "raised surfaces, terminal" }
+      - { name: Soft white, hex: "#f5f5f5", role: "body text, headings" }
+      - { name: Silver, hex: "#c3c4c7", role: "secondary text" }
+      - { name: Magenta, hex: "#f84fcc", role: "primary accent, headline ending and focus" }
+      - { name: Cyan, hex: "#00dbe4", role: "secondary signal" }
 fonts:
   display: Geist 500-600, tracked -0.035em to -0.05em, line-height ~0.97
   body: Geist 400
@@ -64,3 +76,6 @@ history:
   - version: 1
     date: 2026-12-11
     summary: First version from the Tern and omp landing pages and the Stencil blog; the planet is drawn live with drifting dust and a travelling rim glow.
+  - version: 2
+    date: 2026-12-12
+    summary: Added the magenta omp.sh palette and made normal field labels, placeholders and control borders more distinct.

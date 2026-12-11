@@ -3,8 +3,6 @@
 @font-face { font-family: "Archivo Rooms"; src: url(assets/fonts/archivo-latin-var.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 
 /* @category tokens */
-@property --c-bg { syntax: "<color>"; inherits: true; initial-value: #a1c8bc; }
-
 :root {
   color-scheme: light;
 
@@ -20,7 +18,7 @@
   --c-accent-2: #402484;
   --c-success: #1d6b2a;
   --c-warning: #8a4a00;
-  --c-danger: #a5192b;
+  --c-danger: #8e1727;
   --c-focus: #000;
   --c-chart-1: #000;
   --c-chart-2: #402484;
@@ -116,9 +114,6 @@
   --caret: #000;
 }
 
-/* the backdrop colour is a registered property so it can slide between pages' colours */
-:root { transition: --c-bg var(--dur-2) var(--ease-out), --c-fg var(--dur-2) var(--ease-out), --c-fg-muted var(--dur-2) var(--ease-out); }
-
 html { scrollbar-color: auto; scrollbar-width: auto; }
 body {
   font-stretch: 100%;
@@ -198,16 +193,16 @@ h1, h2, h3, h4, .card-title, .stat-value, .price-amount, .clock-time, .phone-tem
 .btn-primary { --btn-bg: var(--c-accent); --btn-fg: var(--c-on-accent); --btn-bar: var(--c-on-accent); --btn-border: transparent; }
 .btn-secondary { --btn-bg: rgb(var(--hx-line-rgb) / 0.32); --btn-fg: var(--c-fg); --btn-bar: var(--hx-line); --btn-border: transparent; }
 .btn-ghost { --btn-bg: transparent; --btn-fg: var(--c-fg); --btn-bar: var(--hx-line); --btn-border: transparent; }
-.btn-danger { --btn-bg: var(--c-danger); --btn-fg: var(--hx-line); --btn-bar: var(--hx-line); --btn-border: transparent; }
+.btn-danger { --btn-bg: var(--c-danger); --btn-fg: var(--hx-danger-ink, #fff); --btn-bar: var(--btn-fg); --btn-border: transparent; }
 .btn:is(:hover, .is-hover):not(:disabled) { --btn-bg: rgb(var(--hx-line-rgb) / 0.5); box-shadow: inset var(--hx-bar-hover) 0 var(--btn-bar); }
 .btn-primary:is(:hover, .is-hover):not(:disabled) { --btn-bg: var(--c-accent); box-shadow: inset var(--hx-bar-hover) 0 var(--btn-bar); }
 .btn-ghost:is(:hover, .is-hover):not(:disabled) { --btn-bg: rgb(var(--hx-line-rgb) / 0.32); }
 .btn-danger:is(:hover, .is-hover):not(:disabled) { --btn-bg: var(--c-danger); }
 .btn:is(:active, .is-active):not(:disabled) { --btn-bg: rgb(var(--hx-line-rgb) / 0.72); scale: 1; box-shadow: inset var(--hx-bar-hover) 0 var(--btn-bar); }
 .btn-primary:is(:active, .is-active):not(:disabled) { --btn-bg: #262626; }
-.btn-danger:is(:active, .is-active):not(:disabled) { --btn-bg: #7e1020; }
+.btn-danger:is(:active, .is-active):not(:disabled) { --btn-bg: #7e1020; --btn-fg: #ffe4e7; }
 .btn:focus-visible, .btn.is-focus { outline: 2px solid var(--c-focus); outline-offset: -5px; }
-.btn-primary:focus-visible, .btn-primary.is-focus { outline-color: var(--c-on-accent); }
+:is(.btn-primary, .btn-danger):is(:focus-visible, .is-focus) { outline-color: var(--btn-fg); }
 .btn[aria-pressed="true"] { --btn-bg: rgb(var(--hx-line-rgb) / 0.55); box-shadow: inset var(--hx-bar-hover) 0 var(--c-accent); }
 .btn-group > .btn { clip-path: none; }
 .btn-group > .btn:last-child { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%); }
@@ -339,6 +334,8 @@ kbd { background: var(--hx-line); color: var(--hx-on-line); border: 0; border-ra
 .switch::before { background: var(--c-accent); border-radius: 0; box-shadow: none; top: 0.1875rem; left: 0.1875rem; width: 1rem; height: 1rem; transition: translate var(--dur-2) var(--ease-emph); }
 .switch:checked { background: var(--hx-hatch-ink), var(--c-accent); background-size: 4px 4px, auto; }
 .switch:checked::before { background: var(--c-on-accent); }
+.switch:focus-visible { outline-offset: -3px; }
+.switch:checked:focus-visible { outline-color: var(--c-on-accent); }
 
 .range::-webkit-slider-runnable-track { height: 0.25rem; background: linear-gradient(to right, var(--c-accent) var(--fill), rgb(var(--hx-line-rgb) / 0.7) var(--fill)); border-radius: 0; }
 .range::-moz-range-track { height: 0.25rem; background: rgb(var(--hx-line-rgb) / 0.7); border-radius: 0; }
@@ -532,6 +529,6 @@ html.hx-sprite, html.hx-sprite * { cursor: none !important; }
 .hx-cursor.is-down { scale: 0.75; }
 .hx-cursor.is-link.is-down { scale: 1.1; }
 /* music and sound toggles: bare glyphs that glow and tilt */
-.page-nav .icon-btn { color: var(--hx-word-fill); background: none; filter: drop-shadow(0 0 4px rgb(var(--hx-line-rgb) / 0.7)); }
-.page-nav .icon-btn:is(:hover, .is-hover):not(:disabled) { color: var(--hx-word-fill); background: none; scale: 1.15; rotate: -10deg; }
+.page-nav .icon-btn { color: var(--hx-nav-icon, var(--c-fg)); background: none; filter: drop-shadow(0 0 4px rgb(var(--hx-line-rgb) / 0.7)); }
+.page-nav .icon-btn:is(:hover, .is-hover):not(:disabled) { color: var(--hx-nav-icon, var(--c-fg)); background: none; scale: 1.15; rotate: -10deg; }
 .page-nav .icon-btn:active:not(:disabled) { scale: 0.9; rotate: 8deg; }

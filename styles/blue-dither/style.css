@@ -95,7 +95,6 @@
   --measure: 66ch;
   --scrollbar-thumb: var(--ink);
   --scrollbar-track: var(--c-bg);
-  --scrollbar-width: thin;
   --selection-bg: var(--ink);
   --selection-fg: var(--c-on-accent);
   --caret: var(--ink);
@@ -229,9 +228,9 @@ body::after {
 .hero-lede { max-width: 34rem; color: var(--paper); font-size: var(--fs-lg); }
 .hero-note { color: color-mix(in oklab, var(--paper) 85%, var(--signal)); }
 .hero-actions .btn-primary { --btn-bg: var(--paper); --btn-fg: var(--signal); --btn-border: var(--paper); }
-.hero-actions .btn-primary:is(:hover, .is-hover) { --btn-bg: #ffffff; --btn-fg: var(--signal-deep); --btn-border: #ffffff; }
+.hero-actions .btn-primary:is(:hover, .is-hover):not(:disabled, [aria-disabled="true"]) { --btn-bg: #ffffff; --btn-fg: var(--signal-deep); --btn-border: #ffffff; }
 .hero-actions .btn-secondary { --btn-bg: transparent; --btn-fg: var(--paper); --btn-border: var(--paper); border-style: dotted; }
-.hero-actions .btn-secondary:is(:hover, .is-hover) { --btn-bg: var(--paper); --btn-fg: var(--signal); }
+.hero-actions .btn-secondary:is(:hover, .is-hover):not(:disabled, [aria-disabled="true"]) { --btn-bg: var(--paper); --btn-fg: var(--signal); }
 .card.hero-season { position: absolute; right: max(var(--gutter), (100% - var(--container)) / 2); bottom: calc(var(--sp) * 5); width: 20rem; color: var(--c-fg); background: var(--c-bg); border: 0; box-shadow: none; }
 .card.hero-season .card-body { padding: calc(var(--sp) * 5); }
 
@@ -254,17 +253,16 @@ body::after {
 .btn-secondary { --btn-bg: var(--c-surface-2); --btn-fg: var(--ink); --btn-border: var(--c-surface-2); box-shadow: none; }
 .btn-ghost { --btn-fg: var(--ink); }
 .btn-danger { box-shadow: none; }
-.btn.btn-danger:is(:hover, .is-hover):not(:disabled) { --btn-bg: #9b0f26; --btn-fg: var(--paper); --btn-border: #9b0f26; }
-.btn:is(:hover, .is-hover):not(:disabled) { --btn-bg: var(--c-surface-2); --btn-border: var(--ink); }
-.btn-primary:is(:hover, .is-hover):not(:disabled) { --btn-bg: var(--navy); --btn-border: var(--navy); }
-.btn-secondary:is(:hover, .is-hover):not(:disabled) { --btn-bg: var(--ink); --btn-fg: var(--c-on-accent); --btn-border: var(--ink); }
-.btn-ghost:is(:hover, .is-hover):not(:disabled) { --btn-bg: transparent; --btn-border: transparent; text-decoration: underline dotted 2px; text-underline-offset: 0.3em; }
-.btn:is(:active, .is-active):not(:disabled) { scale: 0.98; }
-.btn-primary:is(:active, .is-active):not(:disabled) { --btn-bg: var(--navy); }
-.btn-secondary:is(:active, .is-active):not(:disabled), .btn-ghost:is(:active, .is-active):not(:disabled) { --btn-bg: var(--navy); --btn-fg: var(--c-on-accent); }
+.btn.btn-danger:is(:hover, .is-hover):not(:disabled, [aria-disabled="true"]) { --btn-bg: #9b0f26; --btn-fg: var(--paper); --btn-border: #9b0f26; }
+.btn:is(:hover, .is-hover):not(:disabled, [aria-disabled="true"]) { --btn-bg: var(--c-surface-2); --btn-border: var(--ink); }
+.btn-primary:is(:hover, .is-hover):not(:disabled, [aria-disabled="true"]) { --btn-bg: var(--navy); --btn-border: var(--navy); }
+.btn-secondary:is(:hover, .is-hover):not(:disabled, [aria-disabled="true"]) { --btn-bg: var(--ink); --btn-fg: var(--c-on-accent); --btn-border: var(--ink); }
+.btn-ghost:is(:hover, .is-hover):not(:disabled, [aria-disabled="true"]) { --btn-bg: transparent; --btn-border: transparent; text-decoration: underline dotted 2px; text-underline-offset: 0.3em; }
+.btn-primary:is(:active, .is-active):not(:disabled, [aria-disabled="true"]) { --btn-bg: var(--navy); }
+:is(.btn-secondary, .btn-ghost):is(:active, .is-active):not(:disabled, [aria-disabled="true"]) { --btn-bg: var(--navy); --btn-fg: var(--c-on-accent); }
 .btn[aria-pressed="true"] { --btn-bg: var(--ink); --btn-fg: var(--c-on-accent); --btn-border: var(--ink); }
 .icon-btn { color: var(--ink); border-radius: var(--r-md); }
-.icon-btn:is(:hover, .is-hover):not(:disabled) { color: var(--c-on-accent); background: var(--ink); }
+.icon-btn:is(:hover, .is-hover):not(:disabled, [aria-disabled="true"]) { color: var(--c-on-accent); background: var(--ink); }
 .link { color: var(--ink); font-weight: 500; text-decoration-style: dotted; text-decoration-thickness: 2px; }
 .link:hover { color: var(--navy); text-decoration-style: solid; }
 
@@ -430,7 +428,7 @@ dialog.dialog::backdrop { background: repeating-conic-gradient(var(--signal) 0 2
 .bubble-me { color: var(--c-on-accent); background: var(--ink); border-radius: var(--r-md); }
 .player-art { border-radius: var(--r-sm); }
 .player-play { color: var(--c-on-accent); background: var(--ink); border-radius: var(--r-md); box-shadow: none; }
-.player-play:is(:hover, .is-hover):not(:disabled) { background: var(--navy); }
+.player-play:is(:hover, .is-hover):not(:disabled, [aria-disabled="true"]) { background: var(--navy); }
 .calendar-grid td { border-radius: 0; font-family: var(--font-mono); }
 .calendar-grid td[aria-current="date"] { background: var(--ink); }
 .calendar-grid td.is-selected { box-shadow: inset 0 0 0 2px var(--ink); }
@@ -495,6 +493,7 @@ kbd { color: var(--ink); background: var(--c-surface); border: 1px solid var(--i
 /* @category interaction */
 @media (prefers-reduced-motion: no-preference) {
   .btn { transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out), scale var(--dur-1) var(--ease-out); }
+  :where(html:not(.is-static, .is-motion-muted)) .btn:is(:active, .is-active):not(:disabled, [aria-disabled="true"]) { scale: 0.98; }
   .switch::before { transition: translate var(--dur-2) var(--step); }
   :is(.check, .radio)::before { transition: scale var(--dur-1) var(--step); }
   .accordion summary::before { transition: rotate var(--dur-2) var(--step); }
@@ -503,7 +502,7 @@ kbd { color: var(--ink); background: var(--c-surface); border: 1px solid var(--i
   /* Cards: the dithered cover lifts its dotted outline in */
   .card-media { outline: 2px dotted transparent; outline-offset: 4px; transition: outline-color var(--dur-1) var(--ease-out); }
   .card:hover .card-media { outline-color: var(--ink); }
-  .icon-btn:active:not(:disabled) .icon { scale: 0.8; }
+  :where(html:not(.is-static, .is-motion-muted)) .icon-btn:active:not(:disabled, [aria-disabled="true"]) .icon { scale: 0.8; }
 }
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; }
 .page-footer :focus-visible, .pricing.is-featured :focus-visible, [data-section="hero"] :focus-visible { outline-color: var(--paper); }
@@ -517,11 +516,12 @@ kbd { color: var(--ink); background: var(--c-surface); border: 1px solid var(--i
   [data-section="hero"] { min-height: auto; padding-top: calc(var(--sp) * 40); }
   :root { --media-scrim: linear-gradient(to bottom, transparent 0%, var(--signal) 40%); }
   .card.hero-season { position: static; width: auto; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  .stat { padding: calc(var(--sp) * 4); border-left: 0; border-top: var(--rule); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { padding: calc(var(--sp) * 4); border-left: 0; border-top: var(--rule); overflow-wrap: anywhere; }
   .stat:nth-child(-n+2) { border-top: 0; }
   .stat:nth-child(odd) { padding-left: 0; }
   .stat:nth-child(even) { border-left: var(--rule); }
+  [data-section="community"] .stat-value { font-size: clamp(1.5rem, 7.5vw, 2.25rem); }
   .band { padding-bottom: calc(160px + var(--sp) * 8); background-size: auto 160px; }
   .band::before { background-size: auto 160px; }
 }

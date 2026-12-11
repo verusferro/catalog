@@ -26,6 +26,7 @@
   --hx-vignette: 1;
   --hx-word-fill: #ff7912;
   --hx-word-stroke: #3a1c08;
+  --hx-nav-icon: var(--c-accent);
   --hx-code-key: #ffc27a;
 
   --font-body: "BIZ UDGothic", ui-monospace, "SF Mono", Menlo, monospace;
@@ -67,14 +68,16 @@ h1, h2, h3, h4, .card-title, .stat-value, .price-amount, .clock-time, .phone-tem
 .card, .pricing, .chart, .stat, .table-wrap, .app-download, .alert, .phone { border: 1px solid rgb(255 121 18 / 0.7); border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
 .card { background: var(--c-surface); }
 .card:hover, a.card:hover, .game:hover { background: rgb(80 40 12 / 0.8); box-shadow: inset 0 0 28px rgb(255 121 18 / 0.35); }
+.card:focus-visible { outline-offset: -4px; }
 a.card::after { background: #ff7912; }
-.btn-danger { --btn-fg: #1a0c04; --btn-bar: #1a0c04; }
-.btn-danger:is(:hover, .is-hover, :active, .is-active):not(:disabled) { --btn-fg: #1a0c04; }
+.btn-danger { --btn-fg: #1a0c04; }
 .btn-primary { --btn-bg: #ff7912; --btn-fg: #1a0c04; --btn-bar: #ffc27a; border-radius: 999px; clip-path: none; box-shadow: inset 2px 0 #ffc27a, 0 0 14px rgb(255 121 18 / 0.5); }
 .btn-primary:is(:hover, .is-hover):not(:disabled) { --btn-bg: #ff9a3c; filter: brightness(1.15); }
 .btn-primary:is(:active, .is-active):not(:disabled) { --btn-bg: #ffc27a; }
 .btn-secondary { --btn-bg: rgb(255 121 18 / 0.18); --btn-fg: #fff; --btn-bar: #ff7912; }
 .btn-ghost { --btn-fg: #fff; --btn-bar: #ff7912; }
+.btn-secondary:is(:hover, .is-hover):not(:disabled) { --btn-bg: #723608; }
+:is(.btn-secondary, .btn-ghost):is(:active, .is-active):not(:disabled) { --btn-bg: #82430e; }
 .icon-btn { color: #1a0c04; background: #ff7912; }
 .icon-btn:is(:hover, .is-hover):not(:disabled) { background: #ff9a3c; filter: drop-shadow(0 0 8px rgb(255 121 18 / 0.9)); }
 .icon-btn[aria-pressed="true"] { color: #ff7912; background: #1a0c04; }
@@ -125,9 +128,6 @@ html::-webkit-scrollbar-thumb { background: #ff7912; border-color: #1b0f08; }
 
 /* @category scene */
 [data-section="hero"] { --media-scrim: none; }
-
-/* @category interaction */
-.page-nav .icon-btn { color: #ff7912; }
 
 /* @category mobile */
 @media (max-width: 480px) {
