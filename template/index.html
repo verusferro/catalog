@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Halcyon Drift</title>
+<link rel="preload" as="image" href="media/key-art.webp" fetchpriority="high">
+<link rel="stylesheet" href="base.css" id="base">
+<script src="template.js"></script>
+</head>
+<body data-page="index">
+
+<header class="page-nav">
+  <a class="brand" href="#hero">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><ellipse class="brand-ring" cx="12" cy="12" rx="11" ry="3.4" transform="rotate(-18 12 12)"/></svg>
+    <span>Halcyon Drift</span>
+  </a>
+  <nav class="page-nav-links" aria-label="Sections">
+    <a href="#game">Game</a>
+    <a href="#news">News</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#editions">Editions</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <nav class="page-switch" aria-label="Template pages">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="app.html">App</a>
+    <a href="specimen.html">Specimen</a>
+  </nav>
+  <a class="btn btn-secondary btn-sm" href="app.html">Sign in</a>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="showcase" data-section="hero" id="hero">
+  <div class="hero-art media"><img class="photo" src="media/key-art.webp" width="2400" height="1390" alt="" fetchpriority="high"></div>
+  <canvas class="scene" aria-hidden="true"></canvas>
+  <div class="hero">
+    <div class="hero-copy">
+      <h1 class="hero-title">Halcyon Drift</h1>
+      <p class="hero-lede">Co-op salvage for one to four players. Fly a tug through the outer solar system, cut wrecks apart by hand and get the cargo home before the air runs out.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#editions">Buy for $29.99</a>
+        <a class="btn btn-secondary btn-lg" href="#news"><span class="icon" data-icon="play" aria-hidden="true"></span>Watch the trailer</a>
+      </div>
+      <p class="hero-note">PC, PlayStation 5, Xbox Series X|S · Cross-play · Rated T</p>
+    </div>
+    <a class="hero-season card" href="app.html#reading">
+      <span class="card-media media"><img class="photo" src="media/saturn.webp" width="1600" height="775" alt="Saturn and its rings, lit edge-on at equinox"></span>
+      <span class="card-body">
+        <span class="card-meta">Season 3 · Out now</span>
+        <span class="card-title">Ringfall</span>
+        <span>Salvage inside Saturn's rings, two new tugs and a heavier cutter. Read the 1.8 patch notes.</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="showcase" data-section="features" id="game">
+  <header class="section-head">
+    <h2 class="section-title">The game</h2>
+    <p class="section-lede">Each run is one contract: fly out, strip a wreck, fly back. What you bring home pays for the next tug.</p>
+  </header>
+
+  <div class="feature">
+    <div class="feature-media media"><img class="photo" src="media/eva.webp" width="1400" height="1400" alt="An astronaut in a jetpack floating free above Earth" loading="lazy"></div>
+    <div class="feature-copy">
+      <h3 class="feature-title">Cut wrecks apart by hand</h3>
+      <p>Every hull is built from real parts: frames, plating, tanks and wiring. Cut in the wrong place and a fuel line vents into your face.</p>
+      <ul class="price-list">
+        <li><span class="icon" data-icon="check" aria-hidden="true"></span>42 wreck types across six regions</li>
+        <li><span class="icon" data-icon="check" aria-hidden="true"></span>Physics-based cutting, towing and docking</li>
+        <li><span class="icon" data-icon="check" aria-hidden="true"></span>No two contracts generate the same wreck</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div class="feature-media media"><img class="photo" src="media/jupiter.webp" width="940" height="940" alt="Jupiter with its Great Red Spot" loading="lazy"></div>
+    <div class="feature-copy">
+      <h3 class="feature-title">Fly as a crew of four</h3>
+      <p>One pilot, one cutter, one engineer, one on the winch. Roles are a suggestion: anyone can take any seat, and the tug flies with one player if it has to.</p>
+      <p class="card-meta">Drop-in online co-op · Cross-play and cross-progression</p>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="phone-status" aria-hidden="true"><span>21:40</span><span class="phone-status-icons"><span></span><span></span><span></span></span></div>
+        <div class="phone-hero">
+          <div class="media"><img class="photo" src="media/saturn.webp" width="1600" height="775" alt="Saturn and its rings" loading="lazy"></div>
+          <div class="phone-hero-text">
+            <p class="phone-place">Tug Marlow · Ring B</p>
+            <p class="phone-temp">14.2 t</p>
+            <p>Cargo on board, of 20 t</p>
+          </div>
+        </div>
+        <div class="phone-body">
+          <div class="alert alert-warning alert-compact">
+            <span class="icon" data-icon="warning" aria-hidden="true"></span>
+            <p>Hull at 38%, dock before the next pass</p>
+          </div>
+          <ul class="hourly">
+            <li><span>Hull</span><strong>38%</strong></li>
+            <li><span>Fuel</span><strong>61%</strong></li>
+            <li><span>O₂</span><strong>4h</strong></li>
+            <li><span>Crew</span><strong>3</strong></li>
+            <li><span>Credits</span><strong>8.4k</strong></li>
+          </ul>
+          <h4 class="phone-subhead">Nearby wrecks</h4>
+          <ul class="nearby">
+            <li><span>Ore barge Tessaly<span class="card-meta">1.2 km</span></span><strong>31 t</strong></li>
+            <li><span>Survey drone<span class="card-meta">3.8 km</span></span><strong>2 t</strong></li>
+            <li><span>Tanker Iver Hale<span class="card-meta">9.0 km</span></span><strong>88 t</strong></li>
+          </ul>
+        </div>
+        <nav class="phone-tabs" aria-label="Companion app">
+          <a href="#" aria-current="page"><span class="icon" data-icon="home" aria-hidden="true"></span>Ship</a>
+          <a href="#"><span class="icon" data-icon="user" aria-hidden="true"></span>Crew</a>
+          <a href="#"><span class="icon" data-icon="bell" aria-hidden="true"></span>Alerts</a>
+          <a href="#"><span class="icon" data-icon="settings" aria-hidden="true"></span>Settings</a>
+        </nav>
+      </div>
+    </div>
+    <div class="feature-copy">
+      <h3 class="feature-title">Companion app</h3>
+      <p>Check your tug's hull, cargo and crew from your phone, refit between sessions and get a notification when a friend opens a contract.</p>
+      <p class="card-meta">iOS and Android · Free</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section class="showcase" data-section="community" id="community">
+  <header class="section-head">
+    <h2 class="section-title">Players</h2>
+  </header>
+  <div class="stats">
+    <div class="stat"><span class="stat-label">Copies sold</span><span class="stat-value">1.2 million</span><span class="stat-delta">Since March 2026</span></div>
+    <div class="stat"><span class="stat-label">Steam reviews</span><span class="stat-value">91% positive</span><span class="stat-delta">48,210 reviews</span></div>
+    <div class="stat"><span class="stat-label">Crews formed in Season 3</span><span class="stat-value">186,400</span><span class="stat-delta is-good">+22% on Season 2</span></div>
+    <div class="stat"><span class="stat-label">Discord members</span><span class="stat-value">240,000</span><span class="stat-delta">Weekly crew finder</span></div>
+  </div>
+  <div class="quotes">
+    <blockquote>
+      <p>The best part is the radio chatter when a cut goes wrong. Four people shouting about a fuel line at once.</p>
+      <footer><span class="avatar" aria-hidden="true"><img src="media/av-pluto.webp" width="96" height="96" alt=""></span>Kai Mendes, 312 hours</footer>
+    </blockquote>
+    <blockquote>
+      <p>Ringfall made solo play work for me. The autopilot tow and the new winch mean I can finish a contract alone.</p>
+      <footer><span class="avatar" aria-hidden="true"><img src="media/av-neptune.webp" width="96" height="96" alt=""></span>Sofia Lind, 87 hours</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============ NEWS ============ -->
+<section class="showcase" data-section="news" id="news">
+  <header class="section-head section-head-row">
+    <h2 class="section-title">News</h2>
+    <a class="link" href="app.html#reading">All patch notes</a>
+  </header>
+  <div class="cards-top">
+    <article class="card">
+      <div class="card-media media"><img class="photo" src="media/saturn.webp" width="1600" height="775" alt="Saturn and its rings" loading="lazy"></div>
+      <div class="card-body">
+        <p class="card-meta"><span class="badge">Patch</span> 8 December 2026</p>
+        <h3 class="card-title">Patch 1.8: Ringfall</h3>
+        <p>Ring salvage, the Heron and Bittern tugs, a heavier cutter, and 140 fixes.</p>
+        <a class="link" href="app.html#reading">Read the patch notes</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-media media"><img class="photo" src="media/neptune.webp" width="1200" height="1198" alt="Neptune, a deep blue planet with white clouds" loading="lazy"></div>
+      <div class="card-body">
+        <p class="card-meta"><span class="badge">Dev diary</span> 26 November 2026</p>
+        <h3 class="card-title">Building Neptune's storms</h3>
+        <p>How the Season 4 map pushes your tug around, and why we slowed the winds down after the first playtest.</p>
+        <a class="link" href="#">Read the diary</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-media media"><img class="photo" src="media/pluto.webp" width="1200" height="1200" alt="Pluto in true colour, with its pale heart-shaped plain" loading="lazy"></div>
+      <div class="card-body">
+        <p class="card-meta"><span class="badge badge-warning">Event</span> 18 to 21 December</p>
+        <h3 class="card-title">Pluto Run</h3>
+        <p>A weekend contract at the edge of the map. Bring back the most cargo with a crew of two to win the Charon tug paint.</p>
+        <a class="link" href="#">Event rules</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="showcase" data-section="roadmap" id="roadmap">
+  <div class="split">
+    <header class="section-head">
+      <h2 class="section-title">Roadmap</h2>
+      <p class="section-lede">One season every six months. Every season is free for everyone who owns the game.</p>
+      <p><a class="btn btn-secondary" href="#playtest">Join the Season 4 playtest</a></p>
+    </header>
+    <ol class="stepper" aria-label="Seasons">
+      <li class="is-done"><span class="step-mark" aria-hidden="true"></span><span class="step-label">Launch: The Belt</span><span class="step-meta">12 March 2026</span></li>
+      <li class="is-done"><span class="step-mark" aria-hidden="true"></span><span class="step-label">Season 2: Red Dust</span><span class="step-meta">Mars orbit, dust storms, the Kestrel tug · 18 June 2026</span></li>
+      <li class="is-current" aria-current="step"><span class="step-mark" aria-hidden="true"></span><span class="step-label">Season 3: Ringfall</span><span class="step-meta">Saturn's rings, two new tugs · 8 December 2026</span></li>
+      <li><span class="step-mark" aria-hidden="true"></span><span class="step-label">Season 4: Deep Blue</span><span class="step-meta">Neptune and Triton · Spring 2027, playtest in February</span></li>
+      <li><span class="step-mark" aria-hidden="true"></span><span class="step-label">Season 5: Kuiper</span><span class="step-meta">Late 2027</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ EDITIONS ============ -->
+<section class="showcase" data-section="editions" id="editions">
+  <header class="section-head section-head-row">
+    <h2 class="section-title">Editions</h2>
+    <fieldset class="segmented">
+      <legend class="visually-hidden">Platform</legend>
+      <label><input type="radio" name="platform" value="pc" checked><span>PC</span></label>
+      <label><input type="radio" name="platform" value="ps5"><span>PlayStation 5</span></label>
+      <label><input type="radio" name="platform" value="xbox"><span>Xbox</span></label>
+    </fieldset>
+  </header>
+  <div class="pricing-row">
+    <article class="card pricing">
+      <div class="card-body">
+        <h3 class="card-title">Standard</h3>
+        <p class="price"><span class="price-amount">$29.99</span></p>
+        <ul class="price-list">
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>The full game</li>
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>All seasons, free</li>
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Companion app</li>
+        </ul>
+        <a class="btn btn-secondary btn-block" href="#">Buy Standard</a>
+      </div>
+    </article>
+    <article class="card pricing is-featured">
+      <div class="card-body">
+        <h3 class="card-title">Deluxe <span class="badge badge-success">Save 20%</span></h3>
+        <p class="price"><span class="price-amount">$39.99</span><span class="price-period"><s>$49.99</s> until 1 January</span></p>
+        <ul class="price-list">
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Everything in Standard</li>
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Original soundtrack, 2 hours</li>
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Six tug paints and the Halcyon suit</li>
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Digital art book</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#">Buy Deluxe</a>
+      </div>
+    </article>
+    <article class="card pricing">
+      <div class="card-body">
+        <h3 class="card-title">Crew Pack</h3>
+        <p class="price"><span class="price-amount">$99.99</span><span class="price-period">4 copies</span></p>
+        <ul class="price-list">
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Four Standard copies, one gift link each</li>
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Matching crew suits</li>
+        </ul>
+        <a class="btn btn-secondary btn-block" href="#">Buy Crew Pack</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="showcase" data-section="faq" id="faq">
+  <div class="split">
+    <header class="section-head">
+      <h2 class="section-title">Questions</h2>
+      <p class="section-lede">Something else? Ask in the <a class="link" href="#">support forum</a>.</p>
+    </header>
+    <div class="accordion">
+      <details open>
+        <summary>Can I play alone?</summary>
+        <div class="accordion-body"><p>Yes. Every contract can be finished solo. The tug has an autopilot tow and the winch can be set to hold, so you can cut while it flies.</p></div>
+      </details>
+      <details>
+        <summary>Does it work on Steam Deck?</summary>
+        <div class="accordion-body"><p>Yes, it is Steam Deck Verified. We test on the default 40 fps profile.</p></div>
+      </details>
+      <details>
+        <summary>Do my crew all need the same platform?</summary>
+        <div class="accordion-body"><p>No. Cross-play works between PC, PlayStation 5 and Xbox Series X|S. Sign in with a Halcyon account to keep your progress on every platform.</p></div>
+      </details>
+      <details>
+        <summary>Is there an offline mode?</summary>
+        <div class="accordion-body"><p>Solo contracts work offline. Your progress uploads the next time you connect.</p></div>
+      </details>
+      <details>
+        <summary>Will seasons cost extra?</summary>
+        <div class="accordion-body"><p>No. Seasons are free. Paints and suits are the only things we sell after launch, and none of them change how a tug flies.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAND / SIGN-UP ============ -->
+<section class="showcase band" data-section="band" id="playtest">
+  <div class="band-inner">
+    <h2 class="section-title">Season 4 playtest</h2>
+    <p class="section-lede">Two weekends in February 2027, PC only. We pick 5,000 players and email them by 20 January.</p>
+    <form class="signup" action="#">
+      <div class="field">
+        <label class="field-label" for="su-email">Email</label>
+        <input class="input" id="su-email" type="email" autocomplete="email" placeholder="name@example.com" required>
+      </div>
+      <div class="field">
+        <label class="field-label" for="su-hours">Hours played</label>
+        <select class="select" id="su-hours">
+          <option>I haven't played yet</option>
+          <option selected>Under 50</option>
+          <option>50 to 200</option>
+          <option>Over 200</option>
+        </select>
+      </div>
+      <label class="choice"><input class="check" type="checkbox" required> I agree to the playtest terms</label>
+      <button class="btn btn-primary" type="submit" data-toast="You're on the list. We'll email you by 20 January.">Sign up</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="page-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><ellipse class="brand-ring" cx="12" cy="12" rx="11" ry="3.4" transform="rotate(-18 12 12)"/></svg><span>Low Orbit Works</span></span>
+      <p>Halcyon Drift is a fictional game made for this template.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#">Support</a></li>
+      <li><a href="#">Press kit</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul>
+    <div class="footer-credits">
+      <p>Images (public domain, via Wikimedia Commons):</p>
+      <ul>
+        <li>Cosmic Cliffs, Carina Nebula: NASA, ESA, CSA, STScI (Webb)</li>
+        <li>Saturn during equinox: NASA/JPL/Space Science Institute (Cassini)</li>
+        <li>Jupiter: NASA, ESA, A. Simon (Hubble)</li>
+        <li>Bruce McCandless II on EVA, 1984: NASA</li>
+        <li>Neptune: NASA (Voyager 2)</li>
+        <li>Pluto: NASA/JHUAPL/SwRI (New Horizons)</li>
+      </ul>
+      <p>Icons: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a>, ISC licence.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-region" role="region" aria-label="Notifications"></div>
+
+</body>
+</html>

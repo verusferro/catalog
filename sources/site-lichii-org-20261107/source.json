@@ -1,0 +1,136 @@
+{
+  "captured_at": "2026-12-10T23:04:27.975Z",
+  "publish_media": true,
+  "id": "site-lichii-org-20261107",
+  "type": "site",
+  "url": "https://web.archive.org/web/20261107172650/https://lichii.org/",
+  "archived_from": "https://lichii.org/",
+  "archived_at": "20261107172650",
+  "title": "Lichii: Nintendo Switch 2 Emulator | Official Website",
+  "files": [
+    {
+      "path": "desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#f53866",
+          "share": 0.244
+        },
+        {
+          "hex": "#fde8da",
+          "share": 0.368
+        },
+        {
+          "hex": "#fffefd",
+          "share": 0.196
+        },
+        {
+          "hex": "#e4ecae",
+          "share": 0.081
+        },
+        {
+          "hex": "#b51949",
+          "share": 0.047
+        },
+        {
+          "hex": "#f6c0b2",
+          "share": 0.044
+        },
+        {
+          "hex": "#7db609",
+          "share": 0.02
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#feeadd",
+          "share": 0.439
+        },
+        {
+          "hex": "#ee3c65",
+          "share": 0.216
+        },
+        {
+          "hex": "#fffefe",
+          "share": 0.163
+        },
+        {
+          "hex": "#e5edb4",
+          "share": 0.091
+        },
+        {
+          "hex": "#f8c3b7",
+          "share": 0.051
+        },
+        {
+          "hex": "#560627",
+          "share": 0.025
+        },
+        {
+          "hex": "#7db60b",
+          "share": 0.015
+        }
+      ]
+    },
+    {
+      "path": "thumb-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 8508,
+      "palette": [
+        {
+          "hex": "#fff4ec",
+          "share": 0.505
+        },
+        {
+          "hex": "#da0e51",
+          "share": 0.201
+        },
+        {
+          "hex": "#e5edb8",
+          "share": 0.185
+        },
+        {
+          "hex": "#6a062c",
+          "share": 0.091
+        },
+        {
+          "hex": "#eaada8",
+          "share": 0.011
+        },
+        {
+          "hex": "#898660",
+          "share": 0.007
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "scroll.webm",
+      "kind": "video"
+    },
+    {
+      "path": "extraction/",
+      "kind": "extraction"
+    }
+  ]
+}

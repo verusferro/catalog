@@ -1,0 +1,130 @@
+{
+  "captured_at": "2026-12-10T23:13:48.063Z",
+  "publish_media": true,
+  "id": "site-omp-sh-20261210",
+  "type": "site",
+  "url": "https://omp.sh/",
+  "title": "omp — a coding agent with the IDE wired in",
+  "files": [
+    {
+      "path": "desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0c0b0d",
+          "share": 0.539
+        },
+        {
+          "hex": "#050405",
+          "share": 0.151
+        },
+        {
+          "hex": "#000000",
+          "share": 0.116
+        },
+        {
+          "hex": "#020002",
+          "share": 0.075
+        },
+        {
+          "hex": "#bf86b2",
+          "share": 0.063
+        },
+        {
+          "hex": "#49192e",
+          "share": 0.056
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#0e0c0e",
+          "share": 0.459
+        },
+        {
+          "hex": "#050406",
+          "share": 0.18
+        },
+        {
+          "hex": "#1b1417",
+          "share": 0.115
+        },
+        {
+          "hex": "#000000",
+          "share": 0.105
+        },
+        {
+          "hex": "#020002",
+          "share": 0.073
+        },
+        {
+          "hex": "#965f8a",
+          "share": 0.037
+        },
+        {
+          "hex": "#d6d4dc",
+          "share": 0.03
+        }
+      ]
+    },
+    {
+      "path": "thumb-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0c0b0d",
+          "share": 0.54
+        },
+        {
+          "hex": "#050405",
+          "share": 0.151
+        },
+        {
+          "hex": "#000000",
+          "share": 0.116
+        },
+        {
+          "hex": "#020002",
+          "share": 0.075
+        },
+        {
+          "hex": "#bf86b2",
+          "share": 0.063
+        },
+        {
+          "hex": "#4a192e",
+          "share": 0.055
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "scroll.webm",
+      "kind": "video"
+    },
+    {
+      "path": "extraction/",
+      "kind": "extraction"
+    }
+  ]
+}

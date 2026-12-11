@@ -1,0 +1,102 @@
+{
+  "captured_at": "2026-12-10T23:08:27.326Z",
+  "publish_media": true,
+  "id": "site-yuidot-net-20261210",
+  "type": "site",
+  "url": "https://yuidot.net/",
+  "title": "ゆいどっと",
+  "files": [
+    {
+      "path": "desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.944
+        },
+        {
+          "hex": "#bfb9b5",
+          "share": 0.033
+        },
+        {
+          "hex": "#373737",
+          "share": 0.023
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.869
+        },
+        {
+          "hex": "#afa4a1",
+          "share": 0.056
+        },
+        {
+          "hex": "#ecebe9",
+          "share": 0.046
+        },
+        {
+          "hex": "#313131",
+          "share": 0.029
+        }
+      ]
+    },
+    {
+      "path": "thumb-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 11700,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.677
+        },
+        {
+          "hex": "#544d60",
+          "share": 0.092
+        },
+        {
+          "hex": "#d7ceb2",
+          "share": 0.092
+        },
+        {
+          "hex": "#9d9695",
+          "share": 0.082
+        },
+        {
+          "hex": "#020206",
+          "share": 0.056
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "scroll.webm",
+      "kind": "video"
+    },
+    {
+      "path": "extraction/",
+      "kind": "extraction"
+    }
+  ]
+}

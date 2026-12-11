@@ -1,0 +1,365 @@
+// Template runtime: ?style= / &static=1, the catalog postMessage protocol, optional style.js behaviour,
+// and the few interactive demos. Loaded as a blocking script right after base.css so the skin link exists before first paint.
+
+const root = document.documentElement;
+const params = new URLSearchParams(location.search);
+const SLUG = /^[a-z0-9][a-z0-9-]*$/;
+const isStatic = params.get('static') === '1';
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const inFrame = window.parent !== window;
+
+if (isStatic) root.classList.add('is-static');
+
+// The build injects window.__styleVersions = { slug: { css, js } } (content hashes) so cached copies never go stale.
+const versions = window.__styleVersions ?? {};
+const styleHref = (slug) => `/styles/${slug}/style.css${versions[slug]?.css ? `?v=${versions[slug].css}` : ''}`;
+const initialSlug = SLUG.test(params.get('style') ?? '') ? params.get('style') : null;
+if (initialSlug) {
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', id: 'skin', href: styleHref(initialSlug) });
+  document.getElementById('base').after(link);
+}
+
+/* ---------------------------------------------------------------- style.js behaviour */
+let teardown = null;
+let manifest = null;
+
+function unmountBehaviour() {
+  try { teardown?.(); } catch (err) { console.error('style.js teardown failed', err); }
+  teardown = null;
+  // A canvas keeps its first context type forever; give the next style a fresh one.
+  for (const c of document.querySelectorAll('canvas.scene')) {
+    const fresh = c.cloneNode(false);
+    for (const attr of ['width', 'height', 'style']) fresh.removeAttribute(attr);
+    c.replaceWith(fresh);
+  }
+}
+
+async function mountBehaviour(slug) {
+  if (!slug) return;
+  // The built manifest lists which styles ship a style.js, so styles without one cost no request.
+  manifest ??= fetch('/styles.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  const js = (await manifest).find?.((s) => s.slug === slug)?.js;
+  if (!js) return;
+  try {
+    const url = new URL(js, location.href);
+    const mod = await import(url.pathname + url.search);
+    const result = mod.default?.({ root, doc: document, reducedMotion: reduceMotion.matches, isStatic });
+    teardown = typeof result === 'function' ? result : null;
+  } catch (err) {
+    console.error(`style.js for ${slug} failed`, err);
+  }
+}
+
+/* ---------------------------------------------------------------- links between template pages keep the style */
+const PAGE = /\/template\/(?:(?:index|app|specimen)\.html)?$/;
+let currentSlug = initialSlug;
+
+function syncPageLinks() {
+  for (const a of document.querySelectorAll('a[href]')) {
+    if (a.getAttribute('href').startsWith('#')) continue;
+    const url = new URL(a.href);
+    if (url.origin !== location.origin || !PAGE.test(url.pathname)) continue;
+    if (currentSlug) url.searchParams.set('style', currentSlug); else url.searchParams.delete('style');
+    if (isStatic) url.searchParams.set('static', '1');
+    a.href = url.pathname + url.search + url.hash;
+  }
+}
+
+/* ---------------------------------------------------------------- live token readouts */
+function refreshTokens() {
+  const cs = getComputedStyle(root);
+  for (const el of document.querySelectorAll('[data-token]')) {
+    el.querySelector('.swatch-value').textContent = cs.getPropertyValue(el.dataset.token).trim();
+  }
+  for (const el of document.querySelectorAll('[data-value]')) {
+    el.textContent = cs.getPropertyValue(el.dataset.value).trim();
+  }
+  for (const el of document.querySelectorAll('[data-font]')) {
+    el.textContent = cs.getPropertyValue(el.dataset.font).split(',')[0].trim().replace(/^["']|["']$/g, '');
+  }
+}
+
+/* ---------------------------------------------------------------- style swap */
+let swapSeq = 0;
+
+function loadSheet(href) {
+  return new Promise((resolve, reject) => {
+    // media="not all" downloads and parses the sheet without applying it.
+    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href, media: 'not all' });
+    link.onload = () => resolve(link);
+    link.onerror = () => { link.remove(); reject(new Error(`Could not load ${href}`)); };
+    document.getElementById('base').after(link);
+  });
+}
+
+async function setStyle({ slug, href, direction }) {
+  const seq = ++swapSeq;
+  const next = href || slug ? await loadSheet(href || styleHref(slug)) : null;
+  if (seq !== swapSeq) { next?.remove(); return false; }
+
+  const swap = async () => {
+    unmountBehaviour();
+    document.getElementById('skin')?.remove();
+    if (next) { next.id = 'skin'; next.media = 'all'; }
+    void document.body.offsetHeight; // lay out with the new sheet so its fonts start loading
+    await document.fonts.ready;
+    refreshTokens();
+  };
+
+  const animate = 'startViewTransition' in document && typeof ViewTransition !== 'undefined'
+    && 'types' in ViewTransition.prototype && !reduceMotion.matches && !isStatic && !document.hidden;
+  if (animate) {
+    const vt = document.startViewTransition({ update: swap, types: [direction === 'back' ? 'back' : 'forward'] });
+    await vt.finished.catch(() => {});
+  } else {
+    await swap();
+  }
+  if (seq !== swapSeq) return false;
+  currentSlug = slug;
+  syncPageLinks();
+  await mountBehaviour(slug);
+  return true;
+}
+
+function sameOriginHref(href) {
+  if (href == null || href === '') return null;
+  const url = new URL(href, location.href);
+  return url.origin === location.origin ? url.pathname + url.search : undefined;
+}
+
+addEventListener('message', (e) => {
+  if (!inFrame || e.source !== window.parent) return;
+  const d = e.data;
+  if (d?.type !== 'catalog:set-style') return;
+  const slug = d.slug ?? null;
+  const href = sameOriginHref(d.href);
+  if ((slug !== null && !SLUG.test(slug)) || href === undefined) {
+    window.parent.postMessage({ type: 'catalog:style-error', slug, message: 'Invalid slug or href' }, '*');
+    return;
+  }
+  setStyle({ slug, href, direction: d.direction }).then(
+    (applied) => applied && window.parent.postMessage({ type: 'catalog:style-applied', slug }, '*'),
+    (err) => window.parent.postMessage({ type: 'catalog:style-error', slug, message: err.message }, '*'),
+  );
+});
+
+/* ---------------------------------------------------------------- page wiring */
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('.page-nav');
+  syncPageLinks();
+  new ResizeObserver(() => root.style.setProperty('--nav-h', `${nav.offsetHeight}px`)).observe(nav);
+
+  // In-page links never navigate the frame; known targets scroll inside it.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (target) window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - nav.offsetHeight - 16 });
+  });
+  document.addEventListener('submit', (e) => {
+    if (e.target.method !== 'dialog') e.preventDefault();
+  });
+
+  // Tabs: selection follows focus; arrow keys, Home and End move between tabs.
+  for (const tabs of document.querySelectorAll('.tabs')) {
+    const list = [...tabs.querySelectorAll('[role="tab"]')];
+    const panelFor = (tab) => tabs.querySelector(`[role="tabpanel"][aria-labelledby="${tab.id}"]`);
+    const select = (tab, focus) => {
+      for (const t of list) {
+        const on = t === tab;
+        const panel = panelFor(t);
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        panel.hidden = on ? false : 'until-found';
+        if (on) panel.tabIndex = 0; else panel.removeAttribute('tabindex');
+      }
+      if (focus) tab.focus();
+    };
+    tabs.addEventListener('click', (e) => {
+      const tab = e.target.closest('[role="tab"]');
+      if (tab) select(tab);
+    });
+    tabs.querySelector('[role="tablist"]').addEventListener('keydown', (e) => {
+      const i = list.indexOf(document.activeElement);
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: list.length - 1 }[e.key];
+      if (i < 0 || n === undefined) return;
+      e.preventDefault();
+      select(list[(n + list.length) % list.length], true);
+    });
+    for (const tab of list) panelFor(tab).addEventListener('beforematch', () => select(tab));
+  }
+
+  // Button group: one pressed at a time.
+  for (const group of document.querySelectorAll('.btn-group')) {
+    group.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn');
+      if (!btn) return;
+      for (const b of group.querySelectorAll('.btn')) b.setAttribute('aria-pressed', b === btn);
+    });
+  }
+
+  // Range fill and output.
+  for (const range of document.querySelectorAll('.range')) {
+    const out = range.id && document.querySelector(`output[for="${range.id}"]`);
+    const sync = () => {
+      range.style.setProperty('--fill', `${((range.value - range.min) / (range.max - range.min)) * 100}%`);
+      if (out) out.textContent = range.value + (out.dataset.unit ?? '');
+    };
+    range.addEventListener('input', sync);
+    sync();
+  }
+
+  // Dropzone: the file input covers the zone, so drop and click are native; show the chosen file.
+  for (const zone of document.querySelectorAll('.dropzone')) {
+    const input = zone.querySelector('input[type="file"]');
+    const note = zone.querySelector('.dropzone-file');
+    input.addEventListener('change', () => { if (input.files[0]) note.textContent = input.files[0].name; });
+    for (const t of ['dragenter', 'dragover']) zone.addEventListener(t, () => zone.classList.add('is-dragover'));
+    for (const t of ['dragleave', 'drop']) zone.addEventListener(t, () => zone.classList.remove('is-dragover'));
+  }
+
+  // Toast: one reusable manual popover in the notifications region.
+  const region = document.querySelector('.toast-region');
+  let toast, toastTimer, toastTrigger;
+  const hideToast = () => {
+    if (toast.contains(document.activeElement)) toastTrigger?.focus();
+    toast.hidePopover();
+  };
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-toast]');
+    if (!trigger) return;
+    toastTrigger = trigger;
+    if (!toast) {
+      toast = Object.assign(document.createElement('div'), { className: 'toast' });
+      toast.setAttribute('popover', 'manual');
+      if (!region.ariaNotify) toast.setAttribute('role', 'status');
+      toast.innerHTML = '<span class="icon" data-icon="check" aria-hidden="true"></span><p></p><button class="icon-btn" type="button" aria-label="Close"><span class="icon" data-icon="close" aria-hidden="true"></span></button>';
+      toast.querySelector('button').addEventListener('click', hideToast);
+      region.append(toast);
+    }
+    toast.querySelector('p').textContent = trigger.dataset.toast;
+    if (!toast.matches(':popover-open')) toast.showPopover();
+    region.ariaNotify?.(trigger.dataset.toast);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function autoHide() {
+      if (toast.contains(document.activeElement)) toastTimer = setTimeout(autoHide, 1000);
+      else toast.hidePopover();
+    }, 6000);
+  });
+
+  // popover="hint" fallback: toggletips opened by click become auto popovers so they light-dismiss.
+  const probe = document.createElement('div');
+  probe.popover = 'hint';
+  if (probe.popover !== 'hint') {
+    document.addEventListener('beforetoggle', ({ target, newState }) => {
+      if (newState === 'open' && target.getAttribute('popover') === 'hint'
+        && document.querySelector(`[popovertarget="${CSS.escape(target.id)}"]`)) target.popover = 'auto';
+    }, true);
+  }
+
+  // Invoker commands fallback for the dialog button.
+  if (!('commandForElement' in HTMLButtonElement.prototype)) {
+    for (const btn of document.querySelectorAll('button[command="show-modal"]')) {
+      btn.addEventListener('click', () => document.getElementById(btn.getAttribute('commandfor'))?.showModal());
+    }
+  }
+
+  // Player: play/pause toggles the label and moves the position while playing.
+  const play = document.querySelector('.player-play');
+  if (play) {
+    const seek = document.querySelector('.player-seek');
+    const elapsed = document.querySelector('.player-time span');
+    const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    let timer = null;
+    const render = () => { elapsed.textContent = fmt(+seek.value); seek.dispatchEvent(new Event('input')); };
+    seek.addEventListener('input', () => { elapsed.textContent = fmt(+seek.value); });
+    play.addEventListener('click', () => {
+      const playing = !timer;
+      play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      play.querySelector('.icon').dataset.icon = playing ? 'pause' : 'play';
+      if (playing) timer = setInterval(() => { seek.value = (+seek.value + 1) % (+seek.max + 1); render(); }, 1000);
+      else { clearInterval(timer); timer = null; }
+    });
+  }
+
+  // Clock: live, or fixed at 14:20 for static thumbnails.
+  const clock = document.querySelector('.clock');
+  if (clock) {
+    const hand = (cls, deg) => clock.querySelector(cls).setAttribute('transform', `rotate(${deg} 60 60)`);
+    const digital = clock.querySelector('.clock-digital');
+    const set = (d) => {
+      const h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+      hand('.clock-hour', (h % 12) * 30 + m * 0.5);
+      hand('.clock-minute', m * 6 + s * 0.1);
+      hand('.clock-second', s * 6);
+      digital.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      digital.dateTime = digital.textContent;
+    };
+    if (isStatic) set(new Date(2026, 11, 10, 14, 20, 0));
+    else { set(new Date()); setInterval(() => set(new Date()), 1000); }
+  }
+
+  // Motion demos (specimen only): replay buttons, and a first play when the section scrolls into view.
+  const stagger = document.getElementById('stagger');
+  const easing = document.getElementById('easing');
+  if (stagger && easing) {
+    const playStagger = () => { stagger.classList.remove('is-playing'); void stagger.offsetWidth; stagger.classList.add('is-playing'); };
+    const playEasing = () => {
+      easing.classList.add('no-transition');
+      easing.classList.remove('is-moved');
+      void easing.offsetWidth;
+      easing.classList.remove('no-transition');
+      easing.classList.add('is-moved');
+    };
+    document.addEventListener('click', (e) => {
+      const which = e.target.closest('[data-replay]')?.dataset.replay;
+      if (which === 'stagger') playStagger();
+      if (which === 'easing') playEasing();
+    });
+    if (!isStatic) {
+      const io = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        playStagger();
+        playEasing();
+      }, { threshold: 0.25 });
+      io.observe(document.querySelector('[data-section="motion"]'));
+    }
+  }
+
+  // Reading: scroll-spy for the TOC and --read-progress (0..1) while the article is in view.
+  const article = document.querySelector('article.reading');
+  if (article) {
+    const links = new Map([...document.querySelectorAll('.toc a[href^="#"]')].map((a) => [a.getAttribute('href').slice(1), a]));
+    const headings = [...article.querySelectorAll('h3[id], h4[id]')].filter((h) => links.has(h.id));
+    let current = null;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = article.getBoundingClientRect();
+      const span = rect.height - innerHeight;
+      const progress = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : (rect.top < 0 ? 1 : 0);
+      root.style.setProperty('--read-progress', progress.toFixed(4));
+      const line = innerHeight * 0.3;
+      const active = headings.findLast((h) => h.getBoundingClientRect().top <= line) ?? headings[0];
+      if (active !== current) {
+        links.get(current?.id)?.removeAttribute('aria-current');
+        links.get(active.id).setAttribute('aria-current', 'true');
+        current = active;
+      }
+    };
+    const onScroll = () => { frame ||= requestAnimationFrame(update); };
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) addEventListener('scroll', onScroll, { passive: true });
+      else removeEventListener('scroll', onScroll);
+      update();
+    }).observe(article);
+  }
+});
+
+addEventListener('load', async () => {
+  refreshTokens();
+  await mountBehaviour(initialSlug);
+  if (inFrame) window.parent.postMessage({ type: 'catalog:ready', page: document.body.dataset.page }, '*');
+});

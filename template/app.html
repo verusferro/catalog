@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Library · Halcyon</title>
+<link rel="stylesheet" href="base.css" id="base">
+<script src="template.js"></script>
+</head>
+<body data-page="app" class="page-app">
+
+<svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <pattern id="pat-dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle class="pat-ink" cx="3" cy="3" r="1.3"/></pattern>
+    <pattern id="pat-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="pat-ink" width="1.6" height="5"/></pattern>
+    <pattern id="pat-dither" width="4" height="4" patternUnits="userSpaceOnUse"><rect class="pat-ink" width="2" height="2"/><rect class="pat-ink" x="2" y="2" width="2" height="2"/></pattern>
+    <pattern id="pat-grid" width="6" height="6" patternUnits="userSpaceOnUse"><rect class="pat-ink" width="6" height="1"/><rect class="pat-ink" width="1" height="6"/></pattern>
+  </defs>
+</svg>
+
+<header class="page-nav">
+  <a class="brand" href="index.html">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><ellipse class="brand-ring" cx="12" cy="12" rx="11" ry="3.4" transform="rotate(-18 12 12)"/></svg>
+    <span>Halcyon</span>
+  </a>
+  <div class="search search-sm page-nav-search">
+    <span class="icon" data-icon="search" aria-hidden="true"></span>
+    <input class="input" type="search" aria-label="Search games and friends" placeholder="Search">
+  </div>
+  <nav class="page-switch" aria-label="Template pages">
+    <a href="index.html">Home</a>
+    <a href="app.html" aria-current="page">App</a>
+    <a href="specimen.html">Specimen</a>
+  </nav>
+  <a class="icon-btn" href="#activity" aria-label="Notifications, 2 unread"><span class="icon" data-icon="bell" aria-hidden="true"></span></a>
+</header>
+
+<div class="app-frame" data-section="app">
+  <aside class="app-sidebar">
+    <nav aria-label="Launcher">
+      <ul class="app-nav">
+        <li><a href="#library" aria-current="page"><span class="icon" data-icon="home" aria-hidden="true"></span>Library</a></li>
+        <li><a href="#activity"><span class="icon" data-icon="user" aria-hidden="true"></span>Friends<span class="badge badge-success">3</span></a></li>
+        <li><a href="#progress"><span class="icon" data-icon="star" aria-hidden="true"></span>Progress</a></li>
+        <li><a href="#settings"><span class="icon" data-icon="settings" aria-hidden="true"></span>Settings</a></li>
+        <li><a href="#reading"><span class="icon" data-icon="info" aria-hidden="true"></span>Patch notes</a></li>
+      </ul>
+    </nav>
+    <div class="app-download">
+      <label class="field-label" for="sb-dl">Updating Halcyon Drift</label>
+      <progress class="progress" id="sb-dl" max="6.1" value="2.4">39%</progress>
+      <p class="field-hint">2.4 of 6.1 GB · 3 min left</p>
+    </div>
+    <div class="app-user"><span class="avatar" aria-hidden="true"><img src="media/av-earth.webp" width="96" height="96" alt=""></span><span>Ines Okafor<span class="card-meta">Online</span></span></div>
+  </aside>
+
+  <main class="app-main">
+
+<!-- ============ LIBRARY ============ -->
+<section class="showcase" data-section="library" id="library">
+  <header class="section-head section-head-row">
+    <h2 class="section-title">Library</h2>
+    <div class="btn-group" role="group" aria-label="Filter">
+      <button class="btn btn-secondary btn-sm" type="button" aria-pressed="true">All</button>
+      <button class="btn btn-secondary btn-sm" type="button">Installed</button>
+      <button class="btn btn-secondary btn-sm" type="button">Favourites</button>
+    </div>
+  </header>
+
+  <article class="card game-featured">
+    <div class="card-media media"><img class="photo" src="media/key-art.webp" width="2400" height="1390" alt="Towering orange gas clouds and bright stars"></div>
+    <div class="card-body">
+      <h3 class="card-title">Halcyon Drift</h3>
+      <p class="card-meta">212 hours played · Last played yesterday</p>
+      <p>Contract in progress: Ore barge Tessaly, Ring B. 14.2 of 20 t on board.</p>
+      <div class="card-actions">
+        <button class="btn btn-primary btn-lg" type="button" data-toast="Halcyon Drift will start when the update finishes."><span class="icon" data-icon="play" aria-hidden="true"></span>Play</button>
+        <button class="icon-btn" type="button" aria-label="Favourite" aria-pressed="true"><span class="icon" data-icon="heart" aria-hidden="true"></span></button>
+        <button class="icon-btn" type="button" aria-label="Game settings"><span class="icon" data-icon="settings" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </article>
+
+  <ul class="library">
+    <li class="card game">
+      <div class="card-media media"><img class="photo" src="media/mars.webp" width="1600" height="900" alt="" loading="lazy"></div>
+      <div class="card-body"><h3 class="card-title">Red Dust Rally</h3><p class="card-meta">48 h played</p></div>
+    </li>
+    <li class="card game">
+      <div class="card-media media"><img class="photo" src="media/charon.webp" width="1200" height="1200" alt="" loading="lazy"></div>
+      <div class="card-body"><h3 class="card-title">Ninth Moon</h3><p class="card-meta">Queued · 38 GB</p></div>
+    </li>
+    <li class="card game">
+      <div class="card-media media"><img class="photo" src="media/ring-nebula.webp" width="1400" height="1304" alt="" loading="lazy"></div>
+      <div class="card-body"><h3 class="card-title">Perihelion</h3><p class="card-meta">Not installed · 12 GB</p></div>
+    </li>
+    <li class="card game">
+      <div class="card-media media"><img class="photo" src="media/moonwalk.webp" width="1400" height="1409" alt="" loading="lazy"></div>
+      <div class="card-body"><h3 class="card-title">The Long Walk</h3><p class="card-meta">9 h played</p></div>
+    </li>
+    <li class="card game">
+      <div class="card-media media"><img class="photo" src="media/pillars.webp" width="960" height="1200" alt="" loading="lazy"></div>
+      <div class="card-body"><h3 class="card-title">Pillars</h3><p class="card-meta">131 h played</p></div>
+    </li>
+    <li class="card game">
+      <div class="card-media media"><img class="photo" src="media/earth.webp" width="1200" height="1201" alt="" loading="lazy"></div>
+      <div class="card-body"><h3 class="card-title">Tidewater</h3><p class="card-meta">2 h played</p></div>
+    </li>
+  </ul>
+</section>
+
+<!-- ============ ACTIVITY ============ -->
+<section class="showcase" data-section="activity" id="activity">
+  <header class="section-head">
+    <h2 class="section-title">Activity</h2>
+  </header>
+
+  <div class="alert alert-warning">
+    <span class="icon" data-icon="warning" aria-hidden="true"></span>
+    <div><p class="alert-title">Drive D: is almost full</p><p>Ninth Moon needs 38 GB and drive D: has 21 GB free.</p></div>
+    <button class="icon-btn" type="button" aria-label="Dismiss"><span class="icon" data-icon="close" aria-hidden="true"></span></button>
+  </div>
+
+  <div class="widgets">
+    <div class="card downloads">
+      <div class="card-body">
+        <div class="widget-head"><h3 class="card-title">Downloads</h3><button class="icon-btn" type="button" aria-label="Pause all"><span class="icon" data-icon="pause" aria-hidden="true"></span></button></div>
+        <div class="field">
+          <label class="field-label" for="dl-1">Halcyon Drift, update 1.8.2</label>
+          <progress class="progress" id="dl-1" max="6.1" value="2.4">39%</progress>
+          <p class="field-hint">2.4 of 6.1 GB · 18 MB/s · 3 min left</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="dl-2">Ninth Moon</label>
+          <progress class="progress" id="dl-2" max="38" value="0">Queued</progress>
+          <p class="field-hint">Queued · 38 GB</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card friends">
+      <div class="card-body">
+        <div class="widget-head"><h3 class="card-title">Friends</h3><span class="card-meta">3 of 18 online</span></div>
+        <ul class="friend-list">
+          <li class="is-playing"><span class="avatar" aria-hidden="true"><img src="media/av-pluto.webp" width="96" height="96" alt=""></span><span>Kai Mendes<span class="card-meta">Halcyon Drift · Ring B</span></span><button class="btn btn-secondary btn-sm" type="button" data-toast="Asked Kai to join your crew.">Join</button></li>
+          <li class="is-online"><span class="avatar" aria-hidden="true"><img src="media/av-neptune.webp" width="96" height="96" alt=""></span><span>Sofia Lind<span class="card-meta">Online</span></span><button class="btn btn-ghost btn-sm" type="button" data-toast="Invite sent to Sofia.">Invite</button></li>
+          <li class="is-online"><span class="avatar" aria-hidden="true"><img src="media/av-jupiter.webp" width="96" height="96" alt=""></span><span>Tom Brandt<span class="card-meta">Online</span></span><button class="btn btn-ghost btn-sm" type="button" data-toast="Invite sent to Tom.">Invite</button></li>
+          <li><span class="avatar" aria-hidden="true"><img src="media/av-charon.webp" width="96" height="96" alt=""></span><span>Ruth Adeyemi<span class="card-meta">Last online 2 h ago</span></span></li>
+          <li><span class="avatar" aria-hidden="true">DP</span><span>Dev Patel<span class="card-meta">Last online 3 days ago</span></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card chat">
+      <div class="card-body">
+        <div class="widget-head">
+          <h3 class="card-title">Crew chat</h3>
+          <div class="avatar-stack" aria-label="3 people in this conversation">
+            <span class="avatar" aria-hidden="true"><img src="media/av-pluto.webp" width="96" height="96" alt=""></span>
+            <span class="avatar" aria-hidden="true"><img src="media/av-neptune.webp" width="96" height="96" alt=""></span>
+            <span class="avatar" aria-hidden="true"><img src="media/av-earth.webp" width="96" height="96" alt=""></span>
+          </div>
+        </div>
+        <ol class="chat-log">
+          <li class="bubble"><span class="bubble-author">Kai</span>Tessaly still has two tanks on the aft frame. Worth another run?</li>
+          <li class="bubble bubble-me">Yes, but hull is at 38%. Dock and repair first.</li>
+          <li class="bubble"><span class="bubble-author">Sofia</span>I'm on in 20 minutes. Save me the winch.</li>
+        </ol>
+        <form class="chat-input" action="#">
+          <input class="input" type="text" aria-label="Message" placeholder="Message your crew">
+          <button class="icon-btn" type="submit" aria-label="Send"><span class="icon" data-icon="arrow-right" aria-hidden="true"></span></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card notifications">
+      <div class="card-body">
+        <div class="widget-head"><h3 class="card-title">Notifications</h3><a class="link" href="#">Mark all read</a></div>
+        <ul>
+          <li class="is-unread"><span class="icon" data-icon="user" aria-hidden="true"></span><div><p>Kai opened a contract: Tanker Iver Hale</p><p class="card-meta">12 min ago</p></div></li>
+          <li class="is-unread"><span class="icon" data-icon="star" aria-hidden="true"></span><div><p>Achievement unlocked: Ring Runner</p><p class="card-meta">Yesterday</p></div></li>
+          <li><span class="icon" data-icon="download" aria-hidden="true"></span><div><p>Patch 1.8 installed</p><p class="card-meta">8 December</p></div></li>
+          <li><span class="icon" data-icon="calendar" aria-hidden="true"></span><div><p>Pluto Run starts 18 December</p><p class="card-meta">3 December</p></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card player">
+      <div class="card-body">
+        <div class="player-head">
+          <span class="player-art media"><img class="photo" src="media/saturn.webp" width="1600" height="775" alt="" loading="lazy"></span>
+          <div>
+            <p class="player-title">Ring B, Night</p>
+            <p class="card-meta">Halcyon Drift soundtrack</p>
+          </div>
+        </div>
+        <input class="range player-seek" type="range" min="0" max="220" value="72" aria-label="Position">
+        <div class="player-time"><span>1:12</span><span>3:40</span></div>
+        <div class="player-controls">
+          <button class="icon-btn" type="button" aria-label="Previous track"><span class="icon icon-flip" data-icon="skip-next" aria-hidden="true"></span></button>
+          <button class="icon-btn player-play" type="button" aria-label="Play"><span class="icon" data-icon="play" aria-hidden="true"></span></button>
+          <button class="icon-btn" type="button" aria-label="Next track"><span class="icon" data-icon="skip-next" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card calendar">
+      <div class="card-body">
+        <div class="calendar-head">
+          <button class="icon-btn" type="button" aria-label="Previous month"><span class="icon" data-icon="arrow-left" aria-hidden="true"></span></button>
+          <h3 class="card-title">December 2026</h3>
+          <button class="icon-btn" type="button" aria-label="Next month"><span class="icon" data-icon="arrow-right" aria-hidden="true"></span></button>
+        </div>
+        <table class="calendar-grid">
+          <thead><tr><th abbr="Monday">M</th><th abbr="Tuesday">T</th><th abbr="Wednesday">W</th><th abbr="Thursday">T</th><th abbr="Friday">F</th><th abbr="Saturday">S</th><th abbr="Sunday">S</th></tr></thead>
+          <tbody>
+            <tr><td class="is-outside">30</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+            <tr><td>7</td><td class="has-event">8</td><td>9</td><td>10</td><td aria-current="date">11</td><td>12</td><td>13</td></tr>
+            <tr><td>14</td><td>15</td><td>16</td><td>17</td><td class="has-event is-selected">18</td><td class="has-event">19</td><td class="has-event">20</td></tr>
+            <tr><td class="has-event">21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+            <tr><td>28</td><td>29</td><td>30</td><td>31</td><td class="is-outside">1</td><td class="is-outside">2</td><td class="is-outside">3</td></tr>
+          </tbody>
+        </table>
+        <p class="calendar-event"><strong>18 Dec</strong> Pluto Run, 18:00 UTC</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRESS ============ -->
+<section class="showcase" data-section="progress" id="progress">
+  <header class="section-head">
+    <h2 class="section-title">Progress</h2>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-label">Hours played</span><span class="stat-value">212</span><span class="stat-delta">Season 3: 31</span></div>
+    <div class="stat"><span class="stat-label">Contracts finished</span><span class="stat-value">486</span><span class="stat-delta is-good">+14 this week</span></div>
+    <div class="stat"><span class="stat-label">Cargo salvaged</span><span class="stat-value">3,912 t</span><span class="stat-delta">Best run 61 t</span></div>
+    <div class="stat"><span class="stat-label">Tugs lost</span><span class="stat-value">23</span><span class="stat-delta is-bad">+2 this week</span></div>
+  </div>
+
+  <div class="charts">
+    <figure class="chart">
+      <figcaption class="chart-title">Cargo per week (t)</figcaption>
+      <div class="chart-scroll">
+        <svg viewBox="0 0 560 232" role="img" aria-label="Line chart of cargo per week over 12 weeks. Your crew rose from 42 to 118 tonnes; the average crew rose from 38 to 71 tonnes.">
+          <g class="gridlines">
+            <line class="gridline" x1="44" x2="548" y1="16" y2="16"/>
+            <line class="gridline" x1="44" x2="548" y1="63" y2="63"/>
+            <line class="gridline" x1="44" x2="548" y1="110" y2="110"/>
+            <line class="gridline" x1="44" x2="548" y1="157" y2="157"/>
+          </g>
+          <g class="axis axis-y">
+            <text x="36" y="20">160</text><text x="36" y="67">120</text><text x="36" y="114">80</text><text x="36" y="161">40</text><text x="36" y="208">0</text>
+          </g>
+          <g class="axis axis-x">
+            <line class="axis-line" x1="44" x2="548" y1="204" y2="204"/>
+            <text x="44" y="224">Wk 38</text><text x="181.5" y="224">Wk 41</text><text x="319" y="224">Wk 44</text><text x="456.5" y="224">Wk 47</text><text x="532" y="224">Wk 49</text>
+          </g>
+          <path class="area series-1" d="M44 154.6 L89.8 147.6 L135.6 156.9 L181.5 136 L227.3 140.6 L273.1 124.4 L319 129 L364.8 110 L410.6 115.3 L456.5 96.5 L502.3 87.3 L548 65.4 L548 204 L44 204 Z"/>
+          <path class="line series-2" d="M44 159.3 L89.8 157 L135.6 157 L181.5 154.6 L227.3 152.3 L273.1 150 L319 145.3 L364.8 143 L410.6 140.6 L456.5 133.6 L502.3 126.5 L548 120.6"/>
+          <path class="line series-1" d="M44 154.6 L89.8 147.6 L135.6 156.9 L181.5 136 L227.3 140.6 L273.1 124.4 L319 129 L364.8 110 L410.6 115.3 L456.5 96.5 L502.3 87.3 L548 65.4"/>
+          <circle class="point series-1" cx="548" cy="65.4" r="4"/>
+          <text class="chart-note" x="530" y="55">118</text>
+        </svg>
+      </div>
+      <ul class="legend">
+        <li><svg class="key" viewBox="0 0 16 12" aria-hidden="true"><path class="line series-1" d="M0 6h16"/></svg>Your crew</li>
+        <li><svg class="key" viewBox="0 0 16 12" aria-hidden="true"><path class="line series-2" d="M0 6h16"/></svg>Average crew</li>
+      </ul>
+    </figure>
+
+    <div class="card achievements">
+      <div class="card-body">
+        <div class="widget-head"><h3 class="card-title">Achievements</h3><span class="card-meta">38 of 52</span></div>
+        <ul class="achievement-list">
+          <li class="is-unlocked"><span class="achievement-mark"><span class="icon" data-icon="star" aria-hidden="true"></span></span><div><p class="achievement-title">Ring Runner</p><p class="card-meta">Finish a contract inside Saturn's B ring · Unlocked 10 December</p></div></li>
+          <li><span class="achievement-mark"><span class="icon" data-icon="star" aria-hidden="true"></span></span><div><p class="achievement-title">Heavy Lifter</p><p class="card-meta">Bring home 5,000 t of cargo</p><progress class="progress" max="5000" value="3912" aria-label="Heavy Lifter progress">3,912 of 5,000 t</progress><p class="card-meta">3,912 of 5,000 t</p></div></li>
+          <li><span class="achievement-mark"><span class="icon" data-icon="star" aria-hidden="true"></span></span><div><p class="achievement-title">Clean Cut</p><p class="card-meta">Strip 25 wrecks without venting a tank</p><progress class="progress" max="25" value="9" aria-label="Clean Cut progress">9 of 25</progress><p class="card-meta">9 of 25</p></div></li>
+          <li class="is-unlocked"><span class="achievement-mark"><span class="icon" data-icon="star" aria-hidden="true"></span></span><div><p class="achievement-title">Full Crew</p><p class="card-meta">Finish a contract with four players · Unlocked 14 March</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div role="tablist" aria-label="Match history">
+      <button type="button" role="tab" id="tab-contracts" aria-selected="true">Contracts</button>
+      <button type="button" role="tab" id="tab-events" aria-selected="false" tabindex="-1">Events</button>
+    </div>
+    <div class="tab-panels">
+      <div role="tabpanel" id="panel-contracts" aria-labelledby="tab-contracts" tabindex="0">
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Date</th><th scope="col">Contract</th><th scope="col">Crew</th><th scope="col" class="num">Cargo (t)</th><th scope="col" class="num">Payout</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><td>10 Dec, 21:12</td><th scope="row">Ore barge Tessaly</th><td>3</td><td class="num">31.0</td><td class="num">12,400</td><td><span class="badge badge-success">Complete</span></td></tr>
+              <tr><td>10 Dec, 20:05</td><th scope="row">Survey drone K-11</th><td>3</td><td class="num">2.1</td><td class="num">1,050</td><td><span class="badge badge-success">Complete</span></td></tr>
+              <tr><td>9 Dec, 22:40</td><th scope="row">Tanker Iver Hale</th><td>4</td><td class="num">40.5</td><td class="num">9,720</td><td><span class="badge badge-warning">Partial</span></td></tr>
+              <tr><td>9 Dec, 21:18</td><th scope="row">Ring station Abel</th><td>2</td><td class="num">0.0</td><td class="num">0</td><td><span class="badge badge-danger">Tug lost</span></td></tr>
+              <tr><td>8 Dec, 19:55</td><th scope="row">Ore barge Ostrava</th><td>1</td><td class="num">18.7</td><td class="num">7,480</td><td><span class="badge badge-success">Complete</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div role="tabpanel" id="panel-events" aria-labelledby="tab-events" hidden="until-found">
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Event</th><th scope="col">Dates</th><th scope="col" class="num">Rank</th><th scope="col">Reward</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Red Dust Sprint</th><td>3 to 6 Oct</td><td class="num">1,204</td><td>Rust tug paint</td></tr>
+              <tr><th scope="row">Belt Clean-up</th><td>11 to 14 Apr</td><td class="num">388</td><td>Orange suit</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="pagination" aria-label="Match history pages">
+    <a href="#" class="page-prev"><span class="icon" data-icon="arrow-left" aria-hidden="true"></span>Newer</a>
+    <a href="#" aria-current="page">1</a>
+    <a href="#">2</a>
+    <a href="#">3</a>
+    <span class="page-gap" aria-hidden="true">…</span>
+    <a href="#">98</a>
+    <a href="#" class="page-next">Older<span class="icon" data-icon="arrow-right" aria-hidden="true"></span></a>
+  </nav>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="showcase" data-section="settings" id="settings">
+  <header class="section-head">
+    <h2 class="section-title">Settings</h2>
+  </header>
+
+  <form class="settings" action="#" novalidate>
+    <fieldset class="settings-group">
+      <legend class="demo-title">Account</legend>
+      <div class="field">
+        <label class="field-label" for="st-name">Display name</label>
+        <input class="input" id="st-name" type="text" value="Ines Okafor" autocomplete="nickname" aria-describedby="st-name-hint">
+        <p class="field-hint" id="st-name-hint">Shown to your crew and on leaderboards.</p>
+      </div>
+      <div class="field is-invalid">
+        <label class="field-label" for="st-email">Email</label>
+        <input class="input" id="st-email" type="email" value="ines.okafor@" autocomplete="email" aria-invalid="true" aria-describedby="st-email-error">
+        <p class="field-error" id="st-email-error">Enter an email address like name@example.com.</p>
+      </div>
+      <div class="field">
+        <label class="field-label" for="st-region">Server region</label>
+        <select class="select" id="st-region">
+          <option>Automatic</option>
+          <option selected>Europe West</option>
+          <option>North America East</option>
+          <option>Asia Pacific</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <fieldset class="settings-group">
+      <legend class="demo-title">Gameplay</legend>
+      <div class="field">
+        <span class="field-label">Online</span>
+        <label class="choice"><input class="switch" type="checkbox" switch role="switch" checked> Cross-play with consoles</label>
+        <label class="choice"><input class="switch" type="checkbox" switch role="switch" checked> Show when I'm online</label>
+        <label class="choice"><input class="switch" type="checkbox" switch role="switch"> Push to talk</label>
+      </div>
+      <fieldset class="field">
+        <legend class="field-label">Text chat</legend>
+        <label class="choice"><input class="radio" type="radio" name="st-chat" checked> Everyone</label>
+        <label class="choice"><input class="radio" type="radio" name="st-chat"> Friends only</label>
+        <label class="choice"><input class="radio" type="radio" name="st-chat"> Off</label>
+      </fieldset>
+    </fieldset>
+
+    <fieldset class="settings-group">
+      <legend class="demo-title">Audio and video</legend>
+      <div class="field">
+        <label class="field-label" for="st-vol">Master volume</label>
+        <div class="range-row">
+          <input class="range" id="st-vol" type="range" min="0" max="100" value="70">
+          <output class="range-value" for="st-vol" data-unit="%">70%</output>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="st-fov">Field of view</label>
+        <div class="range-row">
+          <input class="range" id="st-fov" type="range" min="70" max="110" value="90">
+          <output class="range-value" for="st-fov" data-unit="°">90°</output>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="st-preset">Graphics preset</label>
+        <select class="select" id="st-preset">
+          <option>Low</option>
+          <option>Medium</option>
+          <option selected>High</option>
+          <option>Ultra</option>
+        </select>
+      </div>
+      <label class="choice"><input class="check" type="checkbox" checked> Vertical sync</label>
+      <label class="choice"><input class="check" type="checkbox"> Motion blur</label>
+    </fieldset>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit" data-toast="Settings saved.">Save settings</button>
+      <button class="btn btn-ghost" type="reset">Discard changes</button>
+      <button class="btn btn-danger settings-danger" type="button" command="show-modal" commandfor="dlg-delete"><span class="icon" data-icon="trash" aria-hidden="true"></span>Delete local saves</button>
+    </div>
+  </form>
+
+  <dialog class="dialog" id="dlg-delete" aria-labelledby="dlg-delete-title" closedby="any">
+    <form method="dialog">
+      <h1 class="dialog-title" id="dlg-delete-title">Delete local saves?</h1>
+      <p>Saves on this PC are removed. Your cloud saves stay and download the next time you play.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel" autofocus>Cancel</button>
+        <button class="btn btn-danger" value="delete">Delete saves</button>
+      </div>
+    </form>
+  </dialog>
+</section>
+
+<!-- ============ READING ============ -->
+<section class="showcase" data-section="reading" id="reading">
+  <header class="section-head">
+    <h2 class="section-title">Patch notes</h2>
+  </header>
+
+  <div class="reading-layout">
+    <nav class="toc" aria-labelledby="toc-title">
+      <p class="toc-title" id="toc-title">Contents</p>
+      <ol>
+        <li><a href="#r-rings">Salvage in the rings</a></li>
+        <li><a href="#r-tugs">New tugs</a>
+          <ol><li><a href="#r-heron">Heron</a></li><li><a href="#r-bittern">Bittern</a></li></ol>
+        </li>
+        <li><a href="#r-balance">Balance changes</a></li>
+        <li><a href="#r-fixes">Fixes</a></li>
+        <li><a href="#r-known">Known issues</a>
+          <ol><li><a href="#r-workaround">Stutter on older GPUs</a></li></ol>
+        </li>
+      </ol>
+    </nav>
+
+    <article class="reading">
+      <div class="reading-progress" aria-hidden="true"><span></span></div>
+      <header class="reading-head">
+        <p class="card-meta">Patch 1.8 · 8 December 2026 · 8 min read</p>
+        <h2 class="reading-title">Ringfall</h2>
+      </header>
+      <p class="reading-intro">Season 3 moves the game to Saturn. You can now take contracts inside the rings, fly two new tugs and cut with the heavy plasma cutter. This patch also changes how cargo mass affects handling, and fixes 140 bugs.</p>
+
+      <h3 id="r-rings">Salvage in the rings</h3>
+      <p>The B ring is a field of ice and rock that moves past you at a slow, steady drift. Wrecks in the ring are lodged in larger chunks, so you have to cut them free before you can tow them.</p>
+      <figure class="reading-figure">
+        <div class="media"><img class="photo" src="media/saturn.webp" width="1600" height="775" alt="Saturn and its rings, lit edge-on at equinox" loading="lazy"></div>
+        <figcaption>Saturn at equinox, the reference for the ring lighting. Photo: NASA/JPL/Space Science Institute, public domain.</figcaption>
+      </figure>
+      <p>Ring particles do small, constant damage to your hull. A shield upgrade blocks most of it.<sup><a href="#fn1" id="fnref1" class="fn-ref" aria-label="Footnote 1">1</a></sup> Watch the hull readout on long contracts.</p>
+
+      <h3 id="r-tugs">New tugs</h3>
+      <h4 id="r-heron">Heron</h4>
+      <p>A two-seat tug with a long boom and a single winch. Slow to turn, but it can hold a wreck steady while you cut.</p>
+      <h4 id="r-bittern">Bittern</h4>
+      <p>A four-seat hauler with room for 40 t of cargo. It needs a full crew to run the cutter and winch at the same time.</p>
+      <blockquote>
+        <p>We built the Bittern after watching crews fight over who gets the winch. Now there are two.</p>
+        <footer>Ruth Adeyemi, lead designer</footer>
+      </blockquote>
+
+      <h3 id="r-balance">Balance changes</h3>
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Tug changes in 1.8</caption>
+          <thead><tr><th scope="col">Tug</th><th scope="col" class="num">Cargo (t)</th><th scope="col" class="num">Hull</th><th scope="col" class="num">Turn rate</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Kestrel</th><td class="num">20</td><td class="num">400</td><td class="num">1.0</td><td>Hull +50</td></tr>
+            <tr><th scope="row">Marlow</th><td class="num">20 → 24</td><td class="num">520</td><td class="num">0.8</td><td>More cargo</td></tr>
+            <tr><th scope="row">Heron</th><td class="num">16</td><td class="num">360</td><td class="num">0.6</td><td>New</td></tr>
+            <tr><th scope="row">Bittern</th><td class="num">40</td><td class="num">700</td><td class="num">0.5</td><td>New</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Cargo mass now changes how a tug handles. A full Marlow turns about 30% slower than an empty one.<sup><a href="#fn2" id="fnref2" class="fn-ref" aria-label="Footnote 2">2</a></sup></p>
+
+      <h3 id="r-fixes">Fixes</h3>
+      <ol>
+        <li>The winch no longer detaches when a wreck spins faster than 3 turns a minute.</li>
+        <li>Crew suits keep their paint after a player rejoins.</li>
+        <li>Fixed a crash when two players cut the same fuel line at once.</li>
+      </ol>
+
+      <h3 id="r-known">Known issues</h3>
+      <h4 id="r-workaround">Stutter on older GPUs</h4>
+      <p>Some GPUs with 4 GB of memory stutter inside the rings. Until 1.8.3, lower the ring particle count in <code>settings.ini</code>:</p>
+<pre class="code"><code><span class="tok-com"># Documents/Halcyon Drift/settings.ini</span>
+<span class="tok-kw">[Graphics]</span>
+<span class="tok-key">RingParticleDensity</span>=<span class="tok-num">0.5</span>   <span class="tok-com"># default 1.0</span>
+<span class="tok-key">RingShadows</span>=<span class="tok-str">false</span></code></pre>
+      <p>Press <kbd>F8</kbd> in game to show the frame time graph and check the change worked.</p>
+
+      <section class="footnotes" aria-labelledby="fn-title">
+        <h4 id="fn-title">Notes</h4>
+        <ol>
+          <li id="fn1">Shield upgrades are sold at any dock for 2,000 credits. <a href="#fnref1" class="fn-back">Back to text</a></li>
+          <li id="fn2">Measured at the default control sensitivity. <a href="#fnref2" class="fn-back">Back to text</a></li>
+        </ol>
+      </section>
+    </article>
+  </div>
+</section>
+
+  </main>
+</div>
+
+<footer class="page-footer page-footer-compact">
+  <p>Images: NASA, ESA, CSA, STScI (Webb); NASA, ESA, A. Simon (Hubble); NASA/JPL/Space Science Institute (Cassini); NASA/JPL-Caltech/MSSS (Curiosity); NASA/JHUAPL/SwRI (New Horizons); NASA (Apollo 11, Apollo 17, Voyager 2). Public domain, via Wikimedia Commons. Icons: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a>, ISC licence.</p>
+</footer>
+
+<div class="toast-region" role="region" aria-label="Notifications"></div>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+# Template contract
+
+The template is three pages for one fictional sci-fi co-op game, Halcyon Drift, sharing `base.css` and `template.js`:
+
+- `index.html`: the game's landing page (hero with key art, features, players, news, roadmap, editions, FAQ, playtest sign-up).
+- `app.html`: the signed-in launcher (library, downloads, friends and chat, achievements, stats, match history, settings, patch notes).
+- `specimen.html`: every component in every variant and state, palette swatches read live from the tokens, type scale, icon grid.
+
+Every style is a single stylesheet, `styles/<slug>/style.css`, that re-skins all three pages. The template never changes per style; styles only add CSS (and their own fonts/images/libraries in `styles/<slug>/assets/`, plus an optional `style.js`).
+
+A style may override **anything**, but it should start with the tokens below; most styles need only tokens plus a few targeted rules.
+
+## 1. Tokens (custom properties on `:root`)
+
+`template/base.css` defines every token with a neutral default. A style redefines the ones it needs.
+
+| Group | Tokens |
+|---|---|
+| Colour | `--c-bg` page, `--c-surface` raised areas, `--c-surface-2` sunken/alt areas, `--c-fg` text, `--c-fg-muted` secondary text, `--c-border`, `--c-accent` primary action/brand, `--c-on-accent` text on accent, `--c-accent-2` secondary accent, `--c-success`, `--c-warning`, `--c-danger`, `--c-focus` focus ring, `--c-chart-1` … `--c-chart-4` |
+| Type families | `--font-display`, `--font-body`, `--font-mono` |
+| Type details | `--fw-display`, `--fw-body`, `--fw-strong`, `--ls-display` letter-spacing, `--lh-display`, `--lh-body`, `--tt-display` text-transform of headings, `--tt-label` / `--ls-label` / `--font-label` small labels (buttons, table heads, field labels) |
+| Type sizes | `--fs-xs`, `--fs-sm`, `--fs-base`, `--fs-lg`, `--fs-xl`, `--fs-2xl`, `--fs-3xl`, `--fs-display` (hero, usually `clamp()`) |
+| Shape | `--r-sm`, `--r-md`, `--r-lg`, `--r-pill`, `--bw` border width, `--border-style` (`solid`/`dashed`/`dotted`), `--divider` full border shorthand for section rules |
+| Depth | `--shadow-1`, `--shadow-2`, `--shadow-3` |
+| Space | `--sp` base unit (spacing is `calc(var(--sp) * n)`), `--container` max content width, `--gutter` page side padding, `--section-gap` vertical space between showcase sections |
+| Motion | `--dur-1` micro (hover/press), `--dur-2` standard (enter/exit), `--dur-3` large (page/scene), `--ease-out`, `--ease-in-out`, `--ease-emph` (overshoot/spring-ish) |
+| Surfaces & media | `--texture` a `background` value for the decorative band (`none` by default), `--media-filter` CSS `filter` applied to all photos, `--media-blend` `mix-blend-mode` for photos, `--media-tint` colour layered over photos (transparent by default), `--media-scrim` the `background` laid over the hero key art and scene so its text reads, `--c-on-media` text colour on top of the hero art, `--pattern-fill` SVG paint for secondary chart series: `url(#pat-dots)`, `url(#pat-hatch)`, `url(#pat-dither)`, `url(#pat-grid)` or a colour |
+| Reading & chrome | `--measure` reading line length (e.g. `68ch`), `--scrollbar-thumb`, `--scrollbar-track`, `--scrollbar-width` (`auto` / `thin` / `none`), `--selection-bg`, `--selection-fg`, `--caret` caret colour |
+| Icons | `--icon-<name>` for every icon name below: a `url(…)` to an SVG used as a mask, so a style can swap the whole icon set (`url(assets/icons/search.svg)`). Icon colour follows `currentColor`; `--icon-size` and `--icon-stroke` (for stroke-based sets drawn by the style) |
+
+Light/dark: the template has no theme toggle. A style that has both modes puts the dark set under `@media (prefers-color-scheme: dark)` or picks one.
+
+## 2. Structure and class names (stable; styles may target them)
+
+Page: `body > header.page-nav` (top bar: `.brand`, `nav.page-nav-links` or `.page-nav-search`, `nav.page-switch` with Home / App / Specimen, a trailing button), `main > section.showcase[data-section="…"]`, `footer.page-footer`. `body[data-page]` is `index`, `app` or `specimen`. Sections have an `h2.section-title`; a `p.section-lede` only where the copy needs it. `.section-head-row` puts a control beside the title; `.split` sets the head beside the content.
+
+Section ids (`data-section`) by page. An id is unique within a page; the specimen repeats the component ids with every variant.
+
+| Page | Sections |
+|---|---|
+| `index.html` | `hero`, `features`, `community`, `news`, `roadmap`, `editions`, `faq`, `band` (playtest sign-up) |
+| `app.html` | `app` (on `.app-frame`, the launcher shell: `.app-sidebar` + `main.app-main`), then inside `main.app-main`: `library`, `activity`, `progress`, `settings`, `reading` |
+| `specimen.html` | `foundations`, `type`, `buttons`, `forms`, `cards`, `data`, `navigation`, `feedback`, `widgets`, `motion` |
+
+Hero (`index.html`): layers back to front are `.hero-art` (key art photo), `canvas.scene` (empty and transparent by default, covers the whole hero), the `--media-scrim` overlay, then `.hero` (`.hero-copy` with `h1.hero-title`, `.hero-lede`, `.hero-actions`, `.hero-note`; `.hero-season` card). A style can draw a WebGL/three.js or 2D scene into `canvas.scene` from its `style.js` (§4), hide `.hero-art`, or set `--media-scrim: none`.
+
+Icons: `<span class="icon" data-icon="<name>" aria-hidden="true">` rendered with `mask-image: var(--icon-<name>)`. Names: `search`, `menu`, `close`, `plus`, `minus`, `check`, `chevron-down`, `chevron-right`, `arrow-left`, `arrow-right`, `play`, `pause`, `skip-next`, `heart`, `star`, `bell`, `user`, `settings`, `home`, `calendar`, `upload`, `download`, `copy`, `external`, `info`, `warning`, `trash`, `edit`. Defaults (Lucide, ISC) live in `template/icons/`.
+
+Components:
+- Buttons: `.btn` + `.btn-primary | .btn-secondary | .btn-ghost | .btn-danger`, sizes `.btn-sm | .btn-lg`, `.icon-btn`, `.btn-group`, `.segmented` (radio-based), `a.link`
+- Forms: `.field` (wraps `label.field-label`, control, `.field-hint`, `.field-error`), `.input`, `.textarea`, `.select`, `input[type=checkbox].check`, `input[type=radio].radio`, `input[type=checkbox][switch].switch` / `.switch`, `input[type=range].range`, `.search`, `.dropzone`
+- Containers: `.card` (`.card-media`, `.card-body`, `.card-title`, `.card-meta`), `.pricing`, `.panel` (unboxed area separated by `--divider`)
+- Landing: `.feature` (`.feature-media`, `.feature-copy`, `.feature-title`; rows alternate sides), `.quotes` (player `blockquote`s), `.signup` (inline form in the band)
+- Launcher: `.game-featured`, `.library` of `.card.game` covers, `.downloads`, `.friend-list` (`li.is-online | .is-playing`), `.achievement-list` (`li.is-unlocked`, `.achievement-mark`), `.settings` (`fieldset.settings-group`), `.app-download`
+- Data: `.stat` (`.stat-label`, `.stat-value`, `.stat-delta`), `.chart` (inline SVG; series use `.series-1`…`.series-4`, axes `.axis`, gridlines `.gridline`), `.table`, `.progress`, `.meter`, `.badge` (+ `.badge-success | -warning | -danger`), `.tag`
+- Navigation: `.tabs` (`[role=tab]`), `.breadcrumbs`, `.pagination`, `.accordion` (`details`), `.stepper`
+- Feedback: `.alert` (+ `-success | -warning | -danger`), `.toast`, `.tooltip` (popover), `dialog.dialog`, `.skeleton`, `.spinner`
+- Widgets: `.player`, `.calendar`, `.avatar` (initials or an `img`), `.avatar-stack`, `.notifications`, `.chat` (`.bubble`, `.bubble-me`), `.code` (`pre`), `kbd`, `.clock`
+- App screens: `.app-frame` (the launcher on `app.html`: `.app-sidebar`, `.app-main`; `body.page-app`), `.phone` (the companion app on `index.html`)
+- Media: `img.photo` inside `.media` (affected by `--media-*` tokens), `.band` (full-width strip using `--texture`), `canvas.scene` (hero only)
+- Reading: `article.reading` (long-form post: `h2`/`h3` with ids, paragraphs, inline `code`, `blockquote`, `figure` + `figcaption`, `pre.code`, table, footnotes `.footnotes`), `nav.toc` (links to the article headings; `template.js` sets `aria-current="true"` on the link of the heading in view), `.reading-progress` (a bar; `template.js` keeps `--read-progress` 0…1 on `:root` updated while the article is in view). A style decides how the TOC looks (list, tick rail, hidden) and whether the progress bar shows.
+
+Motion demos (`data-section="motion"`, specimen) read only the motion tokens, so a style's timing and easing show up without extra CSS.
+
+## 3. Loading a style
+
+- `template/index.html?style=<slug>` (also `app.html`, `specimen.html`) loads `/styles/<slug>/style.css` after `base.css`. Links between the three pages keep `?style=` and `&static=1`, and follow the style after a swap.
+- `&static=1` freezes the page for thumbnails: no animations or transitions, no pointer events, no autoplay.
+- From a parent window: `iframe.contentWindow.postMessage({ type: 'catalog:set-style', slug, href, direction: 'forward' | 'back' }, '*')`. The template swaps the stylesheet inside a View Transition (slide/wipe, direction-aware; plain swap if unsupported or reduced motion) after the new sheet and its fonts load, then posts `{ type: 'catalog:style-applied', slug }` back.
+- On load every page posts `{ type: 'catalog:ready', page: 'index' | 'app' | 'specimen' }` to its parent.
+- Style URLs are absolute from the site root (`/styles/<slug>/style.css`); a style refers to its own files relatively (`url(assets/font.woff2)`).
+
+## 4. Behaviour (optional `style.js`)
+
+Some styles are defined by how things behave, not only how they look (a tick-rail TOC that expands on hover, a cursor trail, a custom scroll indicator). CSS first: scroll-driven animations, `:has()`, `@starting-style`, `--read-progress` cover most of it. When CSS cannot, a style may ship `styles/<slug>/style.js`:
+
+```js
+// ES module. Called after the stylesheet is applied; must undo everything it did in the returned function.
+export default function mount({ root, doc, reducedMotion, isStatic }) {
+  // add listeners / elements, scoped to the template's existing markup
+  return () => { /* remove them */ };
+}
+```
+
+Rules: no third-party network requests (a style may bundle libraries such as three.js in its own `assets/` and import them relatively), no new content (only decoration and behaviour on existing elements), do nothing heavy when `isStatic` (grid thumbnails; render at most one still frame), respect `reducedMotion`. The same module runs on all three pages, so check for the elements it needs (`canvas.scene` exists only on `index.html`).
+
+The template finds a style's `style.js` through the `js` field of `/styles.json` (built from the presence of the file) and imports it on the initial load and after every swap, calling the previous style's teardown first. After teardown it replaces `canvas.scene` with a fresh, empty canvas, so a style may take any context type (`webgl2`, `2d`) and need not clear it. Size the canvas from its CSS box and `devicePixelRatio`, and stop animation frames and observers in the teardown.
+
+## 5. Coverage categories
+
+Each style declares in `style.yaml` how far it goes in each category, so people and agents can mix and match ("blue-dither's palette with tui-pixel's widgets"):
+
+| Category | What it covers | Template sections |
+|---|---|---|
+| `palette` | colour roles, light/dark | foundations (specimen) |
+| `typography` | families, scale, case, tracking | type, everywhere |
+| `icons` | icon set and treatment | `.icon` everywhere |
+| `components` | buttons, forms, cards, navigation, feedback | buttons, forms, cards, navigation, feedback (specimen); features, news, editions, faq (index); settings (app) |
+| `widgets` | player, calendar, chat, notifications, clock… | widgets (specimen), activity (app) |
+| `data` | charts, stats, tables | data (specimen), progress (app), community (index) |
+| `layout` | grid, density, app shells | app, library (app), page structure of all pages |
+| `imagery` | photo treatment, textures, patterns, illustration | hero, band, photos everywhere |
+| `motion` | durations, easing, enter/exit, page transitions | motion (specimen) |
+| `scene` | 3D/WebGL/canvas scenes, e.g. a three.js hero drawn by `style.js` into `canvas.scene` | hero (index) |
+| `mobile` | something explicitly different on small or touch screens (layout, navigation, scene, interactions), not just responsive reflow | all pages at ≤ 480px |
+| `interaction` | hover/press/focus states, micro-interactions, cursor | all interactive elements |
+| `reading` | long-form type, TOC, progress, scrollbar, selection | reading (app) |
+| `voice` | how the copy talks (DESIGN.md only) | none |
+
+Level per category: `sourced` (seen in the references), `derived` (extrapolated in the references' spirit), `default` (left at the template default).
+
+## 6. Rules for style authors
+
+- Re-skin, don't rewrite: no new markup. If the template lacks something a style needs to show, change the template (and this contract) for everyone.
+- Every token you set should trace to evidence in the style's sources (see the `style-extract` skill).
+- Keep the template's copy; it is deliberately plain (see `docs/llm-ui-smells.md`).
+- Organise `style.css` in blocks, each starting with a marker comment on its own line: first `/* @category tokens */` (fonts imports go above it), then one block per category you touch, e.g. `/* @category widgets */`. The build splits the file on these markers into `/styles/<slug>/parts/<category>.css` so an agent can take one category from a style (e.g. only its widgets) without the rest.

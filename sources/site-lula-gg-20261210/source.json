@@ -1,0 +1,96 @@
+{
+  "captured_at": "2026-12-11T00:00:56.961Z",
+  "publish_media": true,
+  "id": "site-lula-gg-20261210",
+  "type": "site",
+  "url": "https://lula.gg/",
+  "title": "LULAGAZE",
+  "files": [
+    {
+      "path": "desktop.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 800,
+      "palette": [
+        {
+          "hex": "#e4e8f4",
+          "share": 0.604
+        },
+        {
+          "hex": "#2d3341",
+          "share": 0.148
+        },
+        {
+          "hex": "#f6faff",
+          "share": 0.135
+        },
+        {
+          "hex": "#7d9de7",
+          "share": 0.071
+        },
+        {
+          "hex": "#a0bcea",
+          "share": 0.032
+        },
+        {
+          "hex": "#ffc63d",
+          "share": 0.011
+        }
+      ],
+      "note": "1280x800, captured separately (desktop capture crashed in ingest)"
+    },
+    {
+      "path": "thumb-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "contact-scroll.jpg",
+      "kind": "contact-sheet"
+    },
+    {
+      "path": "mobile.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.443
+        },
+        {
+          "hex": "#7f858b",
+          "share": 0.154
+        },
+        {
+          "hex": "#d9d9e8",
+          "share": 0.221
+        },
+        {
+          "hex": "#c3c2d3",
+          "share": 0.075
+        },
+        {
+          "hex": "#ecedfd",
+          "share": 0.06
+        },
+        {
+          "hex": "#8593f6",
+          "share": 0.047
+        }
+      ]
+    },
+    {
+      "path": "thumb-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "scroll.webm",
+      "kind": "video"
+    },
+    {
+      "path": "desktop-loading.png",
+      "kind": "original",
+      "note": "loading screen"
+    }
+  ]
+}

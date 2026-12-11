@@ -1,0 +1,30 @@
+{
+  "captured_at": "2026-12-10T23:01:21.729Z",
+  "publish_media": true,
+  "id": "x-2129033440440017207",
+  "type": "x",
+  "url": "https://x.com/ctatedev/status/2129033440440017207",
+  "title": "Introducing 𝚝𝚞𝚒\n\nFast terminal apps in TypeScript\n\n$ npm i tui\n\n→ Starts in ~2 ms\n→ Same code runs on Node\n→ Compiles",
+  "author": {
+    "name": "Chris Tate",
+    "handle": "ctatedev",
+    "url": "https://x.com/ctatedev"
+  },
+  "files": [
+    {
+      "path": "2129033440440017207-1.mp4",
+      "kind": "video",
+      "post": "2129033440440017207"
+    },
+    {
+      "path": "frames-2129033440440017207-1/",
+      "kind": "frames",
+      "post": "2129033440440017207"
+    },
+    {
+      "path": "contact-2129033440440017207-1.jpg",
+      "kind": "contact-sheet",
+      "post": "2129033440440017207"
+    }
+  ]
+}

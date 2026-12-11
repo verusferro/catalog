@@ -1,0 +1,42 @@
+---
+name: style-mix
+description: Mix 2-3 catalog styles into a new style, or pick an interesting pair yourself, and iterate on the result from the owner's feedback. Use when the owner says "mix A and B", pastes a Mix prompt from the catalog site, or asks for mix suggestions.
+---
+
+# style-mix
+
+A mix is a new style whose `style.yaml` has `mixed_from: [a, b(, c)]`. Read `AGENTS.md`, `template/CONTRACT.md`, and `.omp/skills/style-extract/SKILL.md` (sections 4-6 apply here unchanged).
+
+## 1. Understand the parents
+
+For each parent read `style.yaml`, `DESIGN.md` (especially the "why it feels this way" list) and `style.css`, and screenshot it in the template (build to `/tmp/style-check` as in style-extract §5). A mix of styles you have not looked at is a guess.
+
+## 2. Choose (when the owner asked you to pick)
+
+Read all styles. Propose 2-3 pairings with one line each on the tension that makes it interesting (e.g. "blue-dither's strict data grid + candy-pop's round, glossy surfaces: serious structure, playful skin"). Ask the owner which one to build unless they said "just pick".
+
+## 3. Decide the split before writing CSS
+
+Mixing averages produces mud. Instead assign each **axis** to one parent, or name a deliberate blend:
+
+| Axis | From | Why |
+|---|---|---|
+| palette (roles) | | |
+| display type | | |
+| body/mono type | | |
+| shape (radii, borders) | | |
+| surfaces & texture | | |
+| depth (shadows) | | |
+| image treatment | | |
+| motion | | |
+| density & layout | | |
+
+Rules of thumb: one parent owns the palette's accent; one owns display type; texture and motion usually travel together; three parents only when each owns clearly separate axes. Write this table into the new DESIGN.md Overview.
+
+## 4. Build, verify, publish
+
+Slug: describe the result, not `a-x-b` (e.g. `glossy-blueprint`). `style.yaml`: `mixed_from`, `sources:` = union of the parents' primary sources (role `supporting`), `history` v1 "Mix of a + b: <split summary>". Then style-extract §5 (verify with screenshots of the mix next to both parents) and §6 (publish, report with link).
+
+## 5. Iterate
+
+Mixes rarely land first time. Feedback arrives as "refine <slug>: …" (site feedback box or chat). For each round: save `versions/v<N>.css`, change only what the feedback targets (and say which axis it moved), bump `version`, add a `history` line, verify, publish, and show the before/after screenshots.

@@ -1,0 +1,120 @@
+{
+  "captured_at": "2026-12-10T23:00:36.901Z",
+  "publish_media": true,
+  "id": "site-nousresearch-com-20261006",
+  "type": "site",
+  "url": "https://web.archive.org/web/20261006195825/https://nousresearch.com/",
+  "archived_from": "https://nousresearch.com/",
+  "archived_at": "20261006195825",
+  "title": "Nous Research",
+  "files": [
+    {
+      "path": "desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#f5f5f5",
+          "share": 0.886
+        },
+        {
+          "hex": "#0d13ed",
+          "share": 0.093
+        },
+        {
+          "hex": "#7478ed",
+          "share": 0.01
+        },
+        {
+          "hex": "#c5c5ed",
+          "share": 0.007
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#fafafe",
+          "share": 0.689
+        },
+        {
+          "hex": "#0a0ee8",
+          "share": 0.237
+        },
+        {
+          "hex": "#595cf0",
+          "share": 0.034
+        },
+        {
+          "hex": "#c6c6f8",
+          "share": 0.022
+        },
+        {
+          "hex": "#8a8bf2",
+          "share": 0.018
+        }
+      ]
+    },
+    {
+      "path": "thumb-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 8401,
+      "palette": [
+        {
+          "hex": "#f5f5f5",
+          "share": 0.464
+        },
+        {
+          "hex": "#0405f0",
+          "share": 0.356
+        },
+        {
+          "hex": "#000000",
+          "share": 0.082
+        },
+        {
+          "hex": "#3a3df0",
+          "share": 0.036
+        },
+        {
+          "hex": "#dadafb",
+          "share": 0.022
+        },
+        {
+          "hex": "#6d6df1",
+          "share": 0.021
+        },
+        {
+          "hex": "#a3a2f3",
+          "share": 0.015
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "scroll.webm",
+      "kind": "video"
+    },
+    {
+      "path": "extraction/",
+      "kind": "extraction"
+    }
+  ]
+}

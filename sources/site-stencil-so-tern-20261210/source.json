@@ -1,0 +1,126 @@
+{
+  "captured_at": "2026-12-10T23:10:43.831Z",
+  "publish_media": true,
+  "id": "site-stencil-so-tern-20261210",
+  "type": "site",
+  "url": "https://stencil.so/tern",
+  "title": "Tern · Stencil",
+  "files": [
+    {
+      "path": "desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#101113",
+          "share": 0.44
+        },
+        {
+          "hex": "#040507",
+          "share": 0.229
+        },
+        {
+          "hex": "#000000",
+          "share": 0.125
+        },
+        {
+          "hex": "#8baad5",
+          "share": 0.075
+        },
+        {
+          "hex": "#171c28",
+          "share": 0.071
+        },
+        {
+          "hex": "#262457",
+          "share": 0.06
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#181c29",
+          "share": 0.219
+        },
+        {
+          "hex": "#090a0b",
+          "share": 0.428
+        },
+        {
+          "hex": "#000000",
+          "share": 0.109
+        },
+        {
+          "hex": "#010203",
+          "share": 0.091
+        },
+        {
+          "hex": "#86a9ca",
+          "share": 0.083
+        },
+        {
+          "hex": "#121416",
+          "share": 0.07
+        }
+      ]
+    },
+    {
+      "path": "thumb-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0a0b0d",
+          "share": 0.604
+        },
+        {
+          "hex": "#000000",
+          "share": 0.101
+        },
+        {
+          "hex": "#010203",
+          "share": 0.094
+        },
+        {
+          "hex": "#171f24",
+          "share": 0.073
+        },
+        {
+          "hex": "#83a1dc",
+          "share": 0.067
+        },
+        {
+          "hex": "#221857",
+          "share": 0.061
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "scroll.webm",
+      "kind": "video"
+    },
+    {
+      "path": "extraction/",
+      "kind": "extraction"
+    }
+  ]
+}

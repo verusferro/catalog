@@ -1,0 +1,102 @@
+{
+  "captured_at": "2026-12-10T23:15:21.605Z",
+  "publish_media": true,
+  "id": "site-stencil-so-blog-the-harness-problem-20261210",
+  "type": "site",
+  "url": "https://stencil.so/blog/the-harness-problem",
+  "title": "We improved 15 LLMs at coding in one afternoon. Only the harness changed. · Stencil",
+  "files": [
+    {
+      "path": "desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.967
+        },
+        {
+          "hex": "#e4e7e8",
+          "share": 0.02
+        },
+        {
+          "hex": "#717070",
+          "share": 0.007
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.932
+        },
+        {
+          "hex": "#e9eaea",
+          "share": 0.037
+        },
+        {
+          "hex": "#858586",
+          "share": 0.012
+        },
+        {
+          "hex": "#131313",
+          "share": 0.012
+        },
+        {
+          "hex": "#404042",
+          "share": 0.007
+        }
+      ]
+    },
+    {
+      "path": "thumb-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 6748,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.909
+        },
+        {
+          "hex": "#0e0f0f",
+          "share": 0.059
+        },
+        {
+          "hex": "#9fa2a4",
+          "share": 0.019
+        },
+        {
+          "hex": "#404142",
+          "share": 0.011
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "scroll.webm",
+      "kind": "video"
+    },
+    {
+      "path": "extraction/",
+      "kind": "extraction"
+    }
+  ]
+}

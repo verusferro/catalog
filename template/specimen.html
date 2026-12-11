@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Specimen · Halcyon Drift</title>
+<link rel="stylesheet" href="base.css" id="base">
+<script src="template.js"></script>
+</head>
+<body data-page="specimen">
+
+<svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <pattern id="pat-dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle class="pat-ink" cx="3" cy="3" r="1.3"/></pattern>
+    <pattern id="pat-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="pat-ink" width="1.6" height="5"/></pattern>
+    <pattern id="pat-dither" width="4" height="4" patternUnits="userSpaceOnUse"><rect class="pat-ink" width="2" height="2"/><rect class="pat-ink" x="2" y="2" width="2" height="2"/></pattern>
+    <pattern id="pat-grid" width="6" height="6" patternUnits="userSpaceOnUse"><rect class="pat-ink" width="6" height="1"/><rect class="pat-ink" width="1" height="6"/></pattern>
+  </defs>
+</svg>
+
+<header class="page-nav">
+  <a class="brand" href="#foundations">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><ellipse class="brand-ring" cx="12" cy="12" rx="11" ry="3.4" transform="rotate(-18 12 12)"/></svg>
+    <span>Specimen</span>
+  </a>
+  <nav class="page-nav-links" aria-label="Sections">
+    <a href="#foundations">Foundations</a>
+    <a href="#type">Type</a>
+    <a href="#buttons">Buttons</a>
+    <a href="#forms">Forms</a>
+    <a href="#cards">Cards</a>
+    <a href="#data">Data</a>
+    <a href="#navigation">Navigation</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#widgets">Widgets</a>
+    <a href="#motion">Motion</a>
+  </nav>
+  <nav class="page-switch" aria-label="Template pages">
+    <a href="index.html">Home</a>
+    <a href="app.html">App</a>
+    <a href="specimen.html" aria-current="page">Specimen</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ FOUNDATIONS ============ -->
+<section class="showcase" data-section="foundations" id="foundations">
+  <header class="section-head">
+    <h2 class="section-title">Foundations</h2>
+  </header>
+
+  <div class="panel">
+    <h3 class="demo-title">Base</h3>
+    <div class="swatches">
+      <div class="swatch" data-token="--c-bg"><span class="swatch-chip" style="background: var(--c-bg)"></span><span class="swatch-name">Page</span><code class="swatch-token">--c-bg</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-surface"><span class="swatch-chip" style="background: var(--c-surface)"></span><span class="swatch-name">Surface</span><code class="swatch-token">--c-surface</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-surface-2"><span class="swatch-chip" style="background: var(--c-surface-2)"></span><span class="swatch-name">Surface alt</span><code class="swatch-token">--c-surface-2</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-fg"><span class="swatch-chip" style="background: var(--c-fg)"></span><span class="swatch-name">Text</span><code class="swatch-token">--c-fg</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-fg-muted"><span class="swatch-chip" style="background: var(--c-fg-muted)"></span><span class="swatch-name">Muted text</span><code class="swatch-token">--c-fg-muted</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-border"><span class="swatch-chip" style="background: var(--c-border)"></span><span class="swatch-name">Border</span><code class="swatch-token">--c-border</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-on-media"><span class="swatch-chip" style="background: var(--c-on-media)"></span><span class="swatch-name">On media</span><code class="swatch-token">--c-on-media</code><span class="swatch-value"></span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 class="demo-title">Accent and status</h3>
+    <div class="swatches">
+      <div class="swatch" data-token="--c-accent"><span class="swatch-chip" style="background: var(--c-accent)"></span><span class="swatch-name">Accent</span><code class="swatch-token">--c-accent</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-on-accent"><span class="swatch-chip" style="background: var(--c-on-accent)"></span><span class="swatch-name">On accent</span><code class="swatch-token">--c-on-accent</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-accent-2"><span class="swatch-chip" style="background: var(--c-accent-2)"></span><span class="swatch-name">Second accent</span><code class="swatch-token">--c-accent-2</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-focus"><span class="swatch-chip" style="background: var(--c-focus)"></span><span class="swatch-name">Focus</span><code class="swatch-token">--c-focus</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-success"><span class="swatch-chip" style="background: var(--c-success)"></span><span class="swatch-name">Success</span><code class="swatch-token">--c-success</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-warning"><span class="swatch-chip" style="background: var(--c-warning)"></span><span class="swatch-name">Warning</span><code class="swatch-token">--c-warning</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-danger"><span class="swatch-chip" style="background: var(--c-danger)"></span><span class="swatch-name">Danger</span><code class="swatch-token">--c-danger</code><span class="swatch-value"></span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 class="demo-title">Charts</h3>
+    <div class="swatches">
+      <div class="swatch" data-token="--c-chart-1"><span class="swatch-chip" style="background: var(--c-chart-1)"></span><span class="swatch-name">Series 1</span><code class="swatch-token">--c-chart-1</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-chart-2"><span class="swatch-chip" style="background: var(--c-chart-2)"></span><span class="swatch-name">Series 2</span><code class="swatch-token">--c-chart-2</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-chart-3"><span class="swatch-chip" style="background: var(--c-chart-3)"></span><span class="swatch-name">Series 3</span><code class="swatch-token">--c-chart-3</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--c-chart-4"><span class="swatch-chip" style="background: var(--c-chart-4)"></span><span class="swatch-name">Series 4</span><code class="swatch-token">--c-chart-4</code><span class="swatch-value"></span></div>
+      <div class="swatch" data-token="--pattern-fill"><svg class="swatch-chip" viewBox="0 0 40 40" aria-hidden="true"><rect class="pattern-sample" width="40" height="40"/></svg><span class="swatch-name">Pattern fill</span><code class="swatch-token">--pattern-fill</code><span class="swatch-value"></span></div>
+    </div>
+    <div class="patterns">
+      <figure><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="url(#pat-dots)"/></svg><figcaption>Dots</figcaption></figure>
+      <figure><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="url(#pat-hatch)"/></svg><figcaption>Hatch</figcaption></figure>
+      <figure><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="url(#pat-dither)"/></svg><figcaption>Dither</figcaption></figure>
+      <figure><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="url(#pat-grid)"/></svg><figcaption>Grid</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 class="demo-title">Icons</h3>
+    <ul class="icon-grid">
+      <li><span class="icon" data-icon="search" aria-hidden="true"></span>search</li>
+      <li><span class="icon" data-icon="menu" aria-hidden="true"></span>menu</li>
+      <li><span class="icon" data-icon="close" aria-hidden="true"></span>close</li>
+      <li><span class="icon" data-icon="plus" aria-hidden="true"></span>plus</li>
+      <li><span class="icon" data-icon="minus" aria-hidden="true"></span>minus</li>
+      <li><span class="icon" data-icon="check" aria-hidden="true"></span>check</li>
+      <li><span class="icon" data-icon="chevron-down" aria-hidden="true"></span>chevron-down</li>
+      <li><span class="icon" data-icon="chevron-right" aria-hidden="true"></span>chevron-right</li>
+      <li><span class="icon" data-icon="arrow-left" aria-hidden="true"></span>arrow-left</li>
+      <li><span class="icon" data-icon="arrow-right" aria-hidden="true"></span>arrow-right</li>
+      <li><span class="icon" data-icon="play" aria-hidden="true"></span>play</li>
+      <li><span class="icon" data-icon="pause" aria-hidden="true"></span>pause</li>
+      <li><span class="icon" data-icon="skip-next" aria-hidden="true"></span>skip-next</li>
+      <li><span class="icon" data-icon="heart" aria-hidden="true"></span>heart</li>
+      <li><span class="icon" data-icon="star" aria-hidden="true"></span>star</li>
+      <li><span class="icon" data-icon="bell" aria-hidden="true"></span>bell</li>
+      <li><span class="icon" data-icon="user" aria-hidden="true"></span>user</li>
+      <li><span class="icon" data-icon="settings" aria-hidden="true"></span>settings</li>
+      <li><span class="icon" data-icon="home" aria-hidden="true"></span>home</li>
+      <li><span class="icon" data-icon="calendar" aria-hidden="true"></span>calendar</li>
+      <li><span class="icon" data-icon="upload" aria-hidden="true"></span>upload</li>
+      <li><span class="icon" data-icon="download" aria-hidden="true"></span>download</li>
+      <li><span class="icon" data-icon="copy" aria-hidden="true"></span>copy</li>
+      <li><span class="icon" data-icon="external" aria-hidden="true"></span>external</li>
+      <li><span class="icon" data-icon="info" aria-hidden="true"></span>info</li>
+      <li><span class="icon" data-icon="warning" aria-hidden="true"></span>warning</li>
+      <li><span class="icon" data-icon="trash" aria-hidden="true"></span>trash</li>
+      <li><span class="icon" data-icon="edit" aria-hidden="true"></span>edit</li>
+    </ul>
+  </div>
+
+  <div class="foundation-grid">
+    <div class="panel">
+      <h3 class="demo-title">Spacing</h3>
+      <ul class="space-scale">
+        <li><span class="space-bar" style="--n: 1"></span><code>× 1</code></li>
+        <li><span class="space-bar" style="--n: 2"></span><code>× 2</code></li>
+        <li><span class="space-bar" style="--n: 3"></span><code>× 3</code></li>
+        <li><span class="space-bar" style="--n: 4"></span><code>× 4</code></li>
+        <li><span class="space-bar" style="--n: 6"></span><code>× 6</code></li>
+        <li><span class="space-bar" style="--n: 8"></span><code>× 8</code></li>
+        <li><span class="space-bar" style="--n: 12"></span><code>× 12</code></li>
+        <li><span class="space-bar" style="--n: 16"></span><code>× 16</code></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 class="demo-title">Corners</h3>
+      <div class="radius-row">
+        <figure><span class="radius-sample" style="border-radius: var(--r-sm)"></span><figcaption><code>--r-sm</code></figcaption></figure>
+        <figure><span class="radius-sample" style="border-radius: var(--r-md)"></span><figcaption><code>--r-md</code></figcaption></figure>
+        <figure><span class="radius-sample" style="border-radius: var(--r-lg)"></span><figcaption><code>--r-lg</code></figcaption></figure>
+        <figure><span class="radius-sample" style="border-radius: var(--r-pill)"></span><figcaption><code>--r-pill</code></figcaption></figure>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 class="demo-title">Elevation</h3>
+      <div class="shadow-row">
+        <figure><span class="shadow-sample" style="box-shadow: var(--shadow-1)"></span><figcaption><code>--shadow-1</code></figcaption></figure>
+        <figure><span class="shadow-sample" style="box-shadow: var(--shadow-2)"></span><figcaption><code>--shadow-2</code></figcaption></figure>
+        <figure><span class="shadow-sample" style="box-shadow: var(--shadow-3)"></span><figcaption><code>--shadow-3</code></figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 class="demo-title">Photos and band texture</h3>
+    <div class="photo-row">
+      <figure><div class="media"><img class="photo" src="media/pillars.webp" width="960" height="1200" alt="Pillars of gas and dust in the Eagle Nebula" loading="lazy"></div><figcaption><code>--media-filter</code> <code>--media-blend</code> <code>--media-tint</code></figcaption></figure>
+      <figure><div class="media"><img class="photo" src="media/earth.webp" width="1200" height="1201" alt="Earth seen from Apollo 17" loading="lazy"></div><figcaption>Earth</figcaption></figure>
+      <figure><div class="texture-sample"></div><figcaption><code>--texture</code></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TYPE ============ -->
+<section class="showcase" data-section="type" id="type">
+  <header class="section-head">
+    <h2 class="section-title">Type</h2>
+  </header>
+
+  <div class="type-families">
+    <div class="type-family">
+      <span class="type-glyph type-glyph-display">Aa</span>
+      <span class="type-family-role">Display</span>
+      <span class="type-family-name" data-font="--font-display"></span>
+    </div>
+    <div class="type-family">
+      <span class="type-glyph type-glyph-body">Aa</span>
+      <span class="type-family-role">Body</span>
+      <span class="type-family-name" data-font="--font-body"></span>
+    </div>
+    <div class="type-family">
+      <span class="type-glyph type-glyph-mono">Aa</span>
+      <span class="type-family-role">Monospace</span>
+      <span class="type-family-name" data-font="--font-mono"></span>
+    </div>
+  </div>
+
+  <div class="type-scale">
+    <div class="type-row"><code>--fs-display</code><span class="type-sample type-display" style="font-size: var(--fs-display)">Ringfall</span></div>
+    <div class="type-row"><code>--fs-3xl</code><span class="type-sample type-display" style="font-size: var(--fs-3xl)">Cargo on board 14.2 t</span></div>
+    <div class="type-row"><code>--fs-2xl</code><span class="type-sample type-display" style="font-size: var(--fs-2xl)">Dock before the next pass</span></div>
+    <div class="type-row"><code>--fs-xl</code><span class="type-sample type-display" style="font-size: var(--fs-xl)">Ore barge Tessaly, Ring B</span></div>
+    <div class="type-row"><code>--fs-lg</code><span class="type-sample" style="font-size: var(--fs-lg)">The winch holds the wreck steady while the cutter works the aft frame.</span></div>
+    <div class="type-row"><code>--fs-base</code><span class="type-sample" style="font-size: var(--fs-base)">Ring particles do small, constant damage to your hull. A shield upgrade blocks most of it.</span></div>
+    <div class="type-row"><code>--fs-sm</code><span class="type-sample" style="font-size: var(--fs-sm)">Last played yesterday · 212 hours</span></div>
+    <div class="type-row"><code>--fs-xs</code><span class="type-sample" style="font-size: var(--fs-xs)">Payouts are rounded to the nearest 10 credits.</span></div>
+  </div>
+
+  <article class="prose">
+    <h3>Cutting a fuel line</h3>
+    <p>Every tank on a wreck is still <strong>under pressure</strong>. Vent it before you cut, or the line whips and <em>knocks your tug off the hull</em>. The full guide is in the <a class="link" href="#">salvage handbook</a>.</p>
+    <ol>
+      <li>Find the valve on the tank's upper ring.</li>
+      <li>Open it and wait until the gauge reads zero.</li>
+      <li>Cut the line at least a metre from the tank.</li>
+    </ol>
+    <blockquote>
+      <p>I lost three tugs before I read the gauge. Now I make the new crew read it out loud.</p>
+      <footer>Kai Mendes, 312 hours</footer>
+    </blockquote>
+    <p>Tank pressure is shown as <code>PSI</code> on the cutter's readout, and <code>0</code> means safe.</p>
+  </article>
+</section>
+
+<!-- ============ BUTTONS ============ -->
+<section class="showcase" data-section="buttons" id="buttons">
+  <header class="section-head">
+    <h2 class="section-title">Buttons</h2>
+  </header>
+
+  <div class="panel">
+    <h3 class="demo-title">Variants</h3>
+    <div class="demo-row">
+      <button class="btn btn-primary" type="button">Play</button>
+      <button class="btn btn-secondary" type="button">Invite crew</button>
+      <button class="btn btn-ghost" type="button">Cancel</button>
+      <button class="btn btn-danger" type="button"><span class="icon" data-icon="trash" aria-hidden="true"></span>Abandon contract</button>
+      <a class="link" href="#">View contract</a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 class="demo-title">Sizes</h3>
+    <div class="demo-row">
+      <button class="btn btn-primary btn-sm" type="button">Small</button>
+      <button class="btn btn-primary" type="button">Default</button>
+      <button class="btn btn-primary btn-lg" type="button">Large</button>
+      <button class="btn btn-secondary btn-sm" type="button">Small</button>
+      <button class="btn btn-secondary" type="button">Default</button>
+      <button class="btn btn-secondary btn-lg" type="button">Large</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 class="demo-title">States</h3>
+    <div class="state-grid">
+      <span class="state-label">Default</span>
+      <span class="state-label">Hover</span>
+      <span class="state-label">Focus</span>
+      <span class="state-label">Pressed</span>
+      <span class="state-label">Disabled</span>
+      <button class="btn btn-primary" type="button">Play</button>
+      <button class="btn btn-primary is-hover" type="button">Play</button>
+      <button class="btn btn-primary is-focus" type="button">Play</button>
+      <button class="btn btn-primary is-active" type="button">Play</button>
+      <button class="btn btn-primary" type="button" disabled>Play</button>
+      <button class="btn btn-secondary" type="button">Invite</button>
+      <button class="btn btn-secondary is-hover" type="button">Invite</button>
+      <button class="btn btn-secondary is-focus" type="button">Invite</button>
+      <button class="btn btn-secondary is-active" type="button">Invite</button>
+      <button class="btn btn-secondary" type="button" disabled>Invite</button>
+      <button class="btn btn-ghost" type="button">Cancel</button>
+      <button class="btn btn-ghost is-hover" type="button">Cancel</button>
+      <button class="btn btn-ghost is-focus" type="button">Cancel</button>
+      <button class="btn btn-ghost is-active" type="button">Cancel</button>
+      <button class="btn btn-ghost" type="button" disabled>Cancel</button>
+      <button class="btn btn-danger" type="button">Abandon</button>
+      <button class="btn btn-danger is-hover" type="button">Abandon</button>
+      <button class="btn btn-danger is-focus" type="button">Abandon</button>
+      <button class="btn btn-danger is-active" type="button">Abandon</button>
+      <button class="btn btn-danger" type="button" disabled>Abandon</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 class="demo-title">With icons</h3>
+    <div class="demo-row">
+      <button class="btn btn-primary" type="button"><span class="icon" data-icon="play" aria-hidden="true"></span>Play</button>
+      <button class="btn btn-secondary" type="button"><span class="icon" data-icon="download" aria-hidden="true"></span>Install</button>
+      <button class="icon-btn" type="button" aria-label="Play"><span class="icon" data-icon="play" aria-hidden="true"></span></button>
+      <button class="icon-btn" type="button" aria-label="Notifications"><span class="icon" data-icon="bell" aria-hidden="true"></span></button>
+      <button class="icon-btn" type="button" aria-label="Settings"><span class="icon" data-icon="settings" aria-hidden="true"></span></button>
+      <button class="icon-btn is-hover" type="button" aria-label="More actions"><span class="icon" data-icon="menu" aria-hidden="true"></span></button>
+      <button class="icon-btn" type="button" aria-label="Rename tug"><span class="icon" data-icon="edit" aria-hidden="true"></span></button>
+      <button class="icon-btn" type="button" aria-label="Favourite" aria-pressed="true"><span class="icon" data-icon="heart" aria-hidden="true"></span></button>
+      <button class="icon-btn" type="button" aria-label="Copy invite link" disabled><span class="icon" data-icon="copy" aria-hidden="true"></span></button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 class="demo-title">Groups</h3>
+    <div class="demo-row">
+      <div class="btn-group" role="group" aria-label="Leaderboard range">
+        <button class="btn btn-secondary" type="button">Day</button>
+        <button class="btn btn-secondary" type="button" aria-pressed="true">Week</button>
+        <button class="btn btn-secondary" type="button">Season</button>
+        <button class="btn btn-secondary" type="button">All time</button>
+      </div>
+      <fieldset class="segmented">
+        <legend class="visually-hidden">Crew size</legend>
+        <label><input type="radio" name="crew-seg" value="1"><span>Solo</span></label>
+        <label><input type="radio" name="crew-seg" value="2" checked><span>Duo</span></label>
+        <label><input type="radio" name="crew-seg" value="4"><span>Full crew</span></label>
+      </fieldset>
+      <fieldset class="segmented">
+        <legend class="visually-hidden">Platform</legend>
+        <label><input type="radio" name="plat-seg" value="pc" checked><span>PC</span></label>
+        <label><input type="radio" name="plat-seg" value="ps5"><span>PS5</span></label>
+        <label><input type="radio" name="plat-seg" value="xbox"><span>Xbox</span></label>
+      </fieldset>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMS ============ -->
+<section class="showcase" data-section="forms" id="forms">
+  <header class="section-head">
+    <h2 class="section-title">Forms</h2>
+  </header>
+
+  <div class="forms-layout">
+    <form class="panel form-stack" action="#" novalidate>
+      <h3 class="demo-title">Create a crew</h3>
+      <div class="field">
+        <label class="field-label" for="f-name">Crew name</label>
+        <input class="input" id="f-name" type="text" value="Night Shift" aria-describedby="f-name-hint">
+        <p class="field-hint" id="f-name-hint">Shown on leaderboards.</p>
+      </div>
+      <div class="field is-invalid">
+        <label class="field-label" for="f-tag">Crew tag</label>
+        <input class="input" id="f-tag" type="text" value="NIGHTS" aria-invalid="true" aria-describedby="f-tag-error">
+        <p class="field-error" id="f-tag-error">Use 2 to 4 letters.</p>
+      </div>
+      <div class="field-pair">
+        <div class="field">
+          <label class="field-label" for="f-region">Region</label>
+          <select class="select" id="f-region">
+            <option>Automatic</option>
+            <option selected>Europe West</option>
+            <option>North America East</option>
+            <option>Asia Pacific</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="f-size">Crew size</label>
+          <input class="input is-focus" id="f-size" type="number" value="4" min="1" max="4" inputmode="numeric">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="f-notes">Crew notes</label>
+        <textarea class="textarea" id="f-notes" rows="3">Weeknights after 20:00 UTC. Bring your own cutter.</textarea>
+        <p class="field-hint">Visible to players who ask to join.</p>
+      </div>
+      <div class="field">
+        <label class="field-label" for="f-id">Crew ID</label>
+        <input class="input" id="f-id" type="text" value="HD-4471-8812" disabled>
+      </div>
+
+      <fieldset class="field">
+        <legend class="field-label">Contract types</legend>
+        <label class="choice"><input class="check" type="checkbox" checked> Salvage</label>
+        <label class="choice"><input class="check" type="checkbox" checked> Towing</label>
+        <label class="choice"><input class="check" type="checkbox"> Rescue</label>
+        <label class="choice"><input class="check" type="checkbox" disabled> Ranked (unlocks at level 20)</label>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="field-label">Who can join</legend>
+        <label class="choice"><input class="radio" type="radio" name="join" checked> Anyone</label>
+        <label class="choice"><input class="radio" type="radio" name="join"> Friends only</label>
+        <label class="choice"><input class="radio" type="radio" name="join" disabled> Invite only</label>
+      </fieldset>
+
+      <div class="field">
+        <span class="field-label">Voice</span>
+        <label class="choice"><input class="switch" type="checkbox" switch role="switch" checked> Crew voice chat</label>
+        <label class="choice"><input class="switch" type="checkbox" switch role="switch"> Push to talk</label>
+        <label class="choice"><input class="switch" type="checkbox" switch role="switch" disabled> Proximity chat</label>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="f-diff">Difficulty</label>
+        <div class="range-row">
+          <input class="range" id="f-diff" type="range" min="1" max="5" step="1" value="3">
+          <output class="range-value" for="f-diff" data-unit=" of 5">3 of 5</output>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Create crew</button>
+        <button class="btn btn-ghost" type="reset">Discard</button>
+      </div>
+    </form>
+
+    <div class="form-side">
+      <form class="card signin" action="#" novalidate>
+        <div class="card-body form-stack">
+          <h3 class="card-title">Sign in</h3>
+          <div class="field">
+            <label class="field-label" for="s-email">Email</label>
+            <input class="input" id="s-email" type="email" autocomplete="username" placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label class="field-label" for="s-pass">Password</label>
+            <input class="input" id="s-pass" type="password" autocomplete="current-password">
+          </div>
+          <label class="choice"><input class="check" type="checkbox"> Keep me signed in</label>
+          <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+          <p class="signin-foot"><a class="link" href="#">Forgot your password?</a></p>
+        </div>
+      </form>
+
+      <div class="panel form-stack">
+        <div class="field">
+          <label class="field-label" for="f-search">Find a player</label>
+          <div class="search">
+            <span class="icon" data-icon="search" aria-hidden="true"></span>
+            <input class="input" id="f-search" type="search" placeholder="Name or friend code">
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label" id="f-drop-label">Tug paint</span>
+          <label class="dropzone">
+            <span class="icon" data-icon="upload" aria-hidden="true"></span>
+            <span class="dropzone-text">Drop a .png file here or <span class="link">choose a file</span></span>
+            <span class="dropzone-file field-hint">Up to 5 MB, 2048 × 2048</span>
+            <input type="file" accept=".png,image/png" aria-labelledby="f-drop-label">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARDS ============ -->
+<section class="showcase" data-section="cards" id="cards">
+  <header class="section-head">
+    <h2 class="section-title">Cards</h2>
+  </header>
+
+  <div class="cards-top">
+    <article class="card card-feature">
+      <div class="card-media media"><img class="photo" src="media/moonwalk.webp" width="1400" height="1409" alt="An astronaut standing on the Moon" loading="lazy"></div>
+      <div class="card-body">
+        <h3 class="card-title">Halcyon suit</h3>
+        <p>White and orange crew suit with a gold visor. Included in the Deluxe edition.</p>
+        <p class="card-meta">Cosmetic · No effect on stats</p>
+        <div class="card-actions"><a class="btn btn-primary" href="#">Equip</a><a class="link" href="#">Preview</a></div>
+      </div>
+    </article>
+
+    <article class="card card-profile">
+      <div class="card-body">
+        <div class="profile-head">
+          <span class="avatar avatar-lg" aria-hidden="true"><img src="media/av-earth.webp" width="96" height="96" alt=""></span>
+          <div>
+            <h3 class="card-title">Ines Okafor</h3>
+            <p class="card-meta">Playing since March 2026</p>
+          </div>
+        </div>
+        <dl class="profile-stats">
+          <div><dt>Contracts</dt><dd>486</dd></div>
+          <div><dt>Cargo</dt><dd>3,912 t</dd></div>
+          <div><dt>Hours</dt><dd>212</dd></div>
+        </dl>
+        <div class="card-actions"><button class="btn btn-secondary" type="button">Invite</button><a class="link" href="#">View profile</a></div>
+      </div>
+    </article>
+
+    <article class="card card-article">
+      <div class="card-media media"><img class="photo" src="media/neptune.webp" width="1200" height="1198" alt="Neptune, a deep blue planet with white clouds" loading="lazy"></div>
+      <div class="card-body">
+        <p class="card-meta">Dev diary · 26 November 2026 · 6 min read</p>
+        <h3 class="card-title">Building Neptune's storms</h3>
+        <p>How the Season 4 map pushes your tug around, and why we slowed the winds down after the first playtest.</p>
+        <a class="link" href="#">Read the diary</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="pricing-row">
+    <article class="card pricing">
+      <div class="card-body">
+        <h3 class="card-title">Standard</h3>
+        <p class="price"><span class="price-amount">$29.99</span></p>
+        <ul class="price-list">
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>The full game</li>
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>All seasons, free</li>
+        </ul>
+        <a class="btn btn-secondary btn-block" href="#">Buy Standard</a>
+      </div>
+    </article>
+    <article class="card pricing is-featured">
+      <div class="card-body">
+        <h3 class="card-title">Deluxe</h3>
+        <p class="price"><span class="price-amount">$39.99</span><span class="price-period"><s>$49.99</s></span></p>
+        <ul class="price-list">
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Everything in Standard</li>
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Soundtrack and art book</li>
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Six tug paints</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#">Buy Deluxe</a>
+      </div>
+    </article>
+    <article class="card pricing">
+      <div class="card-body">
+        <h3 class="card-title">Crew Pack</h3>
+        <p class="price"><span class="price-amount">$99.99</span><span class="price-period">4 copies</span></p>
+        <ul class="price-list">
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Four gift links</li>
+        </ul>
+        <a class="btn btn-secondary btn-block" href="#">Buy Crew Pack</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ DATA ============ -->
+<section class="showcase" data-section="data" id="data">
+  <header class="section-head">
+    <h2 class="section-title">Data</h2>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-label">Cargo this week</span><span class="stat-value">118 t</span><span class="stat-delta is-good">+31 t on last week</span></div>
+    <div class="stat"><span class="stat-label">Best run</span><span class="stat-value">61 t</span><span class="stat-delta">Tanker Iver Hale, 9 Dec</span></div>
+    <div class="stat"><span class="stat-label">Tugs lost</span><span class="stat-value">23</span><span class="stat-delta is-bad">+2 this week</span></div>
+    <div class="stat"><span class="stat-label">Crew rank</span><span class="stat-value">1,204</span><span class="stat-delta">Top 4% in Europe West</span></div>
+  </div>
+
+  <div class="charts">
+    <figure class="chart">
+      <figcaption class="chart-title">Cargo per week (t)</figcaption>
+      <div class="chart-scroll">
+        <svg viewBox="0 0 560 232" role="img" aria-label="Line chart of cargo per week for three crews over 12 weeks, with a 100 tonne target line.">
+          <g class="gridlines">
+            <line class="gridline" x1="44" x2="548" y1="16" y2="16"/>
+            <line class="gridline" x1="44" x2="548" y1="63" y2="63"/>
+            <line class="gridline" x1="44" x2="548" y1="110" y2="110"/>
+            <line class="gridline" x1="44" x2="548" y1="157" y2="157"/>
+          </g>
+          <line class="line series-4 threshold" x1="44" x2="548" y1="86.5" y2="86.5"/>
+          <g class="axis axis-y">
+            <text x="36" y="20">160</text><text x="36" y="67">120</text><text x="36" y="114">80</text><text x="36" y="161">40</text><text x="36" y="208">0</text>
+          </g>
+          <g class="axis axis-x">
+            <line class="axis-line" x1="44" x2="548" y1="204" y2="204"/>
+            <text x="44" y="224">Wk 38</text><text x="181.5" y="224">Wk 41</text><text x="319" y="224">Wk 44</text><text x="456.5" y="224">Wk 47</text><text x="532" y="224">Wk 49</text>
+          </g>
+          <path class="area series-1" d="M44 154.6 L89.8 147.6 L135.6 156.9 L181.5 136 L227.3 140.6 L273.1 124.4 L319 129 L364.8 110 L410.6 115.3 L456.5 96.5 L502.3 87.3 L548 65.4 L548 204 L44 204 Z"/>
+          <path class="line series-3" d="M44 180.5 L89.8 176 L135.6 171.4 L181.5 173.7 L227.3 166.6 L273.1 168.9 L319 162 L364.8 157.3 L410.6 159.6 L456.5 152.6 L502.3 150.3 L548 145.6"/>
+          <path class="line series-2" d="M44 159.3 L89.8 157 L135.6 157 L181.5 154.6 L227.3 152.3 L273.1 150 L319 145.3 L364.8 143 L410.6 140.6 L456.5 133.6 L502.3 126.5 L548 120.6"/>
+          <path class="line series-1" d="M44 154.6 L89.8 147.6 L135.6 156.9 L181.5 136 L227.3 140.6 L273.1 124.4 L319 129 L364.8 110 L410.6 115.3 L456.5 96.5 L502.3 87.3 L548 65.4"/>
+          <circle class="point series-1" cx="548" cy="65.4" r="4"/>
+          <text class="chart-note" x="530" y="55">118</text>
+        </svg>
+      </div>
+      <ul class="legend">
+        <li><svg class="key" viewBox="0 0 16 12" aria-hidden="true"><path class="line series-1" d="M0 6h16"/></svg>Night Shift</li>
+        <li><svg class="key" viewBox="0 0 16 12" aria-hidden="true"><path class="line series-2" d="M0 6h16"/></svg>Average crew</li>
+        <li><svg class="key" viewBox="0 0 16 12" aria-hidden="true"><path class="line series-3" d="M0 6h16"/></svg>Solo players</li>
+        <li><svg class="key" viewBox="0 0 16 12" aria-hidden="true"><path class="line series-4 threshold" d="M0 6h16"/></svg>Weekly target</li>
+      </ul>
+    </figure>
+
+    <figure class="chart">
+      <figcaption class="chart-title">Contracts per day, 1 to 11 December</figcaption>
+      <div class="chart-scroll">
+        <svg viewBox="0 0 560 232" role="img" aria-label="Bar chart of contracts finished per day compared with the season average. Busiest day 8 December with 14 contracts, patch day.">
+          <g class="gridlines">
+            <line class="gridline" x1="44" x2="548" y1="16" y2="16"/>
+            <line class="gridline" x1="44" x2="548" y1="63" y2="63"/>
+            <line class="gridline" x1="44" x2="548" y1="110" y2="110"/>
+            <line class="gridline" x1="44" x2="548" y1="157" y2="157"/>
+          </g>
+          <g class="axis axis-y">
+            <text x="36" y="20">16</text><text x="36" y="67">12</text><text x="36" y="114">8</text><text x="36" y="161">4</text><text x="36" y="208">0</text>
+          </g>
+          <g class="bars">
+            <rect class="bar series-1" x="58" y="157" width="16" height="47"/><rect class="bar series-2" x="76" y="133.5" width="16" height="70.5"/>
+            <rect class="bar series-1" x="104" y="133.5" width="16" height="70.5"/><rect class="bar series-2" x="122" y="133.5" width="16" height="70.5"/>
+            <rect class="bar series-1" x="150" y="168.8" width="16" height="35.2"/><rect class="bar series-2" x="168" y="133.5" width="16" height="70.5"/>
+            <rect class="bar series-1" x="196" y="110" width="16" height="94"/><rect class="bar series-2" x="214" y="133.5" width="16" height="70.5"/>
+            <rect class="bar series-1" x="242" y="86.5" width="16" height="117.5"/><rect class="bar series-2" x="260" y="133.5" width="16" height="70.5"/>
+            <rect class="bar series-1" x="288" y="98.3" width="16" height="105.7"/><rect class="bar series-2" x="306" y="133.5" width="16" height="70.5"/>
+            <rect class="bar series-1" x="334" y="145.3" width="16" height="58.7"/><rect class="bar series-2" x="352" y="133.5" width="16" height="70.5"/>
+            <rect class="bar series-1" x="380" y="39.5" width="16" height="164.5"/><rect class="bar series-2" x="398" y="133.5" width="16" height="70.5"/>
+            <rect class="bar series-1" x="426" y="63" width="16" height="141"/><rect class="bar series-2" x="444" y="133.5" width="16" height="70.5"/>
+            <rect class="bar series-1" x="472" y="98.3" width="16" height="105.7"/><rect class="bar series-2" x="490" y="133.5" width="16" height="70.5"/>
+            <rect class="bar series-1" x="518" y="121.8" width="16" height="82.2"/>
+          </g>
+          <g class="axis axis-x">
+            <line class="axis-line" x1="44" x2="548" y1="204" y2="204"/>
+            <text x="75" y="224">1 Dec</text><text x="259" y="224">5 Dec</text><text x="397" y="224">8 Dec</text><text x="526" y="224">11 Dec</text>
+          </g>
+        </svg>
+      </div>
+      <ul class="legend">
+        <li><svg class="key" viewBox="0 0 12 12" aria-hidden="true"><rect class="bar series-1" width="12" height="12"/></svg>This week</li>
+        <li><svg class="key" viewBox="0 0 12 12" aria-hidden="true"><rect class="bar series-2" width="12" height="12"/></svg>Season average</li>
+      </ul>
+    </figure>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <caption>Leaderboard, Europe West, this week</caption>
+      <thead>
+        <tr><th scope="col" class="num">Rank</th><th scope="col">Crew</th><th scope="col" class="num">Contracts</th><th scope="col" class="num">Cargo (t)</th><th scope="col">Hull average</th><th scope="col">Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><th scope="row">Low Tide</th><td class="num">41</td><td class="num">402.6</td><td><meter class="meter" min="0" max="100" low="25" high="60" optimum="100" value="92">92%</meter> 92%</td><td></td></tr>
+        <tr><td class="num">2</td><th scope="row">Night Shift</th><td class="num">38</td><td class="num">371.0</td><td><meter class="meter" min="0" max="100" low="25" high="60" optimum="100" value="71">71%</meter> 71%</td><td></td></tr>
+        <tr><td class="num">3</td><th scope="row">Ostrava Salvage</th><td class="num">35</td><td class="num">344.8</td><td><meter class="meter" min="0" max="100" low="25" high="60" optimum="100" value="48">48%</meter> 48%</td><td><span class="badge badge-warning">Under review</span></td></tr>
+        <tr><td class="num">4</td><th scope="row">Kessler</th><td class="num">33</td><td class="num">310.2</td><td><meter class="meter" min="0" max="100" low="25" high="60" optimum="100" value="18">18%</meter> 18%</td><td></td></tr>
+        <tr><td class="num">–</td><th scope="row">Fast Hands</th><td class="num">–</td><td class="num">–</td><td><meter class="meter" min="0" max="100" low="25" high="60" optimum="100" value="0">0%</meter> 0%</td><td><span class="badge badge-danger">Banned</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="data-small">
+    <div class="panel">
+      <h3 class="demo-title">Progress</h3>
+      <div class="field">
+        <label class="field-label" for="p-dl">Downloading update 1.8.2</label>
+        <progress class="progress" id="p-dl" max="100" value="39">39%</progress>
+        <p class="field-hint">2.4 of 6.1 GB</p>
+      </div>
+      <div class="field">
+        <label class="field-label" for="p-ach">Achievements</label>
+        <progress class="progress" id="p-ach" max="52" value="38">38 of 52</progress>
+        <p class="field-hint">38 of 52 unlocked</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 class="demo-title">Meters</h3>
+      <div class="field">
+        <label class="field-label" for="m-1">Hull</label>
+        <meter class="meter" id="m-1" min="0" max="100" low="25" high="60" optimum="100" value="92">92%</meter>
+      </div>
+      <div class="field">
+        <label class="field-label" for="m-2">Fuel</label>
+        <meter class="meter" id="m-2" min="0" max="100" low="25" high="60" optimum="100" value="48">48%</meter>
+      </div>
+      <div class="field">
+        <label class="field-label" for="m-3">Oxygen</label>
+        <meter class="meter" id="m-3" min="0" max="100" low="25" high="60" optimum="100" value="18">18%</meter>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 class="demo-title">Badges and tags</h3>
+      <div class="demo-row">
+        <span class="badge">Patch</span>
+        <span class="badge badge-success">Complete</span>
+        <span class="badge badge-warning">Partial</span>
+        <span class="badge badge-danger">Tug lost</span>
+      </div>
+      <div class="demo-row">
+        <span class="tag">co-op</span>
+        <span class="tag">salvage</span>
+        <span class="tag">physics</span>
+        <span class="tag">space</span>
+        <span class="tag">cross-play</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NAVIGATION ============ -->
+<section class="showcase" data-section="navigation" id="navigation">
+  <header class="section-head">
+    <h2 class="section-title">Navigation</h2>
+  </header>
+
+  <div class="nav-grid">
+    <div class="panel">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="#">Contracts</a></li>
+          <li><a href="#">Saturn</a></li>
+          <li><a href="#" aria-current="page">Ore barge Tessaly</a></li>
+        </ol>
+      </nav>
+
+      <div class="tabs">
+        <div role="tablist" aria-label="Tug details">
+          <button type="button" role="tab" id="tab-stats" aria-selected="true">Stats</button>
+          <button type="button" role="tab" id="tab-loadout" aria-selected="false" tabindex="-1">Loadout</button>
+          <button type="button" role="tab" id="tab-paint" aria-selected="false" tabindex="-1">Paint</button>
+        </div>
+        <div class="tab-panels">
+          <div role="tabpanel" id="panel-stats" aria-labelledby="tab-stats" tabindex="0">
+            <ul class="forecast">
+              <li><span>Cargo</span><strong>24 t</strong><span>+4 t in 1.8</span></li>
+              <li><span>Hull</span><strong>520</strong><span>Standard plating</span></li>
+              <li><span>Turn rate</span><strong>0.8</strong><span>Empty</span></li>
+              <li><span>Seats</span><strong>3</strong><span>Pilot, cutter, winch</span></li>
+            </ul>
+          </div>
+          <div role="tabpanel" id="panel-loadout" aria-labelledby="tab-loadout" hidden="until-found">
+            <ul class="forecast">
+              <li><span>Cutter</span><strong>Plasma, heavy</strong><span>New in 1.8</span></li>
+              <li><span>Winch</span><strong>Twin drum</strong><span>40 m cable</span></li>
+              <li><span>Shield</span><strong>Ring grade</strong><span>2,000 credits</span></li>
+              <li><span>Scanner</span><strong>Short range</strong><span>5 km</span></li>
+            </ul>
+          </div>
+          <div role="tabpanel" id="panel-paint" aria-labelledby="tab-paint" hidden="until-found">
+            <ul class="forecast">
+              <li><span>Hull</span><strong>Rust</strong><span>Red Dust Sprint</span></li>
+              <li><span>Trim</span><strong>White</strong><span>Default</span></li>
+              <li><span>Decal</span><strong>Night Shift</strong><span>Crew</span></li>
+              <li><span>Lights</span><strong>Amber</strong><span>Deluxe</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <nav class="pagination" aria-label="Contract pages">
+        <a href="#" class="page-prev"><span class="icon" data-icon="arrow-left" aria-hidden="true"></span>Previous</a>
+        <a href="#">1</a>
+        <a href="#" aria-current="page">2</a>
+        <a href="#">3</a>
+        <span class="page-gap" aria-hidden="true">…</span>
+        <a href="#">9</a>
+        <a href="#" class="page-next">Next<span class="icon" data-icon="arrow-right" aria-hidden="true"></span></a>
+      </nav>
+    </div>
+
+    <div class="panel">
+      <h3 class="demo-title" id="contract-steps">Ore barge Tessaly</h3>
+      <ol class="stepper" aria-labelledby="contract-steps">
+        <li class="is-done"><span class="step-mark" aria-hidden="true"></span><span class="step-label">Contract accepted</span><span class="step-meta">21:02</span></li>
+        <li class="is-done"><span class="step-mark" aria-hidden="true"></span><span class="step-label">Wreck reached</span><span class="step-meta">21:06</span></li>
+        <li class="is-current" aria-current="step"><span class="step-mark" aria-hidden="true"></span><span class="step-label">Cargo cut free</span><span class="step-meta">14.2 of 20 t</span></li>
+        <li><span class="step-mark" aria-hidden="true"></span><span class="step-label">Towed to dock</span></li>
+        <li><span class="step-mark" aria-hidden="true"></span><span class="step-label">Paid</span></li>
+      </ol>
+
+      <div class="accordion">
+        <details open>
+          <summary>Can I play alone?</summary>
+          <div class="accordion-body"><p>Yes. Every contract can be finished solo with the autopilot tow.</p></div>
+        </details>
+        <details>
+          <summary>What happens if my tug is lost?</summary>
+          <div class="accordion-body"><p>You respawn at the last dock. Cargo on board is lost, cargo already delivered is paid.</p></div>
+        </details>
+        <details>
+          <summary>Can I change crews mid-contract?</summary>
+          <div class="accordion-body"><p>Yes. Players can drop in and out. The payout is split by time on board.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEEDBACK ============ -->
+<section class="showcase" data-section="feedback" id="feedback">
+  <header class="section-head">
+    <h2 class="section-title">Feedback</h2>
+  </header>
+
+  <div class="alerts">
+    <div class="alert" role="status">
+      <span class="icon" data-icon="info" aria-hidden="true"></span>
+      <div><p class="alert-title">Servers down for maintenance on Tuesday</p><p>From 09:00 to 10:00 UTC. Solo contracts keep working offline.</p></div>
+    </div>
+    <div class="alert alert-success" role="status">
+      <span class="icon" data-icon="check" aria-hidden="true"></span>
+      <div><p class="alert-title">Contract complete</p><p>31 t delivered. 12,400 credits split between three players.</p></div>
+    </div>
+    <div class="alert alert-warning" role="status">
+      <span class="icon" data-icon="warning" aria-hidden="true"></span>
+      <div><p class="alert-title">Hull at 38%</p><p>Dock before the next ring pass or the tug may break up.</p></div>
+    </div>
+    <div class="alert alert-danger" role="alert">
+      <span class="icon" data-icon="warning" aria-hidden="true"></span>
+      <div><p class="alert-title">Connection lost</p><p>Trying to reconnect to Europe West. Your contract is held for 5 minutes.</p></div>
+      <button class="icon-btn" type="button" aria-label="Dismiss"><span class="icon" data-icon="close" aria-hidden="true"></span></button>
+    </div>
+  </div>
+
+  <div class="feedback-grid">
+    <div class="panel">
+      <h3 class="demo-title">Toast</h3>
+      <div class="toast toast-preview">
+        <span class="icon" data-icon="check" aria-hidden="true"></span>
+        <p>Invite sent to Sofia.</p>
+        <button class="icon-btn" type="button" aria-label="Close" tabindex="-1"><span class="icon" data-icon="close" aria-hidden="true"></span></button>
+      </div>
+      <button class="btn btn-secondary" type="button" data-toast="Invite sent to Sofia.">Invite Sofia</button>
+    </div>
+
+    <div class="panel">
+      <h3 class="demo-title">Tooltip</h3>
+      <div class="tooltip-demo">
+        <span>Turn rate 0.8</span>
+        <button class="icon-btn" type="button" interestfor="tip-turn" popovertarget="tip-turn" popovertargetaction="show" aria-label="About turn rate"><span class="icon" data-icon="info" aria-hidden="true"></span></button>
+        <div class="tooltip" id="tip-turn" popover="hint" role="tooltip">Turns per second, empty. A full hold turns about 30% slower.</div>
+      </div>
+      <div class="tooltip tooltip-preview" aria-hidden="true">Oxygen left at the current crew size</div>
+    </div>
+
+    <div class="panel">
+      <h3 class="demo-title">Dialog</h3>
+      <div class="dialog dialog-preview" aria-hidden="true">
+        <h4 class="dialog-title">Abandon this contract?</h4>
+        <p>Cargo on board is lost. Your crew is sent back to the dock.</p>
+        <div class="dialog-actions"><span class="btn btn-ghost">Cancel</span><span class="btn btn-danger">Abandon</span></div>
+      </div>
+      <button class="btn btn-danger" type="button" command="show-modal" commandfor="dlg-abandon">Abandon contract</button>
+    </div>
+
+    <div class="panel">
+      <h3 class="demo-title">Loading</h3>
+      <div class="skeleton-card" aria-hidden="true">
+        <span class="skeleton skeleton-avatar"></span>
+        <span class="skeleton skeleton-line"></span>
+        <span class="skeleton skeleton-line skeleton-short"></span>
+      </div>
+      <div class="loading-row">
+        <progress class="spinner" aria-label="Finding a crew"></progress>
+        <span>Finding a crew</span>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="dlg-abandon" aria-labelledby="dlg-abandon-title" closedby="any">
+    <form method="dialog">
+      <h1 class="dialog-title" id="dlg-abandon-title">Abandon this contract?</h1>
+      <p>Cargo on board is lost. Your crew is sent back to the dock.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel" autofocus>Cancel</button>
+        <button class="btn btn-danger" value="abandon">Abandon</button>
+      </div>
+    </form>
+  </dialog>
+</section>
+
+<!-- ============ WIDGETS ============ -->
+<section class="showcase" data-section="widgets" id="widgets">
+  <header class="section-head">
+    <h2 class="section-title">Widgets</h2>
+  </header>
+
+  <div class="widgets">
+    <div class="card player">
+      <div class="card-body">
+        <div class="player-head">
+          <span class="player-art media"><img class="photo" src="media/ring-nebula.webp" width="1400" height="1304" alt="" loading="lazy"></span>
+          <div>
+            <p class="player-title">Ring B, Night</p>
+            <p class="card-meta">Halcyon Drift soundtrack</p>
+          </div>
+        </div>
+        <input class="range player-seek" type="range" min="0" max="220" value="72" aria-label="Position">
+        <div class="player-time"><span>1:12</span><span>3:40</span></div>
+        <div class="player-controls">
+          <button class="icon-btn" type="button" aria-label="Previous track"><span class="icon icon-flip" data-icon="skip-next" aria-hidden="true"></span></button>
+          <button class="icon-btn player-play" type="button" aria-label="Play"><span class="icon" data-icon="play" aria-hidden="true"></span></button>
+          <button class="icon-btn" type="button" aria-label="Next track"><span class="icon" data-icon="skip-next" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card calendar">
+      <div class="card-body">
+        <div class="calendar-head">
+          <button class="icon-btn" type="button" aria-label="Previous month"><span class="icon" data-icon="arrow-left" aria-hidden="true"></span></button>
+          <h3 class="card-title">December 2026</h3>
+          <button class="icon-btn" type="button" aria-label="Next month"><span class="icon" data-icon="arrow-right" aria-hidden="true"></span></button>
+        </div>
+        <table class="calendar-grid">
+          <thead><tr><th abbr="Monday">M</th><th abbr="Tuesday">T</th><th abbr="Wednesday">W</th><th abbr="Thursday">T</th><th abbr="Friday">F</th><th abbr="Saturday">S</th><th abbr="Sunday">S</th></tr></thead>
+          <tbody>
+            <tr><td class="is-outside">30</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+            <tr><td>7</td><td class="has-event">8</td><td>9</td><td>10</td><td aria-current="date">11</td><td>12</td><td>13</td></tr>
+            <tr><td>14</td><td>15</td><td>16</td><td>17</td><td class="has-event is-selected">18</td><td class="has-event">19</td><td class="has-event">20</td></tr>
+            <tr><td class="has-event">21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+            <tr><td>28</td><td>29</td><td>30</td><td>31</td><td class="is-outside">1</td><td class="is-outside">2</td><td class="is-outside">3</td></tr>
+          </tbody>
+        </table>
+        <p class="calendar-event"><strong>18 Dec</strong> Pluto Run, 18:00 UTC</p>
+      </div>
+    </div>
+
+    <div class="card notifications">
+      <div class="card-body">
+        <div class="widget-head"><h3 class="card-title">Notifications</h3><a class="link" href="#">Mark all read</a></div>
+        <ul>
+          <li class="is-unread"><span class="icon" data-icon="user" aria-hidden="true"></span><div><p>Kai opened a contract: Tanker Iver Hale</p><p class="card-meta">12 min ago</p></div></li>
+          <li class="is-unread"><span class="icon" data-icon="star" aria-hidden="true"></span><div><p>Achievement unlocked: Ring Runner</p><p class="card-meta">Yesterday</p></div></li>
+          <li><span class="icon" data-icon="download" aria-hidden="true"></span><div><p>Patch 1.8 installed</p><p class="card-meta">8 December</p></div></li>
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span><div><p>Sofia accepted your invite</p><p class="card-meta">2 days ago</p></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card chat">
+      <div class="card-body">
+        <div class="widget-head">
+          <h3 class="card-title">Night Shift</h3>
+          <div class="avatar-stack" aria-label="4 people in this conversation">
+            <span class="avatar" aria-hidden="true"><img src="media/av-pluto.webp" width="96" height="96" alt=""></span>
+            <span class="avatar" aria-hidden="true">SL</span>
+            <span class="avatar" aria-hidden="true">TB</span>
+            <span class="avatar avatar-more" aria-hidden="true">+1</span>
+          </div>
+        </div>
+        <ol class="chat-log">
+          <li class="bubble"><span class="bubble-author">Kai</span>Tessaly still has two tanks on the aft frame.</li>
+          <li class="bubble bubble-me">Hull is at 38%. Dock first.</li>
+          <li class="bubble"><span class="bubble-author">Sofia</span>On in 20 minutes. Save me the winch.</li>
+          <li class="bubble bubble-me">Winch is yours.</li>
+        </ol>
+        <form class="chat-input" action="#">
+          <input class="input" type="text" aria-label="Message" placeholder="Message your crew">
+          <button class="icon-btn" type="submit" aria-label="Send"><span class="icon" data-icon="arrow-right" aria-hidden="true"></span></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card code-card">
+      <div class="card-body">
+        <div class="widget-head"><h3 class="card-title">settings.ini</h3><button class="icon-btn" type="button" aria-label="Copy code"><span class="icon" data-icon="copy" aria-hidden="true"></span></button></div>
+<pre class="code"><code><span class="tok-com"># Documents/Halcyon Drift/settings.ini</span>
+<span class="tok-kw">[Graphics]</span>
+<span class="tok-key">Preset</span>=<span class="tok-str">"High"</span>
+<span class="tok-key">FieldOfView</span>=<span class="tok-num">90</span>
+<span class="tok-key">RingParticleDensity</span>=<span class="tok-num">0.5</span>  <span class="tok-com"># default 1.0</span>
+<span class="tok-key">VSync</span>=<span class="tok-str">true</span></code></pre>
+        <p class="kbd-hint">Press <kbd>F8</kbd> for the frame time graph, <kbd>Ctrl</kbd> <kbd>K</kbd> to search.</p>
+      </div>
+    </div>
+
+    <div class="card clock">
+      <div class="card-body">
+        <svg class="clock-face" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="clock-rim" cx="60" cy="60" r="56"/>
+          <g class="clock-ticks">
+            <line x1="60" y1="8" x2="60" y2="16"/><line x1="112" y1="60" x2="104" y2="60"/><line x1="60" y1="112" x2="60" y2="104"/><line x1="8" y1="60" x2="16" y2="60"/>
+            <line x1="86" y1="15" x2="84" y2="19.2"/><line x1="105" y1="34" x2="100.8" y2="36"/><line x1="105" y1="86" x2="100.8" y2="84"/><line x1="86" y1="105" x2="84" y2="100.8"/>
+            <line x1="34" y1="105" x2="36" y2="100.8"/><line x1="15" y1="86" x2="19.2" y2="84"/><line x1="15" y1="34" x2="19.2" y2="36"/><line x1="34" y1="15" x2="36" y2="19.2"/>
+          </g>
+          <line class="clock-hour" x1="60" y1="60" x2="60" y2="32"/>
+          <line class="clock-minute" x1="60" y1="60" x2="60" y2="18"/>
+          <line class="clock-second" x1="60" y1="68" x2="60" y2="14"/>
+          <circle class="clock-pin" cx="60" cy="60" r="3"/>
+        </svg>
+        <div>
+          <p class="clock-time"><time class="clock-digital">14:20</time></p>
+          <p class="card-meta">Server time, UTC</p>
+          <p class="card-meta">Weekly reset Monday 00:00</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOTION ============ -->
+<section class="showcase" data-section="motion" id="motion">
+  <header class="section-head">
+    <h2 class="section-title">Motion</h2>
+  </header>
+
+  <dl class="motion-tokens">
+    <div><dt><code>--dur-1</code></dt><dd data-value="--dur-1"></dd></div>
+    <div><dt><code>--dur-2</code></dt><dd data-value="--dur-2"></dd></div>
+    <div><dt><code>--dur-3</code></dt><dd data-value="--dur-3"></dd></div>
+    <div><dt><code>--ease-out</code></dt><dd data-value="--ease-out"></dd></div>
+    <div><dt><code>--ease-in-out</code></dt><dd data-value="--ease-in-out"></dd></div>
+    <div><dt><code>--ease-emph</code></dt><dd data-value="--ease-emph"></dd></div>
+  </dl>
+
+  <div class="motion-grid">
+    <div class="panel">
+      <h3 class="demo-title">Hover lift</h3>
+      <div class="card motion-lift" tabindex="0"><div class="card-body"><p class="card-title">Ore barge Tessaly</p><p class="card-meta">31 t · Ring B · 1.2 km</p></div></div>
+    </div>
+    <div class="panel">
+      <h3 class="demo-title">Press</h3>
+      <button class="btn btn-primary btn-lg motion-press" type="button">Hold to press</button>
+    </div>
+    <div class="panel">
+      <div class="demo-head"><h3 class="demo-title">List entry</h3><button class="btn btn-ghost btn-sm" type="button" data-replay="stagger"><span class="icon" data-icon="play" aria-hidden="true"></span>Replay</button></div>
+      <ul class="stagger" id="stagger">
+        <li style="--i: 1">Low Tide <span>402.6 t</span></li>
+        <li style="--i: 2">Night Shift <span>371.0 t</span></li>
+        <li style="--i: 3">Ostrava Salvage <span>344.8 t</span></li>
+        <li style="--i: 4">Kessler <span>310.2 t</span></li>
+        <li style="--i: 5">Fast Hands <span>–</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="demo-head"><h3 class="demo-title">Easing</h3><button class="btn btn-ghost btn-sm" type="button" data-replay="easing"><span class="icon" data-icon="play" aria-hidden="true"></span>Replay</button></div>
+      <div class="easing" id="easing">
+        <div class="easing-row"><code>ease-out</code><div class="easing-track"><span class="easing-dot" style="--ease: var(--ease-out)"></span></div></div>
+        <div class="easing-row"><code>ease-in-out</code><div class="easing-track"><span class="easing-dot" style="--ease: var(--ease-in-out)"></span></div></div>
+        <div class="easing-row"><code>ease-emph</code><div class="easing-track"><span class="easing-dot" style="--ease: var(--ease-emph)"></span></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 class="demo-title">Loading bar</h3>
+      <div class="loading-bar" role="progressbar" aria-label="Loading contract"><span></span></div>
+      <p class="field-hint">Loading contract</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="page-footer page-footer-compact">
+  <p>Images: NASA, ESA, CSA, STScI (Webb); NASA, ESA, A. Simon (Hubble); NASA/JPL/Space Science Institute (Cassini); NASA/JPL-Caltech/MSSS (Curiosity); NASA/JHUAPL/SwRI (New Horizons); NASA (Apollo 11, Apollo 17, Voyager 2). Public domain, via Wikimedia Commons. Icons: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a>, ISC licence.</p>
+</footer>
+
+<div class="toast-region" role="region" aria-label="Notifications"></div>
+
+</body>
+</html>

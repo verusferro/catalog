@@ -1,0 +1,98 @@
+{
+  "captured_at": "2026-12-10T23:14:14.354Z",
+  "publish_media": true,
+  "id": "site-stencil-so-blog-20261210",
+  "type": "site",
+  "url": "https://stencil.so/blog",
+  "title": "Blog · Stencil",
+  "files": [
+    {
+      "path": "desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.969
+        },
+        {
+          "hex": "#b2b8c0",
+          "share": 0.012
+        },
+        {
+          "hex": "#151515",
+          "share": 0.01
+        },
+        {
+          "hex": "#54525b",
+          "share": 0.007
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.937
+        },
+        {
+          "hex": "#b8c3c7",
+          "share": 0.03
+        },
+        {
+          "hex": "#171717",
+          "share": 0.018
+        },
+        {
+          "hex": "#6a627b",
+          "share": 0.013
+        }
+      ]
+    },
+    {
+      "path": "thumb-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 929,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.974
+        },
+        {
+          "hex": "#b1b7be",
+          "share": 0.011
+        },
+        {
+          "hex": "#5a5762",
+          "share": 0.007
+        }
+      ]
+    },
+    {
+      "path": "thumb-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "scroll.webm",
+      "kind": "video"
+    },
+    {
+      "path": "extraction/",
+      "kind": "extraction"
+    }
+  ]
+}

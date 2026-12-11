@@ -1,0 +1,67 @@
+{
+  "captured_at": "2026-12-10T22:57:45.812Z",
+  "publish_media": true,
+  "id": "x-2131010681457803342",
+  "type": "x",
+  "url": "https://x.com/ellipog/status/2131010681457803342",
+  "title": "Post by @ellipog",
+  "author": {
+    "name": "Elliot",
+    "handle": "ellipog",
+    "url": "https://x.com/ellipog"
+  },
+  "files": [
+    {
+      "path": "2131010681457803342-1.png",
+      "kind": "original",
+      "width": 1600,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#f8f8f5",
+          "share": 0.884
+        },
+        {
+          "hex": "#1939ce",
+          "share": 0.098
+        },
+        {
+          "hex": "#6476c3",
+          "share": 0.007
+        }
+      ],
+      "post": "2131010681457803342"
+    },
+    {
+      "path": "thumb-2131010681457803342-1.webp",
+      "kind": "thumb",
+      "post": "2131010681457803342"
+    },
+    {
+      "path": "2131010711899746696-1.png",
+      "kind": "original",
+      "width": 1600,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#f8f8f5",
+          "share": 0.85
+        },
+        {
+          "hex": "#1939ce",
+          "share": 0.131
+        },
+        {
+          "hex": "#697ac5",
+          "share": 0.007
+        }
+      ],
+      "post": "2131010711899746696"
+    },
+    {
+      "path": "thumb-2131010711899746696-1.webp",
+      "kind": "thumb",
+      "post": "2131010711899746696"
+    }
+  ]
+}
