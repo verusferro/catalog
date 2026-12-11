@@ -88,7 +88,7 @@ Wine on cream is about 15:1; white on raspberry about 6.5:1. Highlighter yellow 
 
 ## Dark
 
-Night orchard: a wine-black page, plum paper, the same candy pink and highlighter lime. Sticker edges stay, now cut from plum instead of white. Dark is a ready palette (`:root[data-theme="dark"]`, preview with `?theme=dark`).
+Night orchard: a wine-black page, plum paper, the same candy pink and highlighter lime. Sticker edges stay, now cut from plum instead of white. Dark is a ready palette (`:root[data-palette="dark"]`, preview with `?palette=dark`).
 
 | Role | Light | Dark |
 |---|---|---|

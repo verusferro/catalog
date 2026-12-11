@@ -651,8 +651,4 @@ canvas.scene, .ph-planet { transform: scaleY(-1); image-rendering: pixelated; }
   .stat + .stat { border-left: 0; padding-left: 0; border-top: 1px solid var(--c-border); }
   .reading h3 { margin-top: calc(var(--sp) * 12); font-size: 1.5rem; }
 }
-@media (max-width: 1099px) {
-  /* the source hides its TOC rail below desktop widths */
-  .toc { display: none; }
-}
 

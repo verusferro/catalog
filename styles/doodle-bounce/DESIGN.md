@@ -98,7 +98,7 @@ Text is ink on white (12.6:1). Cocoa is only for large titles (3.9:1). Marigold 
 
 ## Dark
 
-Toy box after lights out: the same tiles, ink lines and marigold stroke on charcoal. Dark is a ready palette (`:root[data-theme="dark"]`, preview with `?theme=dark`), not an inversion.
+Toy box after lights out: the same tiles, ink lines and marigold stroke on charcoal. Dark is a ready palette (`:root[data-palette="dark"]`, preview with `?palette=dark`), not an inversion.
 
 | Role | Light | Dark |
 |---|---|---|

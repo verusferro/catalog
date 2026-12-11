@@ -15,18 +15,21 @@ palette:
   - { name: Pale leaf, hex: "#e6edbd", role: "alternate section background" }
   - { name: Leaf, hex: "#2f7a00", role: "success, third chart series" }
   - { name: Ember, hex: "#ff6a34", role: "headline gradient, second chart series" }
-themes: [light, dark]
-palette_dark:
-  - { name: Night, hex: "#240812", role: "page" }
-  - { name: Plum paper, hex: "#3a1023", role: "cards, fields, sticker edges" }
-  - { name: Sunken, hex: "#2e0c1b", role: "tiles, tracks" }
-  - { name: Plum ring, hex: "#5e2340", role: "rings, hairlines" }
-  - { name: Candy pink, hex: "#ff6b9a", role: "primary action, display headings" }
-  - { name: Blush text, hex: "#ffe9ef", role: "text" }
-  - { name: Highlighter, hex: "#e8ef00", role: "note chips, selection, secondary accent" }
-  - { name: Night leaf, hex: "#2e3511", role: "alternate section background" }
-  - { name: Berry, hex: "#8a0f3f", role: "accent bands" }
-  - { name: Rind, hex: "#5c0626", role: "footer, hard drop" }
+palettes:
+  - id: dark
+    name: Dark
+    dark: true
+    palette:
+      - { name: Night, hex: "#240812", role: "page" }
+      - { name: Plum paper, hex: "#3a1023", role: "cards, fields, sticker edges" }
+      - { name: Sunken, hex: "#2e0c1b", role: "tiles, tracks" }
+      - { name: Plum ring, hex: "#5e2340", role: "rings, hairlines" }
+      - { name: Candy pink, hex: "#ff6b9a", role: "primary action, display headings" }
+      - { name: Blush text, hex: "#ffe9ef", role: "text" }
+      - { name: Highlighter, hex: "#e8ef00", role: "note chips, selection, secondary accent" }
+      - { name: Night leaf, hex: "#2e3511", role: "alternate section background" }
+      - { name: Berry, hex: "#8a0f3f", role: "accent bands" }
+      - { name: Rind, hex: "#5c0626", role: "footer, hard drop" }
 fonts:
   display: Bagel Fat One 400 (fat rounded; headings, prices, stat values)
   body: Figtree 400-800

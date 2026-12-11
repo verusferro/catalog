@@ -103,7 +103,7 @@
 
 /* @category palette */
 /* night paper: deep indigo page, the same blue lifted to periwinkle for ink; signal blocks stay electric */
-:root[data-theme="dark"] {
+:root[data-palette="dark"] {
   color-scheme: dark;
   --c-bg: #0a0e2b;
   --c-surface: #121842;

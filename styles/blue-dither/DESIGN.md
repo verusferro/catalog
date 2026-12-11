@@ -86,7 +86,7 @@ Status colours are not in either reference. Success, warning and danger stay blu
 
 # Dark
 
-Night paper: the same blue on deep indigo. Ink lifts to periwinkle, signal-blue blocks stay electric and everything dithered keeps its pixels. Dark is a ready palette (`:root[data-theme="dark"]`, preview with `?theme=dark`).
+Night paper: the same blue on deep indigo. Ink lifts to periwinkle, signal-blue blocks stay electric and everything dithered keeps its pixels. Dark is a ready palette (`:root[data-palette="dark"]`, preview with `?palette=dark`).
 
 | Role | Light | Dark |
 |---|---|---|

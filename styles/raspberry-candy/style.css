@@ -131,7 +131,7 @@
 
 /* @category palette */
 /* night orchard: wine-black page, plum paper, the same candy pink and lime, deep berry bands */
-:root[data-theme="dark"] {
+:root[data-palette="dark"] {
   color-scheme: dark;
   --c-bg: #240812;
   --c-surface: #3a1023;
@@ -599,7 +599,7 @@ h3, h4 { font-family: var(--font-body); font-weight: 800; letter-spacing: -0.01e
 .alert-success > .icon { color: var(--c-success); }
 .alert-warning { background: var(--c-accent-2); border-color: var(--c-accent-2); box-shadow: none; color: var(--rc-on-lime); }
 .alert-warning > .icon { color: var(--rc-on-lime); }
-:root[data-theme="dark"] .alert-warning .icon-btn { color: var(--rc-on-lime); }
+:root[data-palette="dark"] .alert-warning .icon-btn { color: var(--rc-on-lime); }
 .alert-danger { color: var(--c-on-accent); background: var(--c-accent); }
 .alert-danger > .icon, .alert-danger .icon-btn { color: var(--c-on-accent); }
 .alert-danger .icon-btn { background: transparent; box-shadow: none; border-color: transparent; }

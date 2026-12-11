@@ -144,7 +144,7 @@
 
 /* @category palette */
 /* toy box after lights out: charcoal tiles, the ink pill turns paper white, marigold and pink stay as they are */
-:root[data-theme="dark"] {
+:root[data-palette="dark"] {
   color-scheme: dark;
   --c-bg: #151517;
   --c-surface: #212124;
@@ -355,12 +355,12 @@ figcaption, .hero-note, .tooltip, .kbd-hint, .reading-figure figcaption, .patter
 .hero-note { color: var(--c-fg-muted); font-size: var(--fs-sm); }
 .hero-season { box-shadow: var(--shadow-3); }
 @media (width >= 75rem) {
-  :root[data-theme="dark"] [data-section="hero"]::before {
+  :root[data-palette="dark"] [data-section="hero"]::before {
     background:
       url(assets/tiles-left-dark.svg) right calc(50% + 23rem + 18px) top 0 / 360px 744px no-repeat,
       url(assets/tiles-right-dark.svg) left calc(50% + 23rem + 18px) top 0 / 360px 744px no-repeat;
   }
-  :root[data-theme="dark"].is-static [data-section="hero"]::before {
+  :root[data-palette="dark"].is-static [data-section="hero"]::before {
     background:
       url(assets/tiles-left-dark.svg#static) right calc(50% + 23rem + 18px) top 0 / 360px 744px no-repeat,
       url(assets/tiles-right-dark.svg#static) left calc(50% + 23rem + 18px) top 0 / 360px 744px no-repeat;
@@ -426,7 +426,7 @@ figcaption, .hero-note, .tooltip, .kbd-hint, .reading-figure figcaption, .patter
 /* custom-property urls resolve against base.css, so the doodle sheet is set where it is used */
 .band::before, .texture-sample { background: url(assets/doodles.svg) 0 0 / 240px 240px repeat; }
 .texture-sample { background-color: var(--db-cream); }
-:root[data-theme="dark"] .band::before, :root[data-theme="dark"] .texture-sample { background-image: url(assets/doodles-dark.svg); }
+:root[data-palette="dark"] .band::before, :root[data-palette="dark"] .texture-sample { background-image: url(assets/doodles-dark.svg); }
 .band-inner { justify-items: center; text-align: center; margin-inline: auto; }
 .band .section-title { margin-inline: auto; }
 .band .section-title::after { left: 50%; translate: -50% 0; }

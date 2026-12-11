@@ -484,7 +484,6 @@ a.card:active, .card.game:active, .hero-season:active { translate: 0 0; scale: 1
   .hero-title { font-size: 2.6rem; margin-top: -2rem; white-space: normal; padding-inline: 0.3em; }
   .hero-lede { font-size: var(--fs-base); }
   .hero-actions { width: 100%; flex-direction: column; align-items: stretch; gap: calc(var(--sp) * 4); }
-  .hero-season { display: none; }
 
   /* CRT monitor buttons */
   .btn-lg, .hero-actions .btn {
@@ -533,7 +532,6 @@ a.card:active, .card.game:active, .hero-season:active { translate: 0 0; scale: 1
   .section-title { font-size: 1.8rem; }
   .card, .stat, .quotes blockquote { border-width: 2px; }
   .menu { max-width: calc(100vw - 2rem); }
-  .page-nav > .btn-sm { display: none; }
 }
 @keyframes y2k-crt-on { 0% { transform: scaleY(0.04); } 100% { transform: scaleY(1); } }
 @media (pointer: coarse) {
