@@ -1,7 +1,8 @@
 // Pixel Terminal / ink: navy and orange ink in a stable-fluid simulation on paper. Drag across the hero to stir.
 import { runScene } from '../../style.js';
 
-const sm = (d) => { const x = d < 0.42 ? 0 : d > 0.58 ? 1 : (d - 0.42) / 0.16; return x * x * (3 - 2 * x); };
+// soft but firm ink edges, like the source's anti-aliased filaments
+const sm = (d) => { const x = d < 0.34 ? 0 : d > 0.66 ? 1 : (d - 0.34) / 0.32; return x * x * (3 - 2 * x); };
 const NAVY = [19, 26, 92], ORANGE = [242, 150, 20], CREAM = [242, 236, 219];
 
 export default function mount({ doc, reducedMotion, isStatic }) {

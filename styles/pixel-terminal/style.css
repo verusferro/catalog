@@ -228,7 +228,7 @@ body { -webkit-font-smoothing: auto; font-size: var(--fs-base); }
   --pt-cell-line: rgb(19 26 92 / 0.07);
 
   --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(circle at 20% 30%, #f6c978 0, transparent 34%), radial-gradient(circle at 80% 70%, #b8bfe6 0, transparent 38%), linear-gradient(#f2ecdb, #f2ecdb);
-  --media-scrim: linear-gradient(to right, rgb(242 236 219 / 0.94), rgb(242 236 219 / 0.72) 40%, transparent 78%);
+  --media-scrim: none; /* the source's ink is full strength; the copy gets a paper plate instead */
   --c-on-media: #131a5c;
   --pattern-fill: url(#pat-dots);
 
@@ -539,6 +539,8 @@ code, kbd, pre, .table, .chart text { font-variant-ligatures: none; }
 :root[data-palette="ink"] .hero-copy p,
 :root[data-palette="ink"] .hero-season { cursor: auto; }
 :root[data-palette="ink"] .scene { image-rendering: auto; }
+/* a tight paper plate behind the copy (shadow spread, no layout change) keeps text readable over full-strength ink */
+:root[data-palette="ink"] .hero-copy { background: rgb(242 236 219 / 0.9); box-shadow: 0 0 0 1.25rem rgb(242 236 219 / 0.9); }
 :root[data-palette="ink"] .band::after { background: linear-gradient(to right, rgb(242 236 219 / 0.95), rgb(242 236 219 / 0.45) 70%, transparent); }
 
 /* vault */

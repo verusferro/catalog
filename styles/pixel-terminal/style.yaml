@@ -1,7 +1,7 @@
 name: Pixel Terminal
 summary: Terminal apps in a macOS window with pixel display type, block-cell bars and dotted charts, on deep navy, plus five palettes and a beige-pane variant.
 status: published
-version: 2
+version: 3
 created: 2026-12-11
 updated: 2026-12-11
 dark: true
@@ -110,3 +110,6 @@ history:
   - version: 2
     date: 2026-12-11
     summary: "Six more palettes from the video's other apps (pane, ink, vault, koi, radar, runner), each with its own hero scene; components written against helper tokens so a palette sets tokens and a few scoped rules."
+  - version: 3
+    date: 2026-12-11
+    summary: "Ink: full-strength ink across the hero (the wide cream fade is gone; a paper plate sits behind the copy) and smoother ink edges, as in the source."
