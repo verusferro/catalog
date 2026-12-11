@@ -2,3 +2,5 @@ node_modules/
 /tmp/
 inbox/
 site/
+/.env
+/.env.*
