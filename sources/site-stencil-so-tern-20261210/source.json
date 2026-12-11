@@ -3753,6 +3753,39 @@
     {
       "path": "thumb-desktop-yours-theme-picker-b.webp",
       "kind": "thumb"
+    },
+    {
+      "path": "webgpu-hero-0.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "caption": "Real WebGPU render (SwiftShader, headed Chromium under Xvfb), 1280x720, 6 s after load: dithered violet planet limb, teal rim, white dust streaming off the edge. Frames differ: the limb drifts, grain flickers, dust rescatters."
+    },
+    {
+      "path": "thumb-webgpu-hero-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "webgpu-hero-3.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "caption": "Real WebGPU render (SwiftShader, headed Chromium under Xvfb), 1280x720, 10.5 s after load: dithered violet planet limb, teal rim, white dust streaming off the edge. Frames differ: the limb drifts, grain flickers, dust rescatters."
+    },
+    {
+      "path": "thumb-webgpu-hero-3.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "webgpu-hero-7.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "caption": "Real WebGPU render (SwiftShader, headed Chromium under Xvfb), 1280x720, 16.5 s after load: dithered violet planet limb, teal rim, white dust streaming off the edge. Frames differ: the limb drifts, grain flickers, dust rescatters."
+    },
+    {
+      "path": "thumb-webgpu-hero-7.webp",
+      "kind": "thumb"
     }
   ]
 }
