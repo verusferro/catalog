@@ -141,6 +141,14 @@ async function loadStyle(dir, slug, parent) {
     if (!pl?.name) errors.push(`${where}/${file}: palettes[${i}] missing "name"`);
     if (palettes.findIndex((x) => x?.id === pl?.id) !== i) errors.push(`${where}/${file}: palette id "${pl?.id}" repeats`);
   });
+  // every colour list names its page, text and signature colours: the catalog's palette dots are picked by role (CONTRACT §1)
+  for (const [label, list] of [['palette', meta.palette], ...(Array.isArray(palettes) && meta.palettes ? palettes.map((pl) => [`palettes.${pl?.id}`, pl?.palette]) : [])]) {
+    if (!Array.isArray(list) || !list.length) continue;
+    const roles = list.map((c) => String(c?.role ?? '').toLowerCase());
+    const missing = [[/\bpage\b|background|backdrop/, 'page (or background)'], [/\btext\b|\bink\b/, 'text (or ink)'], [/accent|primary/, 'accent (or primary)']]
+      .filter(([re]) => !roles.some((r) => re.test(r))).map(([, name]) => name);
+    if (missing.length) errors.push(`${where}/${file}: ${label} needs a colour whose role says ${missing.join(', ')} (CONTRACT §1)`);
+  }
   if ('themes' in meta) errors.push(`${where}/${file}: "themes" is replaced by "dark: true" and "palettes" (CONTRACT §1)`);
   let css = null;
   if (!existsSync(join(dir, 'style.css'))) errors.push(`${where}: missing style.css`);

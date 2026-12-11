@@ -9,6 +9,8 @@ palette:
   - { name: Lilac, hex: "#f3b4ff", role: "line colour, grid, hexagon frames, ring" }
   - { name: Pink, hex: "#ffafdf", role: "title highlight, primary action (measured)" }
   - { name: Ice, hex: "#c3ddff", role: "second accent" }
+  - { name: White, hex: "#ffffff", role: "text" }
+  - { name: Muted, hex: "#e0d3f7", role: "secondary text" }
 fonts:
   display: BIZ UDMincho 700
   body: BIZ UDGothic (mono)

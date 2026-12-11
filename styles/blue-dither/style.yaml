@@ -5,13 +5,13 @@ version: 2
 created: 2026-12-11
 updated: 2026-12-11
 palette:
-  - { name: Paper, hex: "#f8f8f5", role: page background }
-  - { name: Ink blue, hex: "#1939ce", role: headings, bars, rules, accent }
-  - { name: Signal blue, hex: "#0000f2", role: full-bleed blocks, primary button }
-  - { name: Navy, hex: "#1a2766", role: body text, mono meta }
-  - { name: Deep navy, hex: "#000091", role: pressed state, text on paper inside blue blocks }
-  - { name: White, hex: "#ffffff", role: raised fields }
-  - { name: Fog, hex: "#eeeeea", role: sunken areas, secondary button }
+  - { name: Paper, hex: "#f8f8f5", role: "page background" }
+  - { name: Ink blue, hex: "#1939ce", role: "headings, bars, rules, accent" }
+  - { name: Signal blue, hex: "#0000f2", role: "full-bleed blocks, primary button" }
+  - { name: Navy, hex: "#1a2766", role: "body text, mono meta" }
+  - { name: Deep navy, hex: "#000091", role: "pressed state, text on paper inside blue blocks" }
+  - { name: White, hex: "#ffffff", role: "raised fields" }
+  - { name: Fog, hex: "#eeeeea", role: "sunken areas, secondary button" }
 palettes:
   - id: dark
     name: Dark

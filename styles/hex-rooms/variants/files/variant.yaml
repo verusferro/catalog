@@ -8,6 +8,8 @@ palette:
   - { name: Char, hex: "#24140c", role: "backdrop (source CSS)" }
   - { name: Black, hex: "#000000", role: "vignette edge, hex cell fill" }
   - { name: Amber, hex: "#ffc27a", role: "focus, second accent (inferred)" }
+  - { name: White, hex: "#ffffff", role: "text" }
+  - { name: Muted, hex: "#f0d7c2", role: "secondary text" }
 fonts:
   display: BIZ UDMincho 700, uppercase
   body: BIZ UDGothic (mono)

@@ -5,20 +5,20 @@ version: 1
 created: 2026-12-11
 updated: 2026-12-11
 palette:
-  - { name: Void, hex: "#050507", role: page background (with grain) }
-  - { name: Panel, hex: "#0a0a0a", role: raised surfaces, code blocks }
-  - { name: Panel 2, hex: "#0f0f10", role: sunken areas, chips }
-  - { name: Terminal navy, hex: "#0b101b", role: app and terminal mockups }
-  - { name: Text, hex: "#ededed", role: body text, headings }
-  - { name: Mid grey, hex: "#a1a1a1", role: secondary text, prose }
-  - { name: Dim grey, hex: "#757575", role: labels, meta, inactive TOC }
-  - { name: Cyan, hex: "#44cfff", role: accent, links, section numbers, active tick }
-  - { name: Teal, hex: "#34e4c9", role: gradient start, horizon edge, mono kickers }
-  - { name: Periwinkle, hex: "#8f9bff", role: gradient end, horizon body }
-  - { name: Magenta, hex: "#f84fcc", role: second accent, third headline tone }
-  - { name: Signal blue, hex: "#3b6cff", role: secondary accent, magenta horizon edge }
-  - { name: Green, hex: "#4ade80", role: success, positive deltas }
-  - { name: Coral, hex: "#f4644a", role: danger, negative deltas, first chart series }
+  - { name: Void, hex: "#050507", role: "page background (with grain)" }
+  - { name: Panel, hex: "#0a0a0a", role: "raised surfaces, code blocks" }
+  - { name: Panel 2, hex: "#0f0f10", role: "sunken areas, chips" }
+  - { name: Terminal navy, hex: "#0b101b", role: "app and terminal mockups" }
+  - { name: Text, hex: "#ededed", role: "body text, headings" }
+  - { name: Mid grey, hex: "#a1a1a1", role: "secondary text, prose" }
+  - { name: Dim grey, hex: "#757575", role: "labels, meta, inactive TOC" }
+  - { name: Cyan, hex: "#44cfff", role: "accent, links, section numbers, active tick" }
+  - { name: Teal, hex: "#34e4c9", role: "gradient start, horizon edge, mono kickers" }
+  - { name: Periwinkle, hex: "#8f9bff", role: "gradient end, horizon body" }
+  - { name: Magenta, hex: "#f84fcc", role: "second accent, third headline tone" }
+  - { name: Signal blue, hex: "#3b6cff", role: "secondary accent, magenta horizon edge" }
+  - { name: Green, hex: "#4ade80", role: "success, positive deltas" }
+  - { name: Coral, hex: "#f4644a", role: "danger, negative deltas, first chart series" }
 fonts:
   display: Geist 500-600, tracked -0.035em to -0.05em, line-height ~0.97
   body: Geist 400
