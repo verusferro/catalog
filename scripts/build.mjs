@@ -303,9 +303,28 @@ ${body}
 </html>
 `;
 
+// The catalog's own icons: inline so their parts can animate on hover (app.css), one accent part each.
+const ICONS = {
+  switch: '<rect x="3" y="4" width="18" height="16" rx="3"/><path class="ac f wipe" d="M15 4h3a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-7z"/>',
+  grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect class="ac f" x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6"/><path class="ac" d="m15 15 5 5"/>',
+  target: '<circle class="ring" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle class="ac f" cx="12" cy="12" r="1.8"/>',
+  sparkle: '<path class="ac f big" d="M10 3c.7 4.3 2.2 5.8 6.5 6.5-4.3.7-5.8 2.2-6.5 6.5-.7-4.3-2.2-5.8-6.5-6.5C7.8 8.8 9.3 7.3 10 3z"/><path class="tw" d="M18.5 14.5v5M16 17h5"/><path class="tw tw2" d="M19 3.5v3M17.5 5h3"/>',
+  mix: '<circle class="l" cx="9" cy="12" r="5.5"/><circle class="ac f r" cx="15" cy="12" r="5.5" fill-opacity=".6"/>',
+  pin: '<g class="pin"><path class="ac f" d="M8.5 3h7l-1.2 5.2L17.5 11h-11l3.2-2.8z"/><path d="M12 11v9.5"/></g>',
+  matrix: '<g class="dots"><circle class="f" cx="6" cy="6" r="1.7"/><circle class="f" cx="12" cy="6" r="1.7"/><circle class="ac f" cx="18" cy="6" r="1.7"/><circle class="f" cx="6" cy="12" r="1.7"/><circle class="ac f" cx="12" cy="12" r="1.7"/><circle class="f" cx="18" cy="12" r="1.7"/><circle class="ac f" cx="6" cy="18" r="1.7"/><circle class="f" cx="12" cy="18" r="1.7"/><circle class="f" cx="18" cy="18" r="1.7"/></g>',
+  picture: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 16.5 5-5 4 4 2.5-2.5 5.5 5"/><circle class="ac f sun" cx="16" cy="9.5" r="1.8"/>',
+  up: '<path d="M4 4.5h16"/><path class="ac chev" d="m6 15 6-5.5 6 5.5"/>',
+  down: '<path d="M4 4.5h16"/><path class="ac chev" d="m6 10 6 5.5 6-5.5"/>',
+  dots: '<circle class="f" cx="5" cy="12" r="1.8"/><circle class="ac f" cx="12" cy="12" r="1.8"/><circle class="f" cx="19" cy="12" r="1.8"/>',
+  phone: '<g class="ph"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path class="ac" d="M10.5 18.5h3"/></g>',
+  close: '<path class="x" d="M6 6l12 12M18 6 6 18"/>',
+};
+const ic = (name) => `<svg class="i i-${name}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+
 const topbar = (here) => `<header class="topbar">
-  ${[['catalog', '/', 'Style catalog'], ['coverage', '/coverage/', 'Coverage'], ['sources', '/sources/', 'Sources'], ['board', '/board/', 'Board']]
-    .map(([key, href, label]) => `<a href="${href}"${here === key ? ' aria-current="page"' : ''}>${label}</a>`).join('\n  ')}
+  ${[['catalog', '/', 'Style catalog', 'switch'], ['coverage', '/coverage/', 'Coverage', 'matrix'], ['sources', '/sources/', 'Sources', 'picture'], ['board', '/board/', 'Board', 'pin']]
+    .map(([key, href, label, i]) => `<a href="${href}"${here === key ? ' aria-current="page"' : ''}>${ic(i)}${label}</a>`).join('\n  ')}
 </header>`;
 
 // Post form for the inbox API (wired by app.js). title: show a style name field (new board submission).
@@ -397,33 +416,33 @@ function renderCatalog() {
   <div class="toolrow">
     <div class="tools" id="tools" popover>
       <div class="views" role="group" aria-label="View">
-        <button type="button" data-view="switch" aria-pressed="true">Switcher</button>
-        <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+        <button type="button" data-view="switch" aria-pressed="true">${ic('switch')}Switcher</button>
+        <button type="button" data-view="grid" aria-pressed="false">${ic('grid')}Grid</button>
       </div>
-      <label class="filter"><span class="visually-hidden">Filter styles</span><input type="search" id="filter" placeholder="Filter" autocomplete="off"></label>
+      <label class="filter">${ic('search')}<span class="visually-hidden">Filter styles</span><input type="search" id="filter" placeholder="Filter" autocomplete="off"></label>
       <details class="has-filter" id="has-filter">
-        <summary>Sourced <span id="has-count"></span></summary>
+        <summary>${ic('target')}Sourced <span id="has-count"></span></summary>
         <div class="has-pop">${GROUPS.map(([g, cs]) => `<fieldset><legend>${g}</legend>${cs.map(([c]) => `<label><input type="checkbox" value="${c}">${label(c)}</label>`).join('')}</fieldset>`).join('\n          ')}</div>
       </details>
-      <button type="button" id="suggest">Suggest</button>
-      <nav class="tool-links" aria-label="Pages"><a href="/board/">Board</a><a href="/coverage/">Coverage</a><a href="/sources/">Sources</a></nav>
-      <button type="button" id="bar-hide" aria-controls="catbar">Hide bar</button>
+      <button type="button" id="suggest">${ic('sparkle')}Suggest</button>
+      <nav class="tool-links" aria-label="Pages"><a href="/board/">${ic('pin')}Board</a><a href="/coverage/">${ic('matrix')}Coverage</a><a href="/sources/">${ic('picture')}Sources</a></nav>
+      <button type="button" id="bar-hide" aria-controls="catbar">${ic('up')}Hide bar</button>
     </div>
     <div class="mixgroup">
-      <button type="button" id="mix" aria-pressed="false">Mix</button>
-      <button type="button" id="mix-cancel" hidden>Cancel</button>
+      <button type="button" id="mix" aria-pressed="false">${ic('mix')}<span id="mix-label">Mix</span></button>
+      <button type="button" id="mix-cancel" hidden>${ic('close')}Cancel</button>
     </div>
-    <button type="button" id="menu-btn" popovertarget="tools">Menu</button>
+    <button type="button" id="menu-btn" popovertarget="tools">${ic('dots')}Menu</button>
   </div>
   <ul class="list" id="list" aria-label="Styles">${all.map(row).join('\n')}</ul>
   <p class="empty" id="list-empty" hidden>No matches</p>
 </header>
-<button type="button" id="bar-show" aria-controls="catbar" hidden>Styles</button>
+<button type="button" id="bar-show" aria-controls="catbar" hidden>${ic('down')}Styles</button>
 <main class="stage">
   <div class="dock" id="dock" aria-label="Current style" role="group">
     <nav class="vbar" id="vbar" aria-label="Variants">${styles.map(variantRow).join('')}</nav>
     <div class="palettes" id="palettes" role="group" aria-label="Palette" hidden></div>
-    <button type="button" id="mobile" aria-pressed="false">Mobile</button>
+    <button type="button" id="mobile" aria-pressed="false">${ic('phone')}Mobile</button>
   </div>
   <iframe id="frame" title="Style preview" data-pages="${esc(JSON.stringify(PAGES.map(([key, path]) => [key, path])))}"></iframe>
   <ul class="grid" id="grid" hidden>${all.map(card).join('\n')}</ul>

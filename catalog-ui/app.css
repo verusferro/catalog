@@ -237,7 +237,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); overflow: hidden; overscroll-be
   .list { order: -1; flex: 1; block-size: 100%; padding-inline: 8px; scrollbar-width: none; mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
   .toolrow { block-size: 100%; gap: 6px; padding: 0 8px 0 4px; border-inline-start: 1px solid var(--line); }
   .toolrow > :is(.mixgroup, #menu-btn) { min-block-size: 40px; }
-  #menu-btn { display: block; }
+  #menu-btn { display: inline-flex; align-items: center; gap: 6px; }
   .mixgroup { margin: 0; }
   .tools[popover] {
     display: none;
@@ -423,3 +423,46 @@ td[data-inherited] a { opacity: .55; }
   background: linear-gradient(var(--a) 0 0) 4px 4px / 12px 4px no-repeat, linear-gradient(var(--t) 0 0) 4px 11px / 18px 2px no-repeat, var(--p);
   box-shadow: 0 0 0 1px rgb(127 127 127 / .5);
 }
+
+/* ---------- icons: currentColor with one accent part, a small move on hover ---------- */
+.i { inline-size: 1.15em; block-size: 1.15em; flex: none; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.i .f { fill: currentColor; stroke: none; }
+.i .ac { stroke: var(--accent); }
+.i .ac.f { fill: var(--accent); }
+.i * { transform-box: fill-box; transform-origin: center; }
+:is(.toolrow, .dock, .topbar) :is(button, a, summary):has(> .i):not([hidden]), #bar-show:not([hidden]), .filter { display: inline-flex; align-items: center; gap: 6px; }
+.filter .i { color: var(--muted); }
+/* on a pressed (dark) button the accent part keeps its colour, the rest follows the text */
+#mix[aria-pressed=true] .i .l { translate: 2px 0; }
+#mix[aria-pressed=true] .i .r { translate: -2px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .i * { transition: translate .3s cubic-bezier(.3, 1.6, .5, 1), scale .3s cubic-bezier(.3, 1.6, .5, 1), rotate .35s cubic-bezier(.3, 1.6, .5, 1); }
+  :is(button, a, summary, .filter):is(:hover, :focus-visible, :focus-within) > .i {
+    & .wipe { animation: i-wipe .45s ease-out; }
+    & .ring { animation: i-pulse .6s ease-out; }
+    & .big { rotate: 90deg; scale: 1.15; }
+    & .tw { animation: i-twinkle .7s ease-in-out; }
+    & .tw2 { animation-delay: .15s; }
+    & .l { translate: 2px 0; }
+    & .r { translate: -2px 0; }
+    & .pin { animation: i-wobble .5s ease-in-out; transform-origin: 50% 100%; }
+    & .dots > *, &.i-dots > * { animation: i-hop .45s ease-in-out backwards; }
+    & .sun { translate: 0 -2px; }
+    &.i-up .chev { translate: 0 -2px; }
+    &.i-down .chev { translate: 0 2px; }
+    & .ph { rotate: -14deg; }
+    & .x { rotate: 90deg; }
+    &.i-search { rotate: -12deg; }
+    &.i-grid > * { animation: i-pop .4s ease-out backwards; }
+  }
+  .i-grid > :nth-child(2), .i-dots > :nth-child(2), .i-matrix .dots > :nth-child(3n+2) { animation-delay: .06s !important; }
+  .i-grid > :nth-child(3), .i-dots > :nth-child(3), .i-matrix .dots > :nth-child(3n) { animation-delay: .12s !important; }
+  .i-grid > :nth-child(4) { animation-delay: .18s !important; }
+  .i-search { transition: rotate .3s cubic-bezier(.3, 1.6, .5, 1); transform-origin: center; }
+}
+@keyframes i-wipe { from { translate: 7px 0; opacity: 0; } }
+@keyframes i-pulse { 50% { scale: 1.18; } }
+@keyframes i-twinkle { 50% { scale: .3; opacity: .3; } }
+@keyframes i-wobble { 25% { rotate: -14deg; } 60% { rotate: 9deg; } }
+@keyframes i-hop { 50% { translate: 0 -3px; } }
+@keyframes i-pop { 50% { scale: .6; } }

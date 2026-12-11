@@ -401,7 +401,7 @@ function catalog() {
   function updateMix() {
     const n = picked().length;
     mixBtn.disabled = mixing && (n < 2 || n > 3);
-    mixBtn.textContent = mixing ? `Mix (${n})` : 'Mix';
+    $('#mix-label').textContent = mixing ? `Mix (${n})` : 'Mix';
   }
   function exitMix() {
     mixing = false;
