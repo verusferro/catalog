@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <style>
+    .hop { transform-box: fill-box; transform-origin: 50% 100%; animation: hop 1.6s infinite; }
+    .shadow { transform-box: fill-box; transform-origin: 50% 50%; animation: shadow 1.6s infinite; }
+    .tail { transform-box: fill-box; transform-origin: 0% 100%; animation: wag 1.6s ease-in-out infinite; }
+    .dot { transform-box: fill-box; transform-origin: 50% 100%; animation: tick 1.2s cubic-bezier(.45,0,.3,1) infinite; }
+    .dot:nth-of-type(2) { animation-delay: .12s; }
+    .dot:nth-of-type(3) { animation-delay: .24s; }
+    .arc { stroke-dasharray: 3 14; animation: dash 1.6s linear infinite; }
+    @keyframes hop {
+      0%, 100% { transform: scale(1.12, .88); animation-timing-function: cubic-bezier(.2,.7,.3,1); }
+      30% { transform: translateY(-34px) scale(.92, 1.1); animation-timing-function: cubic-bezier(.7,0,.8,.3); }
+      60% { transform: translateY(0) scale(1.14, .86); animation-timing-function: ease-out; }
+      76% { transform: scale(.97, 1.04); }
+    }
+    @keyframes shadow { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(.6); } }
+    @keyframes wag { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
+    @keyframes tick { 0%, 60%, 100% { transform: none; } 20% { transform: translateY(-8px) scale(.9, 1.12); } 40% { transform: scale(1.2, .8); } }
+    @keyframes dash { to { stroke-dashoffset: -34; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="256" height="256" fill="#fff"/>
+  <!-- tile pockets with loader glyphs -->
+  <rect x="14" y="14" width="100" height="50" rx="16" fill="#f3f3f3"/>
+  <g fill="#c2c2c2"><circle class="dot" cx="42" cy="39" r="7"/><circle class="dot" cx="64" cy="39" r="7"/><circle class="dot" cx="86" cy="39" r="7"/></g>
+  <rect x="126" y="14" width="50" height="50" rx="16" fill="#f3f3f3"/>
+  <path d="M141 39h20" stroke="#c2c2c2" stroke-width="7" stroke-linecap="round"/>
+  <rect x="188" y="14" width="54" height="50" rx="16" fill="#f3f3f3"/>
+  <circle cx="215" cy="39" r="12" fill="none" stroke="#c2c2c2" stroke-width="7"/>
+  <rect x="14" y="76" width="36" height="96" rx="14" fill="#f3f3f3"/>
+  <rect x="206" y="76" width="36" height="96" rx="14" fill="#f3f3f3"/>
+  <!-- bounce trail -->
+  <path class="arc" d="M60 214C74 150 98 112 128 104" fill="none" stroke="#fdb94d" stroke-width="6" stroke-linecap="round"/>
+  <path class="arc" d="M196 214C182 150 158 112 128 104" fill="none" stroke="#fdb94d" stroke-width="6" stroke-linecap="round"/>
+  <!-- ground and shadow -->
+  <path d="M24 232h208" stroke="#f3f3f3" stroke-width="10" stroke-linecap="round"/>
+  <ellipse class="shadow" cx="128" cy="232" rx="54" ry="6" fill="#e4e4e4"/>
+  <!-- the cat: one ink line, a marigold tail -->
+  <g class="hop" fill="none" stroke="#333" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path class="tail" d="M176 224c26 2 40-18 30-38c-4-8-14-8-16 0" stroke="#fdb94d"/>
+    <path d="M82 226c-12-18-12-46 0-62c-4-18-4-36 0-52l26 16c14-5 26-5 40 0l26-16c4 16 4 34 0 52c12 16 12 44 0 62c-14 6-78 6-92 0z" fill="#fff"/>
+    <circle cx="108" cy="152" r="5" fill="#333" stroke="none"/>
+    <circle cx="148" cy="152" r="5" fill="#333" stroke="none"/>
+    <path d="M120 166q4 6 8 0q4 6 8 0" stroke-width="5"/>
+    <path d="M86 160l-16-3M86 170l-15 5M170 160l16-3M170 170l15 5" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+name: Doodle Bounce
+summary: A white toy box of soft grey tiles, ink doodle lines and black pills, where everything pops in with squash and stretch.
+status: published
+version: 1
+created: 2026-12-11
+updated: 2026-12-11
+palette:
+  - { name: White, hex: "#ffffff", role: "page, cards, speech bubbles" }
+  - { name: Tile, hex: "#f8f8f8", role: "sunken tiles, inputs, skeletons, loader wells" }
+  - { name: Tile glyph, hex: "#c2c2c2", role: "glyphs and type inside tiles, rails, idle tracks" }
+  - { name: Ink, hex: "#333333", role: "text, doodle lines, primary pill, selection, focus" }
+  - { name: Muted, hex: "#707070", role: "secondary text (darkened from the source's #999 for contrast)" }
+  - { name: Cocoa, hex: "#97785a", role: "spaced-out section titles, small labels" }
+  - { name: Cream, hex: "#fff7ef", role: "alternating section bands" }
+  - { name: Sand, hex: "#d8c2ad", role: "intro curtain, tertiary chart series, warm rules" }
+  - { name: Marigold, hex: "#fdb94d", role: "the one coloured stroke, secondary accent, progress" }
+  - { name: Peach, hex: "#f9dabd", role: "soft fills inside loaders, warning wash" }
+  - { name: Like pink, hex: "#fe587a", role: "hearts and likes, danger" }
+fonts:
+  display: M PLUS 1p 800 (rounded, heavy; the tile and title face)
+  titles: M PLUS 1p 300, spaced 0.3em caps, cocoa (section titles)
+  body: Noto Sans JP 400, small with tall line height
+  hand: Yomogi 400 (handwritten notes, captions, tooltips)
+  mono: M PLUS 1 Code 400 (stand-in; the source shows no code)
+tags:
+  mood: [playful, cute, soft, friendly, toy-like]
+  movement: [squash-and-stretch, hand-drawn, japanese web, micro-motion]
+  palette: [white, soft grey, ink, one warm accent]
+good_for:
+  - portfolios of motion and UI designers
+  - personal homepages and fan sites
+  - character-driven apps, games and comic readers
+  - loading screens and empty states
+sources:
+  - id: site-yuidot-net-20261210
+    role: primary
+    note: "Everything: white page with margins of soft #f8f8f8 tiles each running a looping loader, the ink #333 pill CTA with its up-left lift, the white bubble and round social buttons, cream #fff7ef bands with spaced cocoa titles, the marigold stroke, M PLUS 1p / Noto Sans JP / Yomogi, and the live keyframes: pop-in with overshoot (0 → 1.22 → 0.91 → 1.04 → 1), jump-in squash (translateY 110% scale 1.15/0.9 → -8% 0.9/1.12 → 1), stepped stroke draw-on, side-split sand curtain with rounding corners, block-wipe titles, 60 ms staggers, 0.16 s ease-out hovers. Also the yui540/css-animations repo (linked from the site): #f1f1f1 panels at 18 px radius, like-burst particles in #fe587a, shutter blocks staggered 50 ms."
+coverage:
+  palette: sourced
+  typography: sourced
+  icons: derived
+  components: sourced
+  widgets: derived
+  data: derived
+  layout: sourced
+  imagery: sourced
+  scene: default
+  motion: sourced
+  interaction: sourced
+  mobile: sourced
+  reading: derived
+  voice: sourced
+history:
+  - version: 1
+    date: 2026-12-11
+    summary: First version from yuidot.net (Dec 2026) and the yui540/css-animations playground, with per-icon hover moves, click bursts and pop-in menus.
