@@ -12,6 +12,7 @@ import { basename, extname, join, relative, resolve } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { marked } from 'marked';
 import sharp from 'sharp';
+import { converter } from 'culori';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -242,7 +243,16 @@ const write = (path, text) => { mkdirSync(join(OUT, path, '..'), { recursive: tr
 const json = (path, data) => write(path, `${JSON.stringify(data, null, 2)}\n`);
 const frameUrl = (slug, still, palette) => `/template/?style=${encodeURIComponent(slug).replace(/%2F/g, '/')}${still ? '&static=1' : ''}${palette ? `&palette=${palette}` : ''}`;
 // for the catalog's palette picker: [id, name, swatch colours]
-const swatch = (list) => (list ?? []).slice(0, 4).map((c) => c.hex);
+const toOklch = converter('oklch');
+// three dots per palette: its lightest, most colourful and darkest colours, in that order
+function swatch(list) {
+  const cs = (list ?? []).map((c) => ({ hex: c.hex, ...toOklch(c.hex) })).filter((c) => c.l != null);
+  if (cs.length < 3) return cs.map((c) => c.hex);
+  const byL = [...cs].sort((a, b) => b.l - a.l);
+  const light = byL[0], dark = byL.at(-1);
+  const vivid = cs.filter((c) => c !== light && c !== dark).sort((a, b) => (b.c ?? 0) - (a.c ?? 0))[0];
+  return [light.hex, vivid.hex, dark.hex];
+}
 // first entry is the base look (id null)
 const paletteData = (s) => esc(JSON.stringify(s.palettes.length ? [[null, 'Base', swatch(s.palette)], ...s.palettes.map((p) => [p.id, p.name, swatch(p.palette)])] : []));
 const paletteChip = (s) => (s.palettes.length ? ` <span class="chip">${s.palettes.length + 1} palettes</span>` : '');
