@@ -1,7 +1,7 @@
 name: Doodle Bounce
 summary: A white toy box of soft grey tiles, ink doodle lines and black pills, where everything pops in with squash and stretch.
 status: published
-version: 1
+version: 2
 created: 2026-12-11
 updated: 2026-12-11
 palette:
@@ -16,6 +16,18 @@ palette:
   - { name: Marigold, hex: "#fdb94d", role: "the one coloured stroke, secondary accent, progress" }
   - { name: Peach, hex: "#f9dabd", role: "soft fills inside loaders, warning wash" }
   - { name: Like pink, hex: "#fe587a", role: "hearts and likes, danger" }
+themes: [light, dark]
+palette_dark:
+  - { name: Charcoal, hex: "#151517", role: "page" }
+  - { name: Card, hex: "#212124", role: "cards, bubbles, menus" }
+  - { name: Tile, hex: "#1b1b1e", role: "tiles, wells, skeletons" }
+  - { name: Lit, hex: "#2e2e33", role: "hover, selected and focused fields" }
+  - { name: Ink, hex: "#ececec", role: "text, primary pill, selection" }
+  - { name: Muted, hex: "#a3a3a8", role: "secondary text" }
+  - { name: Cocoa, hex: "#c9a27c", role: "spaced section titles" }
+  - { name: Cream band, hex: "#1f1c18", role: "alternating section bands" }
+  - { name: Marigold, hex: "#fdb94d", role: "the coloured stroke, progress, focus" }
+  - { name: Like pink, hex: "#fe587a", role: "hearts, danger" }
 fonts:
   display: M PLUS 1p 800 (rounded, heavy; the tile and title face)
   titles: M PLUS 1p 300, spaced 0.3em caps, cocoa (section titles)
@@ -54,3 +66,6 @@ history:
   - version: 1
     date: 2026-12-11
     summary: First version from yuidot.net (Dec 2026) and the yui540/css-animations playground, with per-icon hover moves, click bursts and pop-in menus.
+  - version: 2
+    date: 2026-12-11
+    summary: "Dark theme (charcoal tiles, paper-white pill, dark copies of the loader tiles and doodle sheet); colours moved into --db-* tokens; burst particles follow the theme and the invisible ink particles are fixed."

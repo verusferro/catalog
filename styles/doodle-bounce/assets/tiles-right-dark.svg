@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="static" viewBox="0 0 360 744" width="360" height="744">
+  <style>
+    .t { fill: #1b1b1e; }
+    .g { fill: #4a4a50; }
+    .s { fill: none; stroke: #4a4a50; stroke-linecap: round; stroke-linejoin: round; }
+    .txt { font: 800 34px "M PLUS 1p", "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif; letter-spacing: 5px; fill: #4a4a50; }
+    .sm { font-size: 13px; letter-spacing: 1.5px; }
+    * { transform-box: fill-box; transform-origin: 50% 50%; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(.8); } }
+    @keyframes bar { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+    @keyframes flip { 0%, 40% { transform: rotate(0); } 50%, 90% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+    @keyframes sand { 0%, 40% { transform: scaleY(1); } 45% { transform: scaleY(.4); } 90%, 100% { transform: scaleY(1); } }
+    @keyframes knob { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(22px); } }
+    @keyframes hop { 0%, 100% { transform: translateY(0) scale(1.15, .85); } 15% { transform: translateY(-4px) scale(.9, 1.12); } 50% { transform: translateY(-30px) scale(1, 1); } 85% { transform: translateY(-4px) scale(.92, 1.1); } }
+    @keyframes fill { 0%, 100% { transform: scale(.45); } 20%, 60% { transform: scale(1); } }
+    @keyframes letters { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    @keyframes wave { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-7px); } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+    @keyframes pop { 0%, 10% { transform: scale(0); } 25% { transform: scale(1.22); } 32% { transform: scale(.91); } 38% { transform: scale(1.04); } 42%, 80% { transform: scale(1); } 90%, 100% { transform: scale(0); } }
+    @keyframes blob { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6px, -6px) scale(1.1, .9); } }
+    .a-pulse { animation: pulse 2s ease-in-out infinite; }
+    .a-bar { transform-origin: 50% 50%; animation: bar .9s ease-in-out infinite; }
+    .a-flip { animation: flip 3s cubic-bezier(.45, 0, .3, 1) infinite; }
+    .a-knob { animation: knob 1.6s cubic-bezier(.45, 0, .3, 1) infinite; }
+    .a-hop { transform-origin: 50% 100%; animation: hop .9s cubic-bezier(.45, 0, .3, 1) infinite; }
+    .a-fill { animation: fill 1.6s cubic-bezier(.45, 0, .3, 1) infinite; }
+    .a-letters { animation: letters 2s ease-in-out infinite; }
+    .a-wave { animation: wave 1.2s ease-in-out infinite; }
+    .a-blink { animation: blink 1.4s ease-in-out infinite; }
+    .a-pop { animation: pop 3s linear infinite; }
+    .a-blob { animation: blob 2.4s ease-in-out infinite; }
+    svg:target * { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <!-- row 1 -->
+  <rect class="t" x="0" y="0" width="228" height="104" rx="18"/>
+  <text class="txt a-letters" x="114" y="64" text-anchor="middle">LOADING</text>
+  <rect class="t" x="244" y="0" width="116" height="104" rx="18"/>
+  <circle class="g a-pulse" cx="302" cy="52" r="20"/>
+
+  <!-- row 2 -->
+  <rect class="t" x="0" y="124" width="104" height="104" rx="18"/>
+  <g class="g">
+    <rect class="a-bar" x="24" y="152" width="6" height="40" rx="3"/>
+    <rect class="a-bar" style="animation-delay:-.15s" x="36" y="152" width="6" height="40" rx="3"/>
+    <rect class="a-bar" style="animation-delay:-.3s" x="48" y="152" width="6" height="40" rx="3"/>
+    <rect class="a-bar" style="animation-delay:-.45s" x="60" y="152" width="6" height="40" rx="3"/>
+    <rect class="a-bar" style="animation-delay:-.6s" x="72" y="152" width="6" height="40" rx="3"/>
+  </g>
+  <text class="txt sm" x="52" y="212" text-anchor="middle">LOADING</text>
+  <rect class="t" x="124" y="124" width="104" height="104" rx="18"/>
+  <g class="a-flip">
+    <path class="s" stroke-width="6" d="M160 150h32M160 202h32M164 150c0 16 24 20 24 26s-24 10-24 26M188 150c0 16-24 20-24 26s24 10 24 26"/>
+    <path fill="#5a3d27" d="M168 196c4-8 12-10 16 0z"/>
+  </g>
+  <rect class="t" x="244" y="124" width="116" height="104" rx="18"/>
+  <rect class="s" stroke-width="5" x="262" y="164" width="56" height="22" rx="11"/>
+  <rect class="g a-knob" x="268" y="170" width="22" height="10" rx="5"/>
+
+  <!-- row 3 -->
+  <rect class="t" x="0" y="248" width="104" height="104" rx="18"/>
+  <circle class="g a-hop" cx="52" cy="322" r="11"/>
+  <rect class="t" x="124" y="248" width="236" height="104" rx="18"/>
+  <g class="g">
+    <circle class="a-fill" cx="162" cy="300" r="12"/>
+    <circle class="a-fill" style="animation-delay:.2s" cx="210" cy="300" r="12"/>
+    <circle class="a-fill" style="animation-delay:.4s" cx="258" cy="300" r="12"/>
+    <circle class="a-fill" style="animation-delay:.6s" cx="306" cy="300" r="12"/>
+  </g>
+
+  <!-- row 4 -->
+  <rect class="t" x="0" y="372" width="228" height="104" rx="18"/>
+  <text class="txt" x="114" y="428" text-anchor="middle">LOADING</text>
+  <g class="g">
+    <circle class="a-wave" cx="102" cy="450" r="3.5"/>
+    <circle class="a-wave" style="animation-delay:.12s" cx="114" cy="450" r="3.5"/>
+    <circle class="a-wave" style="animation-delay:.24s" cx="126" cy="450" r="3.5"/>
+  </g>
+  <rect class="t" x="244" y="372" width="116" height="104" rx="18"/>
+  <g class="g">
+    <circle class="a-blink" cx="274" cy="402" r="6"/>
+    <circle class="a-blink" style="animation-delay:.2s" cx="302" cy="402" r="6"/>
+    <circle class="a-blink" style="animation-delay:.4s" cx="274" cy="424" r="6"/>
+    <circle class="a-blink" style="animation-delay:.6s" cx="302" cy="424" r="6"/>
+    <circle class="a-blink" style="animation-delay:.8s" cx="274" cy="446" r="6"/>
+    <circle class="a-blink" style="animation-delay:1s" cx="302" cy="446" r="6"/>
+  </g>
+
+  <!-- row 5 -->
+  <rect class="t" x="0" y="496" width="104" height="104" rx="18"/>
+  <g class="g">
+    <ellipse class="a-blob" cx="46" cy="538" rx="18" ry="14"/>
+    <ellipse class="a-blob" style="animation-delay:-1.2s" cx="58" cy="560" rx="18" ry="14"/>
+  </g>
+  <rect class="t" x="124" y="496" width="104" height="104" rx="18"/>
+  <path class="g" d="M146 528a12 12 0 0 1 12-12h36a12 12 0 0 1 12 12v16a12 12 0 0 1-12 12h-16l-8 10-4-10h-8a12 12 0 0 1-12-12z"/>
+  <g fill="#1b1b1e">
+    <circle class="a-wave" cx="162" cy="536" r="4"/>
+    <circle class="a-wave" style="animation-delay:.12s" cx="176" cy="536" r="4"/>
+    <circle class="a-wave" style="animation-delay:.24s" cx="190" cy="536" r="4"/>
+  </g>
+  <rect class="t" x="244" y="496" width="116" height="104" rx="18"/>
+  <g class="g">
+    <rect class="a-blink" x="262" y="516" width="18" height="18" rx="3"/>
+    <rect class="a-blink" style="animation-delay:.15s" x="284" y="516" width="18" height="18" rx="3"/>
+    <rect class="a-blink" style="animation-delay:.3s" x="306" y="516" width="18" height="18" rx="3"/>
+    <rect class="a-blink" style="animation-delay:.45s" x="262" y="538" width="18" height="18" rx="3"/>
+    <rect class="a-blink" style="animation-delay:.6s" x="284" y="538" width="18" height="18" rx="3"/>
+    <rect class="a-blink" style="animation-delay:.75s" x="306" y="538" width="18" height="18" rx="3"/>
+    <rect class="a-blink" style="animation-delay:.9s" x="262" y="560" width="18" height="18" rx="3"/>
+    <rect class="a-blink" style="animation-delay:1.05s" x="284" y="560" width="18" height="18" rx="3"/>
+    <rect class="a-blink" style="animation-delay:1.2s" x="306" y="560" width="18" height="18" rx="3"/>
+  </g>
+
+  <!-- row 6 -->
+  <rect class="t" x="0" y="620" width="104" height="104" rx="18"/>
+  <rect class="t" x="124" y="620" width="236" height="104" rx="18"/>
+  <g class="g">
+    <rect class="a-pop" x="156" y="656" width="26" height="26" rx="4"/>
+    <path class="a-pop" style="animation-delay:.25s" d="M210 656h8v9h9v8h-9v9h-8v-9h-9v-8h9z"/>
+    <circle class="a-pop" style="animation-delay:.5s" cx="260" cy="670" r="11"/>
+    <path class="a-pop" style="animation-delay:.75s" d="M292 660l6-6 8 8 8-8 6 6-8 8 8 8-6 6-8-8-8 8-6-6 8-8z"/>
+  </g>
+</svg>

@@ -86,6 +86,31 @@ Why it feels this way:
 
 Wine on cream is about 15:1; white on raspberry about 6.5:1. Highlighter yellow only ever carries wine text or is a line.
 
+## Dark
+
+Night orchard: a wine-black page, plum paper, the same candy pink and highlighter lime. Sticker edges stay, now cut from plum instead of white. Dark is a ready palette (`:root[data-theme="dark"]`, preview with `?theme=dark`).
+
+| Role | Light | Dark |
+|---|---|---|
+| Page | `#fff4ec` | `#240812` |
+| Paper (cards, fields, sticker edges) | `#ffffff` | `#3a1023` |
+| Sunken | `#ffeadd` | `#2e0c1b` |
+| Ring | `#ffcdbc` | `#5e2340` |
+| Text | `#43001d` | `#ffe9ef` |
+| Muted | `#6f1a3d` | `#e8b3c4` |
+| Raspberry (action, headings) | `#d6004e` | `#ff6b9a`, text on it `#2a0614` |
+| Berry band | `#d6004e` | `#8a0f3f` |
+| Pale leaf band | `#e6edbd` | `#2e3511` |
+| Wine panels (code, toast, band card, phone) | `#43001d` | `#14030a` |
+| Rind (footer, hard drop) | `#8c0037` | `#5c0626` |
+| Highlighter | `#e8ef00` | unchanged, text on it `#2a0614` |
+| Success, warning, danger | `#2f7a00`, `#a34700`, `#8c0037` | `#9ad84f`, `#ffa05a`, `#ff7c9e` |
+
+- Buttons keep the hard drop; the raspberry fill is bright pink with deep wine text, because white on a bright pink fails 4.5:1.
+- The scale wall uses darker discs (`#c01a55`, `#cf3566`) outlined in rind on `#a00a40`. Bands, footer and berry band keep white text.
+- Photos: saturate 1.05, brightness 0.88, a 20 % plum veil.
+- Contrast (dark): text on page 16.2, paper 14.2, sunken 15.3, leaf 11.1. Muted on page 10.4, paper 9.1, leaf 7.2. Candy pink text on page 7.0, paper 6.1, sunken 6.6, leaf 4.8. Wine text on raspberry 6.9, on highlighter 14.8. White on berry 9.5, on rind 13.9.
+
 ## Typography
 
 - **Bagel Fat One** for headings, prices, stat values and the hero. One weight, never uppercased, no tracking.

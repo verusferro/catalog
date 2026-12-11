@@ -84,6 +84,27 @@ Why it feels this way:
 
 Status colours are not in either reference. Success, warning and danger stay blue-family where possible: danger uses `#c0262d`, the only non-blue, because an error must read as an error [inferred].
 
+# Dark
+
+Night paper: the same blue on deep indigo. Ink lifts to periwinkle, signal-blue blocks stay electric and everything dithered keeps its pixels. Dark is a ready palette (`:root[data-theme="dark"]`, preview with `?theme=dark`).
+
+| Role | Light | Dark |
+|---|---|---|
+| Page | `#f8f8f5` | `#0a0e2b` |
+| Raised field | `#ffffff` | `#121842` |
+| Sunken, secondary button | `#eeeeea` | `#1b2263` |
+| Ink (headings, rules, bars, primary button) | `#1939ce` | `#8ea0ff`, text on it `#0a0e2b` |
+| Text | `#1a2766` | `#dfe3ff` |
+| Muted | `#4b5aa0` | `#9ba8e6` |
+| Deep navy (hover, links) | `#000091` | `#bcc6ff` |
+| Signal blue (hero, footer, featured edition, photo backing) | `#0000f2` | unchanged, text `#f8f8f5` |
+| Danger | `#c4122f` | `#ff6b81` |
+| Dither lit pixel | `#f8f8f5` | `#c7ceff` |
+
+- Dotted rules, checker tracks and pattern fills follow the ink, so they turn periwinkle on indigo. The photo dither reads `--dither-ink` and `--dither-paper` live, so a theme swap recolours photos without a reload.
+- Focus ring is `#c7ceff` (paper on signal blocks).
+- Contrast (dark): text on page 14.9, raised 13.4, sunken 11.4. Muted on page 8.2, raised 7.4, sunken 6.3. Ink on page 7.8, raised 7.0, sunken 5.9. Deep navy on page 11.4. Page colour on ink 7.8. Paper on signal blue 8.7. Danger on page 6.9.
+
 # Typography
 
 - **Display** (section titles, stat values, card titles): Inter Tight 800, tracking −0.05em, line-height 0.95. Stand-in for the card's heavy grotesk, which is not identified [src: x-2131010681457803342].

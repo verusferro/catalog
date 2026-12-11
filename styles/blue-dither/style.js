@@ -1,6 +1,6 @@
 // Ordered (Bayer 4x4) dither for photos: dark -> signal blue, light -> paper, 2px cells.
 // Chrome cannot reference SVG filters in external files, so the filter is injected into the page;
-// style.css points --media-filter at #bd-dither (an unknown reference leaves photos unfiltered).
+// the flood colours read --dither-ink / --dither-paper, so a theme swap recolours photos live; style.css points --media-filter at #bd-dither (an unknown reference leaves photos unfiltered).
 const B = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
 const CELL = 2;
 
@@ -14,9 +14,6 @@ const tile = () => {
 };
 
 export default function mount({ doc }) {
-  const css = getComputedStyle(doc.documentElement);
-  const ink = css.getPropertyValue('--dither-ink').trim() || '#0000f2';
-  const paper = css.getPropertyValue('--dither-paper').trim() || '#f8f8f5';
   const s = 4 * CELL;
   const holder = doc.createElement('div');
   holder.setAttribute('aria-hidden', 'true');
@@ -28,7 +25,7 @@ export default function mount({ doc }) {
 <feColorMatrix in="bayer" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="b"/>
 <feComposite in="lum" in2="b" operator="arithmetic" k2="1" k3="1" k4="-0.5" result="sum"/>
 <feComponentTransfer in="sum" result="mask"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
-<feFlood flood-color="${paper}" result="paper"/><feFlood flood-color="${ink}" result="ink"/>
+<feFlood style="flood-color:var(--dither-paper)" result="paper"/><feFlood style="flood-color:var(--dither-ink)" result="ink"/>
 <feComposite in="paper" in2="mask" operator="in" result="lit"/><feComposite in="lit" in2="ink" operator="over"/>
 </filter></svg>`;
   doc.body.append(holder);

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="static" viewBox="0 0 360 744" width="360" height="744">
+  <style>
+    .t { fill: #1b1b1e; }
+    .g { fill: #4a4a50; }
+    .s { fill: none; stroke: #4a4a50; stroke-linecap: round; stroke-linejoin: round; }
+    .txt { font: 800 46px "M PLUS 1p", "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif; letter-spacing: 4px; fill: #4a4a50; }
+    * { transform-box: fill-box; transform-origin: 50% 50%; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes tick { 0% { opacity: 1; } 100% { opacity: .2; } }
+    @keyframes drop { 0% { transform: translateY(-34px) scale(.9, 1.12); } 40% { transform: translateY(0) scale(.9, 1.12); } 50% { transform: translateY(0) scale(1.3, .7); } 62% { transform: translateY(-10px) scale(.95, 1.05); } 75%, 100% { transform: translateY(0) scale(1); } }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes stretch { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.9); } }
+    @keyframes draw { 0% { stroke-dashoffset: 1; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+    @keyframes shimmer { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+    @keyframes stack { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes grow { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); } }
+    .a-spin { animation: spin 1.2s steps(8) infinite; }
+    .a-drop { transform-origin: 50% 100%; animation: drop 1.1s cubic-bezier(.45, 0, .3, 1) infinite; }
+    .a-orbit { transform-origin: 50% 50%; animation: orbit 1.6s cubic-bezier(.45, 0, .3, 1) infinite; }
+    .a-stretch { animation: stretch 1.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+    .a-draw { stroke-dasharray: 1 1; animation: draw 2.4s linear(0, 0 33%, .3 33%, .3 66%, .7 66%, .7 99%, 1 99%) infinite; }
+    .a-shimmer { animation: shimmer 2s ease-in-out infinite; }
+    .a-stack { animation: stack 1s ease-in-out infinite; }
+    .a-grow { transform-origin: 0% 50%; animation: grow 1.8s cubic-bezier(0, 0, .28, 1) infinite; }
+    svg:target * { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <!-- row 1 -->
+  <rect class="t" x="-80" y="0" width="196" height="104" rx="18"/>
+  <text class="txt a-shimmer" x="106" y="70" text-anchor="end">LOAD</text>
+  <rect class="t" x="132" y="0" width="104" height="104" rx="18"/>
+  <g class="a-spin">
+    <g class="s" stroke-width="6">
+      <path d="M184 28v10"/><path d="M184 66v10" opacity=".55"/><path d="M160 52h10" opacity=".4"/><path d="M198 52h10" opacity=".85"/>
+      <path d="M167 35l7 7" opacity=".3"/><path d="M194 62l7 7" opacity=".65"/><path d="M167 69l7-7" opacity=".5"/><path d="M194 42l7-7" opacity="1"/>
+    </g>
+  </g>
+  <rect class="t" x="252" y="0" width="108" height="104" rx="18"/>
+  <circle class="g a-drop" cx="306" cy="72" r="12"/>
+
+  <!-- row 2 -->
+  <rect class="t" x="-40" y="124" width="156" height="104" rx="18"/>
+  <g class="g a-stack">
+    <ellipse cx="48" cy="164" rx="22" ry="9"/>
+    <ellipse cx="48" cy="178" rx="22" ry="9" opacity=".8"/>
+    <ellipse cx="48" cy="192" rx="22" ry="9" opacity=".6"/>
+  </g>
+  <rect class="t" x="132" y="124" width="228" height="104" rx="18"/>
+  <text class="txt" x="152" y="192">L</text>
+  <rect class="s a-stretch" stroke-width="7" x="196" y="160" width="40" height="30" rx="15"/>
+  <text class="txt" x="262" y="192">AD</text>
+
+  <!-- row 3 -->
+  <rect class="t" x="-80" y="248" width="196" height="104" rx="18"/>
+  <path class="s a-draw" pathLength="1" stroke-width="5" d="M-10 316c14-30 24-30 26-6s14 8 22-12 20-14 18 6 12 22 24 4 18-20 20-6"/>
+  <rect class="t" x="132" y="248" width="104" height="104" rx="18"/>
+  <g class="a-orbit">
+    <circle class="g" cx="184" cy="276" r="7"/>
+    <circle class="g" cx="208" cy="314" r="5.5" opacity=".7"/>
+    <circle class="g" cx="162" cy="316" r="4.5" opacity=".45"/>
+  </g>
+  <rect class="t" x="252" y="248" width="108" height="104" rx="18"/>
+
+  <!-- row 4 -->
+  <rect class="t" x="-40" y="372" width="156" height="104" rx="18"/>
+  <path class="s a-draw" pathLength="1" stroke-width="4" style="animation-delay:-.8s" d="M8 450c22-40 38-46 56-30M52 410l20 14-20 10"/>
+  <rect class="t" x="132" y="372" width="228" height="104" rx="18"/>
+  <g class="g a-shimmer">
+    <rect x="156" y="398" width="160" height="12" rx="6"/>
+    <rect x="156" y="420" width="120" height="12" rx="6" opacity=".8"/>
+    <rect x="156" y="442" width="140" height="12" rx="6" opacity=".6"/>
+  </g>
+
+  <!-- row 5 -->
+  <rect class="t" x="-80" y="496" width="196" height="104" rx="18"/>
+  <rect class="g" x="0" y="560" width="96" height="6" rx="3" opacity=".45"/>
+  <rect class="g a-grow" x="0" y="560" width="96" height="6" rx="3"/>
+  <rect class="t" x="132" y="496" width="104" height="104" rx="18"/>
+  <path class="s a-draw" pathLength="1" stroke-width="6" style="animation-delay:-1.4s" d="M166 548l12 12 24-26"/>
+  <rect class="t" x="252" y="496" width="108" height="104" rx="18"/>
+  <g class="s" stroke-width="5">
+    <circle cx="306" cy="548" r="20" opacity=".4"/>
+  </g>
+  <path class="s a-spin" stroke-width="5" style="animation-timing-function:linear" d="M306 528a20 20 0 0 1 20 20"/>
+
+  <!-- row 6 -->
+  <rect class="t" x="-40" y="620" width="156" height="104" rx="18"/>
+  <rect class="t" x="132" y="620" width="228" height="104" rx="18"/>
+  <path class="s a-draw" pathLength="1" stroke-width="5" style="animation-delay:-.4s" d="M156 690c10-24 18-34 26-12s12 14 18-8 14-16 18 4 10 18 18 0 14-20 20-4 10 12 18 0 8-14 14-2"/>
+</svg>

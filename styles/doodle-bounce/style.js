@@ -27,11 +27,11 @@ export default function mount({ root, doc, reducedMotion, isStatic }) {
     const r = t.getBoundingClientRect();
     const b = doc.createElement('div');
     b.className = 'db-burst';
-    b.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;--c:${t.matches('.icon-btn') ? '#fe587a' : '#fdb94d'}`;
+    b.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;--c:${t.matches('.icon-btn') ? 'var(--db-pink)' : 'var(--c-accent-2)'}`;
     const n = 9;
     for (let k = 0; k < n; k++) {
       const i = doc.createElement('i');
-      i.style.cssText = `--k:${k};--a:${Math.round((k / n) * 360 + (k % 2 ? 12 : -8))}deg;--r:${(k % 2 ? 30 : 44) + r.width / 4}px;--c:${k % 3 ? 'var(--c)' : '#333'}`;
+      i.style.cssText = `--k:${k};--a:${Math.round((k / n) * 360 + (k % 2 ? 12 : -8))}deg;--r:${(k % 2 ? 30 : 44) + r.width / 4}px${k % 3 ? '' : ';--c:var(--c-fg)'}`;
       b.append(i);
     }
     doc.body.append(b);

@@ -1,7 +1,7 @@
 name: Blue Dither
 summary: One ink blue on off-white paper, with dithered fills for charts, photos and texture.
 status: published
-version: 1
+version: 2
 created: 2026-12-11
 updated: 2026-12-11
 palette:
@@ -12,6 +12,15 @@ palette:
   - { name: Deep navy, hex: "#000091", role: pressed state, text on paper inside blue blocks }
   - { name: White, hex: "#ffffff", role: raised fields }
   - { name: Fog, hex: "#eeeeea", role: sunken areas, secondary button }
+themes: [light, dark]
+palette_dark:
+  - { name: Night paper, hex: "#0a0e2b", role: "page background" }
+  - { name: Raised, hex: "#121842", role: "fields" }
+  - { name: Sunken, hex: "#1b2263", role: "sunken areas, secondary button" }
+  - { name: Periwinkle ink, hex: "#8ea0ff", role: "headings, bars, rules, accent" }
+  - { name: Signal blue, hex: "#0000f2", role: "full-bleed blocks" }
+  - { name: Text, hex: "#dfe3ff", role: "body text" }
+  - { name: Light navy, hex: "#bcc6ff", role: "hover, links" }
 fonts:
   display: Inter Tight 800, tracked -0.05em (stand-in for the Calcite card's heavy grotesk)
   poster: Sofia Sans Extra Condensed 200, all caps (stand-in for Rules Gothic Compressed)
@@ -52,3 +61,6 @@ history:
   - version: 1
     date: 2026-12-11
     summary: First version from the Calcite benchmark cards and the Oct 2026 Nous Research site.
+  - version: 2
+    date: 2026-12-11
+    summary: "Dark theme (indigo paper, periwinkle ink, signal blocks unchanged, live-recoloured photo dither); focus ring and shadows tokenised."

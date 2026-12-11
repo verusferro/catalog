@@ -96,6 +96,29 @@ Why it feels this way:
 
 Text is ink on white (12.6:1). Cocoa is only for large titles (3.9:1). Marigold never carries text; it is a stroke, a fill or a progress bar.
 
+## Dark
+
+Toy box after lights out: the same tiles, ink lines and marigold stroke on charcoal. Dark is a ready palette (`:root[data-theme="dark"]`, preview with `?theme=dark`), not an inversion.
+
+| Role | Light | Dark |
+|---|---|---|
+| Page | `#ffffff` | `#151517` |
+| Cards, bubbles, menus | `#ffffff` | `#212124` |
+| Tile, wells | `#f8f8f8` | `#1b1b1e` |
+| Lit (hover, selected, focused field) | `#ffffff` | `#2e2e33` |
+| Cream band | `#fff7ef` | `#1f1c18` |
+| Ink / text | `#333333` | `#ececec` |
+| Muted | `#707070` | `#a3a3a8` |
+| Cocoa titles | `#97785a` | `#c9a27c` |
+| Sand curtain | `#d8c2ad` | `#4a3f33` |
+| Peach fill | `#f9dabd` | `#5a3d27` |
+| Marigold, like pink | `#fdb94d`, `#fe587a` | unchanged |
+
+- The black pill turns paper white with dark text; the marigold stroke, focus ring, progress and burst particles keep their colour. Text on marigold stays `#333`; text on pink, green and warning fills turns `#151517`.
+- Shadows go to black at 0.4 to 0.5. Hairlines are white at 5 to 8 %. Photos get a 30 % black veil and 0.92 brightness; the veil still lifts on hover.
+- The loader tiles in the hero margins and the doodle sheet on bands have dark copies (`tiles-*-dark.svg`, `doodles-dark.svg`) with the same animation.
+- Contrast (dark): text on page 15.4, on cards 13.6, on tiles 14.6, on cream 14.4, on lit 11.4. Muted on page 7.3, cards 6.4, tiles 6.8, cream 6.8, lit 5.4. Cocoa on page 7.8, on cream 7.2. Dark text on marigold 7.4, on pink 6.9, on pressed danger 4.6. Marigold on page 10.6.
+
 ## Typography
 
 - **M PLUS 1p** is the house face (889 rule uses on the live site). Heavy weights (800) for headings and tile type, light (300) for the spaced section titles. Open font from Google Fonts, not a stand-in.
