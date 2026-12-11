@@ -28,6 +28,14 @@
     <a href="app.html">App</a>
     <a href="specimen.html">Specimen</a>
   </nav>
+  <button class="btn btn-ghost btn-sm menu-trigger" type="button" popovertarget="menu-region" aria-haspopup="menu"><span class="icon" data-icon="user" aria-hidden="true"></span><span class="menu-value">Europe West</span><span class="icon" data-icon="chevron-down" aria-hidden="true"></span></button>
+  <div class="menu" id="menu-region" popover role="menu" aria-label="Region">
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="true">Europe West<span class="icon menu-check" data-icon="check" aria-hidden="true"></span></button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false">North America<span class="icon menu-check" data-icon="check" aria-hidden="true"></span></button>
+    <button class="menu-item" type="button" role="menuitemradio" aria-checked="false">Asia Pacific<span class="icon menu-check" data-icon="check" aria-hidden="true"></span></button>
+    <hr class="menu-sep" role="separator">
+    <a class="menu-item" role="menuitem" href="app.html"><span class="icon" data-icon="settings" aria-hidden="true"></span>Account</a>
+  </div>
   <a class="btn btn-secondary btn-sm" href="app.html">Sign in</a>
 </header>
 

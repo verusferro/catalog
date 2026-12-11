@@ -1,0 +1,66 @@
+name: Pixel Horizon
+summary: Near-black dev-tool pages with a dithered planet horizon, three-tone grotesk headlines and a tick-mark reading rail.
+status: published
+version: 1
+created: 2026-12-11
+updated: 2026-12-11
+palette:
+  - { name: Void, hex: "#050507", role: page background (with grain) }
+  - { name: Panel, hex: "#0a0a0a", role: raised surfaces, code blocks }
+  - { name: Panel 2, hex: "#0f0f10", role: sunken areas, chips }
+  - { name: Terminal navy, hex: "#0b101b", role: app and terminal mockups }
+  - { name: Text, hex: "#ededed", role: body text, headings }
+  - { name: Mid grey, hex: "#a1a1a1", role: secondary text, prose }
+  - { name: Dim grey, hex: "#757575", role: labels, meta, inactive TOC }
+  - { name: Cyan, hex: "#44cfff", role: accent, links, section numbers, active tick }
+  - { name: Teal, hex: "#34e4c9", role: gradient start, horizon edge, mono kickers }
+  - { name: Periwinkle, hex: "#8f9bff", role: gradient end, horizon body }
+  - { name: Magenta, hex: "#f84fcc", role: second accent, third headline tone }
+  - { name: Signal blue, hex: "#3b6cff", role: secondary accent, magenta horizon edge }
+  - { name: Green, hex: "#4ade80", role: success, positive deltas }
+  - { name: Coral, hex: "#f4644a", role: danger, negative deltas, first chart series }
+fonts:
+  display: Geist 500-600, tracked -0.035em to -0.05em, line-height ~0.97
+  body: Geist 400
+  mono: Ioskeley Mono (self-hosted, OFL; the source uses its Term build) for labels, numbers, code, TOC
+tags:
+  mood: [technical, nocturnal, precise, quiet]
+  movement: [dither, dev-tool, sci-fi terminal]
+  palette: [near-black, cyan-violet, magenta]
+good_for:
+  - developer tools and terminal apps
+  - research blogs and long technical posts
+  - launch and waitlist pages
+  - games and sci-fi product pages
+sources:
+  - id: site-stencil-so-tern-20261210
+    role: primary
+    note: The landing scene. Grainy near-black, the cyan-to-violet dithered horizon with star dust, three-tone headline (gradient / grey / white), gradient pill CTA with glow, outlined pill secondary, the 01-08 index rail, wide-tracked mono uppercase labels, terminal mockup surfaces.
+  - id: site-omp-sh-20261210
+    role: primary
+    note: The magenta variant of the horizon and headline (white / grey / magenta), the boxed icon rail with numbers, underline-tab row, mono install bar with a COPY cell, footer pill with hairline border.
+  - id: site-stencil-so-blog-the-harness-problem-20261210
+    role: primary
+    note: All reading behaviour. Tick-rail TOC that opens into a list on hover, numbered cyan section labels, ruler dividers with ticks every 50px, inline code chips, underlined cyan links, thin dark scrollbar, cyan selection, rise-in stagger, stats row, benchmark chips and table.
+  - id: site-stencil-so-blog-20261210
+    role: supporting
+    note: The index table (POST / DATE mono heads, hairline rows, dithered thumbnails) and the BLOG / ABOUT nav with a dotted cyan underline.
+coverage:
+  palette: sourced
+  typography: sourced
+  icons: derived
+  components: sourced
+  widgets: derived
+  data: sourced
+  layout: sourced
+  imagery: sourced
+  scene: sourced
+  motion: sourced
+  interaction: sourced
+  mobile: sourced
+  reading: sourced
+  voice: sourced
+history:
+  - version: 1
+    date: 2026-12-11
+    summary: First version from the Tern and omp landing pages and the Stencil blog; the planet is drawn live with drifting dust and a travelling rim glow.

@@ -35,6 +35,7 @@
     <a href="#feedback">Feedback</a>
     <a href="#widgets">Widgets</a>
     <a href="#motion">Motion</a>
+    <a href="#interaction">Interaction</a>
   </nav>
   <nav class="page-switch" aria-label="Template pages">
     <a href="index.html">Home</a>
@@ -125,6 +126,8 @@
       <li><span class="icon" data-icon="warning" aria-hidden="true"></span>warning</li>
       <li><span class="icon" data-icon="trash" aria-hidden="true"></span>trash</li>
       <li><span class="icon" data-icon="edit" aria-hidden="true"></span>edit</li>
+      <li><span class="icon" data-icon="share" aria-hidden="true"></span>share</li>
+      <li><span class="icon" data-icon="more" aria-hidden="true"></span>more</li>
     </ul>
   </div>
 
@@ -287,13 +290,13 @@
     <div class="demo-row">
       <button class="btn btn-primary" type="button"><span class="icon" data-icon="play" aria-hidden="true"></span>Play</button>
       <button class="btn btn-secondary" type="button"><span class="icon" data-icon="download" aria-hidden="true"></span>Install</button>
-      <button class="icon-btn" type="button" aria-label="Play"><span class="icon" data-icon="play" aria-hidden="true"></span></button>
-      <button class="icon-btn" type="button" aria-label="Notifications"><span class="icon" data-icon="bell" aria-hidden="true"></span></button>
-      <button class="icon-btn" type="button" aria-label="Settings"><span class="icon" data-icon="settings" aria-hidden="true"></span></button>
-      <button class="icon-btn is-hover" type="button" aria-label="More actions"><span class="icon" data-icon="menu" aria-hidden="true"></span></button>
-      <button class="icon-btn" type="button" aria-label="Rename tug"><span class="icon" data-icon="edit" aria-hidden="true"></span></button>
-      <button class="icon-btn" type="button" aria-label="Favourite" aria-pressed="true"><span class="icon" data-icon="heart" aria-hidden="true"></span></button>
-      <button class="icon-btn" type="button" aria-label="Copy invite link" disabled><span class="icon" data-icon="copy" aria-hidden="true"></span></button>
+      <button class="icon-btn" data-icon="play" type="button" aria-label="Play"><span class="icon" data-icon="play" aria-hidden="true"></span></button>
+      <button class="icon-btn" data-icon="bell" type="button" aria-label="Notifications"><span class="icon" data-icon="bell" aria-hidden="true"></span></button>
+      <button class="icon-btn" data-icon="settings" type="button" aria-label="Settings"><span class="icon" data-icon="settings" aria-hidden="true"></span></button>
+      <button class="icon-btn is-hover" data-icon="menu" type="button" aria-label="More actions"><span class="icon" data-icon="menu" aria-hidden="true"></span></button>
+      <button class="icon-btn" data-icon="edit" type="button" aria-label="Rename tug"><span class="icon" data-icon="edit" aria-hidden="true"></span></button>
+      <button class="icon-btn" data-icon="heart" type="button" aria-label="Favourite" aria-pressed="true"><span class="icon" data-icon="heart" aria-hidden="true"></span></button>
+      <button class="icon-btn" data-icon="copy" type="button" aria-label="Copy invite link" disabled><span class="icon" data-icon="copy" aria-hidden="true"></span></button>
     </div>
   </div>
 
@@ -787,7 +790,7 @@
     <div class="alert alert-danger" role="alert">
       <span class="icon" data-icon="warning" aria-hidden="true"></span>
       <div><p class="alert-title">Connection lost</p><p>Trying to reconnect to Europe West. Your contract is held for 5 minutes.</p></div>
-      <button class="icon-btn" type="button" aria-label="Dismiss"><span class="icon" data-icon="close" aria-hidden="true"></span></button>
+      <button class="icon-btn" data-icon="close" type="button" aria-label="Dismiss"><span class="icon" data-icon="close" aria-hidden="true"></span></button>
     </div>
   </div>
 
@@ -797,7 +800,7 @@
       <div class="toast toast-preview">
         <span class="icon" data-icon="check" aria-hidden="true"></span>
         <p>Invite sent to Sofia.</p>
-        <button class="icon-btn" type="button" aria-label="Close" tabindex="-1"><span class="icon" data-icon="close" aria-hidden="true"></span></button>
+        <button class="icon-btn" data-icon="close" type="button" aria-label="Close" tabindex="-1"><span class="icon" data-icon="close" aria-hidden="true"></span></button>
       </div>
       <button class="btn btn-secondary" type="button" data-toast="Invite sent to Sofia.">Invite Sofia</button>
     </div>
@@ -806,7 +809,7 @@
       <h3 class="demo-title">Tooltip</h3>
       <div class="tooltip-demo">
         <span>Turn rate 0.8</span>
-        <button class="icon-btn" type="button" interestfor="tip-turn" popovertarget="tip-turn" popovertargetaction="show" aria-label="About turn rate"><span class="icon" data-icon="info" aria-hidden="true"></span></button>
+        <button class="icon-btn" data-icon="info" type="button" interestfor="tip-turn" popovertarget="tip-turn" popovertargetaction="show" aria-label="About turn rate"><span class="icon" data-icon="info" aria-hidden="true"></span></button>
         <div class="tooltip" id="tip-turn" popover="hint" role="tooltip">Turns per second, empty. A full hold turns about 30% slower.</div>
       </div>
       <div class="tooltip tooltip-preview" aria-hidden="true">Oxygen left at the current crew size</div>
@@ -867,9 +870,9 @@
         <input class="range player-seek" type="range" min="0" max="220" value="72" aria-label="Position">
         <div class="player-time"><span>1:12</span><span>3:40</span></div>
         <div class="player-controls">
-          <button class="icon-btn" type="button" aria-label="Previous track"><span class="icon icon-flip" data-icon="skip-next" aria-hidden="true"></span></button>
-          <button class="icon-btn player-play" type="button" aria-label="Play"><span class="icon" data-icon="play" aria-hidden="true"></span></button>
-          <button class="icon-btn" type="button" aria-label="Next track"><span class="icon" data-icon="skip-next" aria-hidden="true"></span></button>
+          <button class="icon-btn" data-icon="skip-next" type="button" aria-label="Previous track"><span class="icon icon-flip" data-icon="skip-next" aria-hidden="true"></span></button>
+          <button class="icon-btn player-play" data-icon="play" type="button" aria-label="Play"><span class="icon" data-icon="play" aria-hidden="true"></span></button>
+          <button class="icon-btn" data-icon="skip-next" type="button" aria-label="Next track"><span class="icon" data-icon="skip-next" aria-hidden="true"></span></button>
         </div>
       </div>
     </div>
@@ -877,9 +880,9 @@
     <div class="card calendar">
       <div class="card-body">
         <div class="calendar-head">
-          <button class="icon-btn" type="button" aria-label="Previous month"><span class="icon" data-icon="arrow-left" aria-hidden="true"></span></button>
+          <button class="icon-btn" data-icon="arrow-left" type="button" aria-label="Previous month"><span class="icon" data-icon="arrow-left" aria-hidden="true"></span></button>
           <h3 class="card-title">December 2026</h3>
-          <button class="icon-btn" type="button" aria-label="Next month"><span class="icon" data-icon="arrow-right" aria-hidden="true"></span></button>
+          <button class="icon-btn" data-icon="arrow-right" type="button" aria-label="Next month"><span class="icon" data-icon="arrow-right" aria-hidden="true"></span></button>
         </div>
         <table class="calendar-grid">
           <thead><tr><th abbr="Monday">M</th><th abbr="Tuesday">T</th><th abbr="Wednesday">W</th><th abbr="Thursday">T</th><th abbr="Friday">F</th><th abbr="Saturday">S</th><th abbr="Sunday">S</th></tr></thead>
@@ -926,14 +929,14 @@
         </ol>
         <form class="chat-input" action="#">
           <input class="input" type="text" aria-label="Message" placeholder="Message your crew">
-          <button class="icon-btn" type="submit" aria-label="Send"><span class="icon" data-icon="arrow-right" aria-hidden="true"></span></button>
+          <button class="icon-btn" data-icon="arrow-right" type="submit" aria-label="Send"><span class="icon" data-icon="arrow-right" aria-hidden="true"></span></button>
         </form>
       </div>
     </div>
 
     <div class="card code-card">
       <div class="card-body">
-        <div class="widget-head"><h3 class="card-title">settings.ini</h3><button class="icon-btn" type="button" aria-label="Copy code"><span class="icon" data-icon="copy" aria-hidden="true"></span></button></div>
+        <div class="widget-head"><h3 class="card-title">settings.ini</h3><button class="icon-btn" data-icon="copy" type="button" aria-label="Copy code"><span class="icon" data-icon="copy" aria-hidden="true"></span></button></div>
 <pre class="code"><code><span class="tok-com"># Documents/Halcyon Drift/settings.ini</span>
 <span class="tok-kw">[Graphics]</span>
 <span class="tok-key">Preset</span>=<span class="tok-str">"High"</span>
@@ -1014,6 +1017,86 @@
       <h3 class="demo-title">Loading bar</h3>
       <div class="loading-bar" role="progressbar" aria-label="Loading contract"><span></span></div>
       <p class="field-hint">Loading contract</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERACTION ============ -->
+<section class="showcase" data-section="interaction" id="interaction">
+  <header class="section-head">
+    <h2 class="section-title">Interaction</h2>
+  </header>
+
+  <div class="interaction-grid">
+    <div class="panel">
+      <h3 class="demo-title">Icon buttons</h3>
+      <div class="demo-row">
+        <button class="icon-btn" data-icon="heart" type="button" aria-label="Favourite" aria-pressed="false"><span class="icon" data-icon="heart" aria-hidden="true"></span></button>
+        <button class="icon-btn" data-icon="star" type="button" aria-label="Rate" aria-pressed="false"><span class="icon" data-icon="star" aria-hidden="true"></span></button>
+        <button class="icon-btn" data-icon="settings" type="button" aria-label="Settings"><span class="icon" data-icon="settings" aria-hidden="true"></span></button>
+        <button class="icon-btn" data-icon="play" type="button" aria-label="Play"><span class="icon" data-icon="play" aria-hidden="true"></span></button>
+        <button class="icon-btn" data-icon="share" type="button" aria-label="Share" data-toast="Link to Halcyon Drift copied."><span class="icon" data-icon="share" aria-hidden="true"></span></button>
+        <button class="icon-btn" data-icon="bell" type="button" aria-label="Notifications"><span class="icon" data-icon="bell" aria-hidden="true"></span></button>
+        <button class="icon-btn" data-icon="more" type="button" aria-label="More actions"><span class="icon" data-icon="more" aria-hidden="true"></span></button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 class="demo-title">Dropdown</h3>
+      <div class="demo-row">
+        <button class="btn btn-secondary menu-trigger" type="button" popovertarget="menu-demo" aria-haspopup="menu">Crew<span class="icon" data-icon="chevron-down" aria-hidden="true"></span></button>
+        <div class="menu" id="menu-demo" popover role="menu" aria-label="Crew">
+          <button class="menu-item" type="button" role="menuitem"><span class="icon" data-icon="user" aria-hidden="true"></span>Invite friend</button>
+          <button class="menu-item" type="button" role="menuitem" data-toast="Invite link copied."><span class="icon" data-icon="copy" aria-hidden="true"></span>Copy invite link</button>
+          <button class="menu-item" type="button" role="menuitem"><span class="icon" data-icon="settings" aria-hidden="true"></span>Crew settings</button>
+          <hr class="menu-sep" role="separator">
+          <button class="menu-item is-danger" type="button" role="menuitem"><span class="icon" data-icon="close" aria-hidden="true"></span>Leave crew</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 class="demo-title">Toggles</h3>
+      <div class="demo-row">
+        <label class="choice"><input class="switch" type="checkbox" switch role="switch" checked> Cross-play</label>
+        <label class="choice"><input class="check" type="checkbox" checked> Subtitles</label>
+        <label class="choice"><input class="radio" type="radio" name="int-radio" checked> Solo</label>
+        <label class="choice"><input class="radio" type="radio" name="int-radio"> Crew</label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 class="demo-title">Segmented control</h3>
+      <fieldset class="segmented">
+        <legend class="visually-hidden">Crew size</legend>
+        <label><input type="radio" name="int-seg" value="1"><span>Solo</span></label>
+        <label><input type="radio" name="int-seg" value="2" checked><span>Duo</span></label>
+        <label><input type="radio" name="int-seg" value="4"><span>Full crew</span></label>
+      </fieldset>
+    </div>
+
+    <div class="panel">
+      <h3 class="demo-title">Toast</h3>
+      <button class="btn btn-secondary" type="button" data-toast="Invite sent to Sofia.">Invite Sofia</button>
+    </div>
+
+    <div class="panel">
+      <h3 class="demo-title">Press and hold</h3>
+      <button class="btn btn-secondary btn-lg hold-btn" type="button" data-hold="Docked at Ceres.">Hold to dock</button>
+    </div>
+
+    <div class="panel">
+      <h3 class="demo-title">Accordion</h3>
+      <div class="accordion">
+        <details>
+          <summary>Can I play alone?</summary>
+          <div class="accordion-body"><p>Yes. Every contract can be finished solo with the autopilot tow.</p></div>
+        </details>
+        <details>
+          <summary>Can I change crews mid-contract?</summary>
+          <div class="accordion-body"><p>Yes. Players can drop in and out. The payout is split by time on board.</p></div>
+        </details>
+      </div>
     </div>
   </div>
 </section>

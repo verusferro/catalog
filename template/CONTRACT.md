@@ -40,20 +40,22 @@ Section ids (`data-section`) by page. An id is unique within a page; the specime
 |---|---|
 | `index.html` | `hero`, `features`, `community`, `news`, `roadmap`, `editions`, `faq`, `band` (playtest sign-up) |
 | `app.html` | `app` (on `.app-frame`, the launcher shell: `.app-sidebar` + `main.app-main`), then inside `main.app-main`: `library`, `activity`, `progress`, `settings`, `reading` |
-| `specimen.html` | `foundations`, `type`, `buttons`, `forms`, `cards`, `data`, `navigation`, `feedback`, `widgets`, `motion` |
+| `specimen.html` | `foundations`, `type`, `buttons`, `forms`, `cards`, `data`, `navigation`, `feedback`, `widgets`, `motion`, `interaction` |
 
 Hero (`index.html`): layers back to front are `.hero-art` (key art photo), `canvas.scene` (empty and transparent by default, covers the whole hero), the `--media-scrim` overlay, then `.hero` (`.hero-copy` with `h1.hero-title`, `.hero-lede`, `.hero-actions`, `.hero-note`; `.hero-season` card). A style can draw a WebGL/three.js or 2D scene into `canvas.scene` from its `style.js` (§4), hide `.hero-art`, or set `--media-scrim: none`.
 
-Icons: `<span class="icon" data-icon="<name>" aria-hidden="true">` rendered with `mask-image: var(--icon-<name>)`. Names: `search`, `menu`, `close`, `plus`, `minus`, `check`, `chevron-down`, `chevron-right`, `arrow-left`, `arrow-right`, `play`, `pause`, `skip-next`, `heart`, `star`, `bell`, `user`, `settings`, `home`, `calendar`, `upload`, `download`, `copy`, `external`, `info`, `warning`, `trash`, `edit`. Defaults (Lucide, ISC) live in `template/icons/`.
+Icons: `<span class="icon" data-icon="<name>" aria-hidden="true">` rendered with `mask-image: var(--icon-<name>)`. Names: `search`, `menu`, `close`, `plus`, `minus`, `check`, `chevron-down`, `chevron-right`, `arrow-left`, `arrow-right`, `play`, `pause`, `skip-next`, `heart`, `star`, `bell`, `user`, `settings`, `home`, `calendar`, `upload`, `download`, `copy`, `external`, `info`, `warning`, `trash`, `edit`, `share`, `more`. Defaults (Lucide, ISC) live in `template/icons/`.
 
 Components:
-- Buttons: `.btn` + `.btn-primary | .btn-secondary | .btn-ghost | .btn-danger`, sizes `.btn-sm | .btn-lg`, `.icon-btn`, `.btn-group`, `.segmented` (radio-based), `a.link`
+- Buttons: `.btn` + `.btn-primary | .btn-secondary | .btn-ghost | .btn-danger`, sizes `.btn-sm | .btn-lg`, `.icon-btn` (`data-icon="<name>"` on the button and on its inner `.icon`, so a style can animate one icon: `.icon-btn[data-icon="settings"]:hover .icon`; `aria-pressed` toggles), `.btn-group`, `.segmented` (radio-based), `a.link`
 - Forms: `.field` (wraps `label.field-label`, control, `.field-hint`, `.field-error`), `.input`, `.textarea`, `.select`, `input[type=checkbox].check`, `input[type=radio].radio`, `input[type=checkbox][switch].switch` / `.switch`, `input[type=range].range`, `.search`, `.dropzone`
 - Containers: `.card` (`.card-media`, `.card-body`, `.card-title`, `.card-meta`), `.pricing`, `.panel` (unboxed area separated by `--divider`)
 - Landing: `.feature` (`.feature-media`, `.feature-copy`, `.feature-title`; rows alternate sides), `.quotes` (player `blockquote`s), `.signup` (inline form in the band)
 - Launcher: `.game-featured`, `.library` of `.card.game` covers, `.downloads`, `.friend-list` (`li.is-online | .is-playing`), `.achievement-list` (`li.is-unlocked`, `.achievement-mark`), `.settings` (`fieldset.settings-group`), `.app-download`
 - Data: `.stat` (`.stat-label`, `.stat-value`, `.stat-delta`), `.chart` (inline SVG; series use `.series-1`…`.series-4`, axes `.axis`, gridlines `.gridline`), `.table`, `.progress`, `.meter`, `.badge` (+ `.badge-success | -warning | -danger`), `.tag`
 - Navigation: `.tabs` (`[role=tab]`), `.breadcrumbs`, `.pagination`, `.accordion` (`details`), `.stepper`
+- Menu: `.menu` (a `popover` with `role="menu"` opened by a `popovertarget` button, e.g. `.menu-trigger`; anchored below it with CSS anchor positioning, a fixed top-right panel where unsupported) holding `.menu-item` (`button` or `a`, `role="menuitem"` / `menuitemradio` with `aria-checked`, `.menu-check`, `.is-danger`) and `.menu-sep`. In `index.html` (region) and `app.html` (per-game `.card-menu` "⋯"). `template.js` handles focus, arrow keys and closing. Open/close animate through `:popover-open` + `@starting-style`.
+- Press and hold: `.hold-btn[data-hold]` gets `.is-holding` while pressed for 1 s (`--hold-dur`), then shows a toast.
 - Feedback: `.alert` (+ `-success | -warning | -danger`), `.toast`, `.tooltip` (popover), `dialog.dialog`, `.skeleton`, `.spinner`
 - Widgets: `.player`, `.calendar`, `.avatar` (initials or an `img`), `.avatar-stack`, `.notifications`, `.chat` (`.bubble`, `.bubble-me`), `.code` (`pre`), `kbd`, `.clock`
 - App screens: `.app-frame` (the launcher on `app.html`: `.app-sidebar`, `.app-main`; `body.page-app`), `.phone` (the companion app on `index.html`)
@@ -61,6 +63,8 @@ Components:
 - Reading: `article.reading` (long-form post: `h2`/`h3` with ids, paragraphs, inline `code`, `blockquote`, `figure` + `figcaption`, `pre.code`, table, footnotes `.footnotes`), `nav.toc` (links to the article headings; `template.js` sets `aria-current="true"` on the link of the heading in view), `.reading-progress` (a bar; `template.js` keeps `--read-progress` 0…1 on `:root` updated while the article is in view). A style decides how the TOC looks (list, tick rail, hidden) and whether the progress bar shows.
 
 Motion demos (`data-section="motion"`, specimen) read only the motion tokens, so a style's timing and easing show up without extra CSS.
+
+The `interaction` section (specimen) puts every micro-interaction side by side: icon buttons, dropdown (`.menu`), toggles, segmented control, toast trigger, press-and-hold, accordion. The default micro-interactions are all behind `prefers-reduced-motion: no-preference` and absent under `.is-static`; a style's own must be too.
 
 ## 3. Loading a style
 
@@ -88,24 +92,24 @@ The template finds a style's `style.js` through the `js` field of `/styles.json`
 
 ## 5. Coverage categories
 
-Each style declares in `style.yaml` how far it goes in each category, so people and agents can mix and match ("blue-dither's palette with tui-pixel's widgets"):
+Each style declares in `style.yaml` how far it goes in each category, so people and agents can take parts from different styles ("blue-dither's palette with pixel-terminal's widgets"). Categories are grouped by what they answer:
 
-| Category | What it covers | Template sections |
-|---|---|---|
-| `palette` | colour roles, light/dark | foundations (specimen) |
-| `typography` | families, scale, case, tracking | type, everywhere |
-| `icons` | icon set and treatment | `.icon` everywhere |
-| `components` | buttons, forms, cards, navigation, feedback | buttons, forms, cards, navigation, feedback (specimen); features, news, editions, faq (index); settings (app) |
-| `widgets` | player, calendar, chat, notifications, clock… | widgets (specimen), activity (app) |
-| `data` | charts, stats, tables | data (specimen), progress (app), community (index) |
-| `layout` | grid, density, app shells | app, library (app), page structure of all pages |
-| `imagery` | photo treatment, textures, patterns, illustration | hero, band, photos everywhere |
-| `motion` | durations, easing, enter/exit, page transitions | motion (specimen) |
-| `scene` | 3D/WebGL/canvas scenes, e.g. a three.js hero drawn by `style.js` into `canvas.scene` | hero (index) |
-| `mobile` | something explicitly different on small or touch screens (layout, navigation, scene, interactions), not just responsive reflow | all pages at ≤ 480px |
-| `interaction` | hover/press/focus states, micro-interactions, cursor | all interactive elements |
-| `reading` | long-form type, TOC, progress, scrollbar, selection | reading (app) |
-| `voice` | how the copy talks (DESIGN.md only) | none |
+| Group | Category | What it covers | Where in the template |
+|---|---|---|---|
+| **Look** | `palette` | colour roles, light/dark | foundations (specimen) |
+| | `typography` | families, scale, case, tracking | type (specimen), everywhere |
+| | `icons` | icon set and how icons are drawn | `.icon` everywhere |
+| | `imagery` | photo treatment, textures, patterns, illustration | hero, band, photos everywhere |
+| | `scene` | 3D/WebGL/canvas scenes drawn by `style.js` into `canvas.scene` | hero (index) |
+| **Build** | `components` | buttons, forms, cards, navigation, feedback | specimen sections; features, news, editions, faq (index); settings (app) |
+| | `widgets` | player, calendar, chat, notifications, clock… | widgets (specimen), activity (app) |
+| | `data` | charts, stats, tables | data (specimen), progress (app), community (index) |
+| | `layout` | grid, density, app shells | app, library (app), page structure |
+| | `reading` | long-form type, TOC, progress, scrollbar, selection | reading (app) |
+| **Move** | `motion` | the big movements: page and section enter/exit, scroll effects, transitions between states and pages, overall timing and easing | motion (specimen), page load, scroll |
+| | `interaction` | micro-interactions: how a single control answers you: icon hover animations, button press, toggle flip, dropdown/menu/accordion open and close, toast in/out, focus rings, cursor | every interactive element |
+| **Adapt** | `mobile` | something explicitly different on small or touch screens (layout, navigation, scene, interactions), not just responsive reflow | all pages at ≤ 480px |
+| **Words** | `voice` | how the copy talks (DESIGN.md only) | none |
 
 Level per category: `sourced` (seen in the references), `derived` (extrapolated in the references' spirit), `default` (left at the template default).
 

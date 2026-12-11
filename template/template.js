@@ -226,27 +226,76 @@ document.addEventListener('DOMContentLoaded', () => {
     if (toast.contains(document.activeElement)) toastTrigger?.focus();
     toast.hidePopover();
   };
-  document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-toast]');
-    if (!trigger) return;
+  const showToast = (trigger, text) => {
     toastTrigger = trigger;
     if (!toast) {
       toast = Object.assign(document.createElement('div'), { className: 'toast' });
       toast.setAttribute('popover', 'manual');
       if (!region.ariaNotify) toast.setAttribute('role', 'status');
-      toast.innerHTML = '<span class="icon" data-icon="check" aria-hidden="true"></span><p></p><button class="icon-btn" type="button" aria-label="Close"><span class="icon" data-icon="close" aria-hidden="true"></span></button>';
+      toast.innerHTML = '<span class="icon" data-icon="check" aria-hidden="true"></span><p></p><button class="icon-btn" data-icon="close" type="button" aria-label="Close"><span class="icon" data-icon="close" aria-hidden="true"></span></button>';
       toast.querySelector('button').addEventListener('click', hideToast);
       region.append(toast);
     }
-    toast.querySelector('p').textContent = trigger.dataset.toast;
+    toast.querySelector('p').textContent = text;
     if (!toast.matches(':popover-open')) toast.showPopover();
-    region.ariaNotify?.(trigger.dataset.toast);
+    region.ariaNotify?.(text);
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function autoHide() {
       if (toast.contains(document.activeElement)) toastTimer = setTimeout(autoHide, 1000);
       else toast.hidePopover();
     }, 6000);
+  };
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-toast]');
+    if (trigger) showToast(trigger, trigger.dataset.toast);
   });
+
+  // Menus (.menu popovers): focus the first item on open, arrow keys move, a choice closes the menu.
+  document.addEventListener('toggle', ({ target, newState }) => {
+    if (newState === 'open' && target.matches('.menu')) target.querySelector('.menu-item')?.focus();
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    const menu = e.target.closest?.('.menu');
+    const move = { ArrowDown: 1, ArrowUp: -1, Home: 'first', End: 'last' }[e.key];
+    if (!menu || !move) return;
+    const items = [...menu.querySelectorAll('.menu-item')];
+    const i = items.indexOf(document.activeElement);
+    items[move === 'first' ? 0 : move === 'last' ? items.length - 1 : (i + move + items.length) % items.length].focus();
+    e.preventDefault();
+  });
+  document.addEventListener('click', (e) => {
+    const item = e.target.closest('.menu-item');
+    if (!item) return;
+    const menu = item.closest('.menu');
+    if (item.matches('[role="menuitemradio"]')) {
+      for (const r of menu.querySelectorAll('[role="menuitemradio"]')) r.setAttribute('aria-checked', r === item);
+      const value = document.querySelector(`[popovertarget="${menu.id}"] .menu-value`);
+      if (value) value.textContent = item.firstChild.textContent;
+    }
+    menu.hidePopover();
+  });
+
+  // Icon toggles: .icon-btn with aria-pressed flips on click.
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.icon-btn[aria-pressed]');
+    if (btn) btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') !== 'true');
+  });
+
+  // Press and hold: fills while held (CSS, --hold-dur), fires the toast when the time is up.
+  for (const btn of document.querySelectorAll('[data-hold]')) {
+    const HOLD_MS = 1000;
+    let timer;
+    const start = () => {
+      if (timer) return;
+      btn.classList.add('is-holding');
+      timer = setTimeout(() => { stop(); showToast(btn, btn.dataset.hold); }, HOLD_MS);
+    };
+    const stop = () => { clearTimeout(timer); timer = 0; btn.classList.remove('is-holding'); };
+    btn.addEventListener('pointerdown', start);
+    for (const t of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) btn.addEventListener(t, stop);
+    btn.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); start(); } });
+    btn.addEventListener('keyup', stop);
+  }
 
   // popover="hint" fallback: toggletips opened by click become auto popovers so they light-dismiss.
   const probe = document.createElement('div');

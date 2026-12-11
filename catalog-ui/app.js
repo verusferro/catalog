@@ -180,20 +180,23 @@ function catalog() {
   const cards = $$('.card');
   const frame = $('#frame');
   const filter = $('#filter');
-  const sidebar = $('#sidebar');
-  const toggle = $('#drawer-toggle');
+  const bar = $('#catbar');
+  const barHide = $('#bar-hide');
+  const barShow = $('#bar-show');
+  const more = $('#current-more');
 
   const listed = (el) => !el.hidden;
   const rowOf = (slug) => rows.find((r) => r.dataset.slug === slug);
   let current = rowOf(params.get('style'))?.hidden === false ? params.get('style') : rows[0].dataset.slug;
-  const pageButtons = $$('#pagebar button');
-  const pages = pageButtons.map((b) => b.dataset.page);
+  const pageList = JSON.parse(frame.dataset.pages); // [[key, path]]
+  const pages = pageList.map(([key]) => key);
   let page = pages.includes(params.get('page')) ? params.get('page') : pages[0];
   let shown = current; // what the frame shows, or will show once loaded
   let loaded = false;
   const stage = $('.stage');
   const mobile = $('#mobile');
-  if (params.get('w') === 'mobile') stage.dataset.w = 'mobile';
+  const narrow = matchMedia('(width < 600px)'); // same query as the CSS that hides #mobile
+  if (params.get('w') === 'mobile' && !narrow.matches) stage.dataset.w = 'mobile';
   mobile.setAttribute('aria-pressed', String(stage.dataset.w === 'mobile'));
   mobile.addEventListener('click', () => {
     const on = stage.dataset.w !== 'mobile';
@@ -211,16 +214,12 @@ function catalog() {
     history.replaceState(null, '', `?${p}`);
   }
 
-  function markPage() {
-    for (const b of pageButtons) b.setAttribute('aria-pressed', String(b.dataset.page === page));
-  }
   function openPage(key) {
     page = key;
-    markPage();
     sync();
     loaded = false;
     shown = current;
-    frame.src = `${$(`#pagebar [data-page="${key}"]`).dataset.path}?style=${encodeURIComponent(current)}`;
+    frame.src = `${pageList.find(([k]) => k === key)[1]}?style=${encodeURIComponent(current)}`;
   }
 
   function post(slug, direction) {
@@ -235,8 +234,13 @@ function catalog() {
       else pick.removeAttribute('aria-current');
     }
     const name = rowOf(current).dataset.name;
-    $('#current-name').textContent = name;
     document.title = `${name} - Style catalog`;
+    more.hidden = current === 'default';
+    more.href = `/s/${current}/`;
+    more.setAttribute('aria-label', `Details: ${name}`);
+    const list = $('#list');
+    const li = rowOf(current);
+    list.scrollTo({ left: li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2, behavior: ready ? 'smooth' : 'instant' });
   }
 
   function select(slug) {
@@ -252,15 +256,21 @@ function catalog() {
     document.body.dataset.view = view;
     for (const b of $$('.views button')) b.setAttribute('aria-pressed', String(b.dataset.view === view));
     $('#grid').hidden = view !== 'grid';
-    frame.hidden = $('#stagebar').hidden = view !== 'switch';
+    frame.hidden = mobile.hidden = view !== 'switch';
     sync();
   }
 
-  function closeDrawer() {
-    if (!sidebar.classList.contains('open')) return;
-    sidebar.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
+  // Bar: hidden state is remembered; transitions start only after the first paint.
+  let ready = false;
+  function setBar(open, remember = true) {
+    document.body.dataset.bar = open ? 'open' : 'hidden';
+    bar.inert = !open;
+    barShow.hidden = open;
+    if (remember) localStorage.setItem('catalog-bar', open ? 'open' : 'hidden');
   }
+  setBar(localStorage.getItem('catalog-bar') !== 'hidden', false);
+  barHide.addEventListener('click', () => { setBar(false); barShow.focus(); });
+  barShow.addEventListener('click', () => { setBar(true); $('.pick[aria-current]', bar).focus(); });
 
   frame.addEventListener('load', () => {
     loaded = true;
@@ -270,27 +280,24 @@ function catalog() {
   addEventListener('message', (e) => {
     if (e.source !== frame.contentWindow || e.data?.type !== 'catalog:ready' || !pages.includes(e.data.page) || e.data.page === page) return;
     page = e.data.page;
-    markPage();
     sync();
   });
-  for (const b of pageButtons) b.addEventListener('click', () => { if (b.dataset.page !== page) openPage(b.dataset.page); });
   openPage(page);
   mark();
   setView(params.get('view') === 'grid' ? 'grid' : 'switch');
+  requestAnimationFrame(() => requestAnimationFrame(() => { ready = true; document.body.dataset.ready = ''; }));
 
   for (const b of $$('.views button')) b.addEventListener('click', () => setView(b.dataset.view));
   for (const r of rows) {
     $('.pick', r).addEventListener('click', () => {
       select(r.dataset.slug);
       setView('switch');
-      closeDrawer();
     });
   }
   for (const c of cards) {
     $('.card-open', c).addEventListener('click', () => {
       select(c.dataset.slug);
       setView('switch');
-      rowOf(c.dataset.slug).scrollIntoView({ block: 'nearest' });
     });
   }
 
@@ -309,31 +316,23 @@ function catalog() {
   }
   filter.addEventListener('input', applyFilter);
   $('#has-filter').addEventListener('change', applyFilter);
+  document.addEventListener('click', (e) => { if (!e.target.closest('#has-filter')) $('#has-filter').open = false; });
 
-  // Up/down moves between listed styles from the filter box or the list.
-  sidebar.addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    if (e.target !== filter && !e.target.closest('#list')) return;
+  // Left/right moves between listed styles from the strip.
+  $('#list').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     const visible = rows.filter(listed);
     if (!visible.length) return;
     e.preventDefault();
     const at = visible.indexOf(rowOf(current));
-    const next = visible[Math.max(0, Math.min(visible.length - 1, at < 0 ? 0 : at + (e.key === 'ArrowDown' ? 1 : -1)))];
+    const next = visible[Math.max(0, Math.min(visible.length - 1, at < 0 ? 0 : at + (e.key === 'ArrowRight' ? 1 : -1)))];
     select(next.dataset.slug);
     if (document.body.dataset.view !== 'switch') setView('switch');
-    if (e.target === filter) next.scrollIntoView({ block: 'nearest' });
-    else $('.pick', next).focus();
-  });
-
-  toggle.addEventListener('click', () => {
-    const open = sidebar.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
+    $('.pick', next).focus();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && sidebar.classList.contains('open')) {
-      closeDrawer();
-      toggle.focus();
-    }
+    if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    if (mixing) exitMix();
   });
 
   // Mix
@@ -351,11 +350,24 @@ function catalog() {
   };
   const render = () => { promptEl.textContent = mixText(); };
 
-  $('#list').addEventListener('change', () => {
+  // Mix mode: checkboxes appear on the covers; the Mix button sends once 2-3 are picked.
+  let mixing = false;
+  const cancelMix = $('#mix-cancel');
+  function updateMix() {
     const n = picked().length;
-    mixBtn.disabled = n < 2 || n > 3;
-    mixBtn.textContent = n ? `Mix (${n})` : 'Mix';
-  });
+    mixBtn.disabled = mixing && (n < 2 || n > 3);
+    mixBtn.textContent = mixing ? `Mix (${n})` : 'Mix';
+  }
+  function exitMix() {
+    mixing = false;
+    for (const b of $$('.mixbox')) b.checked = false;
+    delete document.body.dataset.mixing;
+    cancelMix.hidden = true;
+    mixBtn.setAttribute('aria-pressed', 'false');
+    updateMix();
+  }
+  $('#list').addEventListener('change', updateMix);
+  cancelMix.addEventListener('click', exitMix);
   function openMix(m) {
     mode = m;
     $('#mix-title').textContent = m === 'mix' ? 'Mix styles' : 'Suggest a mix';
@@ -366,7 +378,15 @@ function catalog() {
     render();
     dialog.showModal();
   }
-  mixBtn.addEventListener('click', () => openMix('mix'));
+  mixBtn.addEventListener('click', () => {
+    if (mixing) return openMix('mix');
+    mixing = true;
+    document.body.dataset.mixing = '';
+    cancelMix.hidden = false;
+    mixBtn.setAttribute('aria-pressed', 'true');
+    if (document.body.dataset.bar === 'hidden') setBar(true);
+    updateMix();
+  });
   $('#suggest').addEventListener('click', () => openMix('suggest'));
   notes.addEventListener('input', render);
   $('#mix-copy').addEventListener('click', () => copy(mixText(), status));

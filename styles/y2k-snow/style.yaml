@@ -1,0 +1,52 @@
+name: Snow Y2K
+summary: A bright snowy room of CRTs and blue cables, with skewed glossy pill buttons and chrome italic lettering.
+status: published
+version: 1
+created: 2026-12-11
+updated: 2026-12-11
+palette:
+  - { name: Snow, hex: "#eef2fb", role: page background }
+  - { name: Frost, hex: "#e4e8f4", role: sunken areas, sidebar, scene haze }
+  - { name: Gloss white, hex: "#ffffff", role: cards, pill rims, inputs }
+  - { name: Periwinkle, hex: "#7d9de7", role: pill gradient, rings, grid lines }
+  - { name: Sky, hex: "#a0bcea", role: card rims, cables, secondary fills }
+  - { name: Cobalt, hex: "#3f66d6", role: accent, links, filled pills }
+  - { name: Midnight blue, hex: "#1c2a63", role: text, display type outlines }
+  - { name: Shop yellow, hex: "#ffc63d", role: second accent, pressed states, sparkles }
+  - { name: CRT graphite, hex: "#2d3341", role: scene hardware, code blocks }
+fonts:
+  display: TeX Gyre Adventor Bold Italic (stand-in for the source's custom wordmark), uppercase
+  body: TeX Gyre Adventor (self-hosted, GUST font license)
+  mono: system monospace
+tags:
+  mood: [glossy, playful, wintry, nostalgic]
+  movement: [y2k, web 1.0 revival, three.js scene]
+  palette: [pale blue, white, yellow]
+good_for:
+  - designer and creator portfolios
+  - game and music landing pages
+  - merch shops
+  - playful dashboards
+sources:
+  - id: site-lula-gg-20261210
+    role: primary
+    note: Desktop menu of skewed glossy pills with sub-labels, the chrome logo treatment, blue/white/yellow palette, the snowy CRT room (re-created procedurally), the round audio capsule; mobile stacked-CRT menu over a perspective grid.
+coverage:
+  palette: sourced
+  typography: derived
+  icons: default
+  imagery: derived
+  scene: sourced
+  components: derived
+  widgets: derived
+  data: derived
+  layout: derived
+  reading: derived
+  motion: sourced
+  interaction: derived
+  mobile: sourced
+  voice: default
+history:
+  - version: 1
+    date: 2026-12-11
+    summary: First version from the LULAGAZE portfolio site.

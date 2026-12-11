@@ -31,7 +31,16 @@ if (OUT === SITE) { console.error('Build into a temp folder, not site/ (it is li
 const BIG = 3 * 1024 * 1024; // originals above this ship as their webp thumb only
 const IMG = /\.(png|jpe?g|webp|gif|avif)$/i;
 const STATUSES = ['published', 'draft'];
-const CATEGORIES = ['palette', 'typography', 'icons', 'components', 'widgets', 'data', 'layout', 'imagery', 'scene', 'motion', 'interaction', 'mobile', 'reading', 'voice'];
+// Coverage groups and categories as in template/CONTRACT.md §5: [group, [[category, definition]]].
+const GROUPS = [
+  ['Look', [['palette', 'colour roles, light/dark'], ['typography', 'families, scale, case, tracking'], ['icons', 'icon set and how icons are drawn'], ['imagery', 'photo treatment, textures, patterns, illustration'], ['scene', '3D/WebGL/canvas scenes drawn by style.js into canvas.scene']]],
+  ['Build', [['components', 'buttons, forms, cards, navigation, feedback'], ['widgets', 'player, calendar, chat, notifications, clock'], ['data', 'charts, stats, tables'], ['layout', 'grid, density, app shells'], ['reading', 'long-form type, TOC, progress, scrollbar, selection']]],
+  ['Move', [['motion', 'page and section enter/exit, scroll effects, transitions between states and pages, overall timing and easing'], ['interaction', 'micro-interactions: how a single control answers you: icon hover animations, button press, toggle flip, dropdown/menu/accordion open and close, toast in/out, focus rings, cursor']]],
+  ['Adapt', [['mobile', 'something explicitly different on small or touch screens (layout, navigation, scene, interactions), not just responsive reflow']]],
+  ['Words', [['voice', 'how the copy talks (DESIGN.md only)']]],
+];
+const CATEGORIES = GROUPS.flatMap(([, cs]) => cs.map(([c]) => c));
+const label = (c) => (c === 'interaction' ? 'Micro-interactions' : c);
 const COVERS = ['cover.svg', 'cover.webp', 'cover.png']; // first found is the style's square cover art
 const LEVELS = ['sourced', 'derived', 'default'];
 const PART_NAMES = ['tokens', ...CATEGORIES];
@@ -102,7 +111,8 @@ for (const slug of dirs(STYLES)) {
   const dir = join(STYLES, slug);
   const where = `styles/${slug}`;
   if (slug === 'default') { errors.push(`${where}: "default" is reserved for the template base`); continue; }
-  if (!existsSync(join(dir, 'style.yaml'))) { errors.push(`${where}: missing style.yaml`); continue; }
+  // a style session writes style.yaml last, so a folder without one is work in progress, not an error
+  if (!existsSync(join(dir, 'style.yaml'))) { console.warn(`${where}: no style.yaml yet, skipped`); continue; }
   let meta;
   try { meta = parseYaml(readFileSync(join(dir, 'style.yaml'), 'utf8')) ?? {}; } catch (e) { errors.push(`${where}/style.yaml: ${e.message}`); continue; }
   for (const key of ['name', 'summary', 'status', 'version']) if (meta[key] == null || meta[key] === '') errors.push(`${where}/style.yaml: missing "${key}"`);
@@ -275,22 +285,11 @@ const gallery = (src) => {
 
 // ---------- catalog app ----------
 function renderCatalog() {
-  const row = (s) => {
-    const draft = s.status === 'draft';
-    const tags = tagList(s);
-    return `<li class="row" data-slug="${esc(s.slug)}" data-name="${esc(s.name)}" data-sourced="${sourced(s).join(' ')}"${draft ? ' data-draft hidden' : ''}
+  const row = (s) => `<li class="row" data-slug="${esc(s.slug)}" data-name="${esc(s.name)}" data-sourced="${sourced(s).join(' ')}"${s.status === 'draft' ? ' data-draft hidden' : ''}
   data-search="${esc([s.name, s.slug, s.summary, ...Object.values(s.tags ?? {}).flat(), ...(s.good_for ?? [])].join(' ').toLowerCase())}">
-  ${s.slug === 'default' ? '<span class="mix-spacer"></span>' : `<input type="checkbox" class="mixbox" value="${esc(s.slug)}" aria-label="Mix: ${esc(s.name)}">`}
-  ${art(s, 36)}
-  <button type="button" class="pick">
-    <span class="name">${esc(s.name)}${draft ? ' <span class="draft">Draft</span>' : ''}</span>
-    ${strip(s.palette)}
-    ${tags.length ? `<span class="tags">${tags.map(esc).join(' · ')}</span>` : ''}
-    ${chips(s)}
-  </button>
-  ${s.slug === 'default' ? '' : `<a class="more" href="/s/${esc(s.slug)}/" aria-label="Details: ${esc(s.name)}">Details</a>`}
+  <button type="button" class="pick">${art(s, 36)}<span class="name">${esc(s.name)}</span></button>
+  ${s.slug === 'default' ? '' : `<input type="checkbox" class="mixbox" value="${esc(s.slug)}" aria-label="Mix: ${esc(s.name)}">`}
 </li>`;
-  };
   const card = (s) => `<li class="card" data-slug="${esc(s.slug)}"${s.status === 'draft' ? ' data-draft hidden' : ''}>
   <div class="card-media"><div class="thumb" inert><iframe title="${esc(s.name)} preview" src="${frameUrl(s.slug, true)}" loading="lazy" tabindex="-1"></iframe></div>${art(s, 112)}</div>
   <h2><button type="button" class="card-open">${esc(s.name)}</button>${s.status === 'draft' ? ' <span class="draft">Draft</span>' : ''}</h2>
@@ -304,12 +303,9 @@ function renderCatalog() {
     title: 'Style catalog',
     bodyAttrs: 'id="catalog" data-view="switch"',
     alternates: [['application/json', '/styles.json'], ['text/plain', '/llms.txt']],
-    body: `<aside class="sidebar" id="sidebar">
-  <div class="sidebar-head">
-    <h1>Style catalog</h1>
-    <button type="button" id="drawer-toggle" aria-expanded="false" aria-controls="sidebar-body"><span class="visually-hidden">Styles, showing </span><span id="current-name"></span></button>
-  </div>
-  <div class="sidebar-body" id="sidebar-body">
+    body: `<header class="catbar" id="catbar">
+  <h1 class="visually-hidden">Style catalog</h1>
+  <div class="tools">
     <div class="views" role="group" aria-label="View">
       <button type="button" data-view="switch" aria-pressed="true">Switcher</button>
       <button type="button" data-view="grid" aria-pressed="false">Grid</button>
@@ -317,27 +313,22 @@ function renderCatalog() {
     <label class="filter"><span class="visually-hidden">Filter styles</span><input type="search" id="filter" placeholder="Filter" autocomplete="off"></label>
     <details class="has-filter" id="has-filter">
       <summary>Sourced <span id="has-count"></span></summary>
-      <fieldset><legend class="visually-hidden">Has sourced</legend>
-        ${CATEGORIES.map((c) => `<label><input type="checkbox" value="${c}">${c}</label>`).join('\n        ')}
-      </fieldset>
+      <div class="has-pop">${GROUPS.map(([g, cs]) => `<fieldset><legend>${g}</legend>${cs.map(([c]) => `<label><input type="checkbox" value="${c}">${label(c)}</label>`).join('')}</fieldset>`).join('\n        ')}</div>
     </details>
-    <ul class="list" id="list">${all.map(row).join('\n')}</ul>
-    <p class="empty" id="list-empty" hidden>No matches</p>
-    <div class="mixbar">
-      <button type="button" id="mix" disabled>Mix</button>
-      <button type="button" id="suggest" class="quiet">Suggest a mix</button>
-    </div>
-    <p class="sidebar-foot"><a href="/board/">Board</a> · <a href="/coverage/">Coverage</a> · <a href="/sources/">Sources</a></p>
-  </div>
-</aside>
-<main class="stage">
-  <div class="stagebar" id="stagebar">
-    <div class="pagebar" id="pagebar" role="group" aria-label="Template page">
-      ${PAGES.map(([key, path, label]) => `<button type="button" data-page="${key}" data-path="${path}" aria-pressed="${key === 'index'}">${label}</button>`).join('\n      ')}
-    </div>
+    <button type="button" id="mix" aria-pressed="false">Mix</button>
+    <button type="button" id="mix-cancel" hidden>Cancel</button>
+    <button type="button" id="suggest">Suggest</button>
+    <a class="more" id="current-more" href="/s/default/" hidden>Details</a>
     <button type="button" id="mobile" aria-pressed="false">Mobile</button>
+    <span class="tool-links"><a href="/board/">Board</a><a href="/coverage/">Coverage</a><a href="/sources/">Sources</a></span>
+    <button type="button" id="bar-hide" aria-controls="catbar">Hide bar</button>
   </div>
-  <iframe id="frame" title="Style preview"></iframe>
+  <ul class="list" id="list" aria-label="Styles">${all.map(row).join('\n')}</ul>
+  <p class="empty" id="list-empty" hidden>No matches</p>
+</header>
+<button type="button" id="bar-show" aria-controls="catbar" hidden>Styles</button>
+<main class="stage">
+  <iframe id="frame" title="Style preview" data-pages="${esc(JSON.stringify(PAGES.map(([key, path]) => [key, path])))}"></iframe>
   <ul class="grid" id="grid" hidden>${all.map(card).join('\n')}</ul>
 </main>
 <dialog id="mix-dialog" closedby="any" aria-labelledby="mix-title">
@@ -356,12 +347,12 @@ function renderDetail(s) {
   const meta = [`Version ${esc(s.version)}`, s.updated && `Updated ${esc(s.updated)}`, s.forked_from && `Forked from ${link(s.forked_from)}`,
     s.mixed_from?.length && `Mixed from ${s.mixed_from.map(link).join(', ')}`].filter(Boolean).join(' · ');
   const tags = Object.entries(s.tags ?? {}).filter(([, v]) => [v].flat().length).map(([k, v]) => `<dt>${esc(k.replace(/_/g, ' '))}</dt><dd>${[v].flat().map(esc).join(', ')}</dd>`).join('');
-  const coverage = CATEGORIES.map((c) => {
+  const coverage = GROUPS.map(([g, cs]) => `<tr class="group"><th scope="colgroup" colspan="4">${g}</th></tr>\n${cs.map(([c]) => {
     const part = s.partOf(c);
     const sec = s.design?.sections.find((x) => x.category === c);
-    return `<tr id="coverage-${c}" class="lv-${part.level}"><th scope="row">${c}</th><td>${part.level}</td>
+    return `<tr id="coverage-${c}" class="lv-${part.level}"><th scope="row">${label(c)}</th><td>${part.level}</td>
   <td>${part.css ? `<a href="${part.css}">${c}.css</a>` : ''}</td><td>${part.md ? `<a href="${part.md}">${esc(sec.title)}</a>` : ''}</td></tr>`;
-  }).join('\n');
+  }).join('\n')}`).join('\n');
   const d = s.design;
   const design = d ? `<section class="design" aria-labelledby="h-design"><h2 id="h-design">DESIGN.md</h2>
 ${d.frontmatter ? `<details class="frontmatter"><summary>Front matter (YAML)</summary><pre>${esc(d.frontmatter)}</pre></details>` : ''}
@@ -447,7 +438,8 @@ function renderCoverage() {
 <main class="detail wide">
   <h1>Coverage</h1>
   <div class="matrix-wrap"><table class="matrix">
-    <thead><tr><th scope="col">Style</th>${CATEGORIES.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead>
+    <thead><tr><th scope="col" rowspan="2">Style</th>${GROUPS.map(([g, cs]) => `<th scope="colgroup" colspan="${cs.length}" class="group">${g}</th>`).join('')}</tr>
+    <tr>${CATEGORIES.map((c) => `<th scope="col">${label(c)}</th>`).join('')}</tr></thead>
     <tbody>${rows}</tbody>
   </table></div>
 </main>`,
@@ -546,6 +538,8 @@ How the CSS is organised:
 - A style redefines the template's CSS custom properties (tokens such as --c-bg, --c-accent, --font-display, --r-md, --dur-2) and targets the template's class names (.btn, .card, .field, .table, .chat, .player, ...). The template contract at ${BASE}/template/CONTRACT.md lists every token, class name, section id and category; read it before reusing a style's CSS on your own markup. The template's markup at ${BASE}/template/ shows those class names in use.
 - style.css is split into parts by category: ${PART_NAMES.join(', ')}. parts/tokens.css holds the custom properties (and any @import of fonts); every other part reads those properties, so take tokens.css too or map its variables onto your own.
 - Each style declares a coverage level per category: sourced (seen in the references), derived (extrapolated in their spirit), default (left at the template default; usually no CSS for that part).
+  Categories, grouped (key: what it covers):
+${GROUPS.flatMap(([g, cs]) => cs.map(([c, def]) => `  - ${c} (${g}): ${def}`)).join('\n')}
 - url() paths inside a style are relative to the style folder (/styles/<slug>/); parts already point one level up (../assets/...). Mirror the files listed in style.json "files" to keep them working.
 - style.js (when present) is an ES module: export default function mount({ root, doc, reducedMotion, isStatic }) returning a teardown function. It adds behaviour only.
 

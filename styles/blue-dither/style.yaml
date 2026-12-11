@@ -1,0 +1,54 @@
+name: Blue Dither
+summary: One ink blue on off-white paper, with dithered fills for charts, photos and texture.
+status: published
+version: 1
+created: 2026-12-11
+updated: 2026-12-11
+palette:
+  - { name: Paper, hex: "#f8f8f5", role: page background }
+  - { name: Ink blue, hex: "#1939ce", role: headings, bars, rules, accent }
+  - { name: Signal blue, hex: "#0000f2", role: full-bleed blocks, primary button }
+  - { name: Navy, hex: "#1a2766", role: body text, mono meta }
+  - { name: Deep navy, hex: "#000091", role: pressed state, text on paper inside blue blocks }
+  - { name: White, hex: "#ffffff", role: raised fields }
+  - { name: Fog, hex: "#eeeeea", role: sunken areas, secondary button }
+fonts:
+  display: Inter Tight 800, tracked -0.05em (stand-in for the Calcite card's heavy grotesk)
+  poster: Sofia Sans Extra Condensed 200, all caps (stand-in for Rules Gothic Compressed)
+  body: Inter Tight 400
+  mono: Geist Mono 300/400 (labels, numbers, meta)
+tags:
+  mood: [technical, crisp, cold, confident]
+  movement: [dither, halftone, swiss, data-poster]
+  palette: [monochrome blue, paper]
+good_for:
+  - benchmark and results pages
+  - research labs and open-source projects
+  - data-heavy landing pages
+  - developer tools and changelogs
+sources:
+  - id: x-2131010681457803342
+    role: primary
+    note: The whole data voice. Paper and one ink blue, heavy tight headings, light mono meta, dotted rules, dithered chart areas and bars, the dithered landscape band, huge numbers.
+  - id: site-nousresearch-com-20261006
+    role: supporting
+    note: Pure RGB blue full-bleed blocks, ultra-condensed thin caps at poster size, blue halftone photo treatment, small condensed uppercase buttons with 3px corners, the thin blue frame around the viewport.
+coverage:
+  palette: sourced
+  typography: sourced
+  icons: derived
+  components: derived
+  widgets: derived
+  data: sourced
+  layout: sourced
+  imagery: sourced
+  scene: derived
+  motion: sourced
+  interaction: sourced
+  mobile: sourced
+  reading: derived
+  voice: sourced
+history:
+  - version: 1
+    date: 2026-12-11
+    summary: First version from the Calcite benchmark cards and the Oct 2026 Nous Research site.

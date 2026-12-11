@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a34"/><stop offset=".5" stop-color="#ff2b52"/><stop offset="1" stop-color="#d6004e"/></linearGradient>
+    <radialGradient id="b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff7aa3"/><stop offset=".6" stop-color="#ff0a5e"/><stop offset="1" stop-color="#d6004e"/></radialGradient>
+    <pattern id="d" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="12" r="9" fill="#ff3a72" stroke="#d9004c" stroke-width="1.5"/><circle cx="0" cy="28" r="9" fill="#ff5a88" stroke="#d9004c" stroke-width="1.5"/><circle cx="32" cy="28" r="9" fill="#ff5a88" stroke="#d9004c" stroke-width="1.5"/></pattern>
+    <clipPath id="c"><rect width="256" height="256" rx="40"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="256" height="256" fill="#fff4ec"/>
+    <rect width="256" height="130" fill="#ff0a5e"/><rect width="256" height="130" fill="url(#d)"/>
+    <!-- scalloped edge -->
+    <g fill="#fff4ec"><circle cx="0" cy="130" r="20"/><circle cx="40" cy="130" r="20"/><circle cx="80" cy="130" r="20"/><circle cx="120" cy="130" r="20"/><circle cx="160" cy="130" r="20"/><circle cx="200" cy="130" r="20"/><circle cx="240" cy="130" r="20"/><rect y="130" width="256" height="126"/></g>
+    <!-- bonbon -->
+    <g transform="translate(128 92) rotate(-12)">
+      <path d="M-62 -4 L-96 -26 L-96 26 L-62 4 Z M62 -4 L96 -26 L96 26 L62 4 Z" fill="#e8ef00" stroke="#43001d" stroke-width="5" stroke-linejoin="round"/>
+      <circle r="58" fill="#43001d" transform="translate(0 7)"/>
+      <circle r="58" fill="url(#b)" stroke="#fff" stroke-width="5"/>
+      <path d="M-34 -22 Q-20 -42 6 -44" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+      <circle cx="26" cy="-30" r="4" fill="#fff" opacity=".8"/>
+    </g>
+    <!-- title -->
+    <g font-family="'Bagel Fat One','Arial Rounded MT Bold','Trebuchet MS',sans-serif" font-size="46" text-anchor="middle" stroke-linejoin="round">
+      <text x="128" y="186" fill="#43001d" stroke="#43001d" stroke-width="12" transform="translate(0 5)">Raspberry</text>
+      <text x="128" y="186" fill="#fff" stroke="#fff" stroke-width="12">Raspberry</text>
+      <text x="128" y="186" fill="url(#g)">Raspberry</text>
+      <text x="128" y="232" font-size="46" fill="#43001d" stroke="#43001d" stroke-width="12" transform="translate(0 5)">Candy</text>
+      <text x="128" y="232" fill="#fff" stroke="#fff" stroke-width="12">Candy</text>
+      <text x="128" y="232" fill="#e8ef00" stroke="#43001d" stroke-width="2">Candy</text>
+    </g>
+  </g>
+  <rect x="3" y="3" width="250" height="250" rx="37" fill="none" stroke="#43001d" stroke-width="6"/>
+</svg>

@@ -33,7 +33,7 @@
     <a href="app.html" aria-current="page">App</a>
     <a href="specimen.html">Specimen</a>
   </nav>
-  <a class="icon-btn" href="#activity" aria-label="Notifications, 2 unread"><span class="icon" data-icon="bell" aria-hidden="true"></span></a>
+  <a class="icon-btn" data-icon="bell" href="#activity" aria-label="Notifications, 2 unread"><span class="icon" data-icon="bell" aria-hidden="true"></span></a>
 </header>
 
 <div class="app-frame" data-section="app">
@@ -76,8 +76,16 @@
       <p>Contract in progress: Ore barge Tessaly, Ring B. 14.2 of 20 t on board.</p>
       <div class="card-actions">
         <button class="btn btn-primary btn-lg" type="button" data-toast="Halcyon Drift will start when the update finishes."><span class="icon" data-icon="play" aria-hidden="true"></span>Play</button>
-        <button class="icon-btn" type="button" aria-label="Favourite" aria-pressed="true"><span class="icon" data-icon="heart" aria-hidden="true"></span></button>
-        <button class="icon-btn" type="button" aria-label="Game settings"><span class="icon" data-icon="settings" aria-hidden="true"></span></button>
+        <button class="icon-btn" data-icon="heart" type="button" aria-label="Favourite" aria-pressed="true"><span class="icon" data-icon="heart" aria-hidden="true"></span></button>
+        <button class="icon-btn" data-icon="settings" type="button" aria-label="Game settings"><span class="icon" data-icon="settings" aria-hidden="true"></span></button>
+        <button class="icon-btn" data-icon="more" type="button" popovertarget="menu-g0" aria-haspopup="menu" aria-label="Halcyon Drift actions"><span class="icon" data-icon="more" aria-hidden="true"></span></button>
+        <div class="menu" id="menu-g0" popover role="menu" aria-label="Halcyon Drift">
+          <button class="menu-item" type="button" role="menuitem" data-toast="Halcyon Drift added to favourites."><span class="icon" data-icon="heart" aria-hidden="true"></span>Favourite</button>
+          <button class="menu-item" type="button" role="menuitem" data-toast="Link to Halcyon Drift copied."><span class="icon" data-icon="share" aria-hidden="true"></span>Share</button>
+          <button class="menu-item" type="button" role="menuitem"><span class="icon" data-icon="settings" aria-hidden="true"></span>Properties</button>
+          <hr class="menu-sep" role="separator">
+          <button class="menu-item is-danger" type="button" role="menuitem"><span class="icon" data-icon="trash" aria-hidden="true"></span>Uninstall</button>
+        </div>
       </div>
     </div>
   </article>
@@ -86,26 +94,74 @@
     <li class="card game">
       <div class="card-media media"><img class="photo" src="media/mars.webp" width="1600" height="900" alt="" loading="lazy"></div>
       <div class="card-body"><h3 class="card-title">Red Dust Rally</h3><p class="card-meta">48 h played</p></div>
+      <button class="icon-btn card-menu" data-icon="more" type="button" popovertarget="menu-g1" aria-haspopup="menu" aria-label="Red Dust Rally actions"><span class="icon" data-icon="more" aria-hidden="true"></span></button>
+      <div class="menu" id="menu-g1" popover role="menu" aria-label="Red Dust Rally">
+        <button class="menu-item" type="button" role="menuitem" data-toast="Red Dust Rally added to favourites."><span class="icon" data-icon="heart" aria-hidden="true"></span>Favourite</button>
+        <button class="menu-item" type="button" role="menuitem" data-toast="Link to Red Dust Rally copied."><span class="icon" data-icon="share" aria-hidden="true"></span>Share</button>
+        <button class="menu-item" type="button" role="menuitem"><span class="icon" data-icon="settings" aria-hidden="true"></span>Properties</button>
+        <hr class="menu-sep" role="separator">
+        <button class="menu-item is-danger" type="button" role="menuitem"><span class="icon" data-icon="trash" aria-hidden="true"></span>Uninstall</button>
+      </div>
     </li>
     <li class="card game">
       <div class="card-media media"><img class="photo" src="media/charon.webp" width="1200" height="1200" alt="" loading="lazy"></div>
       <div class="card-body"><h3 class="card-title">Ninth Moon</h3><p class="card-meta">Queued · 38 GB</p></div>
+      <button class="icon-btn card-menu" data-icon="more" type="button" popovertarget="menu-g2" aria-haspopup="menu" aria-label="Ninth Moon actions"><span class="icon" data-icon="more" aria-hidden="true"></span></button>
+      <div class="menu" id="menu-g2" popover role="menu" aria-label="Ninth Moon">
+        <button class="menu-item" type="button" role="menuitem" data-toast="Ninth Moon added to favourites."><span class="icon" data-icon="heart" aria-hidden="true"></span>Favourite</button>
+        <button class="menu-item" type="button" role="menuitem" data-toast="Link to Ninth Moon copied."><span class="icon" data-icon="share" aria-hidden="true"></span>Share</button>
+        <button class="menu-item" type="button" role="menuitem"><span class="icon" data-icon="settings" aria-hidden="true"></span>Properties</button>
+        <hr class="menu-sep" role="separator">
+        <button class="menu-item is-danger" type="button" role="menuitem"><span class="icon" data-icon="trash" aria-hidden="true"></span>Uninstall</button>
+      </div>
     </li>
     <li class="card game">
       <div class="card-media media"><img class="photo" src="media/ring-nebula.webp" width="1400" height="1304" alt="" loading="lazy"></div>
       <div class="card-body"><h3 class="card-title">Perihelion</h3><p class="card-meta">Not installed · 12 GB</p></div>
+      <button class="icon-btn card-menu" data-icon="more" type="button" popovertarget="menu-g3" aria-haspopup="menu" aria-label="Perihelion actions"><span class="icon" data-icon="more" aria-hidden="true"></span></button>
+      <div class="menu" id="menu-g3" popover role="menu" aria-label="Perihelion">
+        <button class="menu-item" type="button" role="menuitem" data-toast="Perihelion added to favourites."><span class="icon" data-icon="heart" aria-hidden="true"></span>Favourite</button>
+        <button class="menu-item" type="button" role="menuitem" data-toast="Link to Perihelion copied."><span class="icon" data-icon="share" aria-hidden="true"></span>Share</button>
+        <button class="menu-item" type="button" role="menuitem"><span class="icon" data-icon="settings" aria-hidden="true"></span>Properties</button>
+        <hr class="menu-sep" role="separator">
+        <button class="menu-item is-danger" type="button" role="menuitem"><span class="icon" data-icon="trash" aria-hidden="true"></span>Uninstall</button>
+      </div>
     </li>
     <li class="card game">
       <div class="card-media media"><img class="photo" src="media/moonwalk.webp" width="1400" height="1409" alt="" loading="lazy"></div>
       <div class="card-body"><h3 class="card-title">The Long Walk</h3><p class="card-meta">9 h played</p></div>
+      <button class="icon-btn card-menu" data-icon="more" type="button" popovertarget="menu-g4" aria-haspopup="menu" aria-label="The Long Walk actions"><span class="icon" data-icon="more" aria-hidden="true"></span></button>
+      <div class="menu" id="menu-g4" popover role="menu" aria-label="The Long Walk">
+        <button class="menu-item" type="button" role="menuitem" data-toast="The Long Walk added to favourites."><span class="icon" data-icon="heart" aria-hidden="true"></span>Favourite</button>
+        <button class="menu-item" type="button" role="menuitem" data-toast="Link to The Long Walk copied."><span class="icon" data-icon="share" aria-hidden="true"></span>Share</button>
+        <button class="menu-item" type="button" role="menuitem"><span class="icon" data-icon="settings" aria-hidden="true"></span>Properties</button>
+        <hr class="menu-sep" role="separator">
+        <button class="menu-item is-danger" type="button" role="menuitem"><span class="icon" data-icon="trash" aria-hidden="true"></span>Uninstall</button>
+      </div>
     </li>
     <li class="card game">
       <div class="card-media media"><img class="photo" src="media/pillars.webp" width="960" height="1200" alt="" loading="lazy"></div>
       <div class="card-body"><h3 class="card-title">Pillars</h3><p class="card-meta">131 h played</p></div>
+      <button class="icon-btn card-menu" data-icon="more" type="button" popovertarget="menu-g5" aria-haspopup="menu" aria-label="Pillars actions"><span class="icon" data-icon="more" aria-hidden="true"></span></button>
+      <div class="menu" id="menu-g5" popover role="menu" aria-label="Pillars">
+        <button class="menu-item" type="button" role="menuitem" data-toast="Pillars added to favourites."><span class="icon" data-icon="heart" aria-hidden="true"></span>Favourite</button>
+        <button class="menu-item" type="button" role="menuitem" data-toast="Link to Pillars copied."><span class="icon" data-icon="share" aria-hidden="true"></span>Share</button>
+        <button class="menu-item" type="button" role="menuitem"><span class="icon" data-icon="settings" aria-hidden="true"></span>Properties</button>
+        <hr class="menu-sep" role="separator">
+        <button class="menu-item is-danger" type="button" role="menuitem"><span class="icon" data-icon="trash" aria-hidden="true"></span>Uninstall</button>
+      </div>
     </li>
     <li class="card game">
       <div class="card-media media"><img class="photo" src="media/earth.webp" width="1200" height="1201" alt="" loading="lazy"></div>
       <div class="card-body"><h3 class="card-title">Tidewater</h3><p class="card-meta">2 h played</p></div>
+      <button class="icon-btn card-menu" data-icon="more" type="button" popovertarget="menu-g6" aria-haspopup="menu" aria-label="Tidewater actions"><span class="icon" data-icon="more" aria-hidden="true"></span></button>
+      <div class="menu" id="menu-g6" popover role="menu" aria-label="Tidewater">
+        <button class="menu-item" type="button" role="menuitem" data-toast="Tidewater added to favourites."><span class="icon" data-icon="heart" aria-hidden="true"></span>Favourite</button>
+        <button class="menu-item" type="button" role="menuitem" data-toast="Link to Tidewater copied."><span class="icon" data-icon="share" aria-hidden="true"></span>Share</button>
+        <button class="menu-item" type="button" role="menuitem"><span class="icon" data-icon="settings" aria-hidden="true"></span>Properties</button>
+        <hr class="menu-sep" role="separator">
+        <button class="menu-item is-danger" type="button" role="menuitem"><span class="icon" data-icon="trash" aria-hidden="true"></span>Uninstall</button>
+      </div>
     </li>
   </ul>
 </section>
@@ -119,13 +175,13 @@
   <div class="alert alert-warning">
     <span class="icon" data-icon="warning" aria-hidden="true"></span>
     <div><p class="alert-title">Drive D: is almost full</p><p>Ninth Moon needs 38 GB and drive D: has 21 GB free.</p></div>
-    <button class="icon-btn" type="button" aria-label="Dismiss"><span class="icon" data-icon="close" aria-hidden="true"></span></button>
+    <button class="icon-btn" data-icon="close" type="button" aria-label="Dismiss"><span class="icon" data-icon="close" aria-hidden="true"></span></button>
   </div>
 
   <div class="widgets">
     <div class="card downloads">
       <div class="card-body">
-        <div class="widget-head"><h3 class="card-title">Downloads</h3><button class="icon-btn" type="button" aria-label="Pause all"><span class="icon" data-icon="pause" aria-hidden="true"></span></button></div>
+        <div class="widget-head"><h3 class="card-title">Downloads</h3><button class="icon-btn" data-icon="pause" type="button" aria-label="Pause all"><span class="icon" data-icon="pause" aria-hidden="true"></span></button></div>
         <div class="field">
           <label class="field-label" for="dl-1">Halcyon Drift, update 1.8.2</label>
           <progress class="progress" id="dl-1" max="6.1" value="2.4">39%</progress>
@@ -169,7 +225,7 @@
         </ol>
         <form class="chat-input" action="#">
           <input class="input" type="text" aria-label="Message" placeholder="Message your crew">
-          <button class="icon-btn" type="submit" aria-label="Send"><span class="icon" data-icon="arrow-right" aria-hidden="true"></span></button>
+          <button class="icon-btn" data-icon="arrow-right" type="submit" aria-label="Send"><span class="icon" data-icon="arrow-right" aria-hidden="true"></span></button>
         </form>
       </div>
     </div>
@@ -198,9 +254,9 @@
         <input class="range player-seek" type="range" min="0" max="220" value="72" aria-label="Position">
         <div class="player-time"><span>1:12</span><span>3:40</span></div>
         <div class="player-controls">
-          <button class="icon-btn" type="button" aria-label="Previous track"><span class="icon icon-flip" data-icon="skip-next" aria-hidden="true"></span></button>
-          <button class="icon-btn player-play" type="button" aria-label="Play"><span class="icon" data-icon="play" aria-hidden="true"></span></button>
-          <button class="icon-btn" type="button" aria-label="Next track"><span class="icon" data-icon="skip-next" aria-hidden="true"></span></button>
+          <button class="icon-btn" data-icon="skip-next" type="button" aria-label="Previous track"><span class="icon icon-flip" data-icon="skip-next" aria-hidden="true"></span></button>
+          <button class="icon-btn player-play" data-icon="play" type="button" aria-label="Play"><span class="icon" data-icon="play" aria-hidden="true"></span></button>
+          <button class="icon-btn" data-icon="skip-next" type="button" aria-label="Next track"><span class="icon" data-icon="skip-next" aria-hidden="true"></span></button>
         </div>
       </div>
     </div>
@@ -208,9 +264,9 @@
     <div class="card calendar">
       <div class="card-body">
         <div class="calendar-head">
-          <button class="icon-btn" type="button" aria-label="Previous month"><span class="icon" data-icon="arrow-left" aria-hidden="true"></span></button>
+          <button class="icon-btn" data-icon="arrow-left" type="button" aria-label="Previous month"><span class="icon" data-icon="arrow-left" aria-hidden="true"></span></button>
           <h3 class="card-title">December 2026</h3>
-          <button class="icon-btn" type="button" aria-label="Next month"><span class="icon" data-icon="arrow-right" aria-hidden="true"></span></button>
+          <button class="icon-btn" data-icon="arrow-right" type="button" aria-label="Next month"><span class="icon" data-icon="arrow-right" aria-hidden="true"></span></button>
         </div>
         <table class="calendar-grid">
           <thead><tr><th abbr="Monday">M</th><th abbr="Tuesday">T</th><th abbr="Wednesday">W</th><th abbr="Thursday">T</th><th abbr="Friday">F</th><th abbr="Saturday">S</th><th abbr="Sunday">S</th></tr></thead>

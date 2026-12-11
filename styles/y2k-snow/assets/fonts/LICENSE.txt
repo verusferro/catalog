@@ -1,0 +1,2 @@
+TeX Gyre Adventor (GUST e-foundry), subset to Latin and converted to WOFF2.
+License: GUST Font License, https://www.gust.org.pl/projects/e-foundry/licenses

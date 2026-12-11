@@ -7,28 +7,41 @@
 
 # Style catalog
 
-The owner's curated catalog of design styles. One showcase page (`template/`) is re-skinned by every style; the site shows them in a grid and in a switcher that slides between styles.
+The owner's curated catalog of design styles, for anything from personal sites to apps. One showcase (`template/`, a 3-page fictional sci-fi co-op game "Halcyon Drift": landing, app, specimen) is re-skinned by every style. The catalog shows the styles in a switcher (a toggleable top bar of covers and names; the preview slides between styles) and a grid.
+
+Mainly read by the owner's coding agents: everything a person can see is also available as JSON, markdown and per-category CSS (`/llms.txt`, `/styles.json`, `/styles/<slug>/style.json`, `/styles/<slug>/parts/<category>.css`), so an agent can fetch "the widgets from X" directly.
 
 ## Layout
 
 ```
-template/            showcase page + CONTRACT.md (tokens, class names; read it before writing any style)
-styles/<slug>/       style.yaml (metadata), style.css (the skin), DESIGN.md, assets/ (fonts, images), versions/v<N>.css
+template/            showcase pages + CONTRACT.md (tokens, class names, coverage categories; read it before writing any style)
+styles/<slug>/       style.yaml, style.css, optional style.js, DESIGN.md, cover.svg|webp, assets/, versions/v<N>.css
 sources/<id>/        one reference each: source.json + original media, thumbs, screenshots, video frames, extraction/
-inbox/               written by the inbox service behind https://catalog.verusferro.com/api/ (mixes, feedback, submissions, comments): <id>/item.json + uploads. Gitignored. Mark handled items "status": "done"; never delete. Service code: inbox-service/ (redeploy = ask the owner, see DEPLOYED.md)
-docs/                llm-ui-smells.md (copy rules), plus reference notes
-scripts/ingest.mjs   reference → sources/<id>/   (x.com posts, websites incl. web.archive.org, local images/videos)
-scripts/build.mjs    builds the site to /tmp/catalog-build and rsyncs it into site/ (--check validates only)
-catalog-ui/          the catalog's own pages (grid, switcher, detail pages)
+inbox/               written by the inbox service behind https://catalog.verusferro.com/api/ (mixes, feedback, submissions, comments): <id>/item.json + uploads. Gitignored. Mark handled items "status": "done"; never delete. Service code: inbox-service/ (redeploying = ask the owner, see DEPLOYED.md)
+docs/                llm-ui-smells.md (copy and UI rules), plus reference notes
+scripts/ingest.mjs   reference → sources/<id>/   (x.com posts, websites incl. web.archive.org and WebGL, local images/videos)
+scripts/build.mjs    builds the site to /tmp/catalog-build and rsyncs it into site/ (--check validates only; --out <dir> builds without publishing; --styles <dir> builds a subset)
+catalog-ui/          the catalog's own pages (switcher, grid, detail, coverage, sources, board)
 .omp/skills/         style-extract, style-mix: how to make and change styles
 ```
 
+## Owner preferences (apply everywhere)
+
+- **No unnecessary subtext** on the site or in styles: labels and data only, no ledes, no helper sentences (`docs/llm-ui-smells.md`).
+- **The template is a real-feeling product**, not a debug page: common usage on the first page, then the app page; the exhaustive specimen comes last.
+- **Styles are judged on taste and behaviour**: type, components, motion, micro-interactions, scrollbars and reading aids, mobile differences, 3D scenes. Not just palettes. Animations on the source must move in the style.
+- **Coverage categories** (CONTRACT §5) tell what each style really offers, grouped Look / Build / Move / Adapt / Words, so styles can be mixed per category.
+- **Style names** are simple, clean, unique and self-explanatory (style-extract §4). Each style has a cover art like a game box cover.
+- **Similar new reference → ask** the owner: update, fork, or new.
+- **No third-party integrations** (Discord, etc.) unless the owner asks. Free and local first.
+
 ## Sessions
 
-- This folder has two kinds of sessions. **Site-builder** sessions change the template, catalog UI and scripts. **Style** sessions (new style, update, fork, mix, refine) follow `.omp/skills/style-extract` or `.omp/skills/style-mix` and touch only `styles/`, `sources/`, `inbox/`.
-- Images the owner attaches in chat are saved under `~/.paseo/uploads/upload_<uuid>/<name>` (newest = most recent attachment). Ingest them by path. File extensions there can lie; ingest checks the bytes.
-- Chromium for Playwright and designlang: `export PLAYWRIGHT_BROWSERS_PATH=$HOME/.local/share/ms-playwright` (ingest.mjs sets it itself).
-- Publish with `node scripts/build.mjs` after any change to styles, sources, template or catalog-ui. Run `node scripts/build.mjs --check` first.
+- Two kinds of sessions. **Site-builder** sessions change the template, catalog UI and scripts. **Style** sessions (new style, update, fork, mix, refine) follow `.omp/skills/style-extract` or `.omp/skills/style-mix` and touch only `styles/`, `sources/`, `inbox/`.
+- Template changes that alter structure update `template/CONTRACT.md` in the same change.
+- Images the owner attaches in chat are saved under `~/.paseo/uploads/upload_<uuid>/<name>` (newest = most recent). Ingest them by path. File extensions there can lie; ingest checks the bytes.
+- Playwright and designlang: `export PLAYWRIGHT_BROWSERS_PATH=$HOME/.local/share/ms-playwright` (ingest.mjs sets it itself). No GPU: WebGL renders in software with the launch args in style-extract §5. RAM is small and shared: one browser at a time, and never `pkill` browsers.
+- Several sessions may run at once. Build with `--out` while working; publish (`node scripts/build.mjs --check && node scripts/build.mjs`) only finished work. Style folders without `style.yaml` are skipped as work in progress.
 - The site is public: never put secrets or private notes in `site/`. The inbox is public through /api/ by design; posting needs a passcode the owner holds.
 - Commit with Conventional Commits (e.g. `feat(style): add blue-dither`, `fix(template): …`).
 - Log installs and config changes outside this folder in `changes.log`.

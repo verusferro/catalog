@@ -1,0 +1,46 @@
+{
+  "captured_at": "2026-12-11T00:20:42.612Z",
+  "publish_media": true,
+  "id": "site-tsubi-club-20261211",
+  "type": "site",
+  "url": "https://tsubi.club/",
+  "title": "tsubi.club",
+  "files": [
+    {
+      "path": "mobile.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.824
+        },
+        {
+          "hex": "#252525",
+          "share": 0.069
+        },
+        {
+          "hex": "#aeaeae",
+          "share": 0.067
+        },
+        {
+          "hex": "#080808",
+          "share": 0.041
+        }
+      ]
+    },
+    {
+      "path": "thumb-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "scroll.webm",
+      "kind": "video"
+    },
+    {
+      "path": "extraction/",
+      "kind": "extraction"
+    }
+  ]
+}

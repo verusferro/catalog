@@ -1,0 +1,53 @@
+name: Raspberry Candy
+summary: Fat rounded type, glossy raspberry pills on a hard wine shadow, scalloped edges and bouncy presses on a cream page.
+status: published
+version: 1
+created: 2026-12-11
+updated: 2026-12-11
+palette:
+  - { name: Cream, hex: "#fff4ec", role: "page background" }
+  - { name: Blush, hex: "#ffeadd", role: "sunken tiles, inputs, tracks" }
+  - { name: Peach ring, hex: "#ffcdbc", role: "1px rings, hairlines, hard resting shadows" }
+  - { name: Raspberry, hex: "#d6004e", role: "primary action, display headings, accent bands" }
+  - { name: Skin pink, hex: "#ff0a5e", role: "gradient top of the glossy fills, scale texture" }
+  - { name: Wine, hex: "#43001d", role: "text, press shadow, code chip, focus ring" }
+  - { name: Highlighter, hex: "#e8ef00", role: "note chips, selection, timeline line, secondary accent" }
+  - { name: Pale leaf, hex: "#e6edbd", role: "alternate section background" }
+  - { name: Leaf, hex: "#2f7a00", role: "success, third chart series" }
+  - { name: Ember, hex: "#ff6a34", role: "headline gradient, second chart series" }
+fonts:
+  display: Bagel Fat One 400 (fat rounded; headings, prices, stat values)
+  body: Figtree 400-800
+  mono: JetBrains Mono 400/600 (code chip)
+tags:
+  mood: [juicy, playful, tactile, sweet, loud]
+  movement: [press-down, squash, bounce, wobble]
+  palette: [raspberry, cream, highlighter yellow, wine]
+good_for:
+  - casual and party game landing pages
+  - launchers, store fronts and kids-adjacent apps
+  - promo and countdown sites
+  - sticker-like dashboards that should feel fun
+sources:
+  - id: site-lichii-org-20261107
+    role: primary
+    note: "Measured palette (raspberry, wine, highlighter yellow, cream, pale green), Bagel Fat One / Figtree / JetBrains Mono, 16/24/999 radii, the hard 0 6px 0 1px wine shadow plus 1px peach ring, outlined gradient headline, scalloped section edges, pill buttons and tabs, yellow note chip, numbered step circles, dark code chip, status-grouped cards and the raspberry timeline with a yellow line. The scale texture, fruit-free cover motif and all micro-interactions beyond 150-200 ms ease-out are extrapolated."
+coverage:
+  palette: sourced
+  typography: sourced
+  icons: default
+  components: sourced
+  widgets: derived
+  data: derived
+  layout: sourced
+  imagery: sourced
+  scene: default
+  motion: derived
+  interaction: derived
+  mobile: derived
+  reading: derived
+  voice: derived
+history:
+  - version: 1
+    date: 2026-12-11
+    summary: First version from lichii.org (Wayback, Nov 2026).

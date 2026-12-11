@@ -1,0 +1,56 @@
+name: Pixel Terminal
+summary: Terminal apps on deep navy, with pixel display type, block-cell bars, braille-dot charts and a light window bar.
+status: published
+version: 1
+created: 2026-12-11
+updated: 2026-12-11
+palette:
+  - { name: Void, hex: "#05080f", role: page background }
+  - { name: Panel, hex: "#0a111d", role: raised surfaces }
+  - { name: Trace navy, hex: "#0e1829", role: sunken areas, hover rows, chips }
+  - { name: Text, hex: "#e9edf5", role: body text }
+  - { name: Dim, hex: "#8f9ab0", role: secondary text, dim half of two-tone titles }
+  - { name: Line, hex: "#243049", role: borders, dashed rules }
+  - { name: Chip, hex: "#e8ecf2", role: inverted hover and selected chips }
+  - { name: Green, hex: "#3ee08f", role: accent, primary action, progress fill }
+  - { name: Amber, hex: "#f6b24c", role: second accent, p99, counters, selection }
+  - { name: Red, hex: "#f2604f", role: danger, failing pod }
+  - { name: Cyan, hex: "#62cdf5", role: focus ring, chart line }
+  - { name: Selection blue, hex: "#3b82f6", role: left selection bar on rows and inputs }
+  - { name: Window chrome, hex: "#f4f5f7", role: light title bar with traffic lights }
+fonts:
+  display: Departure Mono 400 (self-hosted, OFL), lowercase, stand-in for the video's pixel display face
+  body: JetBrains Mono 400-700 (self-hosted, OFL), stand-in for the video's small UI mono
+  mono: JetBrains Mono
+tags:
+  mood: [technical, nocturnal, playful, crisp]
+  movement: [pixel-art, terminal, retro-game]
+  palette: [deep-navy, green, amber]
+good_for:
+  - developer tools and CLIs
+  - games and demo-scene pages
+  - dashboards and observability products
+  - launch pages for terminal software
+sources:
+  - id: x-2129033440440017207
+    role: primary
+    note: The whole look. Light macOS window bar around dark terminal screens, chunky pixel display titles with a bright word and a dim word, per-scene accents, block progress bars, braille-dot ridgeline chart, white and coloured label chips, 60 fps counter, pixelated art with a cell grid.
+coverage:
+  palette: sourced
+  typography: sourced
+  icons: derived
+  components: derived
+  widgets: derived
+  data: sourced
+  layout: derived
+  imagery: sourced
+  scene: sourced
+  motion: sourced
+  interaction: derived
+  mobile: derived
+  reading: derived
+  voice: derived
+history:
+  - version: 1
+    date: 2026-12-11
+    summary: First version from the tui launch video.
