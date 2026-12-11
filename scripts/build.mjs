@@ -278,7 +278,8 @@ const sourced = (s) => CATEGORIES.filter((c) => s.coverage[c] === 'sourced');
 const strip = (palette = []) => `<span class="strip" aria-hidden="true">${palette.map((p) => `<span style="background:${esc(p.hex)}"></span>`).join('')}</span>`;
 // Square cover art: the style's cover file, else diagonal bands of its palette, else the neutral .art background (CSS).
 // A variant with neither its own cover nor its own palette shows the parent's cover.
-const coverUrl = (s) => (s.cover ? `/styles/${s.slug}/${s.cover}` : s.parent && !s.ownPalette ? coverUrl(s.parent) : null);
+// versioned by content hash: the CDN and browsers cache for hours, so a redrawn cover needs a new URL
+const coverUrl = (s) => (s.cover ? `/styles/${s.slug}/${s.cover}?v=${createHash('sha256').update(readFileSync(join(s.dir, s.cover))).digest('hex').slice(0, 10)}` : s.parent && !s.ownPalette ? coverUrl(s.parent) : null);
 const art = (s, size) => (coverUrl(s)
   ? `<img class="art" src="${coverUrl(s)}" alt="" width="${size}" height="${size}" loading="lazy">`
   : `<span class="art" aria-hidden="true"${s.palette?.length ? ` style="background:linear-gradient(135deg, ${s.palette.map((p, i, a) => `${esc(p.hex)} ${(i * 100) / a.length}% ${((i + 1) * 100) / a.length}%`).join(', ')})"` : ''}></span>`);
