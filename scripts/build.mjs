@@ -244,13 +244,20 @@ const json = (path, data) => write(path, `${JSON.stringify(data, null, 2)}\n`);
 const frameUrl = (slug, still, palette) => `/template/?style=${encodeURIComponent(slug).replace(/%2F/g, '/')}${still ? '&static=1' : ''}${palette ? `&palette=${palette}` : ''}`;
 // for the catalog's palette picker: [id, name, swatch colours]
 const toOklch = converter('oklch');
-// three dots per palette: its lightest, most colourful and darkest colours, in that order
+// three dots per palette, picked by role: its light end, its signature colour, its dark end.
+// Light and dark are the page and text colours (whichever is lighter goes first); the signature colour is the
+// primary/main accent role, else another accent, else the most saturated colour that is neither page nor text.
 function swatch(list) {
-  const cs = (list ?? []).map((c) => ({ hex: c.hex, ...toOklch(c.hex) })).filter((c) => c.l != null);
+  const cs = (list ?? []).map((c) => ({ hex: c.hex, role: String(c.role ?? '').toLowerCase(), ...toOklch(c.hex) })).filter((c) => c.l != null);
   if (cs.length < 3) return cs.map((c) => c.hex);
-  const byL = [...cs].sort((a, b) => b.l - a.l);
-  const light = byL[0], dark = byL.at(-1);
-  const vivid = cs.filter((c) => c !== light && c !== dark).sort((a, b) => (b.c ?? 0) - (a.c ?? 0))[0];
+  const page = cs.find((c) => /\bpage\b|background|backdrop/.test(c.role)) ?? cs[0];
+  const contrast = (c) => Math.abs(c.l - page.l);
+  const text = cs.find((c) => c !== page && /\btext\b|\bink\b/.test(c.role) && !/secondary|muted|dim/.test(c.role))
+    ?? cs.filter((c) => c !== page).sort((x, y) => contrast(y) - contrast(x))[0];
+  const rest = cs.filter((c) => c !== page && c !== text);
+  const vivid = rest.find((c) => /^accent|primary/.test(c.role)) ?? rest.find((c) => /accent/.test(c.role) && !/second/.test(c.role))
+    ?? rest.find((c) => /accent/.test(c.role)) ?? [...rest].sort((x, y) => (y.c ?? 0) - (x.c ?? 0))[0];
+  const [light, dark] = page.l >= text.l ? [page, text] : [text, page];
   return [light.hex, vivid.hex, dark.hex];
 }
 // first entry is the base look (id null)

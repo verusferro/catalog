@@ -29,7 +29,7 @@ palettes:
       - { name: Muted, hex: "#a3a3a8", role: "secondary text" }
       - { name: Cocoa, hex: "#c9a27c", role: "spaced section titles" }
       - { name: Cream band, hex: "#1f1c18", role: "alternating section bands" }
-      - { name: Marigold, hex: "#fdb94d", role: "the coloured stroke, progress, focus" }
+      - { name: Marigold, hex: "#fdb94d", role: "the coloured stroke, accent, progress, focus" }
       - { name: Like pink, hex: "#fe587a", role: "hearts, danger" }
 fonts:
   display: M PLUS 1p 800 (rounded, heavy; the tile and title face)
