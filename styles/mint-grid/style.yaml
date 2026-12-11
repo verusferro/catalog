@@ -1,0 +1,56 @@
+name: Mint Grid
+summary: A mint ground under a drifting white grid, wide thin caps, hard white offset shadows and a twisting grey beam on black.
+status: published
+version: 1
+created: 2026-12-11
+updated: 2026-12-11
+palette:
+  - { name: Mint, hex: "#a1c8bc", role: "page ground, primary-button text, scrollbar thumb" }
+  - { name: Ink, hex: "#000000", role: "text, primary buttons, focus ring, chart line" }
+  - { name: White, hex: "#ffffff", role: "grid lines, hard offset shadows, left bars, panel rims" }
+  - { name: Violet, hex: "#402484", role: "shop backdrop on hover, second accent" }
+  - { name: Leaf, hex: "#68bc64", role: "blog backdrop on hover, avatar tint" }
+  - { name: Ash, hex: "#bdc3c9", role: "network backdrop on hover, avatar tint" }
+  - { name: Orange, hex: "#ff8000", role: "files backdrop on hover" }
+  - { name: Beam grey, hex: "#999999", role: "scene fill, the grey blocks" }
+  - { name: Deep teal, hex: "#24413a", role: "secondary text (inferred, 6:1 on mint)" }
+  - { name: Forest, hex: "#1d6b2a", role: "success (inferred, darkened leaf)" }
+  - { name: Rust, hex: "#8a4a00", role: "warning, third chart series (inferred, darkened orange)" }
+  - { name: Brick, hex: "#a5192b", role: "danger (inferred)" }
+fonts:
+  display: Archivo variable at width 125%, weight 100-300, uppercase (self-hosted from the source)
+  body: Archivo 100% width, weight 300
+  mono: BIZ UDGothic for meta, code, hints (the source's mono; Google Fonts)
+  serif: BIZ UDMincho for long-form reading (the source's root font; Google Fonts)
+tags:
+  mood: [crisp, playful, techno]
+  movement: [grid, hard shadow, low-poly 3D]
+  palette: [mint, black and white]
+good_for:
+  - game and music-label sites
+  - merch and release pages
+  - portfolio and studio hubs
+  - landing pages with a 3D hero
+sources:
+  - id: site-tsubi-club-20261211
+    role: primary
+    note: Everything. The black intro with the drifting 120px grid and the twisting beam, the mint backdrop, wide thin Archivo caps, nav buttons with a widening left bar, panels with a white 2px offset shadow, per-page backdrop colours on nav hover, hexagon tiles, 45-degree hatch fills, the pixel-era mono and Mincho fonts.
+coverage:
+  palette: sourced
+  typography: sourced
+  icons: default
+  imagery: derived
+  scene: sourced
+  components: derived
+  widgets: derived
+  data: derived
+  layout: derived
+  reading: derived
+  motion: sourced
+  interaction: sourced
+  mobile: derived
+  voice: sourced
+history:
+  - version: 1
+    date: 2026-12-11
+    summary: First version from the tsubi.club home, blog, shop, files and network pages.

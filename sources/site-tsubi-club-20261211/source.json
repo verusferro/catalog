@@ -39,6 +39,361 @@
       "kind": "video"
     },
     {
+      "path": "desktop-intro-grid.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 800,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.932
+        },
+        {
+          "hex": "#050505",
+          "share": 0.026
+        },
+        {
+          "hex": "#363532",
+          "share": 0.023
+        },
+        {
+          "hex": "#151515",
+          "share": 0.02
+        }
+      ],
+      "caption": "Live capture, Playwright with WebGL, 1280x800, about 8 s in: the 120px grid drawing itself in over black (the scene crashes the software renderer a few seconds later)."
+    },
+    {
+      "path": "thumb-desktop-intro-grid.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-intro-logo.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.859
+        },
+        {
+          "hex": "#1a1a1a",
+          "share": 0.093
+        },
+        {
+          "hex": "#020202",
+          "share": 0.042
+        },
+        {
+          "hex": "#c9c9c9",
+          "share": 0.006
+        }
+      ],
+      "caption": "Frame of scroll.webm at 6 s: the intro gate, a logo with a turning ring on the grid."
+    },
+    {
+      "path": "thumb-desktop-intro-logo.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-home.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 800,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.934
+        },
+        {
+          "hex": "#363636",
+          "share": 0.04
+        },
+        {
+          "hex": "#f7f7f7",
+          "share": 0.026
+        }
+      ],
+      "caption": "Home UI at 1280x800, captured with the scripts and WebGL scene off and the intro reveal forced on (backdrop black, the default)."
+    },
+    {
+      "path": "thumb-desktop-home.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-home-hover-home.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 800,
+      "palette": [
+        {
+          "hex": "#a4c9be",
+          "share": 0.875
+        },
+        {
+          "hex": "#bdd8d0",
+          "share": 0.1
+        },
+        {
+          "hex": "#fdfefe",
+          "share": 0.025
+        }
+      ],
+      "caption": "Same render with the backdrop set to --color-1 mint, the colour the site uses for home."
+    },
+    {
+      "path": "thumb-desktop-home-hover-home.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-home-hover-shop.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 800,
+      "palette": [
+        {
+          "hex": "#412585",
+          "share": 0.669
+        },
+        {
+          "hex": "#6748a5",
+          "share": 0.124
+        },
+        {
+          "hex": "#361f70",
+          "share": 0.093
+        },
+        {
+          "hex": "#593b99",
+          "share": 0.087
+        },
+        {
+          "hex": "#f9f8fb",
+          "share": 0.026
+        }
+      ],
+      "caption": "Same render with the backdrop set to --color-2 violet (what hovering SHOP does)."
+    },
+    {
+      "path": "thumb-desktop-home-hover-shop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-home-hover-files.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 800,
+      "palette": [
+        {
+          "hex": "#ff8e00",
+          "share": 0.619
+        },
+        {
+          "hex": "#ff7700",
+          "share": 0.266
+        },
+        {
+          "hex": "#ffa510",
+          "share": 0.089
+        },
+        {
+          "hex": "#fffdfa",
+          "share": 0.025
+        }
+      ],
+      "caption": "Same render with the backdrop set to --color-5 orange (what hovering FILES does)."
+    },
+    {
+      "path": "thumb-desktop-home-hover-files.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-blog.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 800,
+      "palette": [
+        {
+          "hex": "#707482",
+          "share": 0.569
+        },
+        {
+          "hex": "#83888f",
+          "share": 0.141
+        },
+        {
+          "hex": "#616470",
+          "share": 0.192
+        },
+        {
+          "hex": "#9ea0a6",
+          "share": 0.062
+        },
+        {
+          "hex": "#fdf9fd",
+          "share": 0.036
+        }
+      ],
+      "caption": "/blog at 1280x800, scripts off (post list loads client-side, so it is empty)."
+    },
+    {
+      "path": "thumb-desktop-blog.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-blog-post.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 800,
+      "palette": [
+        {
+          "hex": "#787d87",
+          "share": 0.572
+        },
+        {
+          "hex": "#646773",
+          "share": 0.146
+        },
+        {
+          "hex": "#faf9fa",
+          "share": 0.089
+        },
+        {
+          "hex": "#9fa2a9",
+          "share": 0.073
+        },
+        {
+          "hex": "#575a66",
+          "share": 0.069
+        },
+        {
+          "hex": "#fc7910",
+          "share": 0.051
+        }
+      ],
+      "caption": "/blog/timeline-1 at 1280x800, scripts off."
+    },
+    {
+      "path": "thumb-desktop-blog-post.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-shop.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 800,
+      "palette": [
+        {
+          "hex": "#3d2870",
+          "share": 0.411
+        },
+        {
+          "hex": "#2d1b58",
+          "share": 0.195
+        },
+        {
+          "hex": "#493576",
+          "share": 0.143
+        },
+        {
+          "hex": "#e0cfd6",
+          "share": 0.085
+        },
+        {
+          "hex": "#967ca2",
+          "share": 0.068
+        },
+        {
+          "hex": "#624b8c",
+          "share": 0.062
+        },
+        {
+          "hex": "#251842",
+          "share": 0.036
+        }
+      ],
+      "caption": "/shop at 1280x800, scripts off: the TRINKET CD product page with hexagon item frames."
+    },
+    {
+      "path": "thumb-desktop-shop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-files.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 800,
+      "palette": [
+        {
+          "hex": "#100905",
+          "share": 0.189
+        },
+        {
+          "hex": "#050302",
+          "share": 0.18
+        },
+        {
+          "hex": "#41210b",
+          "share": 0.168
+        },
+        {
+          "hex": "#633718",
+          "share": 0.142
+        },
+        {
+          "hex": "#261407",
+          "share": 0.118
+        },
+        {
+          "hex": "#795f50",
+          "share": 0.075
+        },
+        {
+          "hex": "#000000",
+          "share": 0.069
+        },
+        {
+          "hex": "#daa874",
+          "share": 0.06
+        }
+      ],
+      "caption": "/files at 1280x800, scripts off: hexagon thumbnails, orange backdrop."
+    },
+    {
+      "path": "thumb-desktop-files.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-network.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 800,
+      "palette": [
+        {
+          "hex": "#dddddd",
+          "share": 0.877
+        },
+        {
+          "hex": "#e2c7b9",
+          "share": 0.051
+        },
+        {
+          "hex": "#332d31",
+          "share": 0.042
+        },
+        {
+          "hex": "#ea8859",
+          "share": 0.029
+        }
+      ],
+      "caption": "/network at 1280x800, scripts off: coming-soon page on ash."
+    },
+    {
+      "path": "thumb-desktop-network.webp",
+      "kind": "thumb"
+    },
+    {
       "path": "extraction/",
       "kind": "extraction"
     }
