@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs><radialGradient id="g" cx=".7" cy=".35" r=".8"><stop offset="0" stop-color="#5a2a0a"/><stop offset=".5" stop-color="#24140c"/><stop offset="1" stop-color="#040201"/></radialGradient>
+  <path id="h" d="M0-34L29-17V17L0 34L-29 17V-17Z"/></defs>
+  <rect width="256" height="256" fill="url(#g)"/>
+  <g fill="#000" stroke="#ff7912" stroke-width="2">
+    <use href="#h" x="48" y="46"/><use href="#h" x="112" y="46"/><use href="#h" x="176" y="46"/>
+    <use href="#h" x="48" y="112"/><use href="#h" x="112" y="112" stroke-width="3"><animate attributeName="stroke-opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></use><use href="#h" x="176" y="112"/>
+    <use href="#h" x="48" y="178"/><use href="#h" x="112" y="178"/><use href="#h" x="176" y="178"/>
+  </g>
+  <use href="#h" x="112" y="112" fill="#ff7912" fill-opacity=".25" transform="translate(0 0)"/>
+  <circle cx="112" cy="112" r="14" fill="#ff7912"/>
+  <path d="M176 112l-12-10v7h-10v6h10v7z" fill="#fff" transform="rotate(90 176 112)"/>
+  <rect x="22" y="214" width="212" height="28" rx="14" fill="#ff7912"/>
+  <text x="128" y="234" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="20" letter-spacing="3" fill="#1a0c04" textLength="170" lengthAdjust="spacingAndGlyphs">EMBER HEX</text>
+</svg>

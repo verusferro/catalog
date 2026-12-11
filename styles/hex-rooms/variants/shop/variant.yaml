@@ -1,0 +1,40 @@
+name: Violet Hologram
+summary: A violet grid room where a hologram turns in a hexagon frame above a glowing ring, with pink highlight titles.
+status: published
+version: 1
+dark: true
+palette:
+  - { name: Violet, hex: "#402484", role: "backdrop" }
+  - { name: Deep violet, hex: "#1e113e", role: "vignette edge (measured)" }
+  - { name: Lilac, hex: "#f3b4ff", role: "line colour, grid, hexagon frames, ring" }
+  - { name: Pink, hex: "#ffafdf", role: "title highlight, primary action (measured)" }
+  - { name: Ice, hex: "#c3ddff", role: "second accent" }
+fonts:
+  display: BIZ UDMincho 700
+  body: BIZ UDGothic (mono)
+  mono: BIZ UDGothic
+tags:
+  mood: [glowing, game-menu, sci-fi]
+  movement: [hologram, turntable, light cone]
+  palette: [violet, lilac, pink]
+good_for:
+  - merch and product showcases
+  - game stores and inventory screens
+  - launch pages with one featured object
+sources:
+  - id: site-tsubi-club-20261211
+    role: primary
+    note: /shop captured live (live-shop-*, live-shop.webm).
+coverage:
+  palette: sourced
+  typography: sourced
+  imagery: derived
+  scene: sourced
+  components: derived
+  motion: sourced
+  interaction: sourced
+  mobile: derived
+history:
+  - version: 1
+    date: 2026-12-11
+    summary: First version from the shop captures.

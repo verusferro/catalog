@@ -179,7 +179,7 @@ export default function mount({ reducedMotion, isStatic, doc }) {
   if (!canvas) return () => {};
   let dead = false;
   let stop = () => {};
-  import('./assets/three.min.js').then((THREE) => {
+  import('../assets/three.min.js').then((THREE) => {
     if (!dead) stop = buildScene(THREE, canvas, { reducedMotion, isStatic });
   }).catch(() => {});
   return () => { dead = true; stop(); };

@@ -1,0 +1,38 @@
+name: Orange Halftone
+summary: "Pale grey graph paper with orange stipple, a point-cloud book tumbling on the left and pixel type on the right."
+status: published
+version: 1
+palette:
+  - { name: Fog, hex: "#ebebeb", role: "backdrop (source CSS)" }
+  - { name: Orange, hex: "#ff732d", role: "stipple, wordmark, accent (source CSS)" }
+  - { name: Ink, hex: "#1a1a1a", role: "text" }
+  - { name: Burnt orange, hex: "#b23d05", role: "orange text on fog, 4.5:1 (inferred)" }
+fonts:
+  display: DotGothic16 (stand-in for the source's Basis33 pixel face)
+  body: BIZ UDGothic (mono)
+  mono: BIZ UDGothic
+tags:
+  mood: [airy, editorial, coming-soon]
+  movement: [point cloud, tumble]
+  palette: [grey, orange]
+good_for:
+  - directories and credits pages
+  - announcement and teaser pages
+  - light UIs with one hot accent
+sources:
+  - id: site-tsubi-club-20261211
+    role: primary
+    note: /network captured live (live-network-*, live-network.webm).
+coverage:
+  palette: sourced
+  typography: sourced
+  imagery: sourced
+  scene: sourced
+  components: derived
+  motion: sourced
+  interaction: sourced
+  mobile: derived
+history:
+  - version: 1
+    date: 2026-12-11
+    summary: First version from the network captures.

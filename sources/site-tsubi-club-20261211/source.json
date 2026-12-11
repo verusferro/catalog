@@ -396,6 +396,4824 @@
     {
       "path": "extraction/",
       "kind": "extraction"
+    },
+    {
+      "path": "live-blog-1440.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#777b86",
+          "share": 0.502
+        },
+        {
+          "hex": "#646874",
+          "share": 0.164
+        },
+        {
+          "hex": "#84888e",
+          "share": 0.164
+        },
+        {
+          "hex": "#989ba1",
+          "share": 0.073
+        },
+        {
+          "hex": "#585b67",
+          "share": 0.071
+        },
+        {
+          "hex": "#fcfafc",
+          "share": 0.026
+        }
+      ],
+      "caption": "/blog at 1440x900, nothing selected: grey vignette ground, the slate post panel reads \"NO POST SELECTED\" with the red X tab and /blog path, the ring of dark blocks behind it, the list of three warped white wordmark titles on the left under BLOG POSTS."
+    },
+    {
+      "path": "thumb-live-blog-1440.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-390.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#717582",
+          "share": 0.526
+        },
+        {
+          "hex": "#606470",
+          "share": 0.141
+        },
+        {
+          "hex": "#838890",
+          "share": 0.138
+        },
+        {
+          "hex": "#fefdfe",
+          "share": 0.121
+        },
+        {
+          "hex": "#525561",
+          "share": 0.043
+        },
+        {
+          "hex": "#9fa0a7",
+          "share": 0.031
+        }
+      ],
+      "caption": "/blog at 390 wide: the list takes the whole width under the header; the panel is below the fold."
+    },
+    {
+      "path": "thumb-live-blog-390.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-click-music-off.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#707582",
+          "share": 0.584
+        },
+        {
+          "hex": "#85898e",
+          "share": 0.142
+        },
+        {
+          "hex": "#626571",
+          "share": 0.119
+        },
+        {
+          "hex": "#999ca1",
+          "share": 0.069
+        },
+        {
+          "hex": "#565965",
+          "share": 0.059
+        },
+        {
+          "hex": "#fcfaf9",
+          "share": 0.026
+        }
+      ],
+      "caption": "/blog, music clicked (off)."
+    },
+    {
+      "path": "thumb-live-blog-click-music-off.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-click-music-on-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#496059",
+          "share": 0.532
+        },
+        {
+          "hex": "#a1c8bc",
+          "share": 0.209
+        },
+        {
+          "hex": "#7b8783",
+          "share": 0.099
+        },
+        {
+          "hex": "#000000",
+          "share": 0.096
+        },
+        {
+          "hex": "#647871",
+          "share": 0.05
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.015
+        }
+      ],
+      "caption": "390 wide after the music tap: a System window opens over the dimmed mint home page. A black bar with a logo mark, a hatched \"system information\" strip, account and system lines, an outlined Ok button; the window has a vertical System tab with a notch and a glow."
+    },
+    {
+      "path": "thumb-live-blog-click-music-on-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-click-music-on.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#707582",
+          "share": 0.576
+        },
+        {
+          "hex": "#84888e",
+          "share": 0.149
+        },
+        {
+          "hex": "#626671",
+          "share": 0.18
+        },
+        {
+          "hex": "#999ca1",
+          "share": 0.069
+        },
+        {
+          "hex": "#fcfaf9",
+          "share": 0.026
+        }
+      ],
+      "caption": "/blog, music clicked (on)."
+    },
+    {
+      "path": "thumb-live-blog-click-music-on.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-content-scrolled-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#576863",
+          "share": 0.535
+        },
+        {
+          "hex": "#a1c8bc",
+          "share": 0.209
+        },
+        {
+          "hex": "#000000",
+          "share": 0.096
+        },
+        {
+          "hex": "#7b8884",
+          "share": 0.095
+        },
+        {
+          "hex": "#647871",
+          "share": 0.051
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.015
+        }
+      ],
+      "caption": "390-wide frame after the content-scroll step: it shows the mint home page with the System window open (this session landed on home)."
+    },
+    {
+      "path": "thumb-live-blog-content-scrolled-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-content-scrolled.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#808289",
+          "share": 0.396
+        },
+        {
+          "hex": "#6e727e",
+          "share": 0.328
+        },
+        {
+          "hex": "#8c9095",
+          "share": 0.117
+        },
+        {
+          "hex": "#595c67",
+          "share": 0.067
+        },
+        {
+          "hex": "#b5a19b",
+          "share": 0.049
+        },
+        {
+          "hex": "#f2f3f3",
+          "share": 0.044
+        }
+      ],
+      "caption": "/blog post body scrolled: paragraphs under the pointer get an orange translucent highlight bar; the list on the left keeps its selected row."
+    },
+    {
+      "path": "thumb-live-blog-content-scrolled.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-hover-goback-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#717683",
+          "share": 0.556
+        },
+        {
+          "hex": "#606470",
+          "share": 0.141
+        },
+        {
+          "hex": "#fefdfe",
+          "share": 0.122
+        },
+        {
+          "hex": "#868a92",
+          "share": 0.113
+        },
+        {
+          "hex": "#525561",
+          "share": 0.044
+        },
+        {
+          "hex": "#a7a9af",
+          "share": 0.025
+        }
+      ],
+      "caption": "390 wide, pointer on Go Back: shows the /blog list."
+    },
+    {
+      "path": "thumb-live-blog-hover-goback-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-hover-goback.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#777c87",
+          "share": 0.514
+        },
+        {
+          "hex": "#646873",
+          "share": 0.162
+        },
+        {
+          "hex": "#84888e",
+          "share": 0.16
+        },
+        {
+          "hex": "#999ca2",
+          "share": 0.07
+        },
+        {
+          "hex": "#575a65",
+          "share": 0.068
+        },
+        {
+          "hex": "#fbf9f9",
+          "share": 0.027
+        }
+      ],
+      "caption": "/blog, pointer on Go Back."
+    },
+    {
+      "path": "thumb-live-blog-hover-goback.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-hover-logo-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#727784",
+          "share": 0.544
+        },
+        {
+          "hex": "#606470",
+          "share": 0.149
+        },
+        {
+          "hex": "#fefdfe",
+          "share": 0.121
+        },
+        {
+          "hex": "#858991",
+          "share": 0.112
+        },
+        {
+          "hex": "#525561",
+          "share": 0.044
+        },
+        {
+          "hex": "#9fa0a7",
+          "share": 0.03
+        }
+      ],
+      "caption": "390 wide, pointer on the wordmark: shows the /blog list."
+    },
+    {
+      "path": "thumb-live-blog-hover-logo-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-hover-logo.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#777b87",
+          "share": 0.513
+        },
+        {
+          "hex": "#84888d",
+          "share": 0.156
+        },
+        {
+          "hex": "#646874",
+          "share": 0.154
+        },
+        {
+          "hex": "#585b67",
+          "share": 0.078
+        },
+        {
+          "hex": "#999ca1",
+          "share": 0.073
+        },
+        {
+          "hex": "#fcfaf9",
+          "share": 0.026
+        }
+      ],
+      "caption": "/blog, pointer on the wordmark."
+    },
+    {
+      "path": "thumb-live-blog-hover-logo.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-hover-music-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#4a6059",
+          "share": 0.538
+        },
+        {
+          "hex": "#a1c8bc",
+          "share": 0.209
+        },
+        {
+          "hex": "#000000",
+          "share": 0.096
+        },
+        {
+          "hex": "#7b8883",
+          "share": 0.096
+        },
+        {
+          "hex": "#647872",
+          "share": 0.047
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.015
+        }
+      ],
+      "caption": "390 wide, pointer on the music icon: the same System window over the dimmed home page."
+    },
+    {
+      "path": "thumb-live-blog-hover-music-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-hover-music.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#707481",
+          "share": 0.595
+        },
+        {
+          "hex": "#84888e",
+          "share": 0.151
+        },
+        {
+          "hex": "#61646f",
+          "share": 0.111
+        },
+        {
+          "hex": "#999ca1",
+          "share": 0.07
+        },
+        {
+          "hex": "#545763",
+          "share": 0.046
+        },
+        {
+          "hex": "#fcfaf9",
+          "share": 0.026
+        }
+      ],
+      "caption": "/blog, pointer on the music icon."
+    },
+    {
+      "path": "thumb-live-blog-hover-music.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-hover-row-view.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#717582",
+          "share": 0.635
+        },
+        {
+          "hex": "#8b8f95",
+          "share": 0.147
+        },
+        {
+          "hex": "#626570",
+          "share": 0.111
+        },
+        {
+          "hex": "#565964",
+          "share": 0.051
+        },
+        {
+          "hex": "#ce987e",
+          "share": 0.031
+        },
+        {
+          "hex": "#fcf9f9",
+          "share": 0.025
+        }
+      ],
+      "caption": "/blog, pointer on the first row: the row flips to a solid orange tile with the white title and an eye icon."
+    },
+    {
+      "path": "thumb-live-blog-hover-row-view.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-hover-row.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#707582",
+          "share": 0.591
+        },
+        {
+          "hex": "#868b90",
+          "share": 0.146
+        },
+        {
+          "hex": "#626671",
+          "share": 0.127
+        },
+        {
+          "hex": "#aa9b97",
+          "share": 0.058
+        },
+        {
+          "hex": "#575a65",
+          "share": 0.049
+        },
+        {
+          "hex": "#fcfaf9",
+          "share": 0.029
+        }
+      ],
+      "caption": "/blog, pointer on the second list row: the row flips to a white tile with the orange title and an eye icon."
+    },
+    {
+      "path": "thumb-live-blog-hover-row.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-hover-sound-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#afd0c6",
+          "share": 0.513
+        },
+        {
+          "hex": "#97c2b5",
+          "share": 0.382
+        },
+        {
+          "hex": "#fdfefe",
+          "share": 0.084
+        },
+        {
+          "hex": "#d0e4de",
+          "share": 0.021
+        }
+      ],
+      "caption": "390 wide, pointer on the sound icon: shows the mint home page (no window)."
+    },
+    {
+      "path": "thumb-live-blog-hover-sound-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-hover-sound.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#777c87",
+          "share": 0.668
+        },
+        {
+          "hex": "#646873",
+          "share": 0.162
+        },
+        {
+          "hex": "#575a65",
+          "share": 0.072
+        },
+        {
+          "hex": "#999ba1",
+          "share": 0.072
+        },
+        {
+          "hex": "#fcfaf9",
+          "share": 0.026
+        }
+      ],
+      "caption": "/blog, pointer on the sound icon."
+    },
+    {
+      "path": "thumb-live-blog-hover-sound.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-hover-status.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#777c87",
+          "share": 0.67
+        },
+        {
+          "hex": "#646773",
+          "share": 0.159
+        },
+        {
+          "hex": "#575a65",
+          "share": 0.072
+        },
+        {
+          "hex": "#989ba1",
+          "share": 0.072
+        },
+        {
+          "hex": "#fcfaf9",
+          "share": 0.026
+        }
+      ],
+      "caption": "/blog, pointer on the status bar."
+    },
+    {
+      "path": "thumb-live-blog-hover-status.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-hover-x.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#797e88",
+          "share": 0.629
+        },
+        {
+          "hex": "#656974",
+          "share": 0.131
+        },
+        {
+          "hex": "#9da0a6",
+          "share": 0.069
+        },
+        {
+          "hex": "#595c67",
+          "share": 0.066
+        },
+        {
+          "hex": "#f8f8f7",
+          "share": 0.066
+        },
+        {
+          "hex": "#fc7a12",
+          "share": 0.04
+        }
+      ],
+      "caption": "/blog, pointer on the red X tab of the open post (post shown: title image, subject, date, text)."
+    },
+    {
+      "path": "thumb-live-blog-hover-x.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-loadin-1440.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#707582",
+          "share": 0.583
+        },
+        {
+          "hex": "#84888e",
+          "share": 0.157
+        },
+        {
+          "hex": "#616570",
+          "share": 0.114
+        },
+        {
+          "hex": "#999ca1",
+          "share": 0.068
+        },
+        {
+          "hex": "#565964",
+          "share": 0.052
+        },
+        {
+          "hex": "#fcfafc",
+          "share": 0.026
+        }
+      ],
+      "caption": "/blog just after navigation at 1440: header, list and panel already in place; the ring is at a different angle than in live-blog-1440 (it turns)."
+    },
+    {
+      "path": "thumb-live-blog-loadin-1440.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-loadin-390.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#717583",
+          "share": 0.543
+        },
+        {
+          "hex": "#606470",
+          "share": 0.141
+        },
+        {
+          "hex": "#fefcfe",
+          "share": 0.121
+        },
+        {
+          "hex": "#848891",
+          "share": 0.12
+        },
+        {
+          "hex": "#525561",
+          "share": 0.044
+        },
+        {
+          "hex": "#9fa0a7",
+          "share": 0.031
+        }
+      ],
+      "caption": "/blog just after navigation at 390 wide."
+    },
+    {
+      "path": "thumb-live-blog-loadin-390.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-selected-post.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#787c87",
+          "share": 0.642
+        },
+        {
+          "hex": "#646872",
+          "share": 0.121
+        },
+        {
+          "hex": "#9b9fa5",
+          "share": 0.074
+        },
+        {
+          "hex": "#f8f8f7",
+          "share": 0.067
+        },
+        {
+          "hex": "#585b66",
+          "share": 0.057
+        },
+        {
+          "hex": "#fc7912",
+          "share": 0.039
+        }
+      ],
+      "caption": "/blog with the first post open: orange title image on white, Subject and Date lines, mono text; the second list row is the selected one (orange on white, an eye icon)."
+    },
+    {
+      "path": "thumb-live-blog-selected-post.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-1440.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#787d87",
+          "share": 0.644
+        },
+        {
+          "hex": "#646872",
+          "share": 0.122
+        },
+        {
+          "hex": "#9c9fa6",
+          "share": 0.071
+        },
+        {
+          "hex": "#f8f8f8",
+          "share": 0.066
+        },
+        {
+          "hex": "#585c66",
+          "share": 0.058
+        },
+        {
+          "hex": "#fc7912",
+          "share": 0.039
+        }
+      ],
+      "caption": "/blog/timeline-1 at 1440x900: the post open beside the list; orange wordmark title on white, Subject and Date, mono body about 14px with wide line height and a 58ch-ish measure, the list on the left with the second row selected (orange on white, eye)."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-1440.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-390.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#777b88",
+          "share": 0.596
+        },
+        {
+          "hex": "#626672",
+          "share": 0.17
+        },
+        {
+          "hex": "#f5f6f7",
+          "share": 0.098
+        },
+        {
+          "hex": "#fb781a",
+          "share": 0.056
+        },
+        {
+          "hex": "#545661",
+          "share": 0.046
+        },
+        {
+          "hex": "#a2a4ab",
+          "share": 0.036
+        }
+      ],
+      "caption": "/blog/timeline-1 at 390 wide: header, then the post full width with the title image on top."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-390.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-click-music-off.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#797d88",
+          "share": 0.628
+        },
+        {
+          "hex": "#656974",
+          "share": 0.13
+        },
+        {
+          "hex": "#9da0a6",
+          "share": 0.069
+        },
+        {
+          "hex": "#f8f8f7",
+          "share": 0.067
+        },
+        {
+          "hex": "#595c67",
+          "share": 0.066
+        },
+        {
+          "hex": "#fc7912",
+          "share": 0.04
+        }
+      ],
+      "caption": "/blog/timeline-1, music clicked (off)."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-click-music-off.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-click-music-on-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#576863",
+          "share": 0.537
+        },
+        {
+          "hex": "#a1c8bc",
+          "share": 0.209
+        },
+        {
+          "hex": "#000000",
+          "share": 0.096
+        },
+        {
+          "hex": "#7b8884",
+          "share": 0.094
+        },
+        {
+          "hex": "#647871",
+          "share": 0.05
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.015
+        }
+      ],
+      "caption": "390 wide after the music tap: the System window over the dimmed home page."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-click-music-on-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-click-music-on.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#797d88",
+          "share": 0.629
+        },
+        {
+          "hex": "#656974",
+          "share": 0.13
+        },
+        {
+          "hex": "#9da0a6",
+          "share": 0.07
+        },
+        {
+          "hex": "#f8f8f7",
+          "share": 0.067
+        },
+        {
+          "hex": "#595c67",
+          "share": 0.066
+        },
+        {
+          "hex": "#fc7912",
+          "share": 0.04
+        }
+      ],
+      "caption": "/blog/timeline-1, music clicked (on)."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-click-music-on.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-content-scrolled-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#576863",
+          "share": 0.525
+        },
+        {
+          "hex": "#a1c8bc",
+          "share": 0.209
+        },
+        {
+          "hex": "#7b8783",
+          "share": 0.103
+        },
+        {
+          "hex": "#000000",
+          "share": 0.096
+        },
+        {
+          "hex": "#647871",
+          "share": 0.052
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.015
+        }
+      ],
+      "caption": "390 wide after the scroll step: the System window over the home page."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-content-scrolled-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-content-scrolled.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#7f838c",
+          "share": 0.281
+        },
+        {
+          "hex": "#717685",
+          "share": 0.314
+        },
+        {
+          "hex": "#666a75",
+          "share": 0.153
+        },
+        {
+          "hex": "#969aa0",
+          "share": 0.107
+        },
+        {
+          "hex": "#5a5d68",
+          "share": 0.077
+        },
+        {
+          "hex": "#f0f1f1",
+          "share": 0.045
+        },
+        {
+          "hex": "#fc7a15",
+          "share": 0.021
+        }
+      ],
+      "caption": "/blog/timeline-1 scrolled: text fills the panel, the pointer paragraph is highlighted orange, \"Read all\" link at the end."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-content-scrolled.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-hover-goback-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#a9cdc2",
+          "share": 0.657
+        },
+        {
+          "hex": "#92bfb1",
+          "share": 0.235
+        },
+        {
+          "hex": "#fdfefd",
+          "share": 0.085
+        },
+        {
+          "hex": "#cce1db",
+          "share": 0.024
+        }
+      ],
+      "caption": "390 wide, pointer on Go Back: the home page."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-hover-goback-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-hover-goback.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#787d88",
+          "share": 0.645
+        },
+        {
+          "hex": "#646872",
+          "share": 0.121
+        },
+        {
+          "hex": "#9da0a6",
+          "share": 0.069
+        },
+        {
+          "hex": "#f8f8f7",
+          "share": 0.067
+        },
+        {
+          "hex": "#585b66",
+          "share": 0.058
+        },
+        {
+          "hex": "#fc7912",
+          "share": 0.04
+        }
+      ],
+      "caption": "/blog/timeline-1, pointer on Go Back: the tile turns white."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-hover-goback.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-hover-logo-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#777b87",
+          "share": 0.596
+        },
+        {
+          "hex": "#626672",
+          "share": 0.167
+        },
+        {
+          "hex": "#f5f6f7",
+          "share": 0.098
+        },
+        {
+          "hex": "#fb781a",
+          "share": 0.056
+        },
+        {
+          "hex": "#555661",
+          "share": 0.048
+        },
+        {
+          "hex": "#a2a4ab",
+          "share": 0.035
+        }
+      ],
+      "caption": "390 wide, pointer on the wordmark: the post."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-hover-logo-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-hover-logo.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#787c87",
+          "share": 0.631
+        },
+        {
+          "hex": "#656873",
+          "share": 0.122
+        },
+        {
+          "hex": "#9b9fa5",
+          "share": 0.075
+        },
+        {
+          "hex": "#f8f8f7",
+          "share": 0.067
+        },
+        {
+          "hex": "#595d67",
+          "share": 0.066
+        },
+        {
+          "hex": "#fc7912",
+          "share": 0.04
+        }
+      ],
+      "caption": "/blog/timeline-1, pointer on the wordmark."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-hover-logo.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-hover-music.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#797d88",
+          "share": 0.629
+        },
+        {
+          "hex": "#656974",
+          "share": 0.13
+        },
+        {
+          "hex": "#9da0a6",
+          "share": 0.069
+        },
+        {
+          "hex": "#f8f8f7",
+          "share": 0.067
+        },
+        {
+          "hex": "#595c67",
+          "share": 0.065
+        },
+        {
+          "hex": "#fc7912",
+          "share": 0.04
+        }
+      ],
+      "caption": "/blog/timeline-1, pointer on the music icon."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-hover-music.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-hover-row.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#797e88",
+          "share": 0.604
+        },
+        {
+          "hex": "#666a74",
+          "share": 0.131
+        },
+        {
+          "hex": "#5a5d68",
+          "share": 0.076
+        },
+        {
+          "hex": "#9ca0a6",
+          "share": 0.069
+        },
+        {
+          "hex": "#f8f8f7",
+          "share": 0.067
+        },
+        {
+          "hex": "#fc7911",
+          "share": 0.052
+        }
+      ],
+      "caption": "/blog/timeline-1, pointer on the first row: it turns into an orange tile with the eye icon."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-hover-row.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-hover-sound.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#787d88",
+          "share": 0.642
+        },
+        {
+          "hex": "#646872",
+          "share": 0.121
+        },
+        {
+          "hex": "#9c9fa5",
+          "share": 0.072
+        },
+        {
+          "hex": "#f8f8f7",
+          "share": 0.067
+        },
+        {
+          "hex": "#585b66",
+          "share": 0.058
+        },
+        {
+          "hex": "#fc7a12",
+          "share": 0.04
+        }
+      ],
+      "caption": "/blog/timeline-1, pointer on the sound icon."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-hover-sound.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-hover-status.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#787c87",
+          "share": 0.644
+        },
+        {
+          "hex": "#646872",
+          "share": 0.122
+        },
+        {
+          "hex": "#9c9fa5",
+          "share": 0.071
+        },
+        {
+          "hex": "#f8f8f7",
+          "share": 0.067
+        },
+        {
+          "hex": "#585b66",
+          "share": 0.057
+        },
+        {
+          "hex": "#fc7912",
+          "share": 0.04
+        }
+      ],
+      "caption": "/blog/timeline-1, pointer on the status bar."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-hover-status.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-hover-x.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#757985",
+          "share": 0.605
+        },
+        {
+          "hex": "#646873",
+          "share": 0.13
+        },
+        {
+          "hex": "#8c9095",
+          "share": 0.116
+        },
+        {
+          "hex": "#585b66",
+          "share": 0.058
+        },
+        {
+          "hex": "#b6a29b",
+          "share": 0.048
+        },
+        {
+          "hex": "#f1f3f3",
+          "share": 0.043
+        }
+      ],
+      "caption": "/blog/timeline-1, pointer on the red X tab."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-hover-x.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-loadin-1440.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#797d88",
+          "share": 0.63
+        },
+        {
+          "hex": "#656974",
+          "share": 0.131
+        },
+        {
+          "hex": "#9da0a6",
+          "share": 0.069
+        },
+        {
+          "hex": "#f8f8f8",
+          "share": 0.066
+        },
+        {
+          "hex": "#595c67",
+          "share": 0.065
+        },
+        {
+          "hex": "#fc7912",
+          "share": 0.039
+        }
+      ],
+      "caption": "/blog/timeline-1 just after navigation at 1440."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-loadin-1440.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-loadin-390.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#777b87",
+          "share": 0.596
+        },
+        {
+          "hex": "#626672",
+          "share": 0.172
+        },
+        {
+          "hex": "#f5f6f7",
+          "share": 0.098
+        },
+        {
+          "hex": "#fb781a",
+          "share": 0.056
+        },
+        {
+          "hex": "#545560",
+          "share": 0.042
+        },
+        {
+          "hex": "#a2a4ab",
+          "share": 0.036
+        }
+      ],
+      "caption": "/blog/timeline-1 just after navigation at 390 wide."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-loadin-390.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog-timeline-1-other-post.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#6c707c",
+          "share": 0.434
+        },
+        {
+          "hex": "#848890",
+          "share": 0.298
+        },
+        {
+          "hex": "#5e616c",
+          "share": 0.138
+        },
+        {
+          "hex": "#9b9fa4",
+          "share": 0.074
+        },
+        {
+          "hex": "#e8edd6",
+          "share": 0.04
+        },
+        {
+          "hex": "#291fcd",
+          "share": 0.016
+        }
+      ],
+      "caption": "/blog/manifesto opened from the list: the title image is white on blue, the text runs as short verse-like lines, a blue rule at the top of the panel; the third row is the selected one (blue tile)."
+    },
+    {
+      "path": "thumb-live-blog-timeline-1-other-post.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-1440.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0b0603",
+          "share": 0.327
+        },
+        {
+          "hex": "#381c09",
+          "share": 0.176
+        },
+        {
+          "hex": "#190e07",
+          "share": 0.148
+        },
+        {
+          "hex": "#583117",
+          "share": 0.111
+        },
+        {
+          "hex": "#7d5b43",
+          "share": 0.106
+        },
+        {
+          "hex": "#000000",
+          "share": 0.079
+        },
+        {
+          "hex": "#e0b68b",
+          "share": 0.052
+        }
+      ],
+      "caption": "/files at 1440x900 nothing selected: black ground with an orange glow, a 4 by 4 lattice of black hexagon cells with orange outlines and icon art, the asset.viewer panel on the right (empty, \"Please select a file.\", a grey disabled download pill)."
+    },
+    {
+      "path": "thumb-live-files-1440.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-390.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#381c08",
+          "share": 0.176
+        },
+        {
+          "hex": "#502b15",
+          "share": 0.176
+        },
+        {
+          "hex": "#703a16",
+          "share": 0.165
+        },
+        {
+          "hex": "#000000",
+          "share": 0.126
+        },
+        {
+          "hex": "#1d1007",
+          "share": 0.125
+        },
+        {
+          "hex": "#060302",
+          "share": 0.124
+        },
+        {
+          "hex": "#b78562",
+          "share": 0.068
+        },
+        {
+          "hex": "#e9e5be",
+          "share": 0.041
+        }
+      ],
+      "caption": "/files at 390 wide: the lattice is three cells across; the viewer panel is below."
+    },
+    {
+      "path": "thumb-live-files-390.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-click-music-off-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#576863",
+          "share": 0.535
+        },
+        {
+          "hex": "#a1c8bc",
+          "share": 0.209
+        },
+        {
+          "hex": "#000000",
+          "share": 0.096
+        },
+        {
+          "hex": "#7b8884",
+          "share": 0.096
+        },
+        {
+          "hex": "#647871",
+          "share": 0.05
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.015
+        }
+      ],
+      "caption": "390 wide after the music tap: the System window over the dimmed home page."
+    },
+    {
+      "path": "thumb-live-files-click-music-off-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-click-music-off.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0b0603",
+          "share": 0.328
+        },
+        {
+          "hex": "#381c09",
+          "share": 0.175
+        },
+        {
+          "hex": "#190e07",
+          "share": 0.147
+        },
+        {
+          "hex": "#582f12",
+          "share": 0.113
+        },
+        {
+          "hex": "#785640",
+          "share": 0.104
+        },
+        {
+          "hex": "#000000",
+          "share": 0.079
+        },
+        {
+          "hex": "#deb589",
+          "share": 0.055
+        }
+      ],
+      "caption": "/files after the music click (off): the icon state changes, the page is unchanged."
+    },
+    {
+      "path": "thumb-live-files-click-music-off.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-click-music-on-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#afd0c6",
+          "share": 0.553
+        },
+        {
+          "hex": "#9cc5b8",
+          "share": 0.354
+        },
+        {
+          "hex": "#fdfefe",
+          "share": 0.076
+        },
+        {
+          "hex": "#d0e4de",
+          "share": 0.017
+        }
+      ],
+      "caption": "390 wide after the second music tap: the home page without the window."
+    },
+    {
+      "path": "thumb-live-files-click-music-on-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-click-music-on.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0b0603",
+          "share": 0.329
+        },
+        {
+          "hex": "#381c09",
+          "share": 0.173
+        },
+        {
+          "hex": "#190e07",
+          "share": 0.146
+        },
+        {
+          "hex": "#563017",
+          "share": 0.11
+        },
+        {
+          "hex": "#7d5a40",
+          "share": 0.109
+        },
+        {
+          "hex": "#000000",
+          "share": 0.079
+        },
+        {
+          "hex": "#e0b78b",
+          "share": 0.053
+        }
+      ],
+      "caption": "/files after the music click (on)."
+    },
+    {
+      "path": "thumb-live-files-click-music-on.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-grid-scrolled-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#b0d0c6",
+          "share": 0.542
+        },
+        {
+          "hex": "#9cc5b8",
+          "share": 0.349
+        },
+        {
+          "hex": "#fefefe",
+          "share": 0.09
+        },
+        {
+          "hex": "#d7e8e3",
+          "share": 0.018
+        }
+      ],
+      "caption": "390 wide frame after the grid scroll: shows the mint home page."
+    },
+    {
+      "path": "thumb-live-files-grid-scrolled-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-grid-scrolled.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0c0704",
+          "share": 0.534
+        },
+        {
+          "hex": "#2b1a0e",
+          "share": 0.166
+        },
+        {
+          "hex": "#43240e",
+          "share": 0.157
+        },
+        {
+          "hex": "#f1cba9",
+          "share": 0.056
+        },
+        {
+          "hex": "#683d22",
+          "share": 0.047
+        },
+        {
+          "hex": "#000000",
+          "share": 0.041
+        }
+      ],
+      "caption": "/files, grid scrolled down: the first rows have faded out, the last cells and empty hexagons remain; the viewer shows the last selection."
+    },
+    {
+      "path": "thumb-live-files-grid-scrolled.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-hover-cell.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0b0603",
+          "share": 0.325
+        },
+        {
+          "hex": "#381c09",
+          "share": 0.182
+        },
+        {
+          "hex": "#1a0e07",
+          "share": 0.145
+        },
+        {
+          "hex": "#593014",
+          "share": 0.13
+        },
+        {
+          "hex": "#795640",
+          "share": 0.084
+        },
+        {
+          "hex": "#000000",
+          "share": 0.079
+        },
+        {
+          "hex": "#deb589",
+          "share": 0.055
+        }
+      ],
+      "caption": "/files, pointer on a cell: its outline glows and extra bracket arcs appear around it."
+    },
+    {
+      "path": "thumb-live-files-hover-cell.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-hover-download.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#331d0f",
+          "share": 0.209
+        },
+        {
+          "hex": "#0b0603",
+          "share": 0.328
+        },
+        {
+          "hex": "#190e08",
+          "share": 0.143
+        },
+        {
+          "hex": "#53301b",
+          "share": 0.119
+        },
+        {
+          "hex": "#000000",
+          "share": 0.079
+        },
+        {
+          "hex": "#ede7cd",
+          "share": 0.062
+        },
+        {
+          "hex": "#b8835b",
+          "share": 0.059
+        }
+      ],
+      "caption": "/files, pointer on the download pill: it brightens (CSS: brightness 1.6, saturate 0.9)."
+    },
+    {
+      "path": "thumb-live-files-hover-download.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-hover-goback-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#aacdc2",
+          "share": 0.659
+        },
+        {
+          "hex": "#92bfb1",
+          "share": 0.228
+        },
+        {
+          "hex": "#fdfefe",
+          "share": 0.093
+        },
+        {
+          "hex": "#cee2dc",
+          "share": 0.02
+        }
+      ],
+      "caption": "390 wide, pointer on Go Back: shows the home page."
+    },
+    {
+      "path": "thumb-live-files-hover-goback-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-hover-goback.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0b0603",
+          "share": 0.327
+        },
+        {
+          "hex": "#381c09",
+          "share": 0.177
+        },
+        {
+          "hex": "#190e07",
+          "share": 0.148
+        },
+        {
+          "hex": "#5a3013",
+          "share": 0.12
+        },
+        {
+          "hex": "#795942",
+          "share": 0.096
+        },
+        {
+          "hex": "#000000",
+          "share": 0.079
+        },
+        {
+          "hex": "#deb68a",
+          "share": 0.055
+        }
+      ],
+      "caption": "/files, pointer on Go Back."
+    },
+    {
+      "path": "thumb-live-files-hover-goback.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-hover-logo-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#381c08",
+          "share": 0.178
+        },
+        {
+          "hex": "#512c16",
+          "share": 0.173
+        },
+        {
+          "hex": "#703a16",
+          "share": 0.164
+        },
+        {
+          "hex": "#000000",
+          "share": 0.126
+        },
+        {
+          "hex": "#1e1007",
+          "share": 0.125
+        },
+        {
+          "hex": "#060302",
+          "share": 0.124
+        },
+        {
+          "hex": "#b78562",
+          "share": 0.068
+        },
+        {
+          "hex": "#e9e5be",
+          "share": 0.041
+        }
+      ],
+      "caption": "390 wide, pointer on the wordmark: shows the /files lattice."
+    },
+    {
+      "path": "thumb-live-files-hover-logo-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-hover-logo.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0b0603",
+          "share": 0.328
+        },
+        {
+          "hex": "#381c09",
+          "share": 0.177
+        },
+        {
+          "hex": "#190e07",
+          "share": 0.147
+        },
+        {
+          "hex": "#5a3113",
+          "share": 0.136
+        },
+        {
+          "hex": "#000000",
+          "share": 0.079
+        },
+        {
+          "hex": "#795842",
+          "share": 0.078
+        },
+        {
+          "hex": "#ddb488",
+          "share": 0.056
+        }
+      ],
+      "caption": "/files, pointer on the wordmark."
+    },
+    {
+      "path": "thumb-live-files-hover-logo.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-hover-music.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0b0603",
+          "share": 0.327
+        },
+        {
+          "hex": "#381c09",
+          "share": 0.177
+        },
+        {
+          "hex": "#190e07",
+          "share": 0.149
+        },
+        {
+          "hex": "#593014",
+          "share": 0.125
+        },
+        {
+          "hex": "#7a573f",
+          "share": 0.089
+        },
+        {
+          "hex": "#000000",
+          "share": 0.079
+        },
+        {
+          "hex": "#deb68a",
+          "share": 0.055
+        }
+      ],
+      "caption": "/files, pointer on the music icon."
+    },
+    {
+      "path": "thumb-live-files-hover-music.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-hover-sound-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#afd0c6",
+          "share": 0.545
+        },
+        {
+          "hex": "#9cc5b8",
+          "share": 0.354
+        },
+        {
+          "hex": "#fdfefe",
+          "share": 0.079
+        },
+        {
+          "hex": "#d0e4de",
+          "share": 0.021
+        }
+      ],
+      "caption": "390 wide, pointer on sound: shows the home page."
+    },
+    {
+      "path": "thumb-live-files-hover-sound-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-hover-sound.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0b0603",
+          "share": 0.329
+        },
+        {
+          "hex": "#371c09",
+          "share": 0.176
+        },
+        {
+          "hex": "#190e07",
+          "share": 0.144
+        },
+        {
+          "hex": "#593013",
+          "share": 0.138
+        },
+        {
+          "hex": "#000000",
+          "share": 0.079
+        },
+        {
+          "hex": "#775641",
+          "share": 0.077
+        },
+        {
+          "hex": "#ddb387",
+          "share": 0.057
+        }
+      ],
+      "caption": "/files, pointer on the sound icon."
+    },
+    {
+      "path": "thumb-live-files-hover-sound.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-hover-status.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0b0603",
+          "share": 0.328
+        },
+        {
+          "hex": "#371c09",
+          "share": 0.175
+        },
+        {
+          "hex": "#190e07",
+          "share": 0.145
+        },
+        {
+          "hex": "#593013",
+          "share": 0.134
+        },
+        {
+          "hex": "#775640",
+          "share": 0.083
+        },
+        {
+          "hex": "#000000",
+          "share": 0.079
+        },
+        {
+          "hex": "#ddb487",
+          "share": 0.057
+        }
+      ],
+      "caption": "/files, pointer on the status bar."
+    },
+    {
+      "path": "thumb-live-files-hover-status.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-loadin-1440.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#090503",
+          "share": 0.304
+        },
+        {
+          "hex": "#170c06",
+          "share": 0.151
+        },
+        {
+          "hex": "#331a07",
+          "share": 0.146
+        },
+        {
+          "hex": "#000000",
+          "share": 0.13
+        },
+        {
+          "hex": "#50290c",
+          "share": 0.127
+        },
+        {
+          "hex": "#754d32",
+          "share": 0.103
+        },
+        {
+          "hex": "#db9c66",
+          "share": 0.038
+        }
+      ],
+      "caption": "/files while loading: cells appear one by one, several are still empty black hexagons; the viewer panel is already there."
+    },
+    {
+      "path": "thumb-live-files-loadin-1440.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-loadin-390.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#502b15",
+          "share": 0.178
+        },
+        {
+          "hex": "#381c08",
+          "share": 0.176
+        },
+        {
+          "hex": "#703b16",
+          "share": 0.164
+        },
+        {
+          "hex": "#000000",
+          "share": 0.126
+        },
+        {
+          "hex": "#060302",
+          "share": 0.124
+        },
+        {
+          "hex": "#1d1007",
+          "share": 0.124
+        },
+        {
+          "hex": "#b78562",
+          "share": 0.068
+        },
+        {
+          "hex": "#e9e5be",
+          "share": 0.041
+        }
+      ],
+      "caption": "/files at 390 wide while loading."
+    },
+    {
+      "path": "thumb-live-files-loadin-390.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-selected-file-1.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0c0603",
+          "share": 0.197
+        },
+        {
+          "hex": "#3a1d09",
+          "share": 0.187
+        },
+        {
+          "hex": "#1b0f08",
+          "share": 0.144
+        },
+        {
+          "hex": "#040201",
+          "share": 0.136
+        },
+        {
+          "hex": "#d4d3cb",
+          "share": 0.092
+        },
+        {
+          "hex": "#593723",
+          "share": 0.09
+        },
+        {
+          "hex": "#000000",
+          "share": 0.079
+        },
+        {
+          "hex": "#b9835f",
+          "share": 0.074
+        }
+      ],
+      "caption": "/files with the second cell selected: the viewer shows a grey map-like preview, the title, tags and an orange download pill."
+    },
+    {
+      "path": "thumb-live-files-selected-file-1.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-selected-file-2.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0b0603",
+          "share": 0.335
+        },
+        {
+          "hex": "#381d0a",
+          "share": 0.188
+        },
+        {
+          "hex": "#180f09",
+          "share": 0.165
+        },
+        {
+          "hex": "#543522",
+          "share": 0.115
+        },
+        {
+          "hex": "#000000",
+          "share": 0.079
+        },
+        {
+          "hex": "#c28457",
+          "share": 0.064
+        },
+        {
+          "hex": "#eceadd",
+          "share": 0.054
+        }
+      ],
+      "caption": "/files with a cell selected: the viewer shows a black and white artwork preview, title \"lil qoo [stems]\", tag pills 256MB, 135 bpm, 9 files, information line, an orange download pill with a hexagon download icon, a RELEASE DATE label."
+    },
+    {
+      "path": "thumb-live-files-selected-file-2.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-files-selected-file-last.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0c0704",
+          "share": 0.544
+        },
+        {
+          "hex": "#321907",
+          "share": 0.149
+        },
+        {
+          "hex": "#4a270e",
+          "share": 0.139
+        },
+        {
+          "hex": "#704729",
+          "share": 0.108
+        },
+        {
+          "hex": "#000000",
+          "share": 0.041
+        },
+        {
+          "hex": "#de844c",
+          "share": 0.018
+        }
+      ],
+      "caption": "/files after scrolling the grid to its last row: only three cells have art, the rest are empty hexagons, fading toward the top; the viewer is empty again."
+    },
+    {
+      "path": "thumb-live-files-selected-file-last.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-end-m.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#a9cdc2",
+          "share": 0.665
+        },
+        {
+          "hex": "#97c2b5",
+          "share": 0.23
+        },
+        {
+          "hex": "#fbfdfc",
+          "share": 0.073
+        },
+        {
+          "hex": "#cee2dc",
+          "share": 0.032
+        }
+      ],
+      "caption": "Live home at 390 wide: the nav is a column of four items with left bars, the social icons sit in two rows of four below it, the shards fill the whole screen."
+    },
+    {
+      "path": "thumb-live-home-end-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-end.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#a4c9be",
+          "share": 0.781
+        },
+        {
+          "hex": "#91beb0",
+          "share": 0.094
+        },
+        {
+          "hex": "#c3dcd4",
+          "share": 0.072
+        },
+        {
+          "hex": "#fcfdfc",
+          "share": 0.052
+        }
+      ],
+      "caption": "Live home at 1280x800 with the scene running (WebGL in software): mint ground, white shards of the twisting beam, ghost hexagon-block logo shapes behind, the nav BLOG SHOP FILES NETWORK with left bars bottom-left, the row of social icons, a notice panel top-right, round music and sound buttons, the yellow sprite pointer."
+    },
+    {
+      "path": "thumb-live-home-end.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-hover-blog.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#a4c9be",
+          "share": 0.793
+        },
+        {
+          "hex": "#91beb0",
+          "share": 0.088
+        },
+        {
+          "hex": "#fcfefd",
+          "share": 0.069
+        },
+        {
+          "hex": "#c7ded5",
+          "share": 0.049
+        }
+      ],
+      "caption": "Live home, pointer on BLOG: the backdrop stays mint here in this frame (the slide to the page colour needs the 0.5 s transition to have run)."
+    },
+    {
+      "path": "thumb-live-home-hover-blog.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-hover-files.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#a4c9be",
+          "share": 0.781
+        },
+        {
+          "hex": "#91beb0",
+          "share": 0.103
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.061
+        },
+        {
+          "hex": "#c4dcd4",
+          "share": 0.054
+        }
+      ],
+      "caption": "Live home, pointer on FILES."
+    },
+    {
+      "path": "thumb-live-home-hover-files.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-hover-network.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#b0d1c7",
+          "share": 0.628
+        },
+        {
+          "hex": "#97c2b5",
+          "share": 0.237
+        },
+        {
+          "hex": "#c3dcd4",
+          "share": 0.072
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.062
+        }
+      ],
+      "caption": "Live home, pointer on NETWORK."
+    },
+    {
+      "path": "thumb-live-home-hover-network.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-hover-shop.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#a5cabe",
+          "share": 0.815
+        },
+        {
+          "hex": "#91beb0",
+          "share": 0.078
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.06
+        },
+        {
+          "hex": "#c6ded5",
+          "share": 0.048
+        }
+      ],
+      "caption": "Live home, pointer on SHOP."
+    },
+    {
+      "path": "thumb-live-home-hover-shop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-intro-m.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.839
+        },
+        {
+          "hex": "#000000",
+          "share": 0.161
+        }
+      ],
+      "caption": "Live home intro at 390 wide: the software renderer drew only a black corner on white. Not usable as a look reference."
+    },
+    {
+      "path": "thumb-live-home-intro-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-intro.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 1
+        }
+      ],
+      "caption": "Live home intro gate at 1280x800 in software WebGL: the frame is black (the grid and logo had not drawn yet)."
+    },
+    {
+      "path": "thumb-live-home-intro.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-logo-m.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.816
+        },
+        {
+          "hex": "#050505",
+          "share": 0.075
+        },
+        {
+          "hex": "#202020",
+          "share": 0.072
+        },
+        {
+          "hex": "#eeeeee",
+          "share": 0.036
+        }
+      ],
+      "caption": "Same intro logo at 390 wide: the 120px grid reads as 80px-ish cells."
+    },
+    {
+      "path": "thumb-live-home-logo-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-logo.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.883
+        },
+        {
+          "hex": "#242424",
+          "share": 0.049
+        },
+        {
+          "hex": "#0e0e0e",
+          "share": 0.041
+        },
+        {
+          "hex": "#f7f7f7",
+          "share": 0.022
+        }
+      ],
+      "caption": "Live home intro: the logo with a turning ring on the black grid (same as desktop-intro-logo)."
+    },
+    {
+      "path": "thumb-live-home-logo.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-mouse-left-m.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#afd0c6",
+          "share": 0.514
+        },
+        {
+          "hex": "#9cc5b8",
+          "share": 0.361
+        },
+        {
+          "hex": "#fafcfc",
+          "share": 0.084
+        },
+        {
+          "hex": "#cae0d9",
+          "share": 0.041
+        }
+      ],
+      "caption": "Live home at 390 wide, pointer-left frame."
+    },
+    {
+      "path": "thumb-live-home-mouse-left-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-mouse-left.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#a4c9be",
+          "share": 0.752
+        },
+        {
+          "hex": "#91beb0",
+          "share": 0.103
+        },
+        {
+          "hex": "#c2dbd3",
+          "share": 0.078
+        },
+        {
+          "hex": "#fcfdfc",
+          "share": 0.067
+        }
+      ],
+      "caption": "Live home with the pointer at the left edge: the shard scene shifts with the pointer; yellow sprite pointer visible."
+    },
+    {
+      "path": "thumb-live-home-mouse-left.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-mouse-right-m.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#afd0c6",
+          "share": 0.537
+        },
+        {
+          "hex": "#9cc5b8",
+          "share": 0.35
+        },
+        {
+          "hex": "#fafcfc",
+          "share": 0.071
+        },
+        {
+          "hex": "#cbe0da",
+          "share": 0.042
+        }
+      ],
+      "caption": "Live home at 390 wide, pointer-right frame."
+    },
+    {
+      "path": "thumb-live-home-mouse-right-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-mouse-right.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#a4c9be",
+          "share": 0.759
+        },
+        {
+          "hex": "#91beb1",
+          "share": 0.109
+        },
+        {
+          "hex": "#c4dcd4",
+          "share": 0.068
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.063
+        }
+      ],
+      "caption": "Live home with the pointer at the right edge: shards lean the other way."
+    },
+    {
+      "path": "thumb-live-home-mouse-right.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-tap-scene-m.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#aacdc2",
+          "share": 0.669
+        },
+        {
+          "hex": "#92bfb1",
+          "share": 0.22
+        },
+        {
+          "hex": "#fbfcfc",
+          "share": 0.075
+        },
+        {
+          "hex": "#cfe3dd",
+          "share": 0.036
+        }
+      ],
+      "caption": "Live home at 390 wide after tapping the scene: the same layout, shards in a new arrangement."
+    },
+    {
+      "path": "thumb-live-home-tap-scene-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-ui-scene-m.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.782
+        },
+        {
+          "hex": "#040404",
+          "share": 0.112
+        },
+        {
+          "hex": "#c6c6c6",
+          "share": 0.055
+        },
+        {
+          "hex": "#353535",
+          "share": 0.052
+        }
+      ],
+      "caption": "Live home at 390 wide with the black shards drawn in front over the grid; the UI is hidden."
+    },
+    {
+      "path": "thumb-live-home-ui-scene-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-home-ui-scene.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.372
+        },
+        {
+          "hex": "#a6cabf",
+          "share": 0.25
+        },
+        {
+          "hex": "#b9d5cc",
+          "share": 0.144
+        },
+        {
+          "hex": "#94baaf",
+          "share": 0.143
+        },
+        {
+          "hex": "#eef5f3",
+          "share": 0.048
+        },
+        {
+          "hex": "#71807b",
+          "share": 0.03
+        },
+        {
+          "hex": "#3a3d3c",
+          "share": 0.013
+        }
+      ],
+      "caption": "Live home with the shard scene pushed forward: black jagged mass fills the right half and covers the notice panel and the nav."
+    },
+    {
+      "path": "thumb-live-home-ui-scene.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-1440.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#dddddd",
+          "share": 0.877
+        },
+        {
+          "hex": "#e3c6b8",
+          "share": 0.058
+        },
+        {
+          "hex": "#2f292d",
+          "share": 0.034
+        },
+        {
+          "hex": "#eb9267",
+          "share": 0.031
+        }
+      ],
+      "caption": "/network at 1440x900: pale grey with faint squares, the orange stipple point-cloud book tumbling on the left, right-aligned black pixel and mono text (\"COMING SOON...\", a collaborator index teaser, the orange lettering \"GROUNDWORKS\"), and an illustration of five figures in black suits bottom-right (artwork, not reproduced in the style)."
+    },
+    {
+      "path": "thumb-live-network-1440.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-390.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#d9d9d8",
+          "share": 0.703
+        },
+        {
+          "hex": "#e9e8e7",
+          "share": 0.102
+        },
+        {
+          "hex": "#2b2529",
+          "share": 0.077
+        },
+        {
+          "hex": "#ebb396",
+          "share": 0.066
+        },
+        {
+          "hex": "#f48651",
+          "share": 0.051
+        }
+      ],
+      "caption": "/network at 390 wide: the text block runs over the point cloud, the figures stay bottom-right."
+    },
+    {
+      "path": "thumb-live-network-390.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-click-music-off.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#dddddd",
+          "share": 0.889
+        },
+        {
+          "hex": "#e3c7b8",
+          "share": 0.05
+        },
+        {
+          "hex": "#2f292d",
+          "share": 0.035
+        },
+        {
+          "hex": "#ea9065",
+          "share": 0.026
+        }
+      ],
+      "caption": "/network, music clicked (off)."
+    },
+    {
+      "path": "thumb-live-network-click-music-off.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-click-music-on-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#576863",
+          "share": 0.537
+        },
+        {
+          "hex": "#a1c8bc",
+          "share": 0.209
+        },
+        {
+          "hex": "#000000",
+          "share": 0.096
+        },
+        {
+          "hex": "#7a8883",
+          "share": 0.092
+        },
+        {
+          "hex": "#647871",
+          "share": 0.051
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.015
+        }
+      ],
+      "caption": "390 wide after the music tap: the System window over the dimmed home page."
+    },
+    {
+      "path": "thumb-live-network-click-music-on-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-click-music-on.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#dedede",
+          "share": 0.895
+        },
+        {
+          "hex": "#e1c8bc",
+          "share": 0.047
+        },
+        {
+          "hex": "#2f292d",
+          "share": 0.035
+        },
+        {
+          "hex": "#e7936a",
+          "share": 0.025
+        }
+      ],
+      "caption": "/network, music clicked (on)."
+    },
+    {
+      "path": "thumb-live-network-click-music-on.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-hover-book.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#dddddd",
+          "share": 0.876
+        },
+        {
+          "hex": "#e3c6b7",
+          "share": 0.057
+        },
+        {
+          "hex": "#2f292d",
+          "share": 0.035
+        },
+        {
+          "hex": "#eb9368",
+          "share": 0.031
+        }
+      ],
+      "caption": "/network, pointer over the point cloud: the book is mid-tumble, no hover effect."
+    },
+    {
+      "path": "thumb-live-network-hover-book.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-hover-goback-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#aacdc2",
+          "share": 0.659
+        },
+        {
+          "hex": "#92bfb1",
+          "share": 0.227
+        },
+        {
+          "hex": "#fdfefe",
+          "share": 0.092
+        },
+        {
+          "hex": "#cde2dc",
+          "share": 0.022
+        }
+      ],
+      "caption": "390 wide, pointer on Go Back: the home page."
+    },
+    {
+      "path": "thumb-live-network-hover-goback-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-hover-goback.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#dddddd",
+          "share": 0.879
+        },
+        {
+          "hex": "#e4c6b7",
+          "share": 0.057
+        },
+        {
+          "hex": "#2f2a2d",
+          "share": 0.035
+        },
+        {
+          "hex": "#eb9469",
+          "share": 0.031
+        }
+      ],
+      "caption": "/network, pointer on Go Back."
+    },
+    {
+      "path": "thumb-live-network-hover-goback.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-hover-logo-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#e0e0df",
+          "share": 0.735
+        },
+        {
+          "hex": "#e3cdc1",
+          "share": 0.081
+        },
+        {
+          "hex": "#2b2529",
+          "share": 0.077
+        },
+        {
+          "hex": "#ebb193",
+          "share": 0.059
+        },
+        {
+          "hex": "#f3844f",
+          "share": 0.048
+        }
+      ],
+      "caption": "390 wide, pointer on the wordmark: the /network page."
+    },
+    {
+      "path": "thumb-live-network-hover-logo-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-hover-logo.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#dddddd",
+          "share": 0.882
+        },
+        {
+          "hex": "#e3c7b9",
+          "share": 0.054
+        },
+        {
+          "hex": "#2f2a2d",
+          "share": 0.035
+        },
+        {
+          "hex": "#eb9368",
+          "share": 0.029
+        }
+      ],
+      "caption": "/network, pointer on the wordmark."
+    },
+    {
+      "path": "thumb-live-network-hover-logo.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-hover-music-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#576863",
+          "share": 0.533
+        },
+        {
+          "hex": "#a1c8bc",
+          "share": 0.209
+        },
+        {
+          "hex": "#7a8783",
+          "share": 0.097
+        },
+        {
+          "hex": "#000000",
+          "share": 0.096
+        },
+        {
+          "hex": "#647871",
+          "share": 0.052
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.015
+        }
+      ],
+      "caption": "390 wide, pointer on music: the System window."
+    },
+    {
+      "path": "thumb-live-network-hover-music-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-hover-music.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#dddddd",
+          "share": 0.877
+        },
+        {
+          "hex": "#e3c6b7",
+          "share": 0.057
+        },
+        {
+          "hex": "#2f292d",
+          "share": 0.035
+        },
+        {
+          "hex": "#eb9266",
+          "share": 0.031
+        }
+      ],
+      "caption": "/network, pointer on the music icon."
+    },
+    {
+      "path": "thumb-live-network-hover-music.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-hover-notice.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#dddddd",
+          "share": 0.894
+        },
+        {
+          "hex": "#e2c7b9",
+          "share": 0.047
+        },
+        {
+          "hex": "#2f2a2d",
+          "share": 0.035
+        },
+        {
+          "hex": "#e88e63",
+          "share": 0.024
+        }
+      ],
+      "caption": "/network, pointer on the GROUNDWORKS notice: no hover effect."
+    },
+    {
+      "path": "thumb-live-network-hover-notice.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-hover-sound-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#a2c9bd",
+          "share": 0.89
+        },
+        {
+          "hex": "#fdfefe",
+          "share": 0.084
+        },
+        {
+          "hex": "#cbe1da",
+          "share": 0.026
+        }
+      ],
+      "caption": "390 wide, pointer on sound: the home page."
+    },
+    {
+      "path": "thumb-live-network-hover-sound-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-hover-sound.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#dddddd",
+          "share": 0.879
+        },
+        {
+          "hex": "#e3c5b6",
+          "share": 0.054
+        },
+        {
+          "hex": "#2f292d",
+          "share": 0.035
+        },
+        {
+          "hex": "#ec9267",
+          "share": 0.032
+        }
+      ],
+      "caption": "/network, pointer on the sound icon."
+    },
+    {
+      "path": "thumb-live-network-hover-sound.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-hover-status.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#dddddd",
+          "share": 0.876
+        },
+        {
+          "hex": "#e3c6b6",
+          "share": 0.057
+        },
+        {
+          "hex": "#2f292d",
+          "share": 0.035
+        },
+        {
+          "hex": "#ec9165",
+          "share": 0.03
+        }
+      ],
+      "caption": "/network, pointer on the status bar."
+    },
+    {
+      "path": "thumb-live-network-hover-status.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-hover-suits.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#dddddd",
+          "share": 0.878
+        },
+        {
+          "hex": "#e4c7b7",
+          "share": 0.057
+        },
+        {
+          "hex": "#2f292d",
+          "share": 0.034
+        },
+        {
+          "hex": "#ec9469",
+          "share": 0.032
+        }
+      ],
+      "caption": "/network, pointer on the illustration: no hover effect."
+    },
+    {
+      "path": "thumb-live-network-hover-suits.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-loadin-1440.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#dddddd",
+          "share": 0.878
+        },
+        {
+          "hex": "#e4c6b7",
+          "share": 0.058
+        },
+        {
+          "hex": "#2f292d",
+          "share": 0.034
+        },
+        {
+          "hex": "#ec9266",
+          "share": 0.029
+        }
+      ],
+      "caption": "/network just after navigation: the book is at another angle than in live-network-1440."
+    },
+    {
+      "path": "thumb-live-network-loadin-1440.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-loadin-390.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#dcdbdb",
+          "share": 0.744
+        },
+        {
+          "hex": "#eae9e8",
+          "share": 0.099
+        },
+        {
+          "hex": "#2a2529",
+          "share": 0.077
+        },
+        {
+          "hex": "#e7b499",
+          "share": 0.041
+        },
+        {
+          "hex": "#f1824d",
+          "share": 0.038
+        }
+      ],
+      "caption": "/network just after navigation at 390 wide."
+    },
+    {
+      "path": "thumb-live-network-loadin-390.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-scrolled-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#576863",
+          "share": 0.526
+        },
+        {
+          "hex": "#a1c8bc",
+          "share": 0.209
+        },
+        {
+          "hex": "#7b8683",
+          "share": 0.106
+        },
+        {
+          "hex": "#000000",
+          "share": 0.096
+        },
+        {
+          "hex": "#647872",
+          "share": 0.049
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.015
+        }
+      ],
+      "caption": "390 wide after the scroll step: the System window over the dimmed home page."
+    },
+    {
+      "path": "thumb-live-network-scrolled-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-network-scrolled.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#dddddd",
+          "share": 0.881
+        },
+        {
+          "hex": "#e3c6b6",
+          "share": 0.056
+        },
+        {
+          "hex": "#2f2a2d",
+          "share": 0.035
+        },
+        {
+          "hex": "#eb9165",
+          "share": 0.029
+        }
+      ],
+      "caption": "/network after scrolling: nothing scrolls, the book is at a different angle."
+    },
+    {
+      "path": "thumb-live-network-scrolled.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-1440.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#372467",
+          "share": 0.631
+        },
+        {
+          "hex": "#483673",
+          "share": 0.146
+        },
+        {
+          "hex": "#9f81ae",
+          "share": 0.062
+        },
+        {
+          "hex": "#62488c",
+          "share": 0.06
+        },
+        {
+          "hex": "#dfd4d6",
+          "share": 0.059
+        },
+        {
+          "hex": "#251846",
+          "share": 0.042
+        }
+      ],
+      "caption": "/shop at 1440x900: violet grid ground with an edge vignette; item rail of hexagon frames on the left with arrows, the big hexagon frame (white outline, glow) holding the CD above a glowing ring with a pentagram and a lilac light cone, the title \"trinket CD\" on a pink highlight, dotted rule, price in Mincho, OUT OF STOCK, bracketed description, FAQ link, four empty hexagon cart slots top-right."
+    },
+    {
+      "path": "thumb-live-shop-1440.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-390.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#3a2762",
+          "share": 0.4
+        },
+        {
+          "hex": "#2e1c57",
+          "share": 0.209
+        },
+        {
+          "hex": "#4c2f73",
+          "share": 0.132
+        },
+        {
+          "hex": "#e6d4d9",
+          "share": 0.099
+        },
+        {
+          "hex": "#221543",
+          "share": 0.055
+        },
+        {
+          "hex": "#694d84",
+          "share": 0.054
+        },
+        {
+          "hex": "#a58a8f",
+          "share": 0.05
+        }
+      ],
+      "caption": "/shop at 390 wide: a slim rail of hexagon icons on the left, the item in the middle, text below; the cart icon top-right."
+    },
+    {
+      "path": "thumb-live-shop-390.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-click-music-off-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#576863",
+          "share": 0.54
+        },
+        {
+          "hex": "#a1c8bc",
+          "share": 0.209
+        },
+        {
+          "hex": "#000000",
+          "share": 0.096
+        },
+        {
+          "hex": "#7a8883",
+          "share": 0.092
+        },
+        {
+          "hex": "#647871",
+          "share": 0.05
+        },
+        {
+          "hex": "#fcfdfd",
+          "share": 0.015
+        }
+      ],
+      "caption": "390 wide after the music tap: the System window over the dimmed home page."
+    },
+    {
+      "path": "thumb-live-shop-click-music-off-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-click-music-off.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#3c2a6f",
+          "share": 0.665
+        },
+        {
+          "hex": "#2e1d5b",
+          "share": 0.117
+        },
+        {
+          "hex": "#241647",
+          "share": 0.06
+        },
+        {
+          "hex": "#e1d5d5",
+          "share": 0.06
+        },
+        {
+          "hex": "#9c81ad",
+          "share": 0.056
+        },
+        {
+          "hex": "#6a5194",
+          "share": 0.043
+        }
+      ],
+      "caption": "/shop after the music click (off)."
+    },
+    {
+      "path": "thumb-live-shop-click-music-off.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-click-music-on.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#3a236c",
+          "share": 0.538
+        },
+        {
+          "hex": "#463178",
+          "share": 0.202
+        },
+        {
+          "hex": "#25164a",
+          "share": 0.079
+        },
+        {
+          "hex": "#5e498b",
+          "share": 0.061
+        },
+        {
+          "hex": "#dfd3d4",
+          "share": 0.061
+        },
+        {
+          "hex": "#987ea9",
+          "share": 0.06
+        }
+      ],
+      "caption": "/shop after the music click (on)."
+    },
+    {
+      "path": "thumb-live-shop-click-music-on.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-faq-closed-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#b0d0c6",
+          "share": 0.545
+        },
+        {
+          "hex": "#9cc5b8",
+          "share": 0.354
+        },
+        {
+          "hex": "#fefefe",
+          "share": 0.08
+        },
+        {
+          "hex": "#d4e6e1",
+          "share": 0.02
+        }
+      ],
+      "caption": "390 wide frame in the FAQ sequence: shows the mint home page."
+    },
+    {
+      "path": "thumb-live-shop-faq-closed-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-faq-closed.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#362466",
+          "share": 0.575
+        },
+        {
+          "hex": "#463374",
+          "share": 0.2
+        },
+        {
+          "hex": "#5f418b",
+          "share": 0.078
+        },
+        {
+          "hex": "#8f6dac",
+          "share": 0.058
+        },
+        {
+          "hex": "#241647",
+          "share": 0.048
+        },
+        {
+          "hex": "#d7cee1",
+          "share": 0.04
+        }
+      ],
+      "caption": "/shop before opening the FAQ."
+    },
+    {
+      "path": "thumb-live-shop-faq-closed.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-faq-hover-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#afd0c6",
+          "share": 0.54
+        },
+        {
+          "hex": "#96c1b4",
+          "share": 0.353
+        },
+        {
+          "hex": "#fdfefe",
+          "share": 0.085
+        },
+        {
+          "hex": "#cee2dc",
+          "share": 0.022
+        }
+      ],
+      "caption": "390 wide FAQ hover frame: the mint home page."
+    },
+    {
+      "path": "thumb-live-shop-faq-hover-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-faq-hover.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#473079",
+          "share": 0.357
+        },
+        {
+          "hex": "#3a236c",
+          "share": 0.402
+        },
+        {
+          "hex": "#25174a",
+          "share": 0.075
+        },
+        {
+          "hex": "#614290",
+          "share": 0.066
+        },
+        {
+          "hex": "#916cad",
+          "share": 0.06
+        },
+        {
+          "hex": "#d8cee2",
+          "share": 0.04
+        }
+      ],
+      "caption": "/shop, pointer on the FAQ link."
+    },
+    {
+      "path": "thumb-live-shop-faq-hover.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-faq-open-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#afd0c6",
+          "share": 0.514
+        },
+        {
+          "hex": "#9cc5b8",
+          "share": 0.374
+        },
+        {
+          "hex": "#fdfefe",
+          "share": 0.084
+        },
+        {
+          "hex": "#cce1db",
+          "share": 0.028
+        }
+      ],
+      "caption": "390 wide FAQ open frame: the mint home page."
+    },
+    {
+      "path": "thumb-live-shop-faq-open-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-faq-open.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#180e2e",
+          "share": 0.562
+        },
+        {
+          "hex": "#22173b",
+          "share": 0.277
+        },
+        {
+          "hex": "#4d328a",
+          "share": 0.101
+        },
+        {
+          "hex": "#574a62",
+          "share": 0.061
+        }
+      ],
+      "caption": "/shop with the FAQ window open: a violet window with a vertical FAQ tab and a globe mark, headings Shipping, International, Order Changes and Cancellations, an outlined Ok button; the page behind is dimmed and blurred."
+    },
+    {
+      "path": "thumb-live-shop-faq-open.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-hover-addtocart.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#452f77",
+          "share": 0.412
+        },
+        {
+          "hex": "#301d5c",
+          "share": 0.218
+        },
+        {
+          "hex": "#3c2961",
+          "share": 0.142
+        },
+        {
+          "hex": "#5d3f87",
+          "share": 0.09
+        },
+        {
+          "hex": "#926eaf",
+          "share": 0.059
+        },
+        {
+          "hex": "#d5cfe1",
+          "share": 0.042
+        },
+        {
+          "hex": "#231545",
+          "share": 0.035
+        }
+      ],
+      "caption": "/shop, pointer where add-to-cart sits (out of stock, so inert)."
+    },
+    {
+      "path": "thumb-live-shop-hover-addtocart.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-hover-arrow.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#382469",
+          "share": 0.546
+        },
+        {
+          "hex": "#432c7a",
+          "share": 0.215
+        },
+        {
+          "hex": "#5e3f8b",
+          "share": 0.087
+        },
+        {
+          "hex": "#906cae",
+          "share": 0.058
+        },
+        {
+          "hex": "#241648",
+          "share": 0.056
+        },
+        {
+          "hex": "#d9cfe1",
+          "share": 0.039
+        }
+      ],
+      "caption": "/shop, pointer on the lower rail arrow: the arrow glows and bobs (shop_arrowIconGlow keyframe)."
+    },
+    {
+      "path": "thumb-live-shop-hover-arrow.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-hover-card.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#39246c",
+          "share": 0.557
+        },
+        {
+          "hex": "#483278",
+          "share": 0.221
+        },
+        {
+          "hex": "#9b80ab",
+          "share": 0.061
+        },
+        {
+          "hex": "#e0d4d6",
+          "share": 0.06
+        },
+        {
+          "hex": "#634b8f",
+          "share": 0.054
+        },
+        {
+          "hex": "#25164a",
+          "share": 0.047
+        }
+      ],
+      "caption": "/shop, pointer on a rail frame: the frame lifts and glows."
+    },
+    {
+      "path": "thumb-live-shop-hover-card.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-hover-cellgrid.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#321d5d",
+          "share": 0.454
+        },
+        {
+          "hex": "#472d76",
+          "share": 0.191
+        },
+        {
+          "hex": "#26164a",
+          "share": 0.092
+        },
+        {
+          "hex": "#3f2c60",
+          "share": 0.092
+        },
+        {
+          "hex": "#604088",
+          "share": 0.07
+        },
+        {
+          "hex": "#906da9",
+          "share": 0.061
+        },
+        {
+          "hex": "#d8cee2",
+          "share": 0.04
+        }
+      ],
+      "caption": "/shop, pointer over the four empty cart hexagons: they brighten."
+    },
+    {
+      "path": "thumb-live-shop-hover-cellgrid.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-hover-goback-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#aacdc2",
+          "share": 0.663
+        },
+        {
+          "hex": "#92bfb1",
+          "share": 0.234
+        },
+        {
+          "hex": "#fdfefe",
+          "share": 0.083
+        },
+        {
+          "hex": "#cde2db",
+          "share": 0.021
+        }
+      ],
+      "caption": "390 wide, pointer on Go Back: the home page."
+    },
+    {
+      "path": "thumb-live-shop-hover-goback-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-hover-goback.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#473072",
+          "share": 0.445
+        },
+        {
+          "hex": "#301d5c",
+          "share": 0.304
+        },
+        {
+          "hex": "#604583",
+          "share": 0.075
+        },
+        {
+          "hex": "#9d7fae",
+          "share": 0.063
+        },
+        {
+          "hex": "#dfd3d4",
+          "share": 0.06
+        },
+        {
+          "hex": "#281948",
+          "share": 0.053
+        }
+      ],
+      "caption": "/shop, pointer on Go Back."
+    },
+    {
+      "path": "thumb-live-shop-hover-goback.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-hover-logo-m.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#382269",
+          "share": 0.621
+        },
+        {
+          "hex": "#4d3175",
+          "share": 0.137
+        },
+        {
+          "hex": "#e6d5d9",
+          "share": 0.103
+        },
+        {
+          "hex": "#6c4e87",
+          "share": 0.057
+        },
+        {
+          "hex": "#a58b90",
+          "share": 0.047
+        },
+        {
+          "hex": "#21143f",
+          "share": 0.034
+        }
+      ],
+      "caption": "390 wide, pointer on the wordmark: the /shop page."
+    },
+    {
+      "path": "thumb-live-shop-hover-logo-m.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-hover-logo.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#3b2570",
+          "share": 0.355
+        },
+        {
+          "hex": "#311d5f",
+          "share": 0.202
+        },
+        {
+          "hex": "#483279",
+          "share": 0.192
+        },
+        {
+          "hex": "#27174b",
+          "share": 0.077
+        },
+        {
+          "hex": "#e1d6d7",
+          "share": 0.062
+        },
+        {
+          "hex": "#9e82af",
+          "share": 0.057
+        },
+        {
+          "hex": "#644d8f",
+          "share": 0.055
+        }
+      ],
+      "caption": "/shop, pointer on the wordmark."
+    },
+    {
+      "path": "thumb-live-shop-hover-logo.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-hover-music.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#362062",
+          "share": 0.601
+        },
+        {
+          "hex": "#4a3176",
+          "share": 0.171
+        },
+        {
+          "hex": "#251747",
+          "share": 0.069
+        },
+        {
+          "hex": "#a486af",
+          "share": 0.058
+        },
+        {
+          "hex": "#e3d7d9",
+          "share": 0.058
+        },
+        {
+          "hex": "#6b548d",
+          "share": 0.041
+        }
+      ],
+      "caption": "/shop, pointer on the music icon."
+    },
+    {
+      "path": "thumb-live-shop-hover-music.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-hover-product.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#382268",
+          "share": 0.395
+        },
+        {
+          "hex": "#442c79",
+          "share": 0.323
+        },
+        {
+          "hex": "#573a87",
+          "share": 0.101
+        },
+        {
+          "hex": "#251749",
+          "share": 0.071
+        },
+        {
+          "hex": "#8865a6",
+          "share": 0.063
+        },
+        {
+          "hex": "#d6d0e2",
+          "share": 0.046
+        }
+      ],
+      "caption": "/shop, pointer on the product: the turn follows or pauses; the item is angled."
+    },
+    {
+      "path": "thumb-live-shop-hover-product.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-hover-sound.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#3b246e",
+          "share": 0.494
+        },
+        {
+          "hex": "#463178",
+          "share": 0.217
+        },
+        {
+          "hex": "#997fac",
+          "share": 0.061
+        },
+        {
+          "hex": "#e0d4d5",
+          "share": 0.06
+        },
+        {
+          "hex": "#61488e",
+          "share": 0.059
+        },
+        {
+          "hex": "#3c305c",
+          "share": 0.056
+        },
+        {
+          "hex": "#26174b",
+          "share": 0.053
+        }
+      ],
+      "caption": "/shop, pointer on the sound icon."
+    },
+    {
+      "path": "thumb-live-shop-hover-sound.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-hover-status.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#331e63",
+          "share": 0.299
+        },
+        {
+          "hex": "#402676",
+          "share": 0.336
+        },
+        {
+          "hex": "#27174f",
+          "share": 0.094
+        },
+        {
+          "hex": "#5a3f87",
+          "share": 0.086
+        },
+        {
+          "hex": "#9a7cab",
+          "share": 0.064
+        },
+        {
+          "hex": "#352751",
+          "share": 0.06
+        },
+        {
+          "hex": "#dfd3d3",
+          "share": 0.06
+        }
+      ],
+      "caption": "/shop, pointer on the status bar."
+    },
+    {
+      "path": "thumb-live-shop-hover-status.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-item-2.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#472e75",
+          "share": 0.475
+        },
+        {
+          "hex": "#331e5f",
+          "share": 0.226
+        },
+        {
+          "hex": "#27174c",
+          "share": 0.092
+        },
+        {
+          "hex": "#5e3e8a",
+          "share": 0.089
+        },
+        {
+          "hex": "#8764a9",
+          "share": 0.061
+        },
+        {
+          "hex": "#e4cce0",
+          "share": 0.034
+        },
+        {
+          "hex": "#352a3a",
+          "share": 0.024
+        }
+      ],
+      "caption": "/shop with the second item selected (tee): the product turns inside the frame, thumbnails of variants appear under the text."
+    },
+    {
+      "path": "thumb-live-shop-item-2.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-item-3.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#392168",
+          "share": 0.547
+        },
+        {
+          "hex": "#472d75",
+          "share": 0.192
+        },
+        {
+          "hex": "#261649",
+          "share": 0.078
+        },
+        {
+          "hex": "#634589",
+          "share": 0.064
+        },
+        {
+          "hex": "#f3e7ed",
+          "share": 0.062
+        },
+        {
+          "hex": "#997aaf",
+          "share": 0.057
+        }
+      ],
+      "caption": "/shop, third item (white tee)."
+    },
+    {
+      "path": "thumb-live-shop-item-3.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-item-5.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#402a77",
+          "share": 0.503
+        },
+        {
+          "hex": "#321f62",
+          "share": 0.23
+        },
+        {
+          "hex": "#5b3d8a",
+          "share": 0.089
+        },
+        {
+          "hex": "#26174b",
+          "share": 0.075
+        },
+        {
+          "hex": "#9971b3",
+          "share": 0.063
+        },
+        {
+          "hex": "#dad2e2",
+          "share": 0.039
+        }
+      ],
+      "caption": "/shop, fifth item (scythe USB): the item is angled mid-turn in the frame."
+    },
+    {
+      "path": "thumb-live-shop-item-5.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-last-item.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#382269",
+          "share": 0.533
+        },
+        {
+          "hex": "#432c79",
+          "share": 0.178
+        },
+        {
+          "hex": "#583f85",
+          "share": 0.111
+        },
+        {
+          "hex": "#26164a",
+          "share": 0.073
+        },
+        {
+          "hex": "#9276af",
+          "share": 0.057
+        },
+        {
+          "hex": "#ead9e2",
+          "share": 0.047
+        }
+      ],
+      "caption": "/shop, last item (poster): the rail has scrolled, the poster is drawn turned about its vertical axis."
+    },
+    {
+      "path": "thumb-live-shop-last-item.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-loadin-1440.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#473079",
+          "share": 0.341
+        },
+        {
+          "hex": "#3a236d",
+          "share": 0.404
+        },
+        {
+          "hex": "#27184b",
+          "share": 0.085
+        },
+        {
+          "hex": "#e0d5d7",
+          "share": 0.061
+        },
+        {
+          "hex": "#664c94",
+          "share": 0.059
+        },
+        {
+          "hex": "#9b82a9",
+          "share": 0.049
+        }
+      ],
+      "caption": "/shop just after navigation at 1440."
+    },
+    {
+      "path": "thumb-live-shop-loadin-1440.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-shop-loadin-390.png",
+      "kind": "original",
+      "width": 780,
+      "height": 1688,
+      "palette": [
+        {
+          "hex": "#3b2a62",
+          "share": 0.348
+        },
+        {
+          "hex": "#483173",
+          "share": 0.238
+        },
+        {
+          "hex": "#2d1b57",
+          "share": 0.166
+        },
+        {
+          "hex": "#e4d2d7",
+          "share": 0.099
+        },
+        {
+          "hex": "#694e84",
+          "share": 0.052
+        },
+        {
+          "hex": "#a6898f",
+          "share": 0.049
+        },
+        {
+          "hex": "#221442",
+          "share": 0.047
+        }
+      ],
+      "caption": "/shop just after navigation at 390 wide."
+    },
+    {
+      "path": "thumb-live-shop-loadin-390.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "live-blog.webm",
+      "kind": "video",
+      "caption": "44.8 s screen recording of /blog with scripts on: pointer sweeps the status bar and the music, sound and Go Back controls; list rows flip to white then orange tiles on hover; clicking opens the first post (orange title image) and the text scrolls with an orange highlight following the pointer; the ring of blocks turns behind throughout."
+    },
+    {
+      "path": "contact-live-blog-01.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-blog-02.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-blog-03.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-blog-04.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-blog-05.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-blog-06.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-blog-timeline-1-01.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-blog-timeline-1-02.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-blog-timeline-1-03.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-blog-timeline-1-04.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-blog-timeline-1-05.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-blog-timeline-1-06.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-blog-timeline-1-07.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-blog-timeline-1-08.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "live-blog-timeline-1.webm",
+      "kind": "video",
+      "caption": "77.9 s recording of /blog/timeline-1: the open post, pointer over the header controls and rows, paragraph highlight while the text scrolls, a click on the third row opens the manifesto post (blue tile, short lines)."
+    },
+    {
+      "path": "live-files.webm",
+      "kind": "video",
+      "caption": "54.2 s recording of /files: cells fade in one by one, hover glow and bracket arcs on cells, selecting cells fills the viewer (preview, title, tags, orange download), the grid scrolls to its last row with the top rows fading, the selection clears."
+    },
+    {
+      "path": "contact-live-files-01.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-files-02.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-files-03.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-files-04.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-files-05.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-files-06.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-files-07.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "live-network.webm",
+      "kind": "video",
+      "caption": "66.8 s recording of /network: the orange point-cloud book tumbles through many orientations without pause (edge-on, flat, tilted), the text and figures do not move, the pointer wanders without effect."
+    },
+    {
+      "path": "contact-live-network-01.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-network-02.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-network-03.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-network-04.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-network-05.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-network-06.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-network-07.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-network-08.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "live-shop.webm",
+      "kind": "video",
+      "caption": "68.3 s recording of /shop: the CD with its glow, the rail switching items, each product turning inside the hexagon frame above the ring, the light cone and the bobbing arrows, hover on the cart hexagons, the FAQ window."
+    },
+    {
+      "path": "contact-live-shop-01.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-shop-02.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-shop-03.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-shop-04.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-shop-05.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-shop-06.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-shop-07.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-live-shop-08.jpg",
+      "kind": "contact-sheet",
+      "note": "about 2 fps (fewer for the long ones), 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "extraction/subpages/blog.css.txt",
+      "kind": "file",
+      "caption": "CSS evidence from the live /blog document.styleSheets with scripts on: custom properties (backdrop #BDC3C9, theme-primary #ffeeff, vignette 1.0), blog_liAppear, blog_appearLeft and blog_appearRight, style_loadBlogLine, home_spin (60 s linear, 150vh logo at translate -25%)."
+    },
+    {
+      "path": "extraction/subpages/blog-timeline-1.css.txt",
+      "kind": "file",
+      "caption": "CSS evidence from the live /blog/timeline-1 document.styleSheets with scripts on: same sheets as /blog with the post open (backdrop #BDC3C9, theme-primary #ffeeff)."
+    },
+    {
+      "path": "extraction/subpages/shop.css.txt",
+      "kind": "file",
+      "caption": "CSS evidence from the live /shop document.styleSheets with scripts on: custom properties (backdrop #402484, theme-primary #f3b4ff, vignette 1.0), keyframes shop_speen (--speen 0 to 360deg), shop_bgSpin, shop_cloudScroll, shop_productGlowSpin, shop_iconGlow and shop_arrowIconGlow (translate -10px to 10px, 1 s loop), shop_cellScale, shop_productImageScale, shop_detailsFadeIn; the 3D list uses preserve-3d with rotateX(-90deg) and a --view-rot."
+    },
+    {
+      "path": "extraction/subpages/files.css.txt",
+      "kind": "file",
+      "caption": "CSS evidence from the live /files document.styleSheets with scripts on: custom properties (backdrop #24140c, theme-primary #ff7912, vignette 1.0), keyframes style_downloadAppear, style_panelAppear, style_imageAppear (scale 0.1 to 1), style_noiseFade, style_flicker (opacity 0.08 to 0.1), style_gradient-animation; download hover brightness(1.6) saturate(0.9); updates panel hover 12px 12px 0 rgba(255,255,255,0.2)."
+    },
+    {
+      "path": "extraction/subpages/network.css.txt",
+      "kind": "file",
+      "caption": "CSS evidence from the live /network document.styleSheets with scripts on: custom properties (backdrop #ebebeb, theme-primary and text #ff732d, vignette 0.2), network_windowAppear (translate -100px), network_placeholderAppear, title in the Basis33 face at 1.8em with scaleX(1.5)."
     }
   ]
 }

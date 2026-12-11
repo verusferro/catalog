@@ -1,0 +1,56 @@
+name: Hex Rooms
+summary: "One chrome, five colour rooms: wide thin caps, hard offset shadows, hexagon frames and a yellow sprite pointer."
+status: published
+version: 2
+created: 2026-12-11
+updated: 2026-12-11
+default_variant: home
+palette:
+  - { name: Mint, hex: "#a1c8bc", role: "home backdrop, primary-button text" }
+  - { name: Ink, hex: "#000000", role: "text and primary buttons on mint" }
+  - { name: White, hex: "#ffffff", role: "grid lines, hard offset shadows, left bars, panel rims" }
+  - { name: Violet, hex: "#402484", role: "shop backdrop" }
+  - { name: Leaf, hex: "#68bc64", role: "backdrop slide on blog hover in home" }
+  - { name: Ash, hex: "#bdc3c9", role: "blog backdrop before the vignette" }
+  - { name: Orange, hex: "#ff8000", role: "files and blog accents" }
+  - { name: Sprite yellow, hex: "#ffd93b", role: "the pointer sprite (inferred from the captures)" }
+  - { name: Deep teal, hex: "#24413a", role: "secondary text on mint (inferred, 6:1)" }
+fonts:
+  display: Archivo variable at width 125%, weight 100-300, uppercase (self-hosted from the source)
+  body: Archivo 100% width, weight 300; rooms that read as consoles switch to BIZ UDGothic
+  mono: BIZ UDGothic for meta, code, hints (the source's mono; Google Fonts)
+  serif: BIZ UDMincho for long-form reading and room titles (the source's root font; Google Fonts)
+tags:
+  mood: [crisp, playful, techno, console]
+  movement: [grid, hard shadow, hexagon, flicker, 3D scenes]
+  palette: [mint, grey, violet, orange, black and white]
+good_for:
+  - game, music-label and studio sites with sections that each have a look
+  - merch, release and file-download pages
+  - UIs that change colour world per page
+sources:
+  - id: site-tsubi-club-20261211
+    role: primary
+    note: Every page of the site, captured live in 1440 and 390 with hover, click and video. The shared header, the wide thin caps, left-bar controls with a cut corner, hard offset shadows, hexagon frames, the vignette and flicker, the sprite pointer and the System window are shared; each page's backdrop, scene and layout became a variant.
+coverage:
+  palette: sourced
+  typography: sourced
+  icons: default
+  imagery: derived
+  scene: sourced
+  components: derived
+  widgets: derived
+  data: derived
+  layout: derived
+  reading: derived
+  motion: sourced
+  interaction: sourced
+  mobile: derived
+  voice: sourced
+history:
+  - version: 1
+    date: 2026-12-11
+    summary: Mint Grid, from the tsubi.club home, blog, shop, files and network captures.
+  - version: 2
+    date: 2026-12-11
+    summary: Renamed Hex Rooms. The shared chrome stays in the parent; the mint look and its beam scene became the home variant; blog, shop, files and network added as variants from live captures.

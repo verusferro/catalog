@@ -1,0 +1,23 @@
+name: Mint Grid
+summary: A mint ground under a drifting white grid, with a twisting grey beam on a black stage.
+status: published
+version: 2
+tags:
+  mood: [crisp, playful, techno]
+  movement: [grid, hard shadow, low-poly 3D]
+  palette: [mint, black and white]
+good_for:
+  - game and music-label landing pages with a 3D hero
+  - merch and release pages
+  - portfolio and studio hubs
+sources:
+  - id: site-tsubi-club-20261211
+    role: primary
+    note: The home page. Black intro stage with the drifting 120px grid and the twisting beam, mint backdrop, left-bar nav, hard white offset shadows, backdrop slide on nav hover.
+coverage:
+  scene: sourced
+  motion: sourced
+history:
+  - version: 2
+    date: 2026-12-11
+    summary: Became the home room of Hex Rooms; the shared chrome moved to the parent.

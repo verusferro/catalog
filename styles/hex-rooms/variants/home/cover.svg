@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" fill="#a1c8bc"/>
+  <g stroke="#fff" stroke-opacity=".55" stroke-width="2">
+    <path d="M0 64H256M0 128H256M0 192H256M64 0V256M128 0V256M192 0V256"/>
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="64 -64" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <rect x="0" y="86" width="256" height="84" fill="#000"/>
+  <g>
+    <g fill="#999">
+      <path d="M18 112l46-8 4 40-46 6z"/><path d="M74 100l50-6 2 44-50 8z" fill="#aeaeae"/><path d="M134 96l46 2-2 40-46 4z"/><path d="M190 104l50 10-6 36-50-8z" fill="#aeaeae"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="bevel">
+      <path d="M12 108l8-14 44-8 12 10 50-14 10 12 48-4 8 14 52 4-4 8"/><path d="M16 150l30 18 40-8 44 16 44-14 36 12 28-8"/>
+    </g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="5s" repeatCount="indefinite"/>
+  </g>
+  <ellipse cx="128" cy="128" rx="104" ry="30" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-16 128 128)"><animate attributeName="rx" values="104;40;104" dur="9s" repeatCount="indefinite"/></ellipse>
+  <rect x="22" y="196" width="212" height="40" fill="#fff" fill-opacity=".5" transform="translate(3 3)"/>
+  <rect x="22" y="196" width="212" height="40" fill="#a1c8bc" stroke="#fff" stroke-width="2"/>
+  <rect x="22" y="196" width="10" height="40" fill="#fff"/>
+  <text x="128" y="224" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="300" letter-spacing="5" fill="#000" textLength="170" lengthAdjust="spacingAndGlyphs">MINT GRID</text>
+</svg>

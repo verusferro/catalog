@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs><radialGradient id="g" cx=".5" cy=".95" r=".9"><stop offset="0" stop-color="#7a4ad0"/><stop offset=".55" stop-color="#402484"/><stop offset="1" stop-color="#1e113e"/></radialGradient>
+  <linearGradient id="c" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f3b4ff" stop-opacity=".6"/><stop offset="1" stop-color="#f3b4ff" stop-opacity="0"/></linearGradient></defs>
+  <rect width="256" height="256" fill="url(#g)"/>
+  <g stroke="#f3b4ff" stroke-opacity=".2" stroke-width="2"><path d="M0 64H256M0 128H256M0 192H256M64 0V256M128 0V256M192 0V256"/></g>
+  <path d="M82 190L100 96H156L174 190Z" fill="url(#c)"/>
+  <ellipse cx="128" cy="190" rx="62" ry="16" fill="none" stroke="#f3b4ff" stroke-width="3"/>
+  <path d="M128 175L141 205L108 183H148L115 205Z" fill="none" stroke="#f3b4ff" stroke-opacity=".7" stroke-width="1.5"/>
+  <path d="M128 32L172 58V110L128 136L84 110V58Z" fill="none" stroke="#fff" stroke-width="2.5"/>
+  <g>
+    <path d="M112 62h32l6 8v34l-6 8h-32l-6-8V70Z" fill="#ffafdf" fill-opacity=".45" stroke="#fff" stroke-width="2"/>
+    <path d="M128 62v50" stroke="#fff" stroke-opacity=".7"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3s" repeatCount="indefinite"/>
+  </g>
+  <rect x="150" y="150" width="0" height="0"/>
+  <rect x="22" y="212" width="212" height="30" fill="#ffafdf"/>
+  <text x="128" y="234" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="22" letter-spacing="2" fill="#2a0f4a" textLength="190" lengthAdjust="spacingAndGlyphs">Violet Hologram</text>
+  <rect x="0" y="0" width="256" height="3" fill="#fff" fill-opacity=".5"><animate attributeName="y" values="40;190" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.6;0" dur="3s" repeatCount="indefinite"/></rect>
+</svg>

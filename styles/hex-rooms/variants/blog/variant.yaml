@@ -1,0 +1,42 @@
+name: Grey Zine
+summary: Slate panels on a vignetted grey ground, warped white titles that flip to orange tiles, mono text and a ring of blocks turning behind.
+status: published
+version: 1
+dark: true
+palette:
+  - { name: Ash, hex: "#bdc3c9", role: "backdrop before the vignette" }
+  - { name: Slate, hex: "#6e7281", role: "panels (measured)" }
+  - { name: White, hex: "#ffffff", role: "titles, text" }
+  - { name: Orange, hex: "#ff8000", role: "hovered and selected rows, accent" }
+  - { name: Red, hex: "#e02828", role: "the tab on the open post" }
+  - { name: Blush, hex: "#ffeeff", role: "line colour, theme-primary in the source CSS" }
+fonts:
+  display: Archivo variable at width 62%, weight 900, lowercase, skewed (stand-in for the source's warped bitmap titles)
+  body: BIZ UDGothic (mono)
+  mono: BIZ UDGothic
+tags:
+  mood: [zine, raw, quiet]
+  movement: [slow rotation, hover flip]
+  palette: [grey, orange, white]
+good_for:
+  - blogs and changelogs
+  - post lists beside a reader
+  - dark dashboards that should not feel black
+sources:
+  - id: site-tsubi-club-20261211
+    role: primary
+    note: /blog and /blog/timeline-1 captured live (live-blog-*, live-blog-timeline-1-*, live-blog.webm, live-blog-timeline-1.webm).
+coverage:
+  palette: sourced
+  typography: sourced
+  imagery: derived
+  scene: sourced
+  components: derived
+  reading: sourced
+  motion: sourced
+  interaction: sourced
+  mobile: derived
+history:
+  - version: 1
+    date: 2026-12-11
+    summary: First version from the blog captures.

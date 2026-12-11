@@ -1,6 +1,6 @@
 ---
 name: Mint Grid
-description: A mint ground under a drifting white grid, wide thin caps, hard white offset shadows and a twisting grey beam on black.
+description: "The home room of Hex Rooms. A mint ground under a drifting white grid and a black stage with a twisting grey beam."
 colors:
   bg: "#a1c8bc"
   surface: "color-mix(in srgb, bg 66%, #fff)"
@@ -53,7 +53,7 @@ components:
 
 ## Overview
 
-A black stage with a white grid drawing itself in, then a mint page where every panel throws a hard white shadow. The type is Archivo pulled to its widest and thinnest, all caps. The one object in the scene is a beam of grey blocks that twists like a screw while its white outline splits into jagged shards. [src: site-tsubi-club-20261211]
+The home room: a black stage with a white grid drawing itself in, then a mint page where every panel throws a hard white shadow. The shared chrome (wordmark, pill nav, sprite pointer, vignette and noise) is in the parent; this variant adds the grid, the beam scene, the black hero and the nav backdrop slide. The type is Archivo pulled to its widest and thinnest, all caps. The one object in the scene is a beam of grey blocks that twists like a screw while its white outline splits into jagged shards. [src: site-tsubi-club-20261211]
 
 Why it feels this way:
 
@@ -128,12 +128,13 @@ Do
 - Let the page colour change on nav hover.
 
 Don't
-- Don't add blur, gradients or soft glows.
-- Don't round buttons into pills (icon buttons are the only circles).
+- Don't add blur or soft glows to controls.
+- Don't round buttons into pills (icon buttons and the nav pill are the only round shapes).
 - Don't put white text on mint.
 - Don't tint the beam: it stays grey on black.
 
-## Source gaps
+## Evidence
 
-- The live post-intro scene never rendered in the capture sandbox (the software renderer crashed after the intro); the scene's grid, twist, shard and ring behaviour comes from the site's own shader and component code and from the mobile capture. The page colours come from its stylesheet and hover handlers. [src: site-tsubi-club-20261211]
-- Sub-pages (blog, shop, files, network) were captured with scripts off, so their live lists and animations are unseen. The shop's glow ring and the files viewer are not reproduced.
+- Live, scripts on, WebGL in software: the intro (grid drawing in, logo with a turning ring), the scene with shards at several pointer positions, hover on BLOG, SHOP, FILES, NETWORK, tap and mobile frames (`live-home-*`). The software renderer is slow, so shard motion between frames is read from the shader and component code, not measured. [src: site-tsubi-club-20261211]
+- Earlier: scripts-off home at 1280x800 with the backdrop forced to each page colour, the intro frame from `scroll.webm` at 6 s, designlang extraction.
+- Not seen: the intro gate on mobile (the render failed), sound.

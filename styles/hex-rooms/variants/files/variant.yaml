@@ -1,0 +1,39 @@
+name: Ember Hex
+summary: A black room glowing orange at one side, with hexagon cells in a square lattice and an orange asset-viewer panel with a cut corner.
+status: published
+version: 1
+dark: true
+palette:
+  - { name: Ember, hex: "#ff7912", role: "line colour, accent (theme-primary in the source CSS)" }
+  - { name: Char, hex: "#24140c", role: "backdrop (source CSS)" }
+  - { name: Black, hex: "#000000", role: "vignette edge, hex cell fill" }
+  - { name: Amber, hex: "#ffc27a", role: "focus, second accent (inferred)" }
+fonts:
+  display: BIZ UDMincho 700, uppercase
+  body: BIZ UDGothic (mono)
+  mono: BIZ UDGothic
+tags:
+  mood: [warm, game-asset, techy]
+  movement: [cell fade-in, glow wave, hover glow]
+  palette: [black, orange]
+good_for:
+  - asset libraries and downloads
+  - file browsers with a preview panel
+  - dark tool UIs with one warm accent
+sources:
+  - id: site-tsubi-club-20261211
+    role: primary
+    note: /files captured live (live-files-*, live-files.webm).
+coverage:
+  palette: sourced
+  typography: sourced
+  imagery: derived
+  scene: derived
+  components: derived
+  motion: sourced
+  interaction: sourced
+  mobile: derived
+history:
+  - version: 1
+    date: 2026-12-11
+    summary: First version from the files captures.

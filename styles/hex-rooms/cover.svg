@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs><path id="h" d="M0-40L35-20V20L0 40L-35 20V-20Z"/></defs>
+  <rect width="256" height="256" fill="#14101c"/>
+  <g stroke="#fff" stroke-opacity=".08" stroke-width="2"><path d="M0 64H256M0 128H256M0 192H256M64 0V256M128 0V256M192 0V256"/></g>
+  <g stroke="#fff" stroke-width="2">
+    <use href="#h" x="128" y="92" fill="#a1c8bc"/>
+    <use href="#h" x="63" y="68" fill="#8b9097"/>
+    <use href="#h" x="193" y="68" fill="#402484"/>
+    <use href="#h" x="63" y="144" fill="#ff7912"/>
+    <use href="#h" x="193" y="144" fill="#ebebeb"/>
+    <use href="#h" x="128" y="92" fill="none"><animate attributeName="stroke-opacity" values="1;.2;1" dur="3s" repeatCount="indefinite"/></use>
+  </g>
+  <circle cx="128" cy="92" r="9" fill="#ffd93b" stroke="#000" stroke-width="2"/><circle cx="125" cy="90" r="1.4"/><circle cx="131" cy="90" r="1.4"/>
+  <rect x="22" y="196" width="212" height="40" fill="#fff" fill-opacity=".5" transform="translate(3 3)"/>
+  <rect x="22" y="196" width="212" height="40" fill="#a1c8bc" stroke="#fff" stroke-width="2"/>
+  <rect x="22" y="196" width="10" height="40" fill="#fff"/>
+  <text x="130" y="224" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="300" letter-spacing="5" fill="#000" textLength="170" lengthAdjust="spacingAndGlyphs">HEX ROOMS</text>
+</svg>
