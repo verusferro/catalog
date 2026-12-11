@@ -43,18 +43,30 @@ function unmountBehaviour() {
   }
 }
 
-async function mountBehaviour(slug) {
-  if (!slug) return;
+// Imports a style's behaviour modules (parent first, then the variant) without running them.
+async function loadBehaviour(slug) {
+  if (!slug) return [];
   // The built manifest lists which styles ship a style.js, so styles without one cost no request.
   manifest ??= fetch('/styles.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
   const [base, ...rest] = layers(slug);
   const parent = (await manifest).find?.((s) => s.slug === base);
-  // The parent's behaviour runs first, then the variant's; teardown runs in reverse.
-  const stops = [];
+  const mods = [];
   for (const js of [parent?.js, ...rest.map((v) => parent?.variants?.find((x) => x.slug === v)?.js)].filter(Boolean)) {
     try {
       const url = new URL(js, location.href);
-      const mod = await import(url.pathname + url.search);
+      mods.push(await import(url.pathname + url.search));
+    } catch (err) {
+      console.error(`style.js for ${slug} failed`, err);
+    }
+  }
+  return mods;
+}
+
+// Runs loaded modules in order; teardown runs in reverse.
+function runBehaviour(mods, slug) {
+  const stops = [];
+  for (const mod of mods) {
+    try {
       const result = mod.default?.({ root, doc: document, reducedMotion: reduceMotion.matches, isStatic });
       if (typeof result === 'function') stops.push(result);
     } catch (err) {
@@ -62,6 +74,10 @@ async function mountBehaviour(slug) {
     }
   }
   teardown = () => { for (const stop of stops.reverse()) { try { stop(); } catch (err) { console.error('style.js teardown failed', err); } } };
+}
+
+async function mountBehaviour(slug) {
+  runBehaviour(await loadBehaviour(slug), slug);
 }
 
 /* ---------------------------------------------------------------- links between template pages keep the style */
@@ -114,7 +130,8 @@ function loadSheets(hrefs) {
 
 async function setStyle({ slug, href, direction, theme }) {
   const seq = ++swapSeq;
-  const next = href || slug ? await loadSheets(href ? [href] : layers(slug).map(styleHref)) : [];
+  // the behaviour is imported up front so it starts inside the swap: a scene draws in while the line sweeps, instead of popping in after
+  const [next, mods] = await Promise.all([href || slug ? loadSheets(href ? [href] : layers(slug).map(styleHref)) : [], loadBehaviour(slug)]);
   if (seq !== swapSeq) { for (const l of next) l.remove(); return false; }
 
   const animate = 'startViewTransition' in document && typeof ViewTransition !== 'undefined'
@@ -134,6 +151,7 @@ async function setStyle({ slug, href, direction, theme }) {
     void document.body.offsetHeight; // lay out with the new sheet so its fonts start loading
     await document.fonts.ready;
     refreshTokens();
+    runBehaviour(mods, slug);
   };
 
   if (animate) {
@@ -146,7 +164,6 @@ async function setStyle({ slug, href, direction, theme }) {
   if (seq !== swapSeq) return false;
   currentSlug = slug;
   syncPageLinks();
-  await mountBehaviour(slug);
   return true;
 }
 
