@@ -38,6 +38,9 @@
   --ph-title-first: var(--ph-gradient);
   --ph-title-last: var(--c-fg);
   --ph-hero-poster: url(/styles/pixel-horizon/assets/horizon-cyan.png);
+  --ph-hero-pose: rotate(180deg);
+  --ph-poster-pose: scaleX(-1);
+  --ph-copy-shade: radial-gradient(ellipse at center, rgb(5 5 7 / 0.96) 0 48%, rgb(5 5 7 / 0.86) 62%, transparent 79%);
   --ph-field-border: #66666b;
   --ph-focus-halo: color-mix(in srgb, var(--c-focus) 20%, transparent);
   --ph-dither-ink: color-mix(in srgb, var(--c-accent) 25%, transparent);
@@ -131,6 +134,9 @@
   --ph-title-first: linear-gradient(var(--c-fg), var(--c-fg));
   --ph-title-last: var(--c-accent);
   --ph-hero-poster: url(/styles/pixel-horizon/assets/horizon-magenta.png);
+  --ph-hero-pose: scaleY(-1);
+  --ph-poster-pose: none;
+  --ph-copy-shade: none;
   --ph-terminal: #09090b;
 }
 
@@ -273,11 +279,29 @@ main > .showcase:not([data-section="hero"], .band) .section-head,
 [data-section="hero"] {
   position: relative;
   isolation: isolate;
-  background: var(--ph-hero-poster) right bottom / 1280px 800px no-repeat, var(--ph-grain);
+  background: var(--ph-grain), var(--c-bg);
   image-rendering: pixelated;
+}
+[data-section="hero"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background: var(--ph-hero-poster) right bottom / 1280px 800px no-repeat;
+  transform: var(--ph-poster-pose);
 }
 /* the horizon replaces the key art, as on the source landing pages */
 [data-section="hero"] .hero-art { display: none; }
+.hero-copy { position: relative; isolation: isolate; }
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -3rem -4rem;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--ph-copy-shade);
+}
 [data-section="hero"] :is(.hero, .hero-copy, .hero-season) { image-rendering: auto; }
 .hero-season { background: color-mix(in oklab, var(--ph-terminal) 88%, transparent); backdrop-filter: blur(18px) saturate(170%); box-shadow: var(--shadow-3); }
 .band {
@@ -646,16 +670,17 @@ kbd {
   .hero > .hero-season { --i: 5; }
 }
 
-/* Planet: style.js draws it into canvas.scene and a canvas inside .band; the PNG backgrounds stay behind as the no-JS fallback. */
-.ph-planet { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; }
-/* the poster is drawn at the top; both sources flip it so the limb rises from the bottom edge */
-canvas.scene, .ph-planet { transform: scaleY(-1); image-rendering: pixelated; }
+/* WebGPU and the poster share the source site's orientation. */
+.ph-planet { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; transform: scaleY(-1); }
+canvas.scene { transform: var(--ph-hero-pose); }
+:is(canvas.scene, .ph-planet) { visibility: hidden; image-rendering: pixelated; }
+:is(canvas.scene, .ph-planet).ph-live { visibility: visible; }
 @keyframes ph-planet-in { from { opacity: 0; } }
 @keyframes ph-flap { 25% { transform: scaleY(0.45) translateY(8%); } 55% { transform: scaleY(1.18); } 80% { transform: scaleY(0.92); } }
 @keyframes ph-ping { 0% { box-shadow: 0 0 rgb(52 228 201 / 0.55); } 70%, to { box-shadow: 0 0 0 0.6em rgb(52 228 201 / 0); } }
 @keyframes ph-sweep { 0% { text-shadow: none; background-position: 100% 0; } 8% { text-shadow: 0 0 16px rgb(143 155 255 / 0.65); } 18%, to { text-shadow: none; background-position: 0 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  canvas.scene, .ph-planet { animation: ph-planet-in 1400ms 500ms var(--ease-out) both; }
+  :is(canvas.scene, .ph-planet).ph-live { animation: ph-planet-in 450ms var(--ease-out) both; }
   .brand:hover .brand-ring { animation: ph-flap 900ms var(--ease-out); transform-box: fill-box; transform-origin: 50% 80%; }
   .badge-success::before { animation: ph-ping 2600ms var(--ease-out) infinite; }
   .hero-note {
@@ -673,7 +698,7 @@ canvas.scene, .ph-planet { transform: scaleY(-1); image-rendering: pixelated; }
 
 /* @category mobile */
 @media (max-width: 480px) {
-  [data-section="hero"] { background-size: 600px 375px, 160px 160px; }
+  [data-section="hero"]::before { background-size: 600px 375px; }
   .band::before { background-size: 520px 325px, 160px 160px, auto; }
   .stats { border-block: 0; }
   .stat + .stat { border-left: 0; padding-left: 0; border-top: 1px solid var(--c-border); }

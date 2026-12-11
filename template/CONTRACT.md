@@ -95,7 +95,7 @@ Some styles are defined by how things behave, not only how they look (a tick-rai
 
 ```js
 // ES module. Called after the stylesheet is applied; must undo everything it did in the returned function.
-export default function mount({ root, doc, reducedMotion, isStatic }) {
+export default function mount({ root, doc, reducedMotion, isStatic, afterReveal }) {
   // add listeners / elements, scoped to the template's existing markup
   return () => { /* remove them */ };
 }
@@ -104,6 +104,8 @@ export default function mount({ root, doc, reducedMotion, isStatic }) {
 Rules: no third-party network requests (a style may bundle libraries such as three.js in its own `assets/` and import them relatively), no new content (only decoration and behaviour on existing elements), do nothing heavy when `isStatic` (grid thumbnails; render at most one still frame), respect `reducedMotion`. The same module runs on all three pages, so check for the elements it needs (`canvas.scene` exists only on `index.html`).
 
 The template finds a style's `style.js` through the `js` field of `/styles.json` (built from the presence of the file) and imports it on the initial load and after every swap, calling the previous style's teardown first. After teardown it replaces `canvas.scene` with a fresh, empty canvas, so a style may take any context type (`webgl2`, `2d`) and need not clear it. Size the canvas from its CSS box and `devicePixelRatio`, and stop animation frames and observers in the teardown.
+
+During an animated style swap, `afterReveal` is a promise that settles after the native wipe and any superseding swaps; otherwise it is undefined. Defer expensive decorative scene setup until it settles and cancel pending setup in teardown. The returned teardown receives the outgoing wipe's promise as its first argument: stop animation and remove listeners immediately, but defer destructive GPU disposal until the old snapshot is no longer in use.
 
 Changing the system motion preference or Pause motion setting remounts the current style with the updated `reducedMotion` value. Teardown must leave content visible without running an exit animation.
 

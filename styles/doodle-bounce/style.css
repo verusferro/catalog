@@ -144,7 +144,7 @@
 
 /* @category palette */
 /* toy box after lights out: charcoal tiles, the ink pill turns paper white, marigold and pink stay as they are */
-:root[data-palette="dark"] {
+:root:is([data-palette="dark"], [data-palette="plum-amber"]) {
   color-scheme: dark;
   --c-bg: #151517;
   --c-surface: #212124;
@@ -213,7 +213,7 @@
 }
 
 /* Study Pages' warm dotted paper and single amber mark, with Doodle's ink controls. */
-:root[data-palette="study"] {
+:root[data-palette="paper-amber"] {
   color-scheme: light;
   --c-bg: #f7f3ee;
   --c-surface-2: #f2e9df;
@@ -244,6 +244,50 @@
   --db-gold: #815014;
   --db-area: rgb(255 170 51 / 0.18);
   --db-thumb: #887669;
+}
+
+/* The same paper dots on the course picker's plum-black night surfaces. */
+:root[data-palette="plum-amber"] {
+  --c-bg: #1b161d;
+  --c-surface: #261f29;
+  --c-surface-2: #312736;
+  --c-fg: #faf2ee;
+  --c-fg-muted: #bfb0bd;
+  --c-accent: #faf2ee;
+  --c-on-accent: #1b161d;
+  --c-accent-2: #ffad42;
+  --c-focus: #ffad42;
+  --c-chart-1: #faf2ee;
+  --c-chart-2: #ffad42;
+  --c-chart-3: #b694ac;
+  --db-page: radial-gradient(#382e3d 1.2px, transparent 1.6px) 0 0 / 22px 22px, var(--c-bg);
+  --db-tile: #221b25;
+  --db-glyph: #685a6a;
+  --db-cocoa: #d5b3c8;
+  --db-cream: #211921;
+  --db-sand: #44374a;
+  --db-peach: #704c35;
+  --db-paper: #261f29;
+  --db-lit: #382e3d;
+  --db-ink: #1b161d;
+  --db-hover: #312736;
+  --db-press: #3b3040;
+  --db-track: #44374a;
+  --db-track-2: #4f4055;
+  --db-rule: #44374a;
+  --db-axis: #44374a;
+  --db-box: #897789;
+  --db-dash: #68566c;
+  --db-skel: #382e3d;
+  --db-ink-press: #ffffff;
+  --db-danger-press: #e85a78;
+  --db-on-signal: #1b161d;
+  --db-on-ink-muted: #534552;
+  --db-gold: #ffbf70;
+  --db-star: #ffad42;
+  --db-phone: #161118;
+  --db-area: rgb(255 173 66 / 0.22);
+  --db-thumb: #8c768f;
 }
 
 /* @category typography */
@@ -389,12 +433,12 @@ figcaption, .hero-note, .tooltip, .kbd-hint, .reading-figure figcaption, .patter
 .hero-note { color: var(--c-fg-muted); font-size: var(--fs-sm); }
 .hero-season { box-shadow: var(--shadow-3); }
 @media (width >= 75rem) {
-  :root[data-palette="dark"] [data-section="hero"]::before {
+  :root:is([data-palette="dark"], [data-palette="plum-amber"]) [data-section="hero"]::before {
     background:
       url(assets/tiles-left-dark.svg) right calc(50% + 23rem + 18px) top 0 / 360px 744px no-repeat,
       url(assets/tiles-right-dark.svg) left calc(50% + 23rem + 18px) top 0 / 360px 744px no-repeat;
   }
-  :root[data-palette="dark"].is-static [data-section="hero"]::before {
+  :root:is([data-palette="dark"], [data-palette="plum-amber"]).is-static [data-section="hero"]::before {
     background:
       url(assets/tiles-left-dark.svg#static) right calc(50% + 23rem + 18px) top 0 / 360px 744px no-repeat,
       url(assets/tiles-right-dark.svg#static) left calc(50% + 23rem + 18px) top 0 / 360px 744px no-repeat;
@@ -460,7 +504,8 @@ figcaption, .hero-note, .tooltip, .kbd-hint, .reading-figure figcaption, .patter
 /* custom-property urls resolve against base.css, so the doodle sheet is set where it is used */
 .band::before, .texture-sample { background: url(assets/doodles.svg) 0 0 / 240px 240px repeat; }
 .texture-sample { background-color: var(--db-cream); }
-:root[data-palette="dark"] .band::before, :root[data-palette="dark"] .texture-sample { background-image: url(assets/doodles-dark.svg); }
+:root:is([data-palette="dark"], [data-palette="plum-amber"]) .band::before,
+:root:is([data-palette="dark"], [data-palette="plum-amber"]) .texture-sample { background-image: url(assets/doodles-dark.svg); }
 .band-inner { justify-items: center; text-align: center; margin-inline: auto; }
 .band .section-title { margin-inline: auto; }
 .band .section-title::after { left: 50%; translate: -50% 0; }

@@ -369,12 +369,14 @@ function catalog() {
     });
   }
   for (const v of variants) $('.vpick', v).addEventListener('click', () => select(v.dataset.slug));
+  function openLook(slug) {
+    select(slug);
+    setView('switch');
+    $('.pick, .vpick', lookOf(current)).focus();
+  }
   for (const c of cards) {
-    $('.card-open', c).addEventListener('click', () => {
-      select(c.dataset.slug);
-      setView('switch');
-    });
-    for (const b of $$('.card-variant', c)) b.addEventListener('click', () => { select(b.dataset.slug); setView('switch'); });
+    $('.card-open', c).addEventListener('click', () => openLook(c.dataset.slug));
+    for (const b of $$('.card-variant', c)) b.addEventListener('click', () => openLook(b.dataset.slug));
   }
 
   const hasBoxes = $$('#has-filter input');

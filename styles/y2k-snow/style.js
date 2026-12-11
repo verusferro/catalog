@@ -3,7 +3,7 @@
 const TARGETS = '.section-title, .card, .stat, .chart, .feature-media, .quotes blockquote, .table-wrap, .swatch, .type-family, .settings-group, .phone, .pricing, .panel';
 const CRT = '.btn-lg, .hero-actions .btn, .pricing .btn-block';
 
-export default function mount({ root, doc, reducedMotion, isStatic }) {
+export default function mount({ root, doc, reducedMotion, isStatic, afterReveal }) {
   const undo = [];
   const calm = isStatic || reducedMotion;
 
@@ -77,13 +77,15 @@ export default function mount({ root, doc, reducedMotion, isStatic }) {
   if (canvas) {
     let dead = false;
     let stop = () => {};
-    import('./assets/three/three.module.min.js').then((THREE) => {
+    const start = async () => {
+      const THREE = await import('./assets/three/three.module.min.js');
       if (!dead) stop = buildScene(THREE, canvas, { reducedMotion, isStatic });
-    }).catch((err) => console.error('snow scene failed', err));
-    undo.push(() => { dead = true; stop(); });
+    };
+    void Promise.resolve(afterReveal).then(start).catch((err) => console.error('snow scene failed', err));
+    undo.push((after) => { dead = true; stop(after); });
   }
 
-  return () => { for (const u of undo.reverse()) u(); };
+  return (after) => { for (const u of undo.reverse()) u(after); };
 }
 
 function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
@@ -357,14 +359,18 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
   draw(0);
   sync();
 
-  return () => {
+  return (afterReveal) => {
     if (raf) cancelAnimationFrame(raf); raf = 0;
     io.disconnect(); ro.disconnect();
     document.removeEventListener('visibilitychange', sync);
     removeEventListener('pointermove', onMove);
-    scene.traverse((o) => { o.geometry?.dispose?.(); });
-    disposables.forEach((d) => d.dispose?.());
-    renderer.dispose();
-    renderer.forceContextLoss();
+    const dispose = () => {
+      scene.traverse((o) => { o.geometry?.dispose?.(); });
+      disposables.forEach((d) => d.dispose?.());
+      renderer.dispose();
+      renderer.forceContextLoss();
+    };
+    if (afterReveal) void afterReveal.then(dispose);
+    else dispose();
   };
 }

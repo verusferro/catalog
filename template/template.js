@@ -40,9 +40,9 @@ let teardown = null;
 let manifest = null;
 let mounted = null;
 
-function unmountBehaviour() {
+function unmountBehaviour(afterReveal) {
   mounted = null;
-  try { teardown?.(); } catch (err) { console.error('style.js teardown failed', err); }
+  try { teardown?.(afterReveal); } catch (err) { console.error('style.js teardown failed', err); }
   teardown = null;
   // A canvas keeps its first context type forever; give the next style a fresh one.
   for (const c of document.querySelectorAll('canvas.scene')) {
@@ -72,18 +72,18 @@ async function loadBehaviour(slug) {
 }
 
 // Runs loaded modules in order; teardown runs in reverse.
-function runBehaviour(mods, slug) {
+function runBehaviour(mods, slug, afterReveal) {
   mounted = { mods, slug };
   const stops = [];
   for (const mod of mods) {
     try {
-      const result = mod.default?.({ root, doc: document, reducedMotion: motionMuted(), isStatic });
+      const result = mod.default?.({ root, doc: document, reducedMotion: motionMuted(), isStatic, afterReveal });
       if (typeof result === 'function') stops.push(result);
     } catch (err) {
       console.error(`style.js for ${slug} failed`, err);
     }
   }
-  teardown = () => { for (const stop of stops.reverse()) { try { stop(); } catch (err) { console.error('style.js teardown failed', err); } } };
+  teardown = (afterReveal) => { for (const stop of stops.reverse()) { try { stop(afterReveal); } catch (err) { console.error('style.js teardown failed', err); } } };
 }
 
 async function mountBehaviour(slug) {
@@ -124,63 +124,94 @@ function refreshTokens() {
 
 /* ---------------------------------------------------------------- style swap */
 let swapSeq = 0;
+let activeSwap;
+let requestedSwap;
+
+// If a wipe is interrupted, let the winning style unmount the old scene before it can boot.
+async function waitForStyleRequests() {
+  let pending;
+  do {
+    pending = requestedSwap;
+    await pending.catch(() => {});
+  } while (pending !== requestedSwap);
+}
 
 function loadSheets(hrefs) {
   // media="not all" downloads and parses a sheet without applying it. Inserted in order right after base.css.
   let prev = document.getElementById('base');
-  const links = hrefs.map((href) => {
+  const links = [];
+  const ready = hrefs.map((href) => {
     const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href, media: 'not all' });
+    links.push(link);
     prev.after(link);
     prev = link;
     return new Promise((ok, fail) => { link.onload = () => ok(link); link.onerror = () => fail(new Error(`Could not load ${href}`)); });
   });
-  return Promise.all(links).catch((err) => {
-    for (const l of document.querySelectorAll('link[media="not all"]')) l.remove();
+  return Promise.all(ready).catch((err) => {
+    for (const link of links) link.remove();
     throw err;
   });
 }
 
 async function setStyle({ slug, href, direction, palette }) {
   const seq = ++swapSeq;
-  // the behaviour is imported up front so it starts inside the swap: a scene draws in while the line sweeps, instead of popping in after
+  // Import behaviour up front; styles can defer heavy scene work until after the wipe.
   const [next, mods] = await Promise.all([href || slug ? loadSheets(href ? [href] : layers(slug).map(styleHref)) : [], loadBehaviour(slug)]);
+  // Finish the previous callback and remove its named edge before capturing another view.
+  if (seq === swapSeq && activeSwap) {
+    activeSwap.transition?.skipTransition();
+    await activeSwap.done.catch(() => {});
+  }
   if (seq !== swapSeq) { for (const l of next) l.remove(); return false; }
 
   const animate = 'startViewTransition' in document && !motionMuted() && !isStatic && !document.hidden;
   // browsers without transition types (older Safari/Firefox, some phone browsers) get the direction from an attribute
   const typed = typeof ViewTransition !== 'undefined' && 'types' in ViewTransition.prototype;
   const dir = direction === 'back' ? 'back' : 'forward';
-  let line; // the sweeping edge: exists only in the new state, so it is drawn by the new style
+  let line, transition, afterReveal;
   const swap = async () => {
-    unmountBehaviour();
+    if (seq !== swapSeq) { for (const l of next) l.remove(); return; }
+    unmountBehaviour(motionMuted() ? undefined : afterReveal);
     for (const id of ['skin', 'skin-variant']) document.getElementById(id)?.remove();
     if (palette) root.dataset.palette = palette;
     else delete root.dataset.palette;
     next.forEach((l, i) => { l.id = i ? 'skin-variant' : 'skin'; l.media = 'all'; });
-    if (animate) {
+    currentSlug = slug;
+    syncPageLinks();
+    void document.body.offsetHeight; // lay out with the new sheet so its fonts start loading
+    await document.fonts.ready;
+    refreshTokens();
+    runBehaviour(mods, slug, motionMuted() ? undefined : afterReveal?.then(waitForStyleRequests));
+    if (animate && !motionMuted()) {
       line = Object.assign(document.createElement('div'), { id: 'vt-line' });
       line.setAttribute('aria-hidden', 'true');
       document.body.append(line);
     }
-    void document.body.offsetHeight; // lay out with the new sheet so its fonts start loading
-    await document.fonts.ready;
-    refreshTokens();
-    runBehaviour(mods, slug);
   };
 
   if (animate) {
     if (!typed) root.dataset.vtDir = dir;
-    const vt = typed ? document.startViewTransition({ update: swap, types: [dir] }) : document.startViewTransition(swap);
-    await vt.finished.catch(() => {});
-    delete root.dataset.vtDir;
-    line?.remove();
-  } else {
-    await swap();
+    transition = typed ? document.startViewTransition({ update: swap, types: [dir] }) : document.startViewTransition(swap);
+    // Skips reject ready, but finished waits for even a skipped update to settle.
+    transition.ready.catch(() => {});
+    afterReveal = transition.finished.catch(() => {});
   }
-  if (seq !== swapSeq) return false;
-  currentSlug = slug;
-  syncPageLinks();
-  return true;
+  const done = (async () => {
+    try {
+      if (transition) await transition.updateCallbackDone;
+      else await swap();
+    } finally {
+      if (transition) {
+        await afterReveal;
+        line?.remove();
+        if (!typed) delete root.dataset.vtDir;
+      }
+      activeSwap = null;
+    }
+  })();
+  activeSwap = { transition, afterReveal, done };
+  await done;
+  return seq === swapSeq;
 }
 
 function sameOriginHref(href) {
@@ -199,7 +230,8 @@ addEventListener('message', (e) => {
     window.parent.postMessage({ type: 'catalog:style-error', slug, message: 'Invalid slug or href' }, '*');
     return;
   }
-  setStyle({ slug, href, direction: d.direction, palette: d.palette }).then(
+  requestedSwap = setStyle({ slug, href, direction: d.direction, palette: d.palette });
+  requestedSwap.then(
     (applied) => applied && window.parent.postMessage({ type: 'catalog:style-applied', slug }, '*'),
     (err) => window.parent.postMessage({ type: 'catalog:style-error', slug, message: err.message }, '*'),
   );
@@ -215,10 +247,12 @@ document.addEventListener('DOMContentLoaded', () => {
     root.classList.toggle('is-motion-muted', muted);
     motion.setAttribute('aria-pressed', String(muted));
     motion.disabled = reduceMotion.matches;
+    if (changed && muted) activeSwap?.transition?.skipTransition();
     if (changed && mounted && !isStatic) {
       const { mods, slug } = mounted;
-      unmountBehaviour();
-      runBehaviour(mods, slug);
+      const afterReveal = muted ? undefined : activeSwap?.afterReveal;
+      unmountBehaviour(afterReveal);
+      runBehaviour(mods, slug, afterReveal?.then(waitForStyleRequests));
     }
   };
   motion.addEventListener('click', () => {

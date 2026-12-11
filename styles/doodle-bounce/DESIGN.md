@@ -119,9 +119,9 @@ Toy box after lights out: the same tiles, ink lines and marigold stroke on charc
 - The loader tiles in the hero margins and the doodle sheet on bands have dark copies (`tiles-*-dark.svg`, `doodles-dark.svg`) with the same animation.
 - Contrast (dark): text on page 15.4, on cards 13.6, on tiles 14.6, on cream 14.4, on lit 11.4. Muted on page 7.3, cards 6.4, tiles 6.8, cream 6.8, lit 5.4. Cocoa on page 7.8, on cream 7.2. Dark text on marigold 7.4, on pink 6.9, on pressed danger 4.6. Marigold on page 10.6.
 
-## Study
+## Paper Amber and Plum Amber
 
-`?palette=study` takes the course picker's warm paper `#f7f3ee`, biscuit dot grid `#e6ddd2`, white cards, warm ink `#35302b`, and amber `#ffaa33` accent. The picker uses Nunito and its own card geometry; this palette deliberately keeps Doodle's type, pill shapes and squash-and-stretch interactions. Muted text and focus have separate darker warm colours. [src: site-study-verusferro-com-20261212]
+Paper Amber (`?palette=paper-amber`) takes the course picker's warm paper `#f7f3ee`, biscuit dot grid `#e6ddd2`, white cards, warm ink `#35302b`, and amber `#ffaa33`. Plum Amber (`?palette=plum-amber`) takes its dark paper `#1b161d`, plum dot grid `#382e3d`, aubergine cards `#261f29`, porcelain ink `#faf2ee`, and amber `#ffad42`. Both keep Doodle's typography, pills and squash-and-stretch interactions. The original Dark palette remains neutral charcoal. [src: site-study-verusferro-com-20261212]
 
 The Boş Derslik dark theme is warmer than Doodle Dark: brown-black paper `#161514`, `#252321` surfaces and pale taupe titles `#cdb6a0`, versus Doodle's neutral charcoal, cooler surfaces and marigold focus. Both reverse their ink pills. Boş Derslik follows system colour scheme and has its own override; the catalog keeps its explicit palette selector.
 

@@ -133,7 +133,7 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     renderer.render(scene, camera);
   };
 
-  let raf = 0, visible = true, t0 = 0, acc = 0, last = 0;
+  let raf = 0, visible = true, acc = 0, last = 0;
   const calm = isStatic || reducedMotion;
   const loop = (now) => {
     raf = 0;
@@ -156,11 +156,7 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
   const onVis = () => { if (!document.hidden) start(); };
   document.addEventListener('visibilitychange', onVis);
 
-  return () => {
-    cancelAnimationFrame(raf);
-    ro.disconnect();
-    io.disconnect();
-    document.removeEventListener('visibilitychange', onVis);
+  const dispose = () => {
     geos.forEach((g) => g.dispose());
     ringGeos.forEach((g) => g.dispose());
     ringMat.dispose();
@@ -172,15 +168,29 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     renderer.dispose();
     renderer.forceContextLoss();
   };
+  return (afterReveal) => {
+    cancelAnimationFrame(raf);
+    ro.disconnect();
+    io.disconnect();
+    document.removeEventListener('visibilitychange', onVis);
+    if (afterReveal) afterReveal.then(dispose); // keep the outgoing canvas backing alive through the wipe
+    else dispose();
+  };
 }
 
-export default function mount({ reducedMotion, isStatic, doc }) {
+export default function mount({ reducedMotion, isStatic, doc, afterReveal }) {
   const canvas = doc.querySelector('canvas.scene');
   if (!canvas) return () => {};
   let dead = false;
   let stop = () => {};
-  import('../assets/three.min.js').then((THREE) => {
-    if (!dead) stop = buildScene(THREE, canvas, { reducedMotion, isStatic });
-  }).catch(() => {});
-  return () => { dead = true; stop(); };
+  const start = () => {
+    if (dead) return;
+    import('../assets/three.min.js').then((THREE) => {
+      if (!dead) stop = buildScene(THREE, canvas, { reducedMotion, isStatic });
+    }).catch(() => {});
+  };
+  // Shader compilation and the first draws compete with the reveal's frames.
+  if (afterReveal) afterReveal.then(start);
+  else start();
+  return (afterReveal) => { dead = true; stop(afterReveal); };
 }

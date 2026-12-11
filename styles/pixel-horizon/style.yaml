@@ -1,7 +1,7 @@
 name: Pixel Horizon
 summary: Near-black dev-tool pages with a dithered planet horizon, three-tone grotesk headlines and a tick-mark reading rail.
 status: published
-version: 2
+version: 3
 created: 2026-12-11
 updated: 2026-12-12
 dark: true
@@ -79,3 +79,6 @@ history:
   - version: 2
     date: 2026-12-12
     summary: Added the magenta omp.sh palette and made normal field labels, placeholders and control borders more distinct.
+  - version: 3
+    date: 2026-12-12
+    summary: Replaced the approximate planet motion with the renderer used by omp.sh, framed to match each reference.
