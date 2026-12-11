@@ -15,11 +15,12 @@ Mainly read by the owner's coding agents: everything a person can see is also av
 
 ```
 template/            showcase pages + CONTRACT.md (tokens, class names, coverage categories; read it before writing any style)
-styles/<slug>/       style.yaml, style.css, optional style.js, DESIGN.md, cover.svg|webp, assets/, versions/v<N>.css
+styles/<slug>/       style.yaml, style.css, optional style.js, DESIGN.md, cover.svg, assets/, versions/v<N>.css
 sources/<id>/        one reference each: source.json + original media, thumbs, screenshots, video frames, extraction/
 inbox/               written by the inbox service behind https://catalog.verusferro.com/api/ (mixes, feedback, submissions, comments): <id>/item.json + uploads. Gitignored. Mark handled items "status": "done"; never delete. Service code: inbox-service/ (redeploying = ask the owner, see DEPLOYED.md)
 docs/                llm-ui-smells.md (copy and UI rules), plus reference notes
 scripts/ingest.mjs   reference → sources/<id>/   (x.com posts, websites incl. web.archive.org and WebGL, local images/videos)
+scripts/covers/      one generator per cover (node scripts/covers/<name>.mjs rewrites the cover.svg); text-path.py draws a name in a style's font, cover-review.mjs renders the shelf for review
 scripts/build.mjs    builds the site to /tmp/catalog-build and rsyncs it into site/ (--check validates only; --out <dir> builds without publishing; --styles <dir> builds a subset)
 catalog-ui/          the catalog's own pages (switcher, grid, detail, coverage, sources, board)
 .omp/skills/         style-extract, style-mix: how to make and change styles
@@ -31,7 +32,8 @@ catalog-ui/          the catalog's own pages (switcher, grid, detail, coverage, 
 - **The template is a real-feeling product**, not a debug page: common usage on the first page, then the app page; the exhaustive specimen comes last.
 - **Styles are judged on taste and behaviour**: type, components, motion, micro-interactions, scrollbars and reading aids, mobile differences, 3D scenes. Not just palettes. Animations on the source must move in the style.
 - **Coverage categories** (CONTRACT §5) tell what each style really offers, grouped Look / Build / Move / Adapt / Words, so styles can be mixed per category.
-- **Style names** are simple, clean, unique and self-explanatory (style-extract §4). Each style has a cover art like a game box cover.
+- **Style names** are simple, clean, unique and self-explanatory (style-extract §4). Each style has a cover art like a game box cover, built to the cover house rules in style-extract §4 (full bleed, the style's own font as paths, animated, sub-styles as a family).
+- **Taste work stays in the main session.** Covers, art direction and visual judgement are not delegated to sub-agents; sub-agents may capture, measure and build.
 - **Look at everything**: crawl every subpage, scroll every page to the end, view every frame of a video. Write down what you could not capture; never sample and assume.
 - **Palette vs variant**: a palette is the same design in other colours (colour, texture, shadows, scene only); a variant (sub-style) is a sibling design that changes type, layout or shapes. CONTRACT §1 has the table; the build enforces it.
 - **Similar new reference → ask** the owner: update, fork, or new.

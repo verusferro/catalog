@@ -46,7 +46,7 @@ const GROUPS = [
 ];
 const CATEGORIES = GROUPS.flatMap(([, cs]) => cs.map(([c]) => c));
 const label = (c) => (c === 'interaction' ? 'Micro-interactions' : c);
-const COVERS = ['cover.svg', 'cover.webp', 'cover.png']; // first found is the style's square cover art
+const COVERS = ['cover.svg']; // the style's square cover art (raster art goes inside it as a data-URI <image>)
 const LEVELS = ['sourced', 'derived', 'default'];
 const PART_NAMES = ['tokens', ...CATEGORIES];
 const MARKER = /^[ \t]*\/\*\s*@category\s+(\S+?)\s*\*\/[ \t]*$/gm;
@@ -167,10 +167,11 @@ async function loadStyle(dir, slug, parent) {
   }
   const design = existsSync(join(dir, 'DESIGN.md')) ? parseDesign(readFileSync(join(dir, 'DESIGN.md'), 'utf8'), where) : null;
   const cover = COVERS.find((f) => existsSync(join(dir, f))) ?? null;
-  if (cover && cover !== 'cover.svg') {
-    const { width, height } = await sharp(join(dir, cover)).metadata().catch(() => ({}));
-    if (!width || !height) errors.push(`${where}/${cover}: not a readable image`);
-    else if (Math.abs(width / height - 1) > 0.05) errors.push(`${where}/${cover}: must be square, got ${width}x${height}`);
+  if (cover) {
+    // house rules (style-extract skill): square 256 viewBox, lettering as paths (an SVG shown as an image can't load web fonts)
+    const svg = readFileSync(join(dir, cover), 'utf8');
+    if (!/viewBox="0 0 256 256"/.test(svg)) errors.push(`${where}/${cover}: needs viewBox="0 0 256 256"`);
+    if (/<text[\s>]/.test(svg)) errors.push(`${where}/${cover}: <text> renders in whatever font the device has; draw the name with scripts/text-path.py`);
   }
   const own = CATEGORIES.filter((c) => LEVELS.includes(cov?.[c]));
   return {
