@@ -3,9 +3,6 @@
     .hop { transform-box: fill-box; transform-origin: 50% 100%; animation: hop 1.6s infinite; }
     .shadow { transform-box: fill-box; transform-origin: 50% 50%; animation: shadow 1.6s infinite; }
     .tail { transform-box: fill-box; transform-origin: 0% 100%; animation: wag 1.6s ease-in-out infinite; }
-    .dot { transform-box: fill-box; transform-origin: 50% 100%; animation: tick 1.2s cubic-bezier(.45,0,.3,1) infinite; }
-    .dot:nth-of-type(2) { animation-delay: .12s; }
-    .dot:nth-of-type(3) { animation-delay: .24s; }
     .arc { stroke-dasharray: 3 14; animation: dash 1.6s linear infinite; }
     @keyframes hop {
       0%, 100% { transform: scale(1.12, .88); animation-timing-function: cubic-bezier(.2,.7,.3,1); }
@@ -15,23 +12,22 @@
     }
     @keyframes shadow { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(.6); } }
     @keyframes wag { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
-    @keyframes tick { 0%, 60%, 100% { transform: none; } 20% { transform: translateY(-8px) scale(.9, 1.12); } 40% { transform: scale(1.2, .8); } }
     @keyframes dash { to { stroke-dashoffset: -34; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   </style>
   <rect width="256" height="256" fill="#fff"/>
-  <!-- tile pockets with loader glyphs -->
-  <rect x="14" y="14" width="100" height="50" rx="16" fill="#f3f3f3"/>
-  <g fill="#c2c2c2"><circle class="dot" cx="42" cy="39" r="7"/><circle class="dot" cx="64" cy="39" r="7"/><circle class="dot" cx="86" cy="39" r="7"/></g>
-  <rect x="126" y="14" width="50" height="50" rx="16" fill="#f3f3f3"/>
-  <path d="M141 39h20" stroke="#c2c2c2" stroke-width="7" stroke-linecap="round"/>
-  <rect x="188" y="14" width="54" height="50" rx="16" fill="#f3f3f3"/>
-  <circle cx="215" cy="39" r="12" fill="none" stroke="#c2c2c2" stroke-width="7"/>
-  <rect x="14" y="76" width="36" height="96" rx="14" fill="#f3f3f3"/>
-  <rect x="206" y="76" width="36" height="96" rx="14" fill="#f3f3f3"/>
+  <!-- tiles: the name plaque and two side pockets -->
+  <rect x="8" y="10" width="240" height="104" rx="26" fill="#f3f3f3"/>
+  <rect x="12" y="128" width="28" height="84" rx="12" fill="#f3f3f3"/>
+  <rect x="216" y="128" width="28" height="84" rx="12" fill="#f3f3f3"/>
+  <!-- name: heavy rounded strokes, bouncing baseline, marigold drop -->
+  <defs><g id="n"><path transform="translate(23.5 26) rotate(-3 12 15)" d="M0 0H10Q24 0 24 15Q24 30 10 30H0Z"/><path transform="translate(60.5 23) rotate(0 12 15)" d="M12 0Q24 0 24 15Q24 30 12 30Q0 30 0 15Q0 0 12 0Z"/><path transform="translate(97.5 28) rotate(3 12 15)" d="M12 0Q24 0 24 15Q24 30 12 30Q0 30 0 15Q0 0 12 0Z"/><path transform="translate(134.5 24) rotate(0 12 15)" d="M0 0H10Q24 0 24 15Q24 30 10 30H0Z"/><path transform="translate(171.5 28) rotate(-3 12 15)" d="M0 0V30H24"/><path transform="translate(208.5 26) rotate(2 12 15)" d="M24 0H0V30H24M0 15H18"/><path transform="translate(23.5 73) rotate(-3 12 15)" d="M0 0V30H12Q24 30 24 22.5Q24 15 12 15H0M12 15Q21 15 21 7.5Q21 0 12 0H0"/><path transform="translate(60.5 75) rotate(0 12 15)" d="M12 0Q24 0 24 15Q24 30 12 30Q0 30 0 15Q0 0 12 0Z"/><path transform="translate(97.5 70) rotate(3 12 15)" d="M0 0V16Q0 30 12 30Q24 30 24 16V0"/><path transform="translate(134.5 74) rotate(0 12 15)" d="M0 30V0L24 30V0"/><path transform="translate(171.5 69) rotate(-3 12 15)" d="M24 5Q20 0 12 0Q0 0 0 15Q0 30 12 30Q20 30 24 25"/><path transform="translate(208.5 73) rotate(2 12 15)" d="M24 0H0V30H24M0 15H18"/></g></defs>
+  <use href="#n" x="3" y="4" fill="none" stroke="#fdb94d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#n" fill="none" stroke="#333" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(128 244) scale(.98) translate(-128 -232)">
   <!-- bounce trail -->
-  <path class="arc" d="M60 214C74 150 98 112 128 104" fill="none" stroke="#fdb94d" stroke-width="6" stroke-linecap="round"/>
-  <path class="arc" d="M196 214C182 150 158 112 128 104" fill="none" stroke="#fdb94d" stroke-width="6" stroke-linecap="round"/>
+  <path class="arc" d="M60 214C74 150 98 112 128 104" fill="none" stroke="#fdb94d" stroke-width="7" stroke-linecap="round"/>
+  <path class="arc" d="M196 214C182 150 158 112 128 104" fill="none" stroke="#fdb94d" stroke-width="7" stroke-linecap="round"/>
   <!-- ground and shadow -->
   <path d="M24 232h208" stroke="#f3f3f3" stroke-width="10" stroke-linecap="round"/>
   <ellipse class="shadow" cx="128" cy="232" rx="54" ry="6" fill="#e4e4e4"/>
@@ -43,5 +39,6 @@
     <circle cx="148" cy="152" r="5" fill="#333" stroke="none"/>
     <path d="M120 166q4 6 8 0q4 6 8 0" stroke-width="5"/>
     <path d="M86 160l-16-3M86 170l-15 5M170 160l16-3M170 170l15 5" stroke-width="4"/>
+  </g>
   </g>
 </svg>

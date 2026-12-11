@@ -138,7 +138,15 @@ img.art { box-shadow: none; outline: 1px solid rgb(0 0 0 / .1); outline-offset: 
   white-space: nowrap;
 }
 .pick:hover { background: var(--bg); border-color: var(--line); }
-.pick .name { font-weight: 500; }
+/* covers identify the styles; only the selected one opens to show its name */
+.pick .name { display: inline-block; max-inline-size: 0; overflow: hidden; opacity: 0; font-weight: 500; white-space: nowrap; }
+.pick[aria-current=true] .name { max-inline-size: 16em; opacity: 1; margin-inline-start: 8px; }
+.pick { gap: 0; padding-inline: 6px; }
+.pick[aria-current=true] { padding-inline-end: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-ready] .pick { transition: padding .35s cubic-bezier(.2, .8, .2, 1), background-color .2s, border-color .2s; }
+  [data-ready] .pick .name { transition: max-inline-size .35s cubic-bezier(.2, .8, .2, 1), margin .35s cubic-bezier(.2, .8, .2, 1), opacity .25s .08s; }
+}
 .pick[aria-current=true] { background: var(--bg); border-color: var(--line); box-shadow: inset 0 -3px var(--accent); }
 .pick[aria-current=true] .name { color: var(--accent); font-weight: 600; }
 .empty { color: var(--muted); margin: 0; }
@@ -255,7 +263,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); overflow: hidden; overscroll-be
   .has-pop { position: static; box-shadow: none; max-inline-size: none; margin-block-start: 8px; }
   .tool-links { flex-direction: column; gap: 0; margin: 0; padding: 4px 0; border-inline-start: 0; border-block: 1px solid var(--line); font-size: 15px; }
   .tool-links a { display: flex; align-items: center; min-block-size: 44px; }
-  .pick { block-size: 56px; gap: 10px; }
+  .pick { block-size: 56px; }
   .row .mixbox { inline-size: 24px; block-size: 24px; }
   #mobile { display: none; }
   #bar-show { min-block-size: 32px; }
@@ -380,10 +388,12 @@ td.lv-default a:hover, td.lv-derived a:hover { text-decoration: underline; }
 .dock { position: absolute; inset: auto 50% 12px auto; translate: 50% 0; z-index: 3; display: flex; align-items: center; gap: 4px; max-inline-size: calc(100% - 24px); padding: 4px; overflow-x: auto; scrollbar-width: none;
   border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); box-shadow: 0 6px 20px rgb(0 0 0 / .22); }
 .dock > * { flex: none; }
-.dock:not(:has(.variants:not([hidden]), .palettes:not([hidden]), #current-more:not([hidden]), #mobile:not([hidden]))), [data-view=grid] .dock { display: none; }
+.dock:not(:has(.variants:not([hidden]), .palettes:not([hidden]), #mobile:not([hidden]))), [data-view=grid] .dock { display: none; }
 .dock :is(button, a) { border-radius: 999px; }
-.dock #current-more { display: inline-flex; align-items: center; min-block-size: 32px; padding-inline: 12px; color: var(--accent); text-decoration: none; white-space: nowrap; }
-.dock #current-more[hidden], .dock #mobile[hidden] { display: none; }
+.dock #mobile[hidden] { display: none; }
+.dock > :not([hidden]) ~ :is(.palettes:not([hidden]), #mobile:not([hidden])) { border-inline-start: 1px solid var(--line); padding-inline-start: 4px; }
+.dock > .vbar:not(:has(.variants:not([hidden]))) ~ .palettes { border-inline-start: 0; padding-inline-start: 0; }
+.dock > .vbar:not(:has(.variants:not([hidden]))) ~ .palettes[hidden] ~ #mobile { border-inline-start: 0; padding-inline-start: 0; }
 .variants { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .variants[hidden], .variant[hidden] { display: none; }
 .variant { position: relative; flex: none; }

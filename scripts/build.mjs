@@ -242,7 +242,9 @@ const write = (path, text) => { mkdirSync(join(OUT, path, '..'), { recursive: tr
 const json = (path, data) => write(path, `${JSON.stringify(data, null, 2)}\n`);
 const frameUrl = (slug, still, palette) => `/template/?style=${encodeURIComponent(slug).replace(/%2F/g, '/')}${still ? '&static=1' : ''}${palette ? `&palette=${palette}` : ''}`;
 // for the catalog's palette picker: [id, name, swatch colours]
-const paletteData = (s) => esc(JSON.stringify(s.palettes.map((p) => [p.id, p.name, (p.palette ?? []).slice(0, 4).map((c) => c.hex)])));
+const swatch = (list) => (list ?? []).slice(0, 4).map((c) => c.hex);
+// first entry is the base look (id null)
+const paletteData = (s) => esc(JSON.stringify(s.palettes.length ? [[null, 'Base', swatch(s.palette)], ...s.palettes.map((p) => [p.id, p.name, swatch(p.palette)])] : []));
 const paletteChip = (s) => (s.palettes.length ? ` <span class="chip">${s.palettes.length + 1} palettes</span>` : '');
 // Template pages for the switcher's page selector: [key (?page= and catalog:ready page), path, label]. Thumbnails and previews use the first.
 const PAGES = [['index', '/template/', 'Home'], ['app', '/template/app.html', 'App'], ['specimen', '/template/specimen.html', 'Specimen']];
@@ -344,7 +346,7 @@ function renderCatalog() {
   const hide = (s) => (s.status === 'draft' ? ' data-draft hidden' : '');
   const row = (s) => `<li class="row" data-slug="${esc(s.slug)}" data-name="${esc(s.name)}" data-palettes="${paletteData(s)}" data-sourced="${[...new Set([s, ...variantsOf(s)].flatMap((x) => sourced(x)))].join(' ')}"${s.default_variant ? ` data-default="${esc(s.default_variant)}"` : ''}${hide(s)}
   data-search="${esc([s, ...variantsOf(s)].flatMap((x) => [x.name, x.slug, x.summary, ...Object.values(x.tags ?? {}).flat(), ...(x.good_for ?? [])]).join(' ').toLowerCase())}">
-  <button type="button" class="pick">${art(s, 36)}<span class="name">${esc(s.name)}</span></button>
+  <button type="button" class="pick" title="${esc(s.name)}">${art(s, 36)}<span class="name">${esc(s.name)}</span></button>
   ${s.slug === 'default' ? '' : `<input type="checkbox" class="mixbox" value="${esc(s.slug)}" aria-label="Mix: ${esc(s.name)}">`}
 </li>`;
   const variantRow = (s) => (variantsOf(s).length ? `<ul class="variants" data-parent="${esc(s.slug)}" aria-label="Variants of ${esc(s.name)}" hidden>${looks(s).map(([x, name]) => `
@@ -397,7 +399,6 @@ function renderCatalog() {
   <div class="dock" id="dock" aria-label="Current style" role="group">
     <nav class="vbar" id="vbar" aria-label="Variants">${styles.map(variantRow).join('')}</nav>
     <div class="palettes" id="palettes" role="group" aria-label="Palette" hidden></div>
-    <a class="more" id="current-more" href="/s/default/" hidden>Details</a>
     <button type="button" id="mobile" aria-pressed="false">Mobile</button>
   </div>
   <iframe id="frame" title="Style preview" data-pages="${esc(JSON.stringify(PAGES.map(([key, path]) => [key, path])))}"></iframe>

@@ -183,7 +183,6 @@ function catalog() {
   const bar = $('#catbar');
   const barHide = $('#bar-hide');
   const barShow = $('#bar-show');
-  const more = $('#current-more');
 
   const listed = (el) => !el.hidden;
   const rowOf = (slug) => rows.find((r) => r.dataset.slug === slug?.split('/')[0]);
@@ -197,14 +196,14 @@ function catalog() {
   let current = lookOf(wanted) && rowOf(wanted).hidden === false ? wanted : rows[0].dataset.slug;
   // The chosen palette id sticks across styles: a style that has a palette with that id (e.g. "dark") shows it.
   let palette = /^[a-z0-9][a-z0-9-]*$/.test(params.get('palette') ?? '') ? params.get('palette') : null;
-  const palettesOf = (slug) => JSON.parse(lookOf(slug)?.dataset.palettes || '[]'); // [[id, name, swatches]]
-  const shownPalette = (slug) => (palettesOf(slug).some(([id]) => id === palette) ? palette : null);
+  const palettesOf = (slug) => JSON.parse(lookOf(slug)?.dataset.palettes || '[]'); // [[id, name, swatches]], base first (id null)
+  const shownPalette = (slug) => (palette && palettesOf(slug).some(([id]) => id === palette) ? palette : null);
   const picker = $('#palettes');
   function renderPicker() {
     const list = palettesOf(current);
     picker.hidden = !list.length;
     const on = shownPalette(current);
-    picker.replaceChildren(...[[null, 'Base', []], ...list].map(([id, name, sw]) => h('button', {
+    picker.replaceChildren(...list.map(([id, name, sw]) => h('button', {
       type: 'button', ariaPressed: String(id === on), onclick: () => {
         palette = id;
         renderPicker();
@@ -269,14 +268,16 @@ function catalog() {
     renderPicker();
     const name = lookOf(current).dataset.name;
     document.title = `${name} - Style catalog`;
-    more.hidden = current === 'default';
-    more.href = `/s/${current}/`;
-    more.setAttribute('aria-label', `Details: ${name}`);
     const list = $('#list');
     const li = rowOf(current);
-    // on phones the whole bar scrolls (styles then tools), elsewhere the list itself
-    const sc = getComputedStyle(list).overflowX === 'visible' ? $('#catbar') : list;
-    sc.scrollTo({ left: li.offsetLeft - (sc.clientWidth - li.offsetWidth) / 2, behavior: ready ? 'smooth' : 'instant' });
+    const centre = () => list.scrollTo({ left: li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2, behavior: ready ? 'smooth' : 'instant' });
+    centre();
+    // the selected cover opens to show its name; centre again once it has its final width
+    if (ready) {
+      const name = $('.name', li);
+      const done = (e) => { if (e.propertyName !== 'max-inline-size') return; name.removeEventListener('transitionend', done); centre(); };
+      name.addEventListener('transitionend', done);
+    }
   }
 
   function select(slug) {
