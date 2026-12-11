@@ -79,38 +79,6 @@
       "kind": "thumb"
     },
     {
-      "path": "desktop-full.png",
-      "kind": "original",
-      "width": 1440,
-      "height": 900,
-      "palette": [
-        {
-          "hex": "#0a0b0d",
-          "share": 0.604
-        },
-        {
-          "hex": "#000000",
-          "share": 0.101
-        },
-        {
-          "hex": "#010203",
-          "share": 0.094
-        },
-        {
-          "hex": "#171f24",
-          "share": 0.073
-        },
-        {
-          "hex": "#83a1dc",
-          "share": 0.067
-        },
-        {
-          "hex": "#221857",
-          "share": 0.061
-        }
-      ]
-    },
-    {
       "path": "thumb-desktop-full.webp",
       "kind": "thumb"
     },
@@ -121,6 +89,3670 @@
     {
       "path": "extraction/",
       "kind": "extraction"
+    },
+    {
+      "path": "desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 11172,
+      "palette": [
+        {
+          "hex": "#151922",
+          "share": 0.37
+        },
+        {
+          "hex": "#0a0c0f",
+          "share": 0.308
+        },
+        {
+          "hex": "#000000",
+          "share": 0.104
+        },
+        {
+          "hex": "#010204",
+          "share": 0.094
+        },
+        {
+          "hex": "#272556",
+          "share": 0.064
+        },
+        {
+          "hex": "#81a0d2",
+          "share": 0.059
+        }
+      ],
+      "caption": "Full /tern at 1440 wide, 11172 px tall: the page is an inner scroller (div.tn-reel, 11172 px, window never scrolls), so this is stitched from 15 viewport screenshots taken at every 760 px of scrollTop with the fixed nav (top 70 px) and footer (bottom 70 px) cropped out of every slice but the first and last. Scroll-in animations had 2.5 s to play, some demos (speed chart, yours layout switch) are mid-state. The planet backdrop is fixed, so it repeats at the same place per screen. Replaces the earlier one-screen file."
+    },
+    {
+      "path": "mobile-full.png",
+      "kind": "original",
+      "width": 390,
+      "height": 7517,
+      "palette": [
+        {
+          "hex": "#090a0d",
+          "share": 0.569
+        },
+        {
+          "hex": "#191d29",
+          "share": 0.164
+        },
+        {
+          "hex": "#000000",
+          "share": 0.098
+        },
+        {
+          "hex": "#010203",
+          "share": 0.083
+        },
+        {
+          "hex": "#8fb9d9",
+          "share": 0.06
+        },
+        {
+          "hex": "#5a6372",
+          "share": 0.025
+        }
+      ],
+      "caption": "Full /tern at 390x844, 7517 px tall, stitched the same way (14 slices at 704 px steps, nav and footer cropped except first/last). One column; the planet limb sits at the left edge and is smaller; no section-number rail on the right; hero buttons side by side."
+    },
+    {
+      "path": "thumb-mobile-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-top-0.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0c0d0f",
+          "share": 0.502
+        },
+        {
+          "hex": "#000000",
+          "share": 0.128
+        },
+        {
+          "hex": "#040506",
+          "share": 0.215
+        },
+        {
+          "hex": "#8babdc",
+          "share": 0.09
+        },
+        {
+          "hex": "#231b56",
+          "share": 0.065
+        }
+      ],
+      "caption": "1440x900, scrollTop at the start of section 'top', 3 s after the jump. H"
+    },
+    {
+      "path": "thumb-desktop-sec-top-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-daemon-0.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#010103",
+          "share": 0.312
+        },
+        {
+          "hex": "#0b0c0f",
+          "share": 0.481
+        },
+        {
+          "hex": "#000000",
+          "share": 0.102
+        },
+        {
+          "hex": "#211a51",
+          "share": 0.054
+        },
+        {
+          "hex": "#819bcf",
+          "share": 0.05
+        }
+      ],
+      "caption": "1440x900, scrollTop at the start of section 'daemon', 3 s after the jump. 0"
+    },
+    {
+      "path": "thumb-desktop-sec-daemon-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-everywhere-0.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#171a2b",
+          "share": 0.3
+        },
+        {
+          "hex": "#0b0d0f",
+          "share": 0.427
+        },
+        {
+          "hex": "#000000",
+          "share": 0.094
+        },
+        {
+          "hex": "#010203",
+          "share": 0.091
+        },
+        {
+          "hex": "#8ba7da",
+          "share": 0.051
+        },
+        {
+          "hex": "#495668",
+          "share": 0.036
+        }
+      ],
+      "caption": "1440x900, scrollTop at the start of section 'everywhere', 3 s after the jump. 0"
+    },
+    {
+      "path": "thumb-desktop-sec-everywhere-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-graphics-0.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#151821",
+          "share": 0.393
+        },
+        {
+          "hex": "#0b0d0f",
+          "share": 0.287
+        },
+        {
+          "hex": "#000000",
+          "share": 0.098
+        },
+        {
+          "hex": "#010204",
+          "share": 0.091
+        },
+        {
+          "hex": "#232349",
+          "share": 0.077
+        },
+        {
+          "hex": "#86a0cd",
+          "share": 0.053
+        }
+      ],
+      "caption": "1440x900, scrollTop at the start of section 'graphics', 3 s after the jump. 0"
+    },
+    {
+      "path": "thumb-desktop-sec-graphics-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-files-0.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#151922",
+          "share": 0.416
+        },
+        {
+          "hex": "#0b0d0f",
+          "share": 0.283
+        },
+        {
+          "hex": "#000000",
+          "share": 0.098
+        },
+        {
+          "hex": "#010204",
+          "share": 0.091
+        },
+        {
+          "hex": "#272554",
+          "share": 0.058
+        },
+        {
+          "hex": "#869dc9",
+          "share": 0.055
+        }
+      ],
+      "caption": "1440x900, scrollTop at the start of section 'files', 3 s after the jump. 0"
+    },
+    {
+      "path": "thumb-desktop-sec-files-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-blocks-0.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#171b2c",
+          "share": 0.298
+        },
+        {
+          "hex": "#0c0e10",
+          "share": 0.421
+        },
+        {
+          "hex": "#000000",
+          "share": 0.099
+        },
+        {
+          "hex": "#010204",
+          "share": 0.094
+        },
+        {
+          "hex": "#8ea7d1",
+          "share": 0.06
+        },
+        {
+          "hex": "#43516b",
+          "share": 0.027
+        }
+      ],
+      "caption": "1440x900, scrollTop at the start of section 'blocks', 3 s after the jump. 0"
+    },
+    {
+      "path": "thumb-desktop-sec-blocks-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-script-0.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#090a0e",
+          "share": 0.503
+        },
+        {
+          "hex": "#151922",
+          "share": 0.177
+        },
+        {
+          "hex": "#000000",
+          "share": 0.104
+        },
+        {
+          "hex": "#8da4bd",
+          "share": 0.077
+        },
+        {
+          "hex": "#010203",
+          "share": 0.075
+        },
+        {
+          "hex": "#241f55",
+          "share": 0.062
+        }
+      ],
+      "caption": "1440x900, scrollTop at the start of section 'script', 3 s after the jump. 0"
+    },
+    {
+      "path": "thumb-desktop-sec-script-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-speed-0.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#151821",
+          "share": 0.363
+        },
+        {
+          "hex": "#08080b",
+          "share": 0.324
+        },
+        {
+          "hex": "#020304",
+          "share": 0.112
+        },
+        {
+          "hex": "#000000",
+          "share": 0.095
+        },
+        {
+          "hex": "#81a6d1",
+          "share": 0.054
+        },
+        {
+          "hex": "#241e55",
+          "share": 0.053
+        }
+      ],
+      "caption": "1440x900, scrollTop at the start of section 'speed', 3 s after the jump. 0"
+    },
+    {
+      "path": "thumb-desktop-sec-speed-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-yours-0.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0d0e11",
+          "share": 0.563
+        },
+        {
+          "hex": "#2c2c31",
+          "share": 0.13
+        },
+        {
+          "hex": "#000000",
+          "share": 0.099
+        },
+        {
+          "hex": "#010204",
+          "share": 0.093
+        },
+        {
+          "hex": "#90a1c4",
+          "share": 0.064
+        },
+        {
+          "hex": "#1e164e",
+          "share": 0.05
+        }
+      ],
+      "caption": "1440x900, scrollTop at the start of section 'yours', 3 s after the jump. 0"
+    },
+    {
+      "path": "thumb-desktop-sec-yours-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-access-0.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0c0d0e",
+          "share": 0.512
+        },
+        {
+          "hex": "#000000",
+          "share": 0.137
+        },
+        {
+          "hex": "#010203",
+          "share": 0.222
+        },
+        {
+          "hex": "#82a1dd",
+          "share": 0.067
+        },
+        {
+          "hex": "#221956",
+          "share": 0.062
+        }
+      ],
+      "caption": "1440x900, scrollTop at the start of section 'access', 3 s after the jump. A"
+    },
+    {
+      "path": "thumb-desktop-sec-access-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-top-1.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#161921",
+          "share": 0.411
+        },
+        {
+          "hex": "#0b0d0f",
+          "share": 0.267
+        },
+        {
+          "hex": "#010203",
+          "share": 0.096
+        },
+        {
+          "hex": "#000000",
+          "share": 0.092
+        },
+        {
+          "hex": "#849cd4",
+          "share": 0.069
+        },
+        {
+          "hex": "#241d56",
+          "share": 0.067
+        }
+      ],
+      "caption": "Second screen of section 'top' (scrollTop +810 px): the lower part of the same demo or the next block of the section."
+    },
+    {
+      "path": "thumb-desktop-sec-top-1.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-everywhere-1.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0f1113",
+          "share": 0.424
+        },
+        {
+          "hex": "#040507",
+          "share": 0.22
+        },
+        {
+          "hex": "#151923",
+          "share": 0.127
+        },
+        {
+          "hex": "#000000",
+          "share": 0.12
+        },
+        {
+          "hex": "#252154",
+          "share": 0.056
+        },
+        {
+          "hex": "#86a2d1",
+          "share": 0.053
+        }
+      ],
+      "caption": "Second screen of section 'everywhere' (scrollTop +810 px): the lower part of the same demo or the next block of the section."
+    },
+    {
+      "path": "thumb-desktop-sec-everywhere-1.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-graphics-1.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#090a0c",
+          "share": 0.53
+        },
+        {
+          "hex": "#171a21",
+          "share": 0.129
+        },
+        {
+          "hex": "#000000",
+          "share": 0.115
+        },
+        {
+          "hex": "#010203",
+          "share": 0.089
+        },
+        {
+          "hex": "#84a1d7",
+          "share": 0.071
+        },
+        {
+          "hex": "#241d56",
+          "share": 0.066
+        }
+      ],
+      "caption": "Second screen of section 'graphics' (scrollTop +810 px): the lower part of the same demo or the next block of the section."
+    },
+    {
+      "path": "thumb-desktop-sec-graphics-1.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-files-1.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0f1114",
+          "share": 0.415
+        },
+        {
+          "hex": "#040507",
+          "share": 0.223
+        },
+        {
+          "hex": "#000000",
+          "share": 0.119
+        },
+        {
+          "hex": "#191c23",
+          "share": 0.117
+        },
+        {
+          "hex": "#85a1d4",
+          "share": 0.066
+        },
+        {
+          "hex": "#241e56",
+          "share": 0.06
+        }
+      ],
+      "caption": "Second screen of section 'files' (scrollTop +810 px): the lower part of the same demo or the next block of the section."
+    },
+    {
+      "path": "thumb-desktop-sec-files-1.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-blocks-1.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#090a0e",
+          "share": 0.592
+        },
+        {
+          "hex": "#000000",
+          "share": 0.098
+        },
+        {
+          "hex": "#2e235a",
+          "share": 0.08
+        },
+        {
+          "hex": "#1a1c24",
+          "share": 0.077
+        },
+        {
+          "hex": "#899cd0",
+          "share": 0.077
+        },
+        {
+          "hex": "#010203",
+          "share": 0.076
+        }
+      ],
+      "caption": "Second screen of section 'blocks' (scrollTop +810 px): the lower part of the same demo or the next block of the section."
+    },
+    {
+      "path": "thumb-desktop-sec-blocks-1.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-speed-1.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#09090d",
+          "share": 0.546
+        },
+        {
+          "hex": "#000000",
+          "share": 0.117
+        },
+        {
+          "hex": "#121519",
+          "share": 0.111
+        },
+        {
+          "hex": "#010203",
+          "share": 0.092
+        },
+        {
+          "hex": "#252354",
+          "share": 0.069
+        },
+        {
+          "hex": "#8aa6d9",
+          "share": 0.065
+        }
+      ],
+      "caption": "Second screen of section 'speed' (scrollTop +810 px): the lower part of the same demo or the next block of the section."
+    },
+    {
+      "path": "thumb-desktop-sec-speed-1.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-sec-yours-1.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#101113",
+          "share": 0.527
+        },
+        {
+          "hex": "#040507",
+          "share": 0.227
+        },
+        {
+          "hex": "#000000",
+          "share": 0.118
+        },
+        {
+          "hex": "#829cd9",
+          "share": 0.065
+        },
+        {
+          "hex": "#231957",
+          "share": 0.062
+        }
+      ],
+      "caption": "Second screen of section 'yours' (scrollTop +810 px): the lower part of the same demo or the next block of the section."
+    },
+    {
+      "path": "thumb-desktop-sec-yours-1.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-sec-top-0.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#0f1214",
+          "share": 0.46
+        },
+        {
+          "hex": "#040507",
+          "share": 0.245
+        },
+        {
+          "hex": "#000000",
+          "share": 0.096
+        },
+        {
+          "hex": "#89b0d6",
+          "share": 0.093
+        },
+        {
+          "hex": "#161e22",
+          "share": 0.066
+        },
+        {
+          "hex": "#292953",
+          "share": 0.04
+        }
+      ],
+      "caption": "390x844, start of section 'top': single-column version, heading above the demo, demo window cropped to the width and scaled down, planet limb at the left."
+    },
+    {
+      "path": "thumb-mobile-sec-top-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-sec-daemon-0.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#0c0e0f",
+          "share": 0.541
+        },
+        {
+          "hex": "#000000",
+          "share": 0.136
+        },
+        {
+          "hex": "#040506",
+          "share": 0.218
+        },
+        {
+          "hex": "#8eaad3",
+          "share": 0.062
+        },
+        {
+          "hex": "#282850",
+          "share": 0.043
+        }
+      ],
+      "caption": "390x844, start of section 'daemon': single-column version, heading above the demo, demo window cropped to the width and scaled down, planet limb at the left."
+    },
+    {
+      "path": "thumb-mobile-sec-daemon-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-sec-everywhere-0.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#0f1113",
+          "share": 0.413
+        },
+        {
+          "hex": "#181b2b",
+          "share": 0.156
+        },
+        {
+          "hex": "#040507",
+          "share": 0.225
+        },
+        {
+          "hex": "#000000",
+          "share": 0.123
+        },
+        {
+          "hex": "#95b5e0",
+          "share": 0.059
+        },
+        {
+          "hex": "#4e5f68",
+          "share": 0.024
+        }
+      ],
+      "caption": "390x844, start of section 'everywhere': single-column version, heading above the demo, demo window cropped to the width and scaled down, planet limb at the left."
+    },
+    {
+      "path": "thumb-mobile-sec-everywhere-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-sec-graphics-0.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#161924",
+          "share": 0.226
+        },
+        {
+          "hex": "#090a0c",
+          "share": 0.465
+        },
+        {
+          "hex": "#000000",
+          "share": 0.109
+        },
+        {
+          "hex": "#010203",
+          "share": 0.077
+        },
+        {
+          "hex": "#91add3",
+          "share": 0.07
+        },
+        {
+          "hex": "#343645",
+          "share": 0.052
+        }
+      ],
+      "caption": "390x844, start of section 'graphics': single-column version, heading above the demo, demo window cropped to the width and scaled down, planet limb at the left."
+    },
+    {
+      "path": "thumb-mobile-sec-graphics-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-sec-files-0.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#181b29",
+          "share": 0.214
+        },
+        {
+          "hex": "#090a0c",
+          "share": 0.479
+        },
+        {
+          "hex": "#000000",
+          "share": 0.134
+        },
+        {
+          "hex": "#010203",
+          "share": 0.083
+        },
+        {
+          "hex": "#90acd6",
+          "share": 0.063
+        },
+        {
+          "hex": "#49535e",
+          "share": 0.028
+        }
+      ],
+      "caption": "390x844, start of section 'files': single-column version, heading above the demo, demo window cropped to the width and scaled down, planet limb at the left."
+    },
+    {
+      "path": "thumb-mobile-sec-files-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-sec-blocks-0.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#0c0d10",
+          "share": 0.451
+        },
+        {
+          "hex": "#14181f",
+          "share": 0.173
+        },
+        {
+          "hex": "#010204",
+          "share": 0.093
+        },
+        {
+          "hex": "#000000",
+          "share": 0.092
+        },
+        {
+          "hex": "#252741",
+          "share": 0.092
+        },
+        {
+          "hex": "#636787",
+          "share": 0.058
+        },
+        {
+          "hex": "#aac3d2",
+          "share": 0.041
+        }
+      ],
+      "caption": "390x844, start of section 'blocks': single-column version, heading above the demo, demo window cropped to the width and scaled down, planet limb at the left."
+    },
+    {
+      "path": "thumb-mobile-sec-blocks-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-sec-script-0.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#090a0c",
+          "share": 0.584
+        },
+        {
+          "hex": "#000000",
+          "share": 0.128
+        },
+        {
+          "hex": "#1a1d31",
+          "share": 0.106
+        },
+        {
+          "hex": "#010203",
+          "share": 0.092
+        },
+        {
+          "hex": "#6677a3",
+          "share": 0.053
+        },
+        {
+          "hex": "#badad1",
+          "share": 0.037
+        }
+      ],
+      "caption": "390x844, start of section 'script': single-column version, heading above the demo, demo window cropped to the width and scaled down, planet limb at the left."
+    },
+    {
+      "path": "thumb-mobile-sec-script-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-sec-speed-0.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#09090d",
+          "share": 0.542
+        },
+        {
+          "hex": "#000000",
+          "share": 0.129
+        },
+        {
+          "hex": "#131416",
+          "share": 0.123
+        },
+        {
+          "hex": "#010203",
+          "share": 0.096
+        },
+        {
+          "hex": "#92afd9",
+          "share": 0.061
+        },
+        {
+          "hex": "#2a2a4e",
+          "share": 0.048
+        }
+      ],
+      "caption": "390x844, start of section 'speed': single-column version, heading above the demo, demo window cropped to the width and scaled down, planet limb at the left."
+    },
+    {
+      "path": "thumb-mobile-sec-speed-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-sec-yours-0.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#0b0c0e",
+          "share": 0.621
+        },
+        {
+          "hex": "#000000",
+          "share": 0.11
+        },
+        {
+          "hex": "#343538",
+          "share": 0.089
+        },
+        {
+          "hex": "#010203",
+          "share": 0.078
+        },
+        {
+          "hex": "#92abcc",
+          "share": 0.074
+        },
+        {
+          "hex": "#1f1653",
+          "share": 0.028
+        }
+      ],
+      "caption": "390x844, start of section 'yours': single-column version, heading above the demo, demo window cropped to the width and scaled down, planet limb at the left."
+    },
+    {
+      "path": "thumb-mobile-sec-yours-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-sec-access-0.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#0c0e0f",
+          "share": 0.534
+        },
+        {
+          "hex": "#000000",
+          "share": 0.125
+        },
+        {
+          "hex": "#040506",
+          "share": 0.232
+        },
+        {
+          "hex": "#80a9d5",
+          "share": 0.069
+        },
+        {
+          "hex": "#272652",
+          "share": 0.039
+        }
+      ],
+      "caption": "390x844, start of section 'access': single-column version, heading above the demo, demo window cropped to the width and scaled down, planet limb at the left."
+    },
+    {
+      "path": "thumb-mobile-sec-access-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-sec-blocks-1.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#090a0f",
+          "share": 0.614
+        },
+        {
+          "hex": "#010204",
+          "share": 0.1
+        },
+        {
+          "hex": "#000000",
+          "share": 0.095
+        },
+        {
+          "hex": "#131416",
+          "share": 0.084
+        },
+        {
+          "hex": "#90a9d0",
+          "share": 0.064
+        },
+        {
+          "hex": "#2b2b53",
+          "share": 0.042
+        }
+      ],
+      "caption": "390x844, second screen of BLOCKS: the two-column list of block kinds (Browser, Files, Git, Database, Notebook, Board, Task manager, Screen) with icons and one-line descriptions."
+    },
+    {
+      "path": "thumb-mobile-sec-blocks-1.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-hover-nav-plugin-sdk.png",
+      "kind": "original",
+      "width": 480,
+      "height": 80,
+      "palette": [
+        {
+          "hex": "#070809",
+          "share": 0.684
+        },
+        {
+          "hex": "#000000",
+          "share": 0.201
+        },
+        {
+          "hex": "#010102",
+          "share": 0.089
+        },
+        {
+          "hex": "#3d3d40",
+          "share": 0.013
+        },
+        {
+          "hex": "#d0d2d4",
+          "share": 0.013
+        }
+      ],
+      "caption": "Hover 'PLUGIN SDK' (mono, uppercase, wide tracking): grey text brightens to white, no underline or background; 0.7 s after enter. Crop of the top right 480x80."
+    },
+    {
+      "path": "thumb-desktop-hover-nav-plugin-sdk.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-hover-nav-omp.png",
+      "kind": "original",
+      "width": 480,
+      "height": 80,
+      "palette": [
+        {
+          "hex": "#070809",
+          "share": 0.684
+        },
+        {
+          "hex": "#000000",
+          "share": 0.201
+        },
+        {
+          "hex": "#010102",
+          "share": 0.089
+        },
+        {
+          "hex": "#3c3d40",
+          "share": 0.014
+        },
+        {
+          "hex": "#c4c6cb",
+          "share": 0.013
+        }
+      ],
+      "caption": "Hover 'OMP ↗': text brightens to white, same as PLUGIN SDK."
+    },
+    {
+      "path": "thumb-desktop-hover-nav-omp.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-hover-nav-waitlist.png",
+      "kind": "original",
+      "width": 480,
+      "height": 80,
+      "palette": [
+        {
+          "hex": "#070809",
+          "share": 0.587
+        },
+        {
+          "hex": "#000000",
+          "share": 0.201
+        },
+        {
+          "hex": "#171819",
+          "share": 0.101
+        },
+        {
+          "hex": "#010102",
+          "share": 0.089
+        },
+        {
+          "hex": "#929497",
+          "share": 0.024
+        }
+      ],
+      "caption": "Hover the nav 'Join the waitlist' pill (outlined, 34 px tall, full radius): fill lifts from transparent to a dark grey and the hairline border brightens."
+    },
+    {
+      "path": "thumb-desktop-hover-nav-waitlist.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-hover-brand.png",
+      "kind": "original",
+      "width": 300,
+      "height": 80,
+      "palette": [
+        {
+          "hex": "#090a0b",
+          "share": 0.528
+        },
+        {
+          "hex": "#000000",
+          "share": 0.233
+        },
+        {
+          "hex": "#030304",
+          "share": 0.224
+        },
+        {
+          "hex": "#c0c1c3",
+          "share": 0.013
+        }
+      ],
+      "caption": "Hover the Tern wordmark and bird mark: no visible change in the crop."
+    },
+    {
+      "path": "thumb-desktop-hover-brand.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-hover-cta-accent.png",
+      "kind": "original",
+      "width": 500,
+      "height": 140,
+      "palette": [
+        {
+          "hex": "#0f1314",
+          "share": 0.477
+        },
+        {
+          "hex": "#040607",
+          "share": 0.25
+        },
+        {
+          "hex": "#76b4d1",
+          "share": 0.102
+        },
+        {
+          "hex": "#000000",
+          "share": 0.089
+        },
+        {
+          "hex": "#162e2c",
+          "share": 0.064
+        },
+        {
+          "hex": "#4b5f68",
+          "share": 0.018
+        }
+      ],
+      "caption": "Hover the teal-violet gradient 'Join the waitlist →' button: no visible change in the crop; the soft teal glow underneath stays."
+    },
+    {
+      "path": "thumb-desktop-hover-cta-accent.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-hover-cta-line.png",
+      "kind": "original",
+      "width": 500,
+      "height": 140,
+      "palette": [
+        {
+          "hex": "#101314",
+          "share": 0.483
+        },
+        {
+          "hex": "#040607",
+          "share": 0.25
+        },
+        {
+          "hex": "#75b6d4",
+          "share": 0.096
+        },
+        {
+          "hex": "#000000",
+          "share": 0.092
+        },
+        {
+          "hex": "#182727",
+          "share": 0.054
+        },
+        {
+          "hex": "#596b75",
+          "share": 0.024
+        }
+      ],
+      "caption": "Hover 'See it work' (outlined pill): fill lifts to dark grey and the border brightens, like the nav pill."
+    },
+    {
+      "path": "thumb-desktop-hover-cta-line.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-press-cta-accent.png",
+      "kind": "original",
+      "width": 500,
+      "height": 140,
+      "palette": [
+        {
+          "hex": "#101314",
+          "share": 0.478
+        },
+        {
+          "hex": "#040607",
+          "share": 0.262
+        },
+        {
+          "hex": "#000000",
+          "share": 0.09
+        },
+        {
+          "hex": "#77b6d4",
+          "share": 0.089
+        },
+        {
+          "hex": "#18302e",
+          "share": 0.056
+        },
+        {
+          "hex": "#56707c",
+          "share": 0.024
+        }
+      ],
+      "caption": "Mouse down on the gradient button, 0.4 s held: no visible scale or colour change in the crop (press feedback not detectable)."
+    },
+    {
+      "path": "thumb-desktop-press-cta-accent.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-scroll-1440.webm",
+      "kind": "video",
+      "caption": "1440x900 recording (downscaled to 1280 wide, 12 fps) of the whole reel: first a smooth scroll top to bottom in 60 steps of 110 ms, then back up in 15 steps of 90 ms. Every section's demo animates when it enters (counter, chart, theme picker, restarting daemon) and the planet backdrop stays fixed, its dithered limb and sparks drifting slowly. The 4 s before the scroll is the hero (planet limb moves relative to the app-window mock between 3 s and 5 s) (50.9 s)"
+    },
+    {
+      "path": "contact-desktop-scroll-1440-01.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-scroll-1440-02.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-scroll-1440-03.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-scroll-1440-04.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-scroll-1440-05.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-scroll-1440-06.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-scroll-1440-07.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "mobile-scroll-390.webm",
+      "kind": "video",
+      "caption": "390x844 recording of the same scroll on a touch emulation: one column, demos scale to the width, backdrop planet fixed at the left. Same step timing as desktop (36.5 s)"
+    },
+    {
+      "path": "contact-mobile-scroll-390-01.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-mobile-scroll-390-02.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-mobile-scroll-390-03.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-mobile-scroll-390-04.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-mobile-scroll-390-05.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "page-stencil-home-mouse.webm",
+      "kind": "video",
+      "caption": "stencil.so/ (company home), 1440x900, 15.7 s: pointer sweeps four points, then hovers BLOG, ABOUT US and the other links; the two small crosses glow cyan and violet and pulse on a slow timer; the dithered planet limb drifts (15.8 s)"
+    },
+    {
+      "path": "contact-page-stencil-home-mouse-01.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-page-stencil-home-mouse-02.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "page-stencil-home-desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#121214",
+          "share": 0.37
+        },
+        {
+          "hex": "#000000",
+          "share": 0.148
+        },
+        {
+          "hex": "#08080a",
+          "share": 0.252
+        },
+        {
+          "hex": "#020204",
+          "share": 0.107
+        },
+        {
+          "hex": "#3f104c",
+          "share": 0.064
+        },
+        {
+          "hex": "#ac95e8",
+          "share": 0.058
+        }
+      ],
+      "caption": "stencil.so/ (company home), 1440x900 first screen. One screen, no scroll: pure black with grain, the dithered violet-to-teal planet limb across the top right (animated), two small crosshair nodes (they become the Tern and omp links on hover), bottom left the Stencil mark and name in white with outlined mono buttons BLOG →, GitHub, X and a text link ABOUT US →, bottom right the © line with TERMS and PRIVACY."
+    },
+    {
+      "path": "thumb-page-stencil-home-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-mobile.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#131314",
+          "share": 0.399
+        },
+        {
+          "hex": "#08080a",
+          "share": 0.268
+        },
+        {
+          "hex": "#000000",
+          "share": 0.147
+        },
+        {
+          "hex": "#020204",
+          "share": 0.11
+        },
+        {
+          "hex": "#ab9ee2",
+          "share": 0.047
+        },
+        {
+          "hex": "#3f174c",
+          "share": 0.029
+        }
+      ],
+      "caption": "stencil.so/ (company home), 390x844 first screen (touch emulation)."
+    },
+    {
+      "path": "thumb-page-stencil-home-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-about-desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.953
+        },
+        {
+          "hex": "#717374",
+          "share": 0.018
+        },
+        {
+          "hex": "#ced0d2",
+          "share": 0.017
+        },
+        {
+          "hex": "#282828",
+          "share": 0.008
+        }
+      ],
+      "caption": "stencil.so/about, 1440x900 first screen. Left-aligned 'about' page: top bar with Stencil mark and mono links BLOG, ABOUT (underline on current), a teal mono eyebrow, 'New instruments for building software.' in a tight white sans, grey body paragraphs about 640 px wide, a hairline rule, then a 'Research' list with underlined teal links (omp, Hashline, Prewalk). No planet."
+    },
+    {
+      "path": "thumb-page-stencil-about-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-about-mobile.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.875
+        },
+        {
+          "hex": "#b5b6b6",
+          "share": 0.044
+        },
+        {
+          "hex": "#6a6a6a",
+          "share": 0.043
+        },
+        {
+          "hex": "#2c2c2c",
+          "share": 0.022
+        },
+        {
+          "hex": "#070707",
+          "share": 0.015
+        }
+      ],
+      "caption": "stencil.so/about, 390x844 first screen (touch emulation)."
+    },
+    {
+      "path": "thumb-page-stencil-about-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-legal-terms-desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.926
+        },
+        {
+          "hex": "#a1a6a8",
+          "share": 0.031
+        },
+        {
+          "hex": "#676868",
+          "share": 0.022
+        },
+        {
+          "hex": "#292a2a",
+          "share": 0.013
+        },
+        {
+          "hex": "#070707",
+          "share": 0.008
+        }
+      ],
+      "caption": "stencil.so/legal/terms (privacy is the same layout), 1440x900 first screen. Legal text page: same top bar, mono eyebrow 'LEGAL', white title, small grey body at about 13 px on a narrow column, numbered section headings in white, underlined cyan links; 8839 px tall, long document."
+    },
+    {
+      "path": "thumb-page-stencil-legal-terms-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-legal-terms-mobile.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.873
+        },
+        {
+          "hex": "#a9b0b3",
+          "share": 0.041
+        },
+        {
+          "hex": "#676869",
+          "share": 0.039
+        },
+        {
+          "hex": "#2a2b2c",
+          "share": 0.029
+        },
+        {
+          "hex": "#080808",
+          "share": 0.017
+        }
+      ],
+      "caption": "stencil.so/legal/terms (privacy is the same layout), 390x844 first screen (touch emulation)."
+    },
+    {
+      "path": "thumb-page-stencil-legal-terms-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-auth-waitlist-desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.677
+        },
+        {
+          "hex": "#0b1013",
+          "share": 0.264
+        },
+        {
+          "hex": "#010305",
+          "share": 0.044
+        },
+        {
+          "hex": "#e5e5e5",
+          "share": 0.015
+        }
+      ],
+      "caption": "auth.stencil.so/waitlist (Sign in), 1440x900 first screen. Sign-in card centred on black with a cyan-teal glow behind the top edge: Stencil mark, mono eyebrow 'account access', 'Sign In', two labelled inputs with dark fill and hairline borders, a white 'Sign In' button, 'or', three outlined full-width buttons (passkey, Google, GitHub), 'Create an account' underlined, footer links Terms, Privacy, Support. Not submitted."
+    },
+    {
+      "path": "thumb-page-auth-waitlist-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-auth-waitlist-mobile.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#0a0a0c",
+          "share": 0.56
+        },
+        {
+          "hex": "#000000",
+          "share": 0.206
+        },
+        {
+          "hex": "#0a151c",
+          "share": 0.081
+        },
+        {
+          "hex": "#192b33",
+          "share": 0.077
+        },
+        {
+          "hex": "#e9eaeb",
+          "share": 0.05
+        },
+        {
+          "hex": "#616465",
+          "share": 0.015
+        },
+        {
+          "hex": "#010409",
+          "share": 0.011
+        }
+      ],
+      "caption": "auth.stencil.so/waitlist (Sign in), 390x844 first screen (touch emulation)."
+    },
+    {
+      "path": "thumb-page-auth-waitlist-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-omp-docs-desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.411
+        },
+        {
+          "hex": "#080808",
+          "share": 0.494
+        },
+        {
+          "hex": "#010101",
+          "share": 0.064
+        },
+        {
+          "hex": "#c7c8ca",
+          "share": 0.016
+        },
+        {
+          "hex": "#756a73",
+          "share": 0.014
+        }
+      ],
+      "caption": "omp.sh/docs, 1440x900 first screen. Docs for omp: black page with a three-column layout: left sidebar nav in grouped mono-uppercase headings with pink/magenta group labels (GET STARTED, USING OMP, SESSIONS & CONTEXT, MODELS & ACCOUNTS), centre a big 'Overview' title with a pink '§ 01 GET STARTED' eyebrow, body at 15 px, code blocks with a dark fill and thin border; top bar with 'omp' logo, DOCS, Discord, GitHub icons."
+    },
+    {
+      "path": "thumb-page-omp-docs-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-omp-docs-mobile.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.788
+        },
+        {
+          "hex": "#121214",
+          "share": 0.101
+        },
+        {
+          "hex": "#010101",
+          "share": 0.065
+        },
+        {
+          "hex": "#aaa9ac",
+          "share": 0.046
+        }
+      ],
+      "caption": "omp.sh/docs, 390x844 first screen (touch emulation)."
+    },
+    {
+      "path": "thumb-page-omp-docs-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-overview-desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.901
+        },
+        {
+          "hex": "#131722",
+          "share": 0.058
+        },
+        {
+          "hex": "#b2b7c0",
+          "share": 0.025
+        },
+        {
+          "hex": "#54575f",
+          "share": 0.016
+        }
+      ],
+      "caption": "docs.stencil.so/tern/ (Tern Plugin SDK, an mdBook), 1440x900 first screen. mdBook with a custom theme (default Auto/dark navy-black): left sidebar with section groups (User Guide, Concepts, Guides, Elements), top icon bar (sidebar toggle, theme, search) and a title 'Tern Plugin SDK' with the bird mark, right 'Copy page' and '.md' buttons; content 760 px wide in a grotesk sans with periwinkle links, code blocks with a TOML/Luau grammar and a top-right language tag."
+    },
+    {
+      "path": "thumb-page-docs-tern-overview-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-overview-mobile.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.775
+        },
+        {
+          "hex": "#0c1219",
+          "share": 0.112
+        },
+        {
+          "hex": "#b5b9c0",
+          "share": 0.063
+        },
+        {
+          "hex": "#595c63",
+          "share": 0.03
+        },
+        {
+          "hex": "#262931",
+          "share": 0.019
+        }
+      ],
+      "caption": "docs.stencil.so/tern/ (Tern Plugin SDK, an mdBook), 390x844 first screen (touch emulation)."
+    },
+    {
+      "path": "thumb-page-docs-tern-overview-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-concepts-architecture-desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.92
+        },
+        {
+          "hex": "#191c24",
+          "share": 0.038
+        },
+        {
+          "hex": "#acb1b8",
+          "share": 0.024
+        },
+        {
+          "hex": "#4f535b",
+          "share": 0.017
+        }
+      ],
+      "caption": "docs.stencil.so/tern/concepts/architecture.html, 1440x900 first screen. Docs page with a table: mono eyebrow in teal ('CONCEPTS'), H1 'Architecture', H2 with no rule, a 3-column comparison table with hairline rows and mono inline code chips, sidebar highlights the current page with a rounded dark pill and a vertical teal bar for the on-page TOC."
+    },
+    {
+      "path": "thumb-page-docs-tern-concepts-architecture-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-concepts-architecture-mobile.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.882
+        },
+        {
+          "hex": "#212429",
+          "share": 0.053
+        },
+        {
+          "hex": "#b5b9bf",
+          "share": 0.042
+        },
+        {
+          "hex": "#5b5e65",
+          "share": 0.022
+        }
+      ],
+      "caption": "docs.stencil.so/tern/concepts/architecture.html, 390x844 first screen (touch emulation)."
+    },
+    {
+      "path": "thumb-page-docs-tern-concepts-architecture-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-guide-terminal-desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.924
+        },
+        {
+          "hex": "#b5bac1",
+          "share": 0.032
+        },
+        {
+          "hex": "#171b26",
+          "share": 0.029
+        },
+        {
+          "hex": "#585b62",
+          "share": 0.016
+        }
+      ],
+      "caption": "docs.stencil.so/tern/guide/terminal.html, 1440x900 first screen. Docs guide page: eyebrow 'USER GUIDE', H1 'The Terminal', long prose with bold inline emphasis, inline code chips, and bullet lists; on-page headings listed under the current sidebar item."
+    },
+    {
+      "path": "thumb-page-docs-tern-guide-terminal-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-guide-terminal-mobile.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.895
+        },
+        {
+          "hex": "#b7bbc2",
+          "share": 0.051
+        },
+        {
+          "hex": "#1a1d29",
+          "share": 0.027
+        },
+        {
+          "hex": "#575a61",
+          "share": 0.027
+        }
+      ],
+      "caption": "docs.stencil.so/tern/guide/terminal.html, 390x844 first screen (touch emulation)."
+    },
+    {
+      "path": "thumb-page-docs-tern-guide-terminal-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-guides-design-desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.867
+        },
+        {
+          "hex": "#151821",
+          "share": 0.081
+        },
+        {
+          "hex": "#484a53",
+          "share": 0.027
+        },
+        {
+          "hex": "#a3a8b2",
+          "share": 0.026
+        }
+      ],
+      "caption": "docs.stencil.so/tern/guides/design.html, 1440x900 first screen. Long (32449 px) design-system page: includes an annotated product screenshot in a bordered frame with caption, 'The rules' and type/colour/density/buttons/tables/cards/recipes sections. Capture clipped at 14000 px."
+    },
+    {
+      "path": "thumb-page-docs-tern-guides-design-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-guides-design-mobile.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.878
+        },
+        {
+          "hex": "#adb2ba",
+          "share": 0.063
+        },
+        {
+          "hex": "#292b31",
+          "share": 0.03
+        },
+        {
+          "hex": "#5c5f66",
+          "share": 0.029
+        }
+      ],
+      "caption": "docs.stencil.so/tern/guides/design.html, 390x844 first screen (touch emulation)."
+    },
+    {
+      "path": "thumb-page-docs-tern-guides-design-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-elements-layout-desktop.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.906
+        },
+        {
+          "hex": "#212429",
+          "share": 0.066
+        },
+        {
+          "hex": "#a3a9b0",
+          "share": 0.027
+        }
+      ],
+      "caption": "docs.stencil.so/tern/elements/layout.html, 1440x900 first screen. Element reference (31145 px): a table of layout kinds (col, row, card, section, split, scroll, empty, rule, spacer) with builder calls in mono and a 'Draws' column. Capture clipped at 14000 px."
+    },
+    {
+      "path": "thumb-page-docs-tern-elements-layout-desktop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-elements-layout-mobile.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.87
+        },
+        {
+          "hex": "#1c1e23",
+          "share": 0.071
+        },
+        {
+          "hex": "#b2b6bc",
+          "share": 0.034
+        },
+        {
+          "hex": "#585a60",
+          "share": 0.023
+        }
+      ],
+      "caption": "docs.stencil.so/tern/elements/layout.html, 390x844 first screen (touch emulation)."
+    },
+    {
+      "path": "thumb-page-docs-tern-elements-layout-mobile.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-about-desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 1649,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.957
+        },
+        {
+          "hex": "#666869",
+          "share": 0.015
+        },
+        {
+          "hex": "#c1c6c8",
+          "share": 0.013
+        },
+        {
+          "hex": "#1d1e1e",
+          "share": 0.012
+        }
+      ],
+      "caption": "stencil.so/about full page at 1440 wide, 1649 px tall (Playwright fullPage, clipped at 14000 px)."
+    },
+    {
+      "path": "thumb-page-stencil-about-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-about-mobile-full.png",
+      "kind": "original",
+      "width": 390,
+      "height": 2023,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.889
+        },
+        {
+          "hex": "#a5abad",
+          "share": 0.037
+        },
+        {
+          "hex": "#646666",
+          "share": 0.034
+        },
+        {
+          "hex": "#262727",
+          "share": 0.021
+        },
+        {
+          "hex": "#090909",
+          "share": 0.019
+        }
+      ],
+      "caption": "stencil.so/about full page at 390 wide."
+    },
+    {
+      "path": "thumb-page-stencil-about-mobile-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-legal-terms-desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 8839,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.935
+        },
+        {
+          "hex": "#939495",
+          "share": 0.026
+        },
+        {
+          "hex": "#555555",
+          "share": 0.019
+        },
+        {
+          "hex": "#242424",
+          "share": 0.01
+        },
+        {
+          "hex": "#0a0a0a",
+          "share": 0.01
+        }
+      ],
+      "caption": "stencil.so/legal/terms (privacy is the same layout) full page at 1440 wide, 8839 px tall (Playwright fullPage, clipped at 14000 px)."
+    },
+    {
+      "path": "thumb-page-stencil-legal-terms-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-legal-terms-mobile-full.png",
+      "kind": "original",
+      "width": 390,
+      "height": 14000,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.812
+        },
+        {
+          "hex": "#989898",
+          "share": 0.078
+        },
+        {
+          "hex": "#2a2a2a",
+          "share": 0.048
+        },
+        {
+          "hex": "#5b5b5b",
+          "share": 0.038
+        },
+        {
+          "hex": "#090909",
+          "share": 0.024
+        }
+      ],
+      "caption": "stencil.so/legal/terms (privacy is the same layout) full page at 390 wide, clipped at 14000 px (the real page is longer)."
+    },
+    {
+      "path": "thumb-page-stencil-legal-terms-mobile-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-omp-docs-desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 3002,
+      "palette": [
+        {
+          "hex": "#080809",
+          "share": 0.49
+        },
+        {
+          "hex": "#000000",
+          "share": 0.45
+        },
+        {
+          "hex": "#b9b8bb",
+          "share": 0.023
+        },
+        {
+          "hex": "#010101",
+          "share": 0.02
+        },
+        {
+          "hex": "#5c555a",
+          "share": 0.017
+        }
+      ],
+      "caption": "omp.sh/docs full page at 1440 wide, 3002 px tall (Playwright fullPage, clipped at 14000 px)."
+    },
+    {
+      "path": "thumb-page-omp-docs-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-omp-docs-mobile-full.png",
+      "kind": "original",
+      "width": 390,
+      "height": 4431,
+      "palette": [
+        {
+          "hex": "#090909",
+          "share": 0.478
+        },
+        {
+          "hex": "#000000",
+          "share": 0.425
+        },
+        {
+          "hex": "#c7c8c9",
+          "share": 0.043
+        },
+        {
+          "hex": "#5a5b5b",
+          "share": 0.039
+        },
+        {
+          "hex": "#010101",
+          "share": 0.014
+        }
+      ],
+      "caption": "omp.sh/docs full page at 390 wide."
+    },
+    {
+      "path": "thumb-page-omp-docs-mobile-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-overview-desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 2827,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.944
+        },
+        {
+          "hex": "#1a1e25",
+          "share": 0.023
+        },
+        {
+          "hex": "#afb2bf",
+          "share": 0.02
+        },
+        {
+          "hex": "#51535c",
+          "share": 0.014
+        }
+      ],
+      "caption": "docs.stencil.so/tern/ (Tern Plugin SDK, an mdBook) full page at 1440 wide, 2827 px tall (Playwright fullPage, clipped at 14000 px)."
+    },
+    {
+      "path": "thumb-page-docs-tern-overview-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-overview-mobile-full.png",
+      "kind": "original",
+      "width": 390,
+      "height": 4650,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.885
+        },
+        {
+          "hex": "#1f2025",
+          "share": 0.045
+        },
+        {
+          "hex": "#b0b4c2",
+          "share": 0.042
+        },
+        {
+          "hex": "#595c64",
+          "share": 0.028
+        }
+      ],
+      "caption": "docs.stencil.so/tern/ (Tern Plugin SDK, an mdBook) full page at 390 wide."
+    },
+    {
+      "path": "thumb-page-docs-tern-overview-mobile-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-concepts-architecture-desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 6641,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.945
+        },
+        {
+          "hex": "#1a1c21",
+          "share": 0.027
+        },
+        {
+          "hex": "#aaaeb5",
+          "share": 0.017
+        },
+        {
+          "hex": "#4c4e55",
+          "share": 0.01
+        }
+      ],
+      "caption": "docs.stencil.so/tern/concepts/architecture.html full page at 1440 wide, 6641 px tall (Playwright fullPage, clipped at 14000 px)."
+    },
+    {
+      "path": "thumb-page-docs-tern-concepts-architecture-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-concepts-architecture-mobile-full.png",
+      "kind": "original",
+      "width": 390,
+      "height": 10896,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.836
+        },
+        {
+          "hex": "#0f1218",
+          "share": 0.056
+        },
+        {
+          "hex": "#b1b4bb",
+          "share": 0.044
+        },
+        {
+          "hex": "#24262b",
+          "share": 0.029
+        },
+        {
+          "hex": "#707379",
+          "share": 0.026
+        }
+      ],
+      "caption": "docs.stencil.so/tern/concepts/architecture.html full page at 390 wide."
+    },
+    {
+      "path": "thumb-page-docs-tern-concepts-architecture-mobile-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-guide-terminal-desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 3087,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.949
+        },
+        {
+          "hex": "#b7bac0",
+          "share": 0.02
+        },
+        {
+          "hex": "#1a1d25",
+          "share": 0.014
+        },
+        {
+          "hex": "#575960",
+          "share": 0.012
+        }
+      ],
+      "caption": "docs.stencil.so/tern/guide/terminal.html full page at 1440 wide, 3087 px tall (Playwright fullPage, clipped at 14000 px)."
+    },
+    {
+      "path": "thumb-page-docs-tern-guide-terminal-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-guide-terminal-mobile-full.png",
+      "kind": "original",
+      "width": 390,
+      "height": 4869,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.868
+        },
+        {
+          "hex": "#0f1218",
+          "share": 0.051
+        },
+        {
+          "hex": "#b5b8be",
+          "share": 0.047
+        },
+        {
+          "hex": "#5a5c63",
+          "share": 0.02
+        },
+        {
+          "hex": "#2d2f34",
+          "share": 0.014
+        }
+      ],
+      "caption": "docs.stencil.so/tern/guide/terminal.html full page at 390 wide."
+    },
+    {
+      "path": "thumb-page-docs-tern-guide-terminal-mobile-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-guides-design-desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 14000,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.927
+        },
+        {
+          "hex": "#1e1f24",
+          "share": 0.032
+        },
+        {
+          "hex": "#b4b8c2",
+          "share": 0.025
+        },
+        {
+          "hex": "#5f6368",
+          "share": 0.012
+        }
+      ],
+      "caption": "docs.stencil.so/tern/guides/design.html full page at 1440 wide, 14000 px of 32449 tall (Playwright fullPage, clipped at 14000 px)."
+    },
+    {
+      "path": "thumb-page-docs-tern-guides-design-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-guides-design-mobile-full.png",
+      "kind": "original",
+      "width": 390,
+      "height": 14000,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.701
+        },
+        {
+          "hex": "#212226",
+          "share": 0.219
+        },
+        {
+          "hex": "#a5a8b1",
+          "share": 0.057
+        },
+        {
+          "hex": "#0f131e",
+          "share": 0.016
+        }
+      ],
+      "caption": "docs.stencil.so/tern/guides/design.html full page at 390 wide, clipped at 14000 px (the real page is longer)."
+    },
+    {
+      "path": "thumb-page-docs-tern-guides-design-mobile-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-elements-layout-desktop-full.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 14000,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.916
+        },
+        {
+          "hex": "#1b1d23",
+          "share": 0.042
+        },
+        {
+          "hex": "#a4adb6",
+          "share": 0.02
+        },
+        {
+          "hex": "#494c54",
+          "share": 0.017
+        }
+      ],
+      "caption": "docs.stencil.so/tern/elements/layout.html full page at 1440 wide, 14000 px of 31145 tall (Playwright fullPage, clipped at 14000 px)."
+    },
+    {
+      "path": "thumb-page-docs-tern-elements-layout-desktop-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-elements-layout-mobile-full.png",
+      "kind": "original",
+      "width": 390,
+      "height": 14000,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.777
+        },
+        {
+          "hex": "#202125",
+          "share": 0.174
+        },
+        {
+          "hex": "#a5afb4",
+          "share": 0.043
+        }
+      ],
+      "caption": "docs.stencil.so/tern/elements/layout.html full page at 390 wide, clipped at 14000 px (the real page is longer)."
+    },
+    {
+      "path": "thumb-page-docs-tern-elements-layout-mobile-full.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-mouse-300x300.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#121214",
+          "share": 0.37
+        },
+        {
+          "hex": "#000000",
+          "share": 0.148
+        },
+        {
+          "hex": "#08080a",
+          "share": 0.252
+        },
+        {
+          "hex": "#020204",
+          "share": 0.107
+        },
+        {
+          "hex": "#3f104c",
+          "share": 0.064
+        },
+        {
+          "hex": "#ac95e8",
+          "share": 0.058
+        }
+      ],
+      "caption": "stencil.so/ with the pointer at (300, 300): the planet limb and sparks as they were at this moment; crosshair nodes at (330, 334) and (734, 548) glow cyan and violet."
+    },
+    {
+      "path": "thumb-page-stencil-home-mouse-300x300.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-mouse-1100x200.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#121214",
+          "share": 0.37
+        },
+        {
+          "hex": "#000000",
+          "share": 0.148
+        },
+        {
+          "hex": "#08080a",
+          "share": 0.252
+        },
+        {
+          "hex": "#020204",
+          "share": 0.107
+        },
+        {
+          "hex": "#3f104c",
+          "share": 0.064
+        },
+        {
+          "hex": "#ac95e8",
+          "share": 0.058
+        }
+      ],
+      "caption": "Pointer at (1100, 200): the dither pattern on the planet has moved against the frame before (the limb drifts slowly); the crosses keep their place."
+    },
+    {
+      "path": "thumb-page-stencil-home-mouse-1100x200.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-hover-blog.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 100,
+      "palette": [
+        {
+          "hex": "#121214",
+          "share": 0.445
+        },
+        {
+          "hex": "#070709",
+          "share": 0.268
+        },
+        {
+          "hex": "#000000",
+          "share": 0.135
+        },
+        {
+          "hex": "#010103",
+          "share": 0.111
+        },
+        {
+          "hex": "#445157",
+          "share": 0.022
+        },
+        {
+          "hex": "#cceaf8",
+          "share": 0.018
+        }
+      ],
+      "caption": "stencil.so/ hover BLOG →: outlined mono button gets a cyan border and cyan text, fill darkens. Crop 1440x100 of the bottom edge."
+    },
+    {
+      "path": "thumb-page-stencil-home-hover-blog.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-hover-github.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 100,
+      "palette": [
+        {
+          "hex": "#0d0d0e",
+          "share": 0.599
+        },
+        {
+          "hex": "#000000",
+          "share": 0.136
+        },
+        {
+          "hex": "#040406",
+          "share": 0.235
+        },
+        {
+          "hex": "#5d6265",
+          "share": 0.015
+        },
+        {
+          "hex": "#e0eff7",
+          "share": 0.015
+        }
+      ],
+      "caption": "stencil.so/ hover GitHub icon button: cyan outline and cyan icon. Crop 1440x100 of the bottom edge."
+    },
+    {
+      "path": "thumb-page-stencil-home-hover-github.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-hover-x.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 100,
+      "palette": [
+        {
+          "hex": "#0d0d0e",
+          "share": 0.598
+        },
+        {
+          "hex": "#000000",
+          "share": 0.136
+        },
+        {
+          "hex": "#040406",
+          "share": 0.236
+        },
+        {
+          "hex": "#585d60",
+          "share": 0.016
+        },
+        {
+          "hex": "#e0eff7",
+          "share": 0.015
+        }
+      ],
+      "caption": "stencil.so/ hover X icon button: cyan outline and cyan icon. Crop 1440x100 of the bottom edge."
+    },
+    {
+      "path": "thumb-page-stencil-home-hover-x.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-hover-about.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 100,
+      "palette": [
+        {
+          "hex": "#0d0d0e",
+          "share": 0.602
+        },
+        {
+          "hex": "#000000",
+          "share": 0.136
+        },
+        {
+          "hex": "#040406",
+          "share": 0.236
+        },
+        {
+          "hex": "#636566",
+          "share": 0.014
+        },
+        {
+          "hex": "#f3f5f8",
+          "share": 0.013
+        }
+      ],
+      "caption": "stencil.so/ hover ABOUT US →: text goes cyan with a cyan underline and the arrow nudges right. Crop 1440x100 of the bottom edge."
+    },
+    {
+      "path": "thumb-page-stencil-home-hover-about.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-hover-terms.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 100,
+      "palette": [
+        {
+          "hex": "#0d0d0e",
+          "share": 0.602
+        },
+        {
+          "hex": "#000000",
+          "share": 0.136
+        },
+        {
+          "hex": "#040406",
+          "share": 0.236
+        },
+        {
+          "hex": "#5f5f5f",
+          "share": 0.014
+        },
+        {
+          "hex": "#f2f2f4",
+          "share": 0.014
+        }
+      ],
+      "caption": "stencil.so/ hover TERMS: pointer on a footer link, crop of the bottom-left corner only so no change is visible here. Crop 1440x100 of the bottom edge."
+    },
+    {
+      "path": "thumb-page-stencil-home-hover-terms.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-hover-tern.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 100,
+      "palette": [
+        {
+          "hex": "#0d0d0e",
+          "share": 0.602
+        },
+        {
+          "hex": "#000000",
+          "share": 0.136
+        },
+        {
+          "hex": "#040406",
+          "share": 0.236
+        },
+        {
+          "hex": "#656565",
+          "share": 0.014
+        },
+        {
+          "hex": "#f6f6f8",
+          "share": 0.013
+        }
+      ],
+      "caption": "stencil.so/ hover crop of the bottom-left corner only; the TERN ↗ node is a cross in the middle of the screen (see the node frames). Crop 1440x100 of the bottom edge."
+    },
+    {
+      "path": "thumb-page-stencil-home-hover-tern.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-node-tern-near.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#121214",
+          "share": 0.37
+        },
+        {
+          "hex": "#000000",
+          "share": 0.148
+        },
+        {
+          "hex": "#08080a",
+          "share": 0.252
+        },
+        {
+          "hex": "#020204",
+          "share": 0.107
+        },
+        {
+          "hex": "#3f104c",
+          "share": 0.064
+        },
+        {
+          "hex": "#ac95e8",
+          "share": 0.058
+        }
+      ],
+      "caption": "stencil.so/ pointer 120 px up-left of the TERN link: it is only a cyan crosshair '+' at about (330, 334)."
+    },
+    {
+      "path": "thumb-page-stencil-home-node-tern-near.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-node-tern-hover.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#121214",
+          "share": 0.37
+        },
+        {
+          "hex": "#000000",
+          "share": 0.148
+        },
+        {
+          "hex": "#08080a",
+          "share": 0.252
+        },
+        {
+          "hex": "#020204",
+          "share": 0.107
+        },
+        {
+          "hex": "#3f104c",
+          "share": 0.064
+        },
+        {
+          "hex": "#ac95e8",
+          "share": 0.058
+        }
+      ],
+      "caption": "Pointer on it: the cross morphs into the Tern bird logo plus teal mono label 'TERN ↗'; clicking goes to /tern."
+    },
+    {
+      "path": "thumb-page-stencil-home-node-tern-hover.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-node-tern-press.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#121214",
+          "share": 0.37
+        },
+        {
+          "hex": "#000000",
+          "share": 0.148
+        },
+        {
+          "hex": "#08080a",
+          "share": 0.252
+        },
+        {
+          "hex": "#020204",
+          "share": 0.107
+        },
+        {
+          "hex": "#3f104c",
+          "share": 0.064
+        },
+        {
+          "hex": "#ac95e8",
+          "share": 0.058
+        }
+      ],
+      "caption": "Mouse down on it: same as hover (no visible press change); the page navigates to /tern on release."
+    },
+    {
+      "path": "thumb-page-stencil-home-node-tern-press.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-node-omp-near.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#121214",
+          "share": 0.37
+        },
+        {
+          "hex": "#000000",
+          "share": 0.148
+        },
+        {
+          "hex": "#08080a",
+          "share": 0.252
+        },
+        {
+          "hex": "#020204",
+          "share": 0.107
+        },
+        {
+          "hex": "#3f104c",
+          "share": 0.064
+        },
+        {
+          "hex": "#ac95e8",
+          "share": 0.058
+        }
+      ],
+      "caption": "Pointer near the OMP link: a violet crosshair '+' at about (734, 548)."
+    },
+    {
+      "path": "thumb-page-stencil-home-node-omp-near.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-node-omp-hover.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#121214",
+          "share": 0.37
+        },
+        {
+          "hex": "#000000",
+          "share": 0.148
+        },
+        {
+          "hex": "#08080a",
+          "share": 0.252
+        },
+        {
+          "hex": "#020204",
+          "share": 0.107
+        },
+        {
+          "hex": "#3f104c",
+          "share": 0.064
+        },
+        {
+          "hex": "#ac95e8",
+          "share": 0.058
+        }
+      ],
+      "caption": "Pointer on it: the cross becomes the omp mark (violet) plus label 'OMP ↗'; the link opens omp.sh."
+    },
+    {
+      "path": "thumb-page-stencil-home-node-omp-hover.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-stencil-home-node-omp-press.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#121214",
+          "share": 0.37
+        },
+        {
+          "hex": "#000000",
+          "share": 0.148
+        },
+        {
+          "hex": "#08080a",
+          "share": 0.252
+        },
+        {
+          "hex": "#020204",
+          "share": 0.107
+        },
+        {
+          "hex": "#3f104c",
+          "share": 0.064
+        },
+        {
+          "hex": "#ac95e8",
+          "share": 0.058
+        }
+      ],
+      "caption": "Mouse down on the OMP node: no visible press change."
+    },
+    {
+      "path": "thumb-page-stencil-home-node-omp-press.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-theme-Light.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#fbfbfd",
+          "share": 0.904
+        },
+        {
+          "hex": "#e9ecf4",
+          "share": 0.053
+        },
+        {
+          "hex": "#3e424a",
+          "share": 0.023
+        },
+        {
+          "hex": "#8c9199",
+          "share": 0.021
+        }
+      ],
+      "caption": "docs.stencil.so/tern theme 'Light' (mdBook theme list: Auto, Light, Rust, Coal, Navy, Ayu), cropless 1440x900 of The Terminal page. Coloured with the same type and layout; only surface, text and link colours change."
+    },
+    {
+      "path": "thumb-page-docs-tern-theme-Light.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-theme-Rust.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#e1e1db",
+          "share": 0.758
+        },
+        {
+          "hex": "#3a2e2b",
+          "share": 0.199
+        },
+        {
+          "hex": "#606060",
+          "share": 0.016
+        },
+        {
+          "hex": "#b7b8b8",
+          "share": 0.01
+        },
+        {
+          "hex": "#8b8f90",
+          "share": 0.008
+        },
+        {
+          "hex": "#d2d2cd",
+          "share": 0.007
+        }
+      ],
+      "caption": "docs.stencil.so/tern theme 'Rust' (mdBook theme list: Auto, Light, Rust, Coal, Navy, Ayu), cropless 1440x900 of The Terminal page. Coloured with the same type and layout; only surface, text and link colours change."
+    },
+    {
+      "path": "thumb-page-docs-tern-theme-Rust.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-theme-Coal.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#131516",
+          "share": 0.758
+        },
+        {
+          "hex": "#2a2e31",
+          "share": 0.197
+        },
+        {
+          "hex": "#808b95",
+          "share": 0.037
+        }
+      ],
+      "caption": "docs.stencil.so/tern theme 'Coal' (mdBook theme list: Auto, Light, Rust, Coal, Navy, Ayu), cropless 1440x900 of The Terminal page. Coloured with the same type and layout; only surface, text and link colours change."
+    },
+    {
+      "path": "thumb-page-docs-tern-theme-Coal.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-theme-Navy.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.924
+        },
+        {
+          "hex": "#b5bac1",
+          "share": 0.032
+        },
+        {
+          "hex": "#171b26",
+          "share": 0.029
+        },
+        {
+          "hex": "#585b62",
+          "share": 0.016
+        }
+      ],
+      "caption": "docs.stencil.so/tern theme 'Navy' (mdBook theme list: Auto, Light, Rust, Coal, Navy, Ayu), cropless 1440x900 of The Terminal page. Coloured with the same type and layout; only surface, text and link colours change."
+    },
+    {
+      "path": "thumb-page-docs-tern-theme-Navy.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-theme-Ayu.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0f1419",
+          "share": 0.95
+        },
+        {
+          "hex": "#acaeb1",
+          "share": 0.032
+        },
+        {
+          "hex": "#535960",
+          "share": 0.017
+        }
+      ],
+      "caption": "docs.stencil.so/tern theme 'Ayu' (mdBook theme list: Auto, Light, Rust, Coal, Navy, Ayu), cropless 1440x900 of The Terminal page. Coloured with the same type and layout; only surface, text and link colours change."
+    },
+    {
+      "path": "thumb-page-docs-tern-theme-Ayu.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-theme-menu.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.901
+        },
+        {
+          "hex": "#161922",
+          "share": 0.052
+        },
+        {
+          "hex": "#b5bac1",
+          "share": 0.032
+        },
+        {
+          "hex": "#585b62",
+          "share": 0.017
+        }
+      ],
+      "caption": "Theme popover of the docs: six rows (Auto with a check, Light, Rust, Coal, Navy, Ayu), small dark card under the palette icon, 12 px text, no divider lines."
+    },
+    {
+      "path": "thumb-page-docs-tern-theme-menu.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-search.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.893
+        },
+        {
+          "hex": "#151820",
+          "share": 0.055
+        },
+        {
+          "hex": "#8191a1",
+          "share": 0.033
+        },
+        {
+          "hex": "#444854",
+          "share": 0.021
+        }
+      ],
+      "caption": "Search overlay (opened by the magnifier or S): full-width input with a focus ring, '30 search results for layout', each result a link with breadcrumb 'Page » Heading' and a snippet with the match in bold white."
+    },
+    {
+      "path": "thumb-page-docs-tern-search.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-sidebar-hover.png",
+      "kind": "original",
+      "width": 500,
+      "height": 500,
+      "palette": [
+        {
+          "hex": "#0b0b12",
+          "share": 0.91
+        },
+        {
+          "hex": "#181c23",
+          "share": 0.062
+        },
+        {
+          "hex": "#61666f",
+          "share": 0.015
+        },
+        {
+          "hex": "#bfc6ca",
+          "share": 0.011
+        }
+      ],
+      "caption": "Sidebar row hover (crop 500x500): the row gets a dark rounded fill; the current row has a lighter blue-grey fill."
+    },
+    {
+      "path": "thumb-page-docs-tern-sidebar-hover.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-code-hover.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#08090d",
+          "share": 0.931
+        },
+        {
+          "hex": "#b5bac1",
+          "share": 0.031
+        },
+        {
+          "hex": "#1b1f29",
+          "share": 0.022
+        },
+        {
+          "hex": "#595c63",
+          "share": 0.016
+        }
+      ],
+      "caption": "Pointer over a code block: no change visible in the 1440x900 frame."
+    },
+    {
+      "path": "thumb-page-docs-tern-code-hover.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "page-docs-tern-mobile-sidebar-open.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#0b0b12",
+          "share": 0.91
+        },
+        {
+          "hex": "#1e252d",
+          "share": 0.039
+        },
+        {
+          "hex": "#adb4ba",
+          "share": 0.028
+        },
+        {
+          "hex": "#5f636c",
+          "share": 0.023
+        }
+      ],
+      "caption": "docs at 390 wide: tapping the sidebar toggle (top left) slides the full-height sidebar over the page; the page title and eyebrow stay behind it."
+    },
+    {
+      "path": "thumb-page-docs-tern-mobile-sidebar-open.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-tab-focus-nav.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 100,
+      "palette": [
+        {
+          "hex": "#0b0c0d",
+          "share": 0.666
+        },
+        {
+          "hex": "#000000",
+          "share": 0.196
+        },
+        {
+          "hex": "#020203",
+          "share": 0.12
+        },
+        {
+          "hex": "#84bcd4",
+          "share": 0.019
+        }
+      ],
+      "caption": "Top 1440x100 after the third Tab press: no visible focus ring or outline on the nav controls (PLUGIN SDK, OMP, Join the waitlist) in any of four presses; focus lands on page controls inside the sections and the reel scrolls to them, which brings the scroll-progress hairline into view: a 2 px teal-to-violet line along the top edge, as long as the fraction scrolled (about 18 % wide here)."
+    },
+    {
+      "path": "thumb-desktop-tab-focus-nav.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-tab-focus-scrolled-hero.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#0a0c0e",
+          "share": 0.53
+        },
+        {
+          "hex": "#161920",
+          "share": 0.128
+        },
+        {
+          "hex": "#000000",
+          "share": 0.112
+        },
+        {
+          "hex": "#010203",
+          "share": 0.088
+        },
+        {
+          "hex": "#83a0d5",
+          "share": 0.073
+        },
+        {
+          "hex": "#241f56",
+          "share": 0.069
+        }
+      ],
+      "caption": "Full 1440x900 frame after four Tab presses: the reel jumped about 1.7 screens because the focused element was off screen; the sections' demo windows are partly mid-animation (a build log 'Compiling iroh', a pane with 'git status -sb'). Shows that keyboard focus is not trapped in the nav."
+    },
+    {
+      "path": "thumb-desktop-tab-focus-scrolled-hero.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-rail-hover-01.png",
+      "kind": "original",
+      "width": 300,
+      "height": 300,
+      "palette": [
+        {
+          "hex": "#0d0e0f",
+          "share": 0.522
+        },
+        {
+          "hex": "#000000",
+          "share": 0.129
+        },
+        {
+          "hex": "#050607",
+          "share": 0.248
+        },
+        {
+          "hex": "#000002",
+          "share": 0.088
+        },
+        {
+          "hex": "#747c85",
+          "share": 0.013
+        }
+      ],
+      "caption": "Right-edge rail (crop 300x300 at x 1140, y 300) with the pointer on 01: mono labels DAEMON..YOURS sit left of the numbers 01-08 in dim grey; the hovered row turns bright white and bold; the current section (01) keeps a teal number and a short teal segment on the vertical hairline whose length follows the scroll position."
+    },
+    {
+      "path": "thumb-desktop-rail-hover-01.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-rail-hover-04.png",
+      "kind": "original",
+      "width": 300,
+      "height": 300,
+      "palette": [
+        {
+          "hex": "#0d0e0f",
+          "share": 0.522
+        },
+        {
+          "hex": "#000000",
+          "share": 0.129
+        },
+        {
+          "hex": "#050607",
+          "share": 0.248
+        },
+        {
+          "hex": "#000002",
+          "share": 0.088
+        },
+        {
+          "hex": "#828991",
+          "share": 0.013
+        }
+      ],
+      "caption": "Right-edge rail (crop 300x300 at x 1140, y 300) with the pointer on 04: mono labels DAEMON..YOURS sit left of the numbers 01-08 in dim grey; the hovered row turns bright white and bold; the current section (01) keeps a teal number and a short teal segment on the vertical hairline whose length follows the scroll position."
+    },
+    {
+      "path": "thumb-desktop-rail-hover-04.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-rail-hover-08.png",
+      "kind": "original",
+      "width": 300,
+      "height": 300,
+      "palette": [
+        {
+          "hex": "#0d0e0f",
+          "share": 0.496
+        },
+        {
+          "hex": "#050608",
+          "share": 0.277
+        },
+        {
+          "hex": "#000000",
+          "share": 0.128
+        },
+        {
+          "hex": "#000002",
+          "share": 0.087
+        },
+        {
+          "hex": "#7d848d",
+          "share": 0.013
+        }
+      ],
+      "caption": "Right-edge rail (crop 300x300 at x 1140, y 300) with the pointer on 08: mono labels DAEMON..YOURS sit left of the numbers 01-08 in dim grey; the hovered row turns bright white and bold; the current section (01) keeps a teal number and a short teal segment on the vertical hairline whose length follows the scroll position."
+    },
+    {
+      "path": "thumb-desktop-rail-hover-08.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-rail-click-script-mid.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#111314",
+          "share": 0.363
+        },
+        {
+          "hex": "#07080a",
+          "share": 0.265
+        },
+        {
+          "hex": "#000000",
+          "share": 0.139
+        },
+        {
+          "hex": "#010203",
+          "share": 0.111
+        },
+        {
+          "hex": "#221856",
+          "share": 0.061
+        },
+        {
+          "hex": "#839fde",
+          "share": 0.061
+        }
+      ],
+      "caption": "Click on 06 SCRIPT in the rail, 0.6 s later: the reel is mid smooth-scroll (scroll-behavior: smooth), content is gone for a moment and the rail already marks SCRIPT 06 as current in white with a teal number; the backdrop planet stays fixed."
+    },
+    {
+      "path": "thumb-desktop-rail-click-script-mid.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-rail-click-script-end.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#080a0e",
+          "share": 0.514
+        },
+        {
+          "hex": "#151822",
+          "share": 0.181
+        },
+        {
+          "hex": "#000000",
+          "share": 0.105
+        },
+        {
+          "hex": "#010203",
+          "share": 0.074
+        },
+        {
+          "hex": "#829dc7",
+          "share": 0.064
+        },
+        {
+          "hex": "#241f54",
+          "share": 0.062
+        }
+      ],
+      "caption": "3.1 s after the same click: the reel stopped at scrollTop 7246 (section starts at 7270, so the heading sits about 24 px higher than at a plain jump), 'If you can click it, you can script it.' and the three windows in place."
+    },
+    {
+      "path": "thumb-desktop-rail-click-script-end.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-blocks-pointer.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#171b23",
+          "share": 0.479
+        },
+        {
+          "hex": "#0a0b0d",
+          "share": 0.172
+        },
+        {
+          "hex": "#020304",
+          "share": 0.1
+        },
+        {
+          "hex": "#252151",
+          "share": 0.085
+        },
+        {
+          "hex": "#000000",
+          "share": 0.075
+        },
+        {
+          "hex": "#a3b8d6",
+          "share": 0.046
+        },
+        {
+          "hex": "#676391",
+          "share": 0.043
+        }
+      ],
+      "caption": "Pointer inside the BLOCKS dashboard window, 1440x900: windows render a board, a data table with a SQL pane, a notebook and process table; the pointer arrow shown sits on the 'Execute' button of the SQL pane, which is drawn by the demo's own scripted cursor, not the real pointer."
+    },
+    {
+      "path": "thumb-desktop-blocks-pointer.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-yours-theme-picker-a.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#141720",
+          "share": 0.627
+        },
+        {
+          "hex": "#08090a",
+          "share": 0.12
+        },
+        {
+          "hex": "#020304",
+          "share": 0.08
+        },
+        {
+          "hex": "#000000",
+          "share": 0.074
+        },
+        {
+          "hex": "#252054",
+          "share": 0.054
+        },
+        {
+          "hex": "#8294c3",
+          "share": 0.045
+        }
+      ],
+      "caption": "YOURS section, first frame (pointer parked at 720,700): the demo window shows git log output; the demo's own timer cycles layout and theme."
+    },
+    {
+      "path": "thumb-desktop-yours-theme-picker-a.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-yours-theme-picker-b.png",
+      "kind": "original",
+      "width": 1440,
+      "height": 900,
+      "palette": [
+        {
+          "hex": "#151110",
+          "share": 0.585
+        },
+        {
+          "hex": "#322c2c",
+          "share": 0.149
+        },
+        {
+          "hex": "#020304",
+          "share": 0.096
+        },
+        {
+          "hex": "#000000",
+          "share": 0.074
+        },
+        {
+          "hex": "#1e164e",
+          "share": 0.051
+        },
+        {
+          "hex": "#8597c6",
+          "share": 0.045
+        }
+      ],
+      "caption": "3.5 s later in the same YOURS section: the theme picker popover is open ('Filter themes...', dark-twilight, dark-volcanic, graphite, mahogany (highlighted row), obsidian, onyx, titanium (checked)) and the window behind has turned warm brown, a different theme from the first frame; a hint row 'preview / apply / dismiss' sits under the list."
+    },
+    {
+      "path": "thumb-desktop-yours-theme-picker-b.webp",
+      "kind": "thumb"
     }
   ]
 }

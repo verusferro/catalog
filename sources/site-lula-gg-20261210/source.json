@@ -91,6 +91,1965 @@
       "path": "desktop-loading.png",
       "kind": "original",
       "note": "loading screen"
+    },
+    {
+      "path": "desktop-00-gate-hardware-acceleration.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#0d0d0d",
+          "share": 0.905
+        },
+        {
+          "hex": "#2e2020",
+          "share": 0.057
+        },
+        {
+          "hex": "#88a8a9",
+          "share": 0.037
+        }
+      ],
+      "caption": "1280x720, first screen on every load here: the site's own \"Hardware Acceleration Required\" wall (dark card, red title, grey renderer box 'ANGLE ... SwiftShader', blue 'Show Instructions', green 'Retry', outlined 'Proceed Anyway (Not Recommended)'). Click Proceed Anyway at about (640, 567) to enter. A GPU browser never sees it."
+    },
+    {
+      "path": "thumb-desktop-00-gate-hardware-acceleration.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-01-boot-fade-in.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#e8ecf4",
+          "share": 0.603
+        },
+        {
+          "hex": "#5f646f",
+          "share": 0.137
+        },
+        {
+          "hex": "#f7faff",
+          "share": 0.123
+        },
+        {
+          "hex": "#9db3e4",
+          "share": 0.094
+        },
+        {
+          "hex": "#c1d3f0",
+          "share": 0.032
+        },
+        {
+          "hex": "#ffd361",
+          "share": 0.01
+        }
+      ],
+      "caption": "About 1.5 s after the click: the scene is already up but washed out, the whole stage (logo, five pills, CRT stack, music pill) fading in from white; CRT screens are still blank grey. Before this the page is white with a small centred spinner (about 10-12 s in software rendering)."
+    },
+    {
+      "path": "thumb-desktop-01-boot-fade-in.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-02-home.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#e3e7f3",
+          "share": 0.51
+        },
+        {
+          "hex": "#f1f6ff",
+          "share": 0.222
+        },
+        {
+          "hex": "#2f3544",
+          "share": 0.14
+        },
+        {
+          "hex": "#81a2e8",
+          "share": 0.079
+        },
+        {
+          "hex": "#bfd1eb",
+          "share": 0.039
+        },
+        {
+          "hex": "#ffc536",
+          "share": 0.011
+        }
+      ],
+      "caption": "Settled home, 1280x720, WebGL (three.js r176, software). Left: LULAGAZE logo and five skewed glossy pills (About Me, Motion Graphics, Branding Graphics, Illustrations, Shop, each with an inset sub-label 'get to know me!', 'animations & renders', 'visual designs', 'digital paintings & work', 'spend yo money!'), tilted and stacked, blue except Shop which is yellow. Right: a pile of CRT monitors, a rack server and cables hanging from the top, on a white-blue fog floor with rubble; snow motes drift. Bottom right: music pill (pause, mute, expand). CRT screens show the grid with the round logo and blink between frames."
+    },
+    {
+      "path": "thumb-desktop-02-home.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-03-home-mouse-100x100.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#e3e7f3",
+          "share": 0.509
+        },
+        {
+          "hex": "#f1f6ff",
+          "share": 0.219
+        },
+        {
+          "hex": "#2f3544",
+          "share": 0.139
+        },
+        {
+          "hex": "#82a3e9",
+          "share": 0.078
+        },
+        {
+          "hex": "#c4d4e9",
+          "share": 0.045
+        },
+        {
+          "hex": "#ffc639",
+          "share": 0.01
+        }
+      ],
+      "caption": "Pointer at (100, 100) after 15 mouse steps and 0.7 s: the camera has shifted slightly against the pointer (server rack and CRTs move a few px relative to the pills); pills do not move. Compare with the 1100x600 frame."
+    },
+    {
+      "path": "thumb-desktop-03-home-mouse-100x100.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-03-home-mouse-1100x600.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#e4e8f5",
+          "share": 0.637
+        },
+        {
+          "hex": "#2f3544",
+          "share": 0.137
+        },
+        {
+          "hex": "#f5f9ff",
+          "share": 0.123
+        },
+        {
+          "hex": "#7e9ee8",
+          "share": 0.066
+        },
+        {
+          "hex": "#a6c0ed",
+          "share": 0.027
+        },
+        {
+          "hex": "#ffc537",
+          "share": 0.01
+        }
+      ],
+      "caption": "Pointer at (1100, 600): the scene parallax goes the other way; the camera orbit is a few degrees at most. The CRT screens show different frames of their loop (grid, logo, blank)."
+    },
+    {
+      "path": "thumb-desktop-03-home-mouse-1100x600.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-04-home-after-wheel.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#e2e6f2",
+          "share": 0.505
+        },
+        {
+          "hex": "#f0f6ff",
+          "share": 0.226
+        },
+        {
+          "hex": "#2f3544",
+          "share": 0.139
+        },
+        {
+          "hex": "#82a2e8",
+          "share": 0.078
+        },
+        {
+          "hex": "#bcd0ea",
+          "share": 0.034
+        },
+        {
+          "hex": "#3fff44",
+          "share": 0.018
+        }
+      ],
+      "caption": "After four wheel steps of 400 px: the page does not scroll (document height stays 720) and the camera barely moves. The Shop pill is green here because the pointer was parked over it."
+    },
+    {
+      "path": "thumb-desktop-04-home-after-wheel.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-05-hover-AboutMe.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#e3e7f2",
+          "share": 0.498
+        },
+        {
+          "hex": "#f0f6ff",
+          "share": 0.218
+        },
+        {
+          "hex": "#2f3544",
+          "share": 0.138
+        },
+        {
+          "hex": "#82a2e4",
+          "share": 0.071
+        },
+        {
+          "hex": "#c9d4e7",
+          "share": 0.048
+        },
+        {
+          "hex": "#ff8f6c",
+          "share": 0.026
+        }
+      ],
+      "caption": "Hover About Me (pointer at the pill centre, 2.5 s later): the pill turns red, grows about 15 %, shifts a few px left and its tilt eases; neighbours do not move. Sub-label inset stays."
+    },
+    {
+      "path": "thumb-desktop-05-hover-AboutMe.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-05-hover-MotionGraphics.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#e3e7f3",
+          "share": 0.499
+        },
+        {
+          "hex": "#f1f6ff",
+          "share": 0.216
+        },
+        {
+          "hex": "#2f3544",
+          "share": 0.137
+        },
+        {
+          "hex": "#9b9edf",
+          "share": 0.088
+        },
+        {
+          "hex": "#cdd2e7",
+          "share": 0.05
+        },
+        {
+          "hex": "#ffc538",
+          "share": 0.01
+        }
+      ],
+      "caption": "Hover Motion Graphics: pill turns hot pink and scales up about 15 %, sticking out to the left of the column."
+    },
+    {
+      "path": "thumb-desktop-05-hover-MotionGraphics.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-05-hover-GraphicsBranding.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#e3e7f3",
+          "share": 0.51
+        },
+        {
+          "hex": "#f0f6ff",
+          "share": 0.208
+        },
+        {
+          "hex": "#2f3545",
+          "share": 0.138
+        },
+        {
+          "hex": "#999fe0",
+          "share": 0.086
+        },
+        {
+          "hex": "#ccd2e7",
+          "share": 0.048
+        },
+        {
+          "hex": "#ffc538",
+          "share": 0.01
+        }
+      ],
+      "caption": "Hover Branding Graphics: hot pink, scaled up; the wider label overflows the column by about 20 px on the left."
+    },
+    {
+      "path": "thumb-desktop-05-hover-GraphicsBranding.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-05-hover-Illustrations.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#e3e7f3",
+          "share": 0.511
+        },
+        {
+          "hex": "#f0f6ff",
+          "share": 0.207
+        },
+        {
+          "hex": "#2f3544",
+          "share": 0.138
+        },
+        {
+          "hex": "#9a9ee0",
+          "share": 0.086
+        },
+        {
+          "hex": "#cdd1e6",
+          "share": 0.048
+        },
+        {
+          "hex": "#ffc63c",
+          "share": 0.01
+        }
+      ],
+      "caption": "Hover Illustrations: hot pink, scaled up."
+    },
+    {
+      "path": "thumb-desktop-05-hover-Illustrations.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-05-hover-Shop.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#e2e6f2",
+          "share": 0.511
+        },
+        {
+          "hex": "#f0f6ff",
+          "share": 0.234
+        },
+        {
+          "hex": "#2f3544",
+          "share": 0.137
+        },
+        {
+          "hex": "#7f9fe7",
+          "share": 0.07
+        },
+        {
+          "hex": "#abc4ec",
+          "share": 0.029
+        },
+        {
+          "hex": "#3eff43",
+          "share": 0.018
+        }
+      ],
+      "caption": "Hover Shop: yellow pill turns bright green, scaled up about 15 % (the only pill with a different resting and hover colour: yellow to green; the others blue to pink, About red)."
+    },
+    {
+      "path": "thumb-desktop-05-hover-Shop.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-06-music-widget-expanded.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#e2e7f2",
+          "share": 0.484
+        },
+        {
+          "hex": "#f1f6ff",
+          "share": 0.249
+        },
+        {
+          "hex": "#2f3544",
+          "share": 0.136
+        },
+        {
+          "hex": "#83a2e8",
+          "share": 0.082
+        },
+        {
+          "hex": "#c0d2ea",
+          "share": 0.039
+        },
+        {
+          "hex": "#ffc639",
+          "share": 0.01
+        }
+      ],
+      "caption": "Music pill after clicking the chevron: it turns the chevron down and opens a volume panel above the pill; pause is a blue glossy bead, mute a white bead, both with Frutiger-style top highlights."
+    },
+    {
+      "path": "thumb-desktop-06-music-widget-expanded.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-10-transition-motion-1-zoom-into-crt.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#b9d6e8",
+          "share": 0.841
+        },
+        {
+          "hex": "#a9bee1",
+          "share": 0.08
+        },
+        {
+          "hex": "#9da6d9",
+          "share": 0.057
+        },
+        {
+          "hex": "#796dc1",
+          "share": 0.018
+        }
+      ],
+      "caption": "Click on Motion Graphics, frame 1 of the leave transition: the camera dollies into the big CRT until its grid screen (blue grid lines, vertical glitch lines) fills the viewport."
+    },
+    {
+      "path": "thumb-desktop-10-transition-motion-1-zoom-into-crt.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-10-transition-motion-2-black.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#080808",
+          "share": 0.987
+        }
+      ],
+      "caption": "Frame 2: everything cuts to near-black (#0c0c0c) with only the music pill left. In software rendering this black lasts about 5 s; the sheet of the video shows 5 one-second frames of it."
+    },
+    {
+      "path": "thumb-desktop-10-transition-motion-2-black.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-10-transition-motion-3-scanline.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#0d0d0d",
+          "share": 0.964
+        },
+        {
+          "hex": "#2c2c2c",
+          "share": 0.019
+        },
+        {
+          "hex": "#d8dee4",
+          "share": 0.012
+        }
+      ],
+      "caption": "Frame 3: a thin bright horizontal line (CRT power-on line, blurred white, full width) in the middle of the black, about 1-2 s; it then opens vertically into the page (see mobile-10-tap-about-transition.png for the half-open band)."
+    },
+    {
+      "path": "thumb-desktop-10-transition-motion-3-scanline.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-11-transition-branding-loading-scene.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#000000",
+          "share": 0.701
+        },
+        {
+          "hex": "#000102",
+          "share": 0.138
+        },
+        {
+          "hex": "#a2aecc",
+          "share": 0.116
+        },
+        {
+          "hex": "#272c4c",
+          "share": 0.046
+        }
+      ],
+      "caption": "Click on Branding Graphics: a different leave transition frame, a dark 3D scene with the blue logo large at top left, white snow motes, a spotlight cone and tilted monitors, shown while the route loads. Each section picks its own intro."
+    },
+    {
+      "path": "thumb-desktop-11-transition-branding-loading-scene.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-20-about-me-transition.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#0d0d0d",
+          "share": 0.99
+        }
+      ],
+      "caption": "About Me, frame mid-transition: plain near-black, music pill only. Route is /about-me."
+    },
+    {
+      "path": "thumb-desktop-20-about-me-transition.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-20-about-me.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.849
+        },
+        {
+          "hex": "#000000",
+          "share": 0.056
+        },
+        {
+          "hex": "#e9e9f5",
+          "share": 0.04
+        },
+        {
+          "hex": "#585889",
+          "share": 0.038
+        },
+        {
+          "hex": "#abaaec",
+          "share": 0.017
+        }
+      ],
+      "caption": "/about-me at 1280x720, about 3 s after the transition: one big white rounded card (radius ~32 px, soft shadow) on a light grid with wobbling wave lines; BACK (double chevron + spaced wide type) top left; left a black-haired avatar bust with glasses (it tilts between frames of the recording); right the 'ABOUT ME' wordmark in a lavender chrome ellipse, body in a light geometric sans (font not identified), then a 'contact me' sticker with a magic-wand sparkle and four round icon buttons (X, keyboard/monkeytype, Substack, Instagram)."
+    },
+    {
+      "path": "thumb-desktop-20-about-me.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-20-about-me-scrolled.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.84
+        },
+        {
+          "hex": "#000000",
+          "share": 0.056
+        },
+        {
+          "hex": "#e8e8f0",
+          "share": 0.05
+        },
+        {
+          "hex": "#505178",
+          "share": 0.034
+        },
+        {
+          "hex": "#a9aae4",
+          "share": 0.021
+        }
+      ],
+      "caption": "/about-me scrolled to the end of its inner container (886 px tall): icon row, 'DOWNLOAD CV' lavender gradient pill with download icon, 'EMAIL' white pill; mono uppercase labels."
+    },
+    {
+      "path": "thumb-desktop-20-about-me-scrolled.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-21-motion-graphics.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#fcfeff",
+          "share": 0.835
+        },
+        {
+          "hex": "#485ba7",
+          "share": 0.069
+        },
+        {
+          "hex": "#cfd6e1",
+          "share": 0.058
+        },
+        {
+          "hex": "#938fa2",
+          "share": 0.037
+        }
+      ],
+      "caption": "/motion-graphics, about 6 s after the CRT-line transition: left a narrow sidebar of video thumbnails (2D animation reel, Cashbox cinematic trailer, Nounsvitational Tokyo 2025, MTB Invitational, Team Phoenix, Creed IV, Milkteaboards) with a pill title 'MOTION GRAPHICS / PAST WORK'; right a perspective blue grid floor with one big glossy blue sphere (3D, rotating) as the empty state; BACK top left."
+    },
+    {
+      "path": "thumb-desktop-21-motion-graphics.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-21-motion-graphics-scrolled.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#fbfeff",
+          "share": 0.842
+        },
+        {
+          "hex": "#4a5396",
+          "share": 0.068
+        },
+        {
+          "hex": "#cad6ea",
+          "share": 0.054
+        },
+        {
+          "hex": "#8691ad",
+          "share": 0.036
+        }
+      ],
+      "caption": "Sidebar scrolled to the lower items (it is the only scroller, 1232 px tall); the sphere stays; Creed IV is a blank placeholder tile until its thumbnail loads."
+    },
+    {
+      "path": "thumb-desktop-21-motion-graphics-scrolled.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-21-motion-graphics-detail-creed-iv.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#fbfdff",
+          "share": 0.709
+        },
+        {
+          "hex": "#090b0a",
+          "share": 0.146
+        },
+        {
+          "hex": "#c3d1e3",
+          "share": 0.058
+        },
+        {
+          "hex": "#434a4b",
+          "share": 0.046
+        },
+        {
+          "hex": "#908d94",
+          "share": 0.041
+        }
+      ],
+      "caption": "/motion-graphics/creed-iv: selected tile gets a blue outline and glossy fill, title 'CREED IV' in lavender wide type, mono sub-label 'TRAILER DIRECTOR', a rounded YouTube embed card with soft shadow and a paragraph on the right, a vertical blue divider, then 'PROJECT RENDERS' label."
+    },
+    {
+      "path": "thumb-desktop-21-motion-graphics-detail-creed-iv.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-21-motion-graphics-detail-scrolled.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#fbfdff",
+          "share": 0.709
+        },
+        {
+          "hex": "#090b0a",
+          "share": 0.146
+        },
+        {
+          "hex": "#c3d1e3",
+          "share": 0.058
+        },
+        {
+          "hex": "#434a4b",
+          "share": 0.046
+        },
+        {
+          "hex": "#908e95",
+          "share": 0.042
+        }
+      ],
+      "caption": "Same detail page after scrolling the sidebar list; the content column does not move."
+    },
+    {
+      "path": "thumb-desktop-21-motion-graphics-detail-scrolled.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-22-branding-top.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.583
+        },
+        {
+          "hex": "#7898e9",
+          "share": 0.102
+        },
+        {
+          "hex": "#e9f0fa",
+          "share": 0.096
+        },
+        {
+          "hex": "#050709",
+          "share": 0.095
+        },
+        {
+          "hex": "#d2dff4",
+          "share": 0.075
+        },
+        {
+          "hex": "#aac2e7",
+          "share": 0.048
+        }
+      ],
+      "caption": "/graphics-branding: light blueprint grid, '[BRANDING]' wide outline wordmark with small mono blue tags (<graphics> <logos> <projects> <cover archive>), a frosted glass 'PROJECTS (∞)' list (7 items, numbers 01-07, current item a glossy blue pill) and a horizontal gallery of large cards (the first card is a blue-circle self portrait, the next dark cards peek from the right)."
+    },
+    {
+      "path": "thumb-desktop-22-branding-top.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-22-branding-s1.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.598
+        },
+        {
+          "hex": "#7898eb",
+          "share": 0.099
+        },
+        {
+          "hex": "#020303",
+          "share": 0.097
+        },
+        {
+          "hex": "#d5e1f5",
+          "share": 0.079
+        },
+        {
+          "hex": "#e9f0f9",
+          "share": 0.079
+        },
+        {
+          "hex": "#acc2e6",
+          "share": 0.048
+        }
+      ],
+      "caption": "Wheel scroll moves the card gallery sideways, not the page; list highlight moves to item 03-07 as cards pass."
+    },
+    {
+      "path": "thumb-desktop-22-branding-s1.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-22-branding-s2.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.572
+        },
+        {
+          "hex": "#2f4161",
+          "share": 0.101
+        },
+        {
+          "hex": "#d5e4f0",
+          "share": 0.096
+        },
+        {
+          "hex": "#96c7f0",
+          "share": 0.083
+        },
+        {
+          "hex": "#9a8149",
+          "share": 0.074
+        },
+        {
+          "hex": "#6697e2",
+          "share": 0.074
+        }
+      ],
+      "caption": "Gallery mid-way: a mascot logo card is centred, neighbours scaled down and blurred."
+    },
+    {
+      "path": "thumb-desktop-22-branding-s2.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-22-branding-s3.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#feffff",
+          "share": 0.487
+        },
+        {
+          "hex": "#986845",
+          "share": 0.124
+        },
+        {
+          "hex": "#aea143",
+          "share": 0.109
+        },
+        {
+          "hex": "#252122",
+          "share": 0.108
+        },
+        {
+          "hex": "#dae7f8",
+          "share": 0.083
+        },
+        {
+          "hex": "#bfcdcf",
+          "share": 0.049
+        },
+        {
+          "hex": "#819ae1",
+          "share": 0.039
+        }
+      ],
+      "caption": "Another card (Melee poster art) centred in a 3D-ish coverflow; the list highlight is on 07 MELEE-STATION."
+    },
+    {
+      "path": "thumb-desktop-22-branding-s3.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-22-branding-s4.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.588
+        },
+        {
+          "hex": "#7697e9",
+          "share": 0.101
+        },
+        {
+          "hex": "#050709",
+          "share": 0.095
+        },
+        {
+          "hex": "#e7eefa",
+          "share": 0.088
+        },
+        {
+          "hex": "#d1dff6",
+          "share": 0.085
+        },
+        {
+          "hex": "#a7bfe4",
+          "share": 0.044
+        }
+      ],
+      "caption": "Gallery back at the start after scrolling the other way: list highlight on 01 LULAGAZE."
+    },
+    {
+      "path": "thumb-desktop-22-branding-s4.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-22-branding-s5.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.468
+        },
+        {
+          "hex": "#000000",
+          "share": 0.183
+        },
+        {
+          "hex": "#151616",
+          "share": 0.115
+        },
+        {
+          "hex": "#e8eef2",
+          "share": 0.089
+        },
+        {
+          "hex": "#c7d9ef",
+          "share": 0.079
+        },
+        {
+          "hex": "#8babc7",
+          "share": 0.04
+        },
+        {
+          "hex": "#555f66",
+          "share": 0.026
+        }
+      ],
+      "caption": "Collaborations card centred (black with logos), list highlight on 02; list row shows a soft glossy blue pill."
+    },
+    {
+      "path": "thumb-desktop-22-branding-s5.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-23-illustrations-top.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#0d0c0c",
+          "share": 0.437
+        },
+        {
+          "hex": "#1f2834",
+          "share": 0.176
+        },
+        {
+          "hex": "#5c667a",
+          "share": 0.104
+        },
+        {
+          "hex": "#344153",
+          "share": 0.101
+        },
+        {
+          "hex": "#e3ead7",
+          "share": 0.092
+        },
+        {
+          "hex": "#9da2ac",
+          "share": 0.09
+        }
+      ],
+      "caption": "/illustrations: the theme flips to dark navy with a faint blue grid; a frosted blurred header bar (BACK left, pixiv icon right); banner image 'ILLUSTRATIONS - commissions + personal works' with a starry sky and sun flare; a 6-column grid of portrait cards with blue outline on the active one."
+    },
+    {
+      "path": "thumb-desktop-23-illustrations-top.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-23-illustrations-s1.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#0d0d0e",
+          "share": 0.395
+        },
+        {
+          "hex": "#6f5f5e",
+          "share": 0.129
+        },
+        {
+          "hex": "#464448",
+          "share": 0.119
+        },
+        {
+          "hex": "#322e31",
+          "share": 0.104
+        },
+        {
+          "hex": "#a08e84",
+          "share": 0.095
+        },
+        {
+          "hex": "#eee9e2",
+          "share": 0.081
+        },
+        {
+          "hex": "#1a1b22",
+          "share": 0.077
+        }
+      ],
+      "caption": "Scrolled: cards that are still loading show as heavy-blurred colour blobs (blur-up), sharp ones are loaded; header stays frosted over the content. Second banner 'PIXIV ILLUSTRATIONS' with a green 'Accepting requests' chip."
+    },
+    {
+      "path": "thumb-desktop-23-illustrations-s1.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-23-illustrations-s2.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#0c0d0e",
+          "share": 0.325
+        },
+        {
+          "hex": "#8c737a",
+          "share": 0.158
+        },
+        {
+          "hex": "#b2999a",
+          "share": 0.146
+        },
+        {
+          "hex": "#66585d",
+          "share": 0.123
+        },
+        {
+          "hex": "#3f3c42",
+          "share": 0.116
+        },
+        {
+          "hex": "#27242b",
+          "share": 0.078
+        },
+        {
+          "hex": "#dfd1d4",
+          "share": 0.053
+        }
+      ],
+      "caption": "Further down the grid: loaded cards (sharp) mixed with blur-up placeholders in two rows."
+    },
+    {
+      "path": "thumb-desktop-23-illustrations-s2.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-23-illustrations-s3.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#0d0d0d",
+          "share": 0.464
+        },
+        {
+          "hex": "#40343c",
+          "share": 0.15
+        },
+        {
+          "hex": "#28232d",
+          "share": 0.125
+        },
+        {
+          "hex": "#645359",
+          "share": 0.106
+        },
+        {
+          "hex": "#948694",
+          "share": 0.098
+        },
+        {
+          "hex": "#d3d0cf",
+          "share": 0.058
+        }
+      ],
+      "caption": "Scrolled again: blurred placeholders resolve as they enter; last row shows a card with a blue outline."
+    },
+    {
+      "path": "thumb-desktop-23-illustrations-s3.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-23-illustrations-s4.png",
+      "kind": "original",
+      "width": 1280,
+      "height": 720,
+      "palette": [
+        {
+          "hex": "#0d0d0d",
+          "share": 0.581
+        },
+        {
+          "hex": "#332b38",
+          "share": 0.125
+        },
+        {
+          "hex": "#504f5e",
+          "share": 0.095
+        },
+        {
+          "hex": "#201c24",
+          "share": 0.077
+        },
+        {
+          "hex": "#96808a",
+          "share": 0.073
+        },
+        {
+          "hex": "#dfd8d5",
+          "share": 0.05
+        }
+      ],
+      "caption": "End of the list: partial last row, an outlined 'RETURN HOME' pill in mono caps centred below. (Return home at the end did not respond to a scripted click here; BACK at the top works.)"
+    },
+    {
+      "path": "thumb-desktop-23-illustrations-s4.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-00-gate.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#131313",
+          "share": 0.778
+        },
+        {
+          "hex": "#2f2121",
+          "share": 0.113
+        },
+        {
+          "hex": "#8ba9ad",
+          "share": 0.107
+        }
+      ],
+      "caption": "390x844 touch, same hardware-acceleration wall, stacked buttons ('Show Instructions for Safari' because the UA was an iPhone). Tap Proceed Anyway."
+    },
+    {
+      "path": "thumb-mobile-00-gate.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-01-boot.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.424
+        },
+        {
+          "hex": "#ddddee",
+          "share": 0.264
+        },
+        {
+          "hex": "#7f858b",
+          "share": 0.153
+        },
+        {
+          "hex": "#c5c3d6",
+          "share": 0.074
+        },
+        {
+          "hex": "#f1f0fe",
+          "share": 0.043
+        },
+        {
+          "hex": "#8491f5",
+          "share": 0.042
+        }
+      ],
+      "caption": "Mobile home right after the tap: logo at the top, then big white CRT monitors, each showing one section's logo, stacked vertically over a pale blue grid with hanging blue cables; the first screen shows ABOUT ME in lavender."
+    },
+    {
+      "path": "thumb-mobile-01-boot.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-02-home.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.46
+        },
+        {
+          "hex": "#dedeee",
+          "share": 0.26
+        },
+        {
+          "hex": "#80858b",
+          "share": 0.149
+        },
+        {
+          "hex": "#c2c2d9",
+          "share": 0.085
+        },
+        {
+          "hex": "#8592f4",
+          "share": 0.045
+        }
+      ],
+      "caption": "Settled mobile home at scrollTop 0 (the site scrolls a 4220 px proxy container: 5 CRTs, about 844 px apart, repeating About Me at the end)."
+    },
+    {
+      "path": "thumb-mobile-02-home.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-03-carousel-scroll-0.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.431
+        },
+        {
+          "hex": "#deddec",
+          "share": 0.239
+        },
+        {
+          "hex": "#80858b",
+          "share": 0.149
+        },
+        {
+          "hex": "#c2c2d9",
+          "share": 0.084
+        },
+        {
+          "hex": "#f1f1fe",
+          "share": 0.052
+        },
+        {
+          "hex": "#8592f4",
+          "share": 0.045
+        }
+      ],
+      "caption": "Scroll 0: LULAGAZE logo and the About Me CRT (screen lavender)."
+    },
+    {
+      "path": "thumb-mobile-03-carousel-scroll-0.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-03-carousel-scroll-500.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.299
+        },
+        {
+          "hex": "#8b8b8d",
+          "share": 0.218
+        },
+        {
+          "hex": "#e0deed",
+          "share": 0.252
+        },
+        {
+          "hex": "#cbc9d5",
+          "share": 0.13
+        },
+        {
+          "hex": "#736376",
+          "share": 0.073
+        },
+        {
+          "hex": "#90b5db",
+          "share": 0.028
+        }
+      ],
+      "caption": "Scroll 500: the CRTs move up and tilt; Motion Graphics (teal atom logo) coming in from below. The monitors are 3D objects that keep their perspective while the page scrolls."
+    },
+    {
+      "path": "thumb-mobile-03-carousel-scroll-500.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-03-carousel-scroll-1000.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.236
+        },
+        {
+          "hex": "#8c8c8c",
+          "share": 0.22
+        },
+        {
+          "hex": "#dddce9",
+          "share": 0.279
+        },
+        {
+          "hex": "#c3c3d3",
+          "share": 0.104
+        },
+        {
+          "hex": "#746475",
+          "share": 0.078
+        },
+        {
+          "hex": "#f3f1fe",
+          "share": 0.06
+        },
+        {
+          "hex": "#68a1ec",
+          "share": 0.022
+        }
+      ],
+      "caption": "Scroll 1000: Motion Graphics CRT centred, screen bright cyan."
+    },
+    {
+      "path": "thumb-mobile-03-carousel-scroll-1000.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-03-carousel-scroll-1500.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.302
+        },
+        {
+          "hex": "#8b8b8e",
+          "share": 0.214
+        },
+        {
+          "hex": "#dfdce9",
+          "share": 0.276
+        },
+        {
+          "hex": "#cac3d0",
+          "share": 0.107
+        },
+        {
+          "hex": "#6e6f84",
+          "share": 0.082
+        },
+        {
+          "hex": "#dc7889",
+          "share": 0.018
+        }
+      ],
+      "caption": "Scroll 1500: between Motion Graphics and Illustrations."
+    },
+    {
+      "path": "thumb-mobile-03-carousel-scroll-1500.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-03-carousel-scroll-2000.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.237
+        },
+        {
+          "hex": "#8b8b90",
+          "share": 0.224
+        },
+        {
+          "hex": "#dedae7",
+          "share": 0.262
+        },
+        {
+          "hex": "#c8c1ce",
+          "share": 0.101
+        },
+        {
+          "hex": "#6e6e83",
+          "share": 0.083
+        },
+        {
+          "hex": "#f2f0fd",
+          "share": 0.075
+        },
+        {
+          "hex": "#dd7484",
+          "share": 0.017
+        }
+      ],
+      "caption": "Scroll 2000: Illustrations (red star logo) centred; the previous one grey/dim above."
+    },
+    {
+      "path": "thumb-mobile-03-carousel-scroll-2000.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-03-carousel-scroll-2500.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#878285",
+          "share": 0.266
+        },
+        {
+          "hex": "#ffffff",
+          "share": 0.292
+        },
+        {
+          "hex": "#dedcea",
+          "share": 0.291
+        },
+        {
+          "hex": "#c7c3d0",
+          "share": 0.101
+        },
+        {
+          "hex": "#7b8a43",
+          "share": 0.028
+        },
+        {
+          "hex": "#dfa2eb",
+          "share": 0.022
+        }
+      ],
+      "caption": "Scroll 2500: Branding Graphics (pink) centred; order on mobile is About, Motion, Illustrations, Branding, Shop (differs from the desktop pill order, where Branding comes before Illustrations)."
+    },
+    {
+      "path": "thumb-mobile-03-carousel-scroll-2500.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-03-carousel-scroll-3000.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.476
+        },
+        {
+          "hex": "#dedce7",
+          "share": 0.23
+        },
+        {
+          "hex": "#88828a",
+          "share": 0.152
+        },
+        {
+          "hex": "#c4c2cd",
+          "share": 0.074
+        },
+        {
+          "hex": "#c5dd72",
+          "share": 0.034
+        },
+        {
+          "hex": "#f3f1fe",
+          "share": 0.034
+        }
+      ],
+      "caption": "Scroll 3000: Shop (yellow globe, green text) centred."
+    },
+    {
+      "path": "thumb-mobile-03-carousel-scroll-3000.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-03-carousel-scroll-3376.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.465
+        },
+        {
+          "hex": "#dddce7",
+          "share": 0.228
+        },
+        {
+          "hex": "#868189",
+          "share": 0.153
+        },
+        {
+          "hex": "#c3c1cc",
+          "share": 0.071
+        },
+        {
+          "hex": "#f1f1fe",
+          "share": 0.05
+        },
+        {
+          "hex": "#c4de72",
+          "share": 0.033
+        }
+      ],
+      "caption": "Scroll end 3376: Shop at the bottom, About Me CRT already peeking in below (the list loops)."
+    },
+    {
+      "path": "thumb-mobile-03-carousel-scroll-3376.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-10-tap-about-transition.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#0d0d0d",
+          "share": 0.726
+        },
+        {
+          "hex": "#fefefe",
+          "share": 0.218
+        },
+        {
+          "hex": "#000000",
+          "share": 0.038
+        },
+        {
+          "hex": "#6e6964",
+          "share": 0.012
+        }
+      ],
+      "caption": "Tap on the About Me CRT, mid transition: black page with a bright white band across the middle that grows vertically (CRT power-on: line first, then the band opens top and bottom) already showing the page behind: avatar bust and first line of text."
+    },
+    {
+      "path": "thumb-mobile-10-tap-about-transition.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-10-about.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.803
+        },
+        {
+          "hex": "#000001",
+          "share": 0.065
+        },
+        {
+          "hex": "#e6e6eb",
+          "share": 0.059
+        },
+        {
+          "hex": "#626199",
+          "share": 0.051
+        },
+        {
+          "hex": "#afade2",
+          "share": 0.023
+        }
+      ],
+      "caption": "/about-me on mobile: white card full width, BACK chevron top left, 'ABOUT ME' lavender wordmark, the avatar bust centred above the text (stacked, desktop is side by side)."
+    },
+    {
+      "path": "thumb-mobile-10-about.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-10-about-s1.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.803
+        },
+        {
+          "hex": "#000001",
+          "share": 0.065
+        },
+        {
+          "hex": "#e7e7ea",
+          "share": 0.058
+        },
+        {
+          "hex": "#626198",
+          "share": 0.05
+        },
+        {
+          "hex": "#aba9e1",
+          "share": 0.024
+        }
+      ],
+      "caption": "About Me scrolled one screen: text paragraphs continue, same wavy grid behind."
+    },
+    {
+      "path": "thumb-mobile-10-about-s1.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-10-about-s2.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.804
+        },
+        {
+          "hex": "#010102",
+          "share": 0.067
+        },
+        {
+          "hex": "#e7e7eb",
+          "share": 0.058
+        },
+        {
+          "hex": "#6765a2",
+          "share": 0.048
+        },
+        {
+          "hex": "#b2b0e1",
+          "share": 0.022
+        }
+      ],
+      "caption": "Further: end of text; the contact me sticker and icon buttons follow."
+    },
+    {
+      "path": "thumb-mobile-10-about-s2.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-11-motion-detail-2d-animation-reel.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#fafcff",
+          "share": 0.624
+        },
+        {
+          "hex": "#3c353a",
+          "share": 0.139
+        },
+        {
+          "hex": "#000000",
+          "share": 0.07
+        },
+        {
+          "hex": "#a66b6d",
+          "share": 0.07
+        },
+        {
+          "hex": "#d9dce8",
+          "share": 0.056
+        },
+        {
+          "hex": "#beb6c1",
+          "share": 0.04
+        }
+      ],
+      "caption": "A tap landed on /motion-graphics/2d-animation-reel: on mobile the Motion Graphics list is a horizontal thumbnail strip at the top (selected tile with a blue outline), title '2D ANIMATION REEL', tags 'ANIMS / SHORTS / GENGA', big YouTube card, paragraph, 'PROJECT RENDERS' label; a blue progress bar sits under the strip."
+    },
+    {
+      "path": "thumb-mobile-11-motion-detail-2d-animation-reel.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-12-illustrations.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#0c0c0c",
+          "share": 0.647
+        },
+        {
+          "hex": "#222732",
+          "share": 0.123
+        },
+        {
+          "hex": "#4b4b54",
+          "share": 0.087
+        },
+        {
+          "hex": "#8d7f80",
+          "share": 0.072
+        },
+        {
+          "hex": "#ddddd2",
+          "share": 0.071
+        }
+      ],
+      "caption": "/illustrations on mobile: dark theme, frosted header (BACK + pixiv), banner, 4-column grid of rounded portrait cards (first card outlined), next banner 'PIXIV ILLUSTRATIONS' below."
+    },
+    {
+      "path": "thumb-mobile-12-illustrations.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-13-branding-card-carousel.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.78
+        },
+        {
+          "hex": "#e4ecfe",
+          "share": 0.078
+        },
+        {
+          "hex": "#839ff0",
+          "share": 0.055
+        },
+        {
+          "hex": "#b2cbfa",
+          "share": 0.047
+        },
+        {
+          "hex": "#10151c",
+          "share": 0.04
+        }
+      ],
+      "caption": "/graphics-branding on mobile: no project list; the first card (blue self portrait with title LULAGAZE / WEBSITE REVAMP!) is centred on a blueprint grid with the next card peeking in from the right; swipe horizontally. '[BRANDING]' wordmark and mono tags at the top."
+    },
+    {
+      "path": "thumb-mobile-13-branding-card-carousel.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "mobile-14-tap-shop-stays.png",
+      "kind": "original",
+      "width": 390,
+      "height": 844,
+      "palette": [
+        {
+          "hex": "#ffffff",
+          "share": 0.474
+        },
+        {
+          "hex": "#dddce6",
+          "share": 0.224
+        },
+        {
+          "hex": "#878189",
+          "share": 0.154
+        },
+        {
+          "hex": "#c3c1cc",
+          "share": 0.07
+        },
+        {
+          "hex": "#f1effd",
+          "share": 0.046
+        },
+        {
+          "hex": "#c5de72",
+          "share": 0.033
+        }
+      ],
+      "caption": "Tap at the centre while Shop was in view did not leave the page (Shop is an external link to shop.lula.gg and opens in a new tab); the carousel is back at About Me because the previous Back reset the scroll."
+    },
+    {
+      "path": "thumb-mobile-14-tap-shop-stays.webp",
+      "kind": "thumb"
+    },
+    {
+      "path": "desktop-scene-boot-hover-mouse-wheel.webm",
+      "kind": "video",
+      "caption": "Desktop home, 1280x720 software WebGL, recorded from navigation to the end of the hover run, downscaled to 960 px wide at 10 fps. Order: black, white loader with spinner, scene fade-in, idle CRT loops and falling snow, pointer sweeps (parallax), wheel steps (no scroll), pill hovers (About red, Motion pink, Shop green). Software rendering is roughly 5-10x slower than a GPU, so read durations as order only (369.6 s)"
+    },
+    {
+      "path": "contact-desktop-scene-boot-hover-mouse-wheel-01.jpg",
+      "kind": "contact-sheet",
+      "note": "0.346 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-scene-boot-hover-mouse-wheel-02.jpg",
+      "kind": "contact-sheet",
+      "note": "0.346 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-scene-boot-hover-mouse-wheel-03.jpg",
+      "kind": "contact-sheet",
+      "note": "0.346 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-scene-boot-hover-mouse-wheel-04.jpg",
+      "kind": "contact-sheet",
+      "note": "0.346 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-scene-boot-hover-mouse-wheel-05.jpg",
+      "kind": "contact-sheet",
+      "note": "0.346 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-scene-boot-hover-mouse-wheel-06.jpg",
+      "kind": "contact-sheet",
+      "note": "0.346 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-scene-boot-hover-mouse-wheel-07.jpg",
+      "kind": "contact-sheet",
+      "note": "0.346 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-scene-boot-hover-mouse-wheel-08.jpg",
+      "kind": "contact-sheet",
+      "note": "0.346 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "desktop-section-transitions.webm",
+      "kind": "video",
+      "caption": "Desktop: click on Motion Graphics, Branding Graphics, Illustrations and the BACK/Return home path between them, 960 px wide at 8 fps. Shows the camera push into the CRT, black hold, the horizontal power-on line, a frosted loading panel and the page. Software rendering inflates the time: black about 5 s, loading panel about 14 s, push-in about 6 s (252.0 s)"
+    },
+    {
+      "path": "contact-desktop-section-transitions-01.jpg",
+      "kind": "contact-sheet",
+      "note": "0.508 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-section-transitions-02.jpg",
+      "kind": "contact-sheet",
+      "note": "0.508 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-section-transitions-03.jpg",
+      "kind": "contact-sheet",
+      "note": "0.508 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-section-transitions-04.jpg",
+      "kind": "contact-sheet",
+      "note": "0.508 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-section-transitions-05.jpg",
+      "kind": "contact-sheet",
+      "note": "0.508 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-section-transitions-06.jpg",
+      "kind": "contact-sheet",
+      "note": "0.508 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-section-transitions-07.jpg",
+      "kind": "contact-sheet",
+      "note": "0.508 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-desktop-section-transitions-08.jpg",
+      "kind": "contact-sheet",
+      "note": "0.508 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "mobile-carousel-tap-about.webm",
+      "kind": "video",
+      "caption": "Mobile 390x844 touch: gate, white loader, CRT carousel idle, tap on the About Me CRT, CRT power-on line, About page with the avatar bust tilting (first 50 s of the recording; the rest repeats the About page) (50.0 s)"
+    },
+    {
+      "path": "contact-mobile-carousel-tap-about-01.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-mobile-carousel-tap-about-02.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-mobile-carousel-tap-about-03.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-mobile-carousel-tap-about-04.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-mobile-carousel-tap-about-05.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-mobile-carousel-tap-about-06.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
+    },
+    {
+      "path": "contact-mobile-carousel-tap-about-07.jpg",
+      "kind": "contact-sheet",
+      "note": "2.000 fps, 16 tiles per sheet, covers the whole video"
     }
   ]
 }
