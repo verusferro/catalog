@@ -77,6 +77,7 @@ Pills (999px) for anything pressable, 24px for cards, 16px for wells and stats. 
 - **Buttons**: hover lifts 3px and grows 4%; press squashes to 1.06 x 0.88 in 70ms and springs back; a pressed toggle or primary click scatters eight four-point sparkles (`style.js`).
 - **Icons**: bell rings, cog turns, plus/close rotate 90deg, arrows nudge, heart/star/check pulse, download/upload hop, edit/share/user wiggle; a pressed star spins once.
 - **Menu**: pill rows spring out of the trigger (scale .6 x .4 to 1, 300ms spring); hovered rows slide 6px and fill blue. Toast, tooltip and dialog use the same spring; skeletons shimmer.
+- **CRT switch-on (phone)**: pressing a CRT button blacks its glass, draws a bright 2px line across the middle and opens it to a band that widens to the full glass in 520ms; a dialog opens the same way (clip-path band over a black backdrop that fades to frost). The source does this full screen when a section opens [src: site-lula-gg-20261210 mobile-10-tap-about-transition, contact-mobile-carousel-tap-about-*, desktop-10-transition-motion-3-scanline]. Scoped to the style's own elements; the style-swap transition is the template's.
 - All of it sits behind `prefers-reduced-motion: no-preference` and is off in `.is-static`.
 
 ## Voice & Content Strategy
@@ -87,6 +88,8 @@ Lowercase, friendly, a little cheeky: "get to know me!", "spend yo money!". Sub-
 
 - **Button**: blue gloss pill; secondary is white glass with a blue label; on the hero the secondary is the yellow "shop" pill; danger is coral gloss. The source's small white sub-pill with a lowercase subtitle needs a second line of copy, so it is not reproduced.
 - **Phone (≤480px)**: every large button becomes a CRT monitor: grey-white bezel, lavender glass with scanlines, speaker grille and three knobs; the label is the screen content. Pressing flashes the glass with a CRT switch-on. The scene swaps to a tower of three CRTs in front of a blue perspective grid with hanging cables, and the hero copy sits on a frosted panel below [src: site-lula-gg-20261210].
+- **Phone scroll focus**: stacked CRTs (hero, editions) only light up near the screen centre: the glass goes lavender with a soft saturate, the rest sit grey and dark, label included. `animation-timeline: view()` on a registered `--y-lit` property; all lit where unsupported or under reduced motion [src: site-lula-gg-20261210 mobile-02-home, mobile-03-carousel-scroll-*].
+- **Phone app page**: the launcher is one frosted white card (32px radius, white rim, sky ring) over a bolder blue blueprint grid; the page-switch's first link is the back link in mono caps with a `«` and letter-spacing. The library becomes a horizontal snap carousel of blue-rim cards (3px `#8fb0ff` rim and a glow); the card nearest the centre glows and is full size, the others shrink to 92% with a dim glow [src: site-lula-gg-20261210 mobile-10-about, mobile-13-branding-card-carousel]. Every card stays reachable by swiping.
 - **Card, stat, table, quote**: white glass with a double rim.
 - **Inputs**: white pill wells with a periwinkle border; focus thickens to cobalt with a soft halo and grows 1%.
 - **Switch / check / radio / range**: blue gloss fills with white rims; the thumb squashes on press.

@@ -1,7 +1,7 @@
 name: Snow Y2K
 summary: A bright snowy room of CRTs and blue cables, with skewed glossy pill buttons and chrome italic lettering.
 status: published
-version: 1
+version: 2
 created: 2026-12-11
 updated: 2026-12-11
 palette:
@@ -30,7 +30,7 @@ good_for:
 sources:
   - id: site-lula-gg-20261210
     role: primary
-    note: Desktop menu of skewed glossy pills with sub-labels, the chrome logo treatment, blue/white/yellow palette, the snowy CRT room (re-created procedurally), the round audio capsule; mobile stacked-CRT menu over a perspective grid.
+    note: Desktop menu of skewed glossy pills with sub-labels, the chrome logo treatment, blue/white/yellow palette, the snowy CRT room (re-created procedurally), the round audio capsule; mobile stacked-CRT menu over a perspective grid, lit-CRT scroll focus, CRT switch-on, frosted card subpages with a blue-rim card carousel.
 coverage:
   palette: sourced
   typography: derived
@@ -50,3 +50,6 @@ history:
   - version: 1
     date: 2026-12-11
     summary: First version from the LULAGAZE portfolio site.
+  - version: 2
+    date: 2026-12-11
+    summary: Phone recapture - scroll focus on stacked CRTs, CRT switch-on press and dialog open, frosted app card with back link and blue-rim snap carousel.

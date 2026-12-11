@@ -1,6 +1,7 @@
 // Snow Y2K: a pale, fog-lit room of CRTs and hanging cables drawn into canvas.scene (index only),
-// plus sparkle bursts on clicks and spring-in reveals on every page. CSS carries the rest.
+// plus sparkle bursts on clicks, spring-in reveals on every page and the phone CRT switch-on. CSS carries the rest.
 const TARGETS = '.section-title, .card, .stat, .chart, .feature-media, .quotes blockquote, .table-wrap, .swatch, .type-family, .settings-group, .phone, .pricing, .panel';
+const CRT = '.btn-lg, .hero-actions .btn, .pricing .btn-block';
 
 export default function mount({ root, doc, reducedMotion, isStatic }) {
   const undo = [];
@@ -28,6 +29,19 @@ export default function mount({ root, doc, reducedMotion, isStatic }) {
     };
     doc.addEventListener('click', burst);
     undo.push(() => { doc.removeEventListener('click', burst); doc.querySelectorAll('.y2k-burst').forEach((b) => b.remove()); });
+
+    // ---- CRT switch-on: a pressed CRT button blacks out, then a bright band opens (phone CSS draws it)
+    const crtOn = (e) => {
+      const t = e.target.closest?.(CRT);
+      if (!t || t.disabled || (e.type === 'click' && e.detail)) return;
+      t.classList.remove('y2k-crt-on');
+      void t.offsetWidth;
+      t.classList.add('y2k-crt-on');
+      t.addEventListener('animationend', (a) => { if (a.pseudoElement === '::after') t.classList.remove('y2k-crt-on'); }, { once: true });
+    };
+    doc.addEventListener('pointerdown', crtOn);
+    doc.addEventListener('click', crtOn);
+    undo.push(() => { doc.removeEventListener('pointerdown', crtOn); doc.removeEventListener('click', crtOn); doc.querySelectorAll('.y2k-crt-on').forEach((b) => b.classList.remove('y2k-crt-on')); });
 
     // ---- reveal: things spring up as they scroll in, siblings staggered
     if ('IntersectionObserver' in window) {
