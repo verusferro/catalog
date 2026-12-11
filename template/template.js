@@ -9,8 +9,9 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const inFrame = window.parent !== window;
 
 if (isStatic) root.classList.add('is-static');
-// ?theme=dark: a style's dark tokens live under :root[data-theme="dark"]; set before first paint.
-if (params.get('theme') === 'dark') root.dataset.theme = 'dark';
+// ?palette=<id>: a style's alternate palettes live under :root[data-palette="<id>"]; set before first paint.
+const PALETTE = /^[a-z0-9][a-z0-9-]*$/;
+if (PALETTE.test(params.get('palette') ?? '')) root.dataset.palette = params.get('palette');
 
 // The build injects window.__styleVersions = { slug: { css, js, def? } } (content hashes; def = the parent's default_variant) so cached copies never go stale.
 const versions = window.__styleVersions ?? {};
@@ -91,7 +92,7 @@ function syncPageLinks() {
     if (url.origin !== location.origin || !PAGE.test(url.pathname)) continue;
     if (currentSlug) url.searchParams.set('style', currentSlug); else url.searchParams.delete('style');
     if (isStatic) url.searchParams.set('static', '1');
-    if (root.dataset.theme) url.searchParams.set('theme', root.dataset.theme); else url.searchParams.delete('theme');
+    if (root.dataset.palette) url.searchParams.set('palette', root.dataset.palette); else url.searchParams.delete('palette');
     a.href = url.pathname + url.search + url.hash;
   }
 }
@@ -128,20 +129,22 @@ function loadSheets(hrefs) {
   });
 }
 
-async function setStyle({ slug, href, direction, theme }) {
+async function setStyle({ slug, href, direction, palette }) {
   const seq = ++swapSeq;
   // the behaviour is imported up front so it starts inside the swap: a scene draws in while the line sweeps, instead of popping in after
   const [next, mods] = await Promise.all([href || slug ? loadSheets(href ? [href] : layers(slug).map(styleHref)) : [], loadBehaviour(slug)]);
   if (seq !== swapSeq) { for (const l of next) l.remove(); return false; }
 
-  const animate = 'startViewTransition' in document && typeof ViewTransition !== 'undefined'
-    && 'types' in ViewTransition.prototype && !reduceMotion.matches && !isStatic && !document.hidden;
+  const animate = 'startViewTransition' in document && !reduceMotion.matches && !isStatic && !document.hidden;
+  // browsers without transition types (older Safari/Firefox, some phone browsers) get the direction from an attribute
+  const typed = typeof ViewTransition !== 'undefined' && 'types' in ViewTransition.prototype;
+  const dir = direction === 'back' ? 'back' : 'forward';
   let line; // the sweeping edge: exists only in the new state, so it is drawn by the new style
   const swap = async () => {
     unmountBehaviour();
     for (const id of ['skin', 'skin-variant']) document.getElementById(id)?.remove();
-    if (theme === 'dark') root.dataset.theme = 'dark';
-    else if (theme === 'light') delete root.dataset.theme;
+    if (palette) root.dataset.palette = palette;
+    else delete root.dataset.palette;
     next.forEach((l, i) => { l.id = i ? 'skin-variant' : 'skin'; l.media = 'all'; });
     if (animate) {
       line = Object.assign(document.createElement('div'), { id: 'vt-line' });
@@ -155,8 +158,10 @@ async function setStyle({ slug, href, direction, theme }) {
   };
 
   if (animate) {
-    const vt = document.startViewTransition({ update: swap, types: [direction === 'back' ? 'back' : 'forward'] });
+    if (!typed) root.dataset.vtDir = dir;
+    const vt = typed ? document.startViewTransition({ update: swap, types: [dir] }) : document.startViewTransition(swap);
     await vt.finished.catch(() => {});
+    delete root.dataset.vtDir;
     line?.remove();
   } else {
     await swap();
@@ -179,11 +184,11 @@ addEventListener('message', (e) => {
   if (d?.type !== 'catalog:set-style') return;
   const slug = d.slug ? resolve(d.slug) : null;
   const href = sameOriginHref(d.href);
-  if ((slug !== null && !SLUG.test(slug)) || href === undefined) {
+  if ((slug !== null && !SLUG.test(slug)) || href === undefined || (d.palette != null && !PALETTE.test(d.palette))) {
     window.parent.postMessage({ type: 'catalog:style-error', slug, message: 'Invalid slug or href' }, '*');
     return;
   }
-  setStyle({ slug, href, direction: d.direction, theme: d.theme }).then(
+  setStyle({ slug, href, direction: d.direction, palette: d.palette }).then(
     (applied) => applied && window.parent.postMessage({ type: 'catalog:style-applied', slug }, '*'),
     (err) => window.parent.postMessage({ type: 'catalog:style-error', slug, message: err.message }, '*'),
   );

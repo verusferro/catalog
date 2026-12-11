@@ -1834,6 +1834,10 @@ html.is-static body { pointer-events: none; }
 ::view-transition-new(root) { mix-blend-mode: normal; }
 ::view-transition-new(vt-line) { animation: none; }
 html:active-view-transition-type(forward)::view-transition-new(root) { animation-name: vt-reveal-forward; }
+html[data-vt-dir=forward]::view-transition-new(root) { animation-name: vt-reveal-forward; }
 html:active-view-transition-type(forward)::view-transition-group(vt-line) { animation-name: vt-line-forward; }
+html[data-vt-dir=forward]::view-transition-group(vt-line) { animation-name: vt-line-forward; }
 html:active-view-transition-type(back)::view-transition-new(root) { animation-name: vt-reveal-back; }
+html[data-vt-dir=back]::view-transition-new(root) { animation-name: vt-reveal-back; }
 html:active-view-transition-type(back)::view-transition-group(vt-line) { animation-name: vt-line-back; }
+html[data-vt-dir=back]::view-transition-group(vt-line) { animation-name: vt-line-back; }

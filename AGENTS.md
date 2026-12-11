@@ -33,6 +33,7 @@ catalog-ui/          the catalog's own pages (switcher, grid, detail, coverage, 
 - **Coverage categories** (CONTRACT §5) tell what each style really offers, grouped Look / Build / Move / Adapt / Words, so styles can be mixed per category.
 - **Style names** are simple, clean, unique and self-explanatory (style-extract §4). Each style has a cover art like a game box cover.
 - **Look at everything**: crawl every subpage, scroll every page to the end, view every frame of a video. Write down what you could not capture; never sample and assume.
+- **Palette vs variant**: a palette is the same design in other colours (colour, texture, shadows, scene only); a variant (sub-style) is a sibling design that changes type, layout or shapes. CONTRACT §1 has the table; the build enforces it.
 - **Similar new reference → ask** the owner: update, fork, or new.
 - **No third-party integrations** (Discord, etc.) unless the owner asks. Free and local first.
 

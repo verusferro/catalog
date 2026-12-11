@@ -195,18 +195,24 @@ function catalog() {
   const resolve = (slug) => (rowOf(slug)?.dataset.default && !slug.includes('/') ? `${slug}/${rowOf(slug).dataset.default}` : slug);
   const wanted = resolve(params.get('style') ?? '');
   let current = lookOf(wanted) && rowOf(wanted).hidden === false ? wanted : rows[0].dataset.slug;
-  // the dark preference survives switching to styles without a dark theme
-  let theme = params.get('theme') === 'dark' ? 'dark' : 'light';
-  const themes = (slug) => (lookOf(slug)?.dataset.themes ?? 'light').split(' ');
-  const shownTheme = (slug) => (theme === 'dark' && themes(slug).includes('dark') ? 'dark' : 'light');
-  const themeBtn = $('#theme');
-  themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
-  themeBtn.addEventListener('click', () => {
-    theme = theme === 'dark' ? 'light' : 'dark';
-    themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
-    sync();
-    if (loaded) post(current, 'forward');
-  });
+  // The chosen palette id sticks across styles: a style that has a palette with that id (e.g. "dark") shows it.
+  let palette = /^[a-z0-9][a-z0-9-]*$/.test(params.get('palette') ?? '') ? params.get('palette') : null;
+  const palettesOf = (slug) => JSON.parse(lookOf(slug)?.dataset.palettes || '[]'); // [[id, name, swatches]]
+  const shownPalette = (slug) => (palettesOf(slug).some(([id]) => id === palette) ? palette : null);
+  const picker = $('#palettes');
+  function renderPicker() {
+    const list = palettesOf(current);
+    picker.hidden = !list.length;
+    const on = shownPalette(current);
+    picker.replaceChildren(...[[null, 'Base', []], ...list].map(([id, name, sw]) => h('button', {
+      type: 'button', ariaPressed: String(id === on), onclick: () => {
+        palette = id;
+        renderPicker();
+        sync();
+        if (loaded) post(current, 'forward');
+      },
+    }, ...sw.map((hex) => h('span', { className: 'dot', style: `background:${hex}` })), name)));
+  }
   const pageList = JSON.parse(frame.dataset.pages); // [[key, path]]
   const pages = pageList.map(([key]) => key);
   let page = pages.includes(params.get('page')) ? params.get('page') : pages[0];
@@ -228,7 +234,7 @@ function catalog() {
   function sync() {
     const p = new URLSearchParams({ view: document.body.dataset.view, style: current });
     if (page !== pages[0]) p.set('page', page);
-    if (theme === 'dark') p.set('theme', 'dark');
+    if (palette) p.set('palette', palette);
     if (stage.dataset.w) p.set('w', stage.dataset.w);
     if (drafts) p.set('drafts', '1');
     history.replaceState(null, '', `?${p}`);
@@ -239,12 +245,12 @@ function catalog() {
     sync();
     loaded = false;
     shown = current;
-    frame.src = `${pageList.find(([k]) => k === key)[1]}?style=${encodeURIComponent(current).replace(/%2F/g, '/')}${shownTheme(current) === 'dark' ? '&theme=dark' : ''}`;
+    frame.src = `${pageList.find(([k]) => k === key)[1]}?style=${encodeURIComponent(current).replace(/%2F/g, '/')}${shownPalette(current) ? `&palette=${shownPalette(current)}` : ''}`;
   }
 
   function post(slug, direction) {
     shown = slug;
-    frame.contentWindow.postMessage({ type: 'catalog:set-style', slug, direction, theme: shownTheme(slug) }, location.origin);
+    frame.contentWindow.postMessage({ type: 'catalog:set-style', slug, direction, palette: shownPalette(slug) }, location.origin);
   }
 
   function mark() {
@@ -260,8 +266,7 @@ function catalog() {
       if (v.dataset.slug === current) b.setAttribute('aria-current', 'true');
       else b.removeAttribute('aria-current');
     }
-    // a toggle only where the look has both themes
-    themeBtn.hidden = !(themes(current).includes('dark') && themes(current).includes('light'));
+    renderPicker();
     const name = lookOf(current).dataset.name;
     document.title = `${name} - Style catalog`;
     more.hidden = current === 'default';
@@ -320,6 +325,11 @@ function catalog() {
   requestAnimationFrame(() => requestAnimationFrame(() => { ready = true; document.body.dataset.ready = ''; }));
 
   for (const b of $$('.views button')) b.addEventListener('click', () => setView(b.dataset.view));
+  // phones: the tools are a Menu popover; close it once an action is picked
+  const tools = $('#tools');
+  tools.addEventListener('click', (e) => {
+    if (e.target.closest('.views button, #suggest, #bar-hide') && tools.matches(':popover-open')) tools.hidePopover();
+  });
   for (const r of rows) {
     $('.pick', r).addEventListener('click', () => {
       select(r.dataset.slug);

@@ -31,7 +31,10 @@ if (OUT === SITE) { console.error('Build into a temp folder, not site/ (it is li
 const BIG = 3 * 1024 * 1024; // originals above this ship as their webp thumb only
 const IMG = /\.(png|jpe?g|webp|gif|avif)$/i;
 const STATUSES = ['published', 'draft'];
-const THEMES = ['light', 'dark']; // dark tokens live under :root[data-theme="dark"] (CONTRACT §1)
+// What a palette rule may set (CONTRACT §1): colour, texture, filters, scene interaction; contract tokens for type, shape, space, motion and icons are off limits.
+const PALETTE_PROPS = /^(color|color-scheme|background(-[a-z-]+)?|border(-(top|right|bottom|left|block|inline)(-(start|end))?)?-color|outline-color|box-shadow|text-shadow|text-decoration-color|filter|backdrop-filter|-webkit-backdrop-filter|opacity|mix-blend-mode|accent-color|caret-color|fill|stroke|stop-color|scrollbar-color|animation(-[a-z-]+)?|cursor|touch-action|user-select|-webkit-user-select|image-rendering)$/;
+const PALETTE_BANNED_TOKENS = /^--(font-|fw-|ls-|lh-|tt-|fs-|r-|bw$|border-style$|divider$|sp$|container$|gutter$|section-gap$|dur-|ease-|measure$|scrollbar-width$|icon-)/;
+const paletteProp = (prop) => (prop.startsWith('--') ? !PALETTE_BANNED_TOKENS.test(prop) : PALETTE_PROPS.test(prop));
 // Coverage groups and categories as in template/CONTRACT.md §5: [group, [[category, definition]]].
 const GROUPS = [
   ['Look', [['palette', 'colour roles, light/dark'], ['typography', 'families, scale, case, tracking'], ['icons', 'icon set and how icons are drawn'], ['imagery', 'photo treatment, textures, patterns, illustration'], ['scene', '3D/WebGL/canvas scenes drawn by style.js into canvas.scene']]],
@@ -129,14 +132,28 @@ async function loadStyle(dir, slug, parent) {
     if (!CATEGORIES.includes(k)) errors.push(`${where}/${file}: coverage has unknown category "${k}" (known: ${CATEGORIES.join(', ')})`);
     else if (!LEVELS.includes(v)) errors.push(`${where}/${file}: coverage.${k} must be ${LEVELS.join('|')}, got "${v}"`);
   }
-  const themes = meta.themes ?? parent?.themes ?? ['light'];
-  if (!Array.isArray(themes) || !themes.length || themes.some((t) => !THEMES.includes(t))) errors.push(`${where}/${file}: themes must be a list of ${THEMES.join(', ')}`);
+  // alternate palettes: CSS under :root[data-palette="<id>"] (CONTRACT §1). A variant sits on its parent's CSS, so it inherits them.
+  const palettes = meta.palettes ?? parent?.palettes ?? [];
+  if (!Array.isArray(palettes)) errors.push(`${where}/${file}: palettes must be a list of { id, name, dark?, palette? }`);
+  else palettes.forEach((pl, i) => {
+    if (!SLUG.test(pl?.id ?? '')) errors.push(`${where}/${file}: palettes[${i}].id must match ${SLUG}`);
+    if (!pl?.name) errors.push(`${where}/${file}: palettes[${i}] missing "name"`);
+    if (palettes.findIndex((x) => x?.id === pl?.id) !== i) errors.push(`${where}/${file}: palette id "${pl?.id}" repeats`);
+  });
+  if ('themes' in meta) errors.push(`${where}/${file}: "themes" is replaced by "dark: true" and "palettes" (CONTRACT §1)`);
   let css = null;
   if (!existsSync(join(dir, 'style.css'))) errors.push(`${where}: missing style.css`);
   else {
     css = readFileSync(join(dir, 'style.css'), 'utf8');
     for (const m of css.matchAll(/@category\s+([^\s*]+)/g)) {
       if (!PART_NAMES.includes(m[1])) errors.push(`${where}/style.css: marker "@category ${m[1]}" is not a known category (known: ${PART_NAMES.join(', ')})`);
+    }
+    // palettes change colour, texture and the scene only (CONTRACT §1); geometry, type or layout changes belong in a variant
+    for (const [, sel, body] of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{};]*\[data-palette=[^{}]*)\{([^{}]*)\}/g)) {
+      for (const decl of body.replace(/url\([^)]*\)|"[^"]*"|'[^']*'/g, '""').split(';')) {
+        const prop = decl.split(':')[0].trim().toLowerCase();
+        if (prop && !paletteProp(prop)) errors.push(`${where}/style.css: "${prop}" in palette rule "${sel.trim().slice(0, 80)}": a palette may only change colour, texture, filters and the scene; size, spacing, shape, type or layout need a variant (CONTRACT §1)`);
+      }
     }
   }
   const design = existsSync(join(dir, 'DESIGN.md')) ? parseDesign(readFileSync(join(dir, 'DESIGN.md'), 'utf8'), where) : null;
@@ -148,7 +165,7 @@ async function loadStyle(dir, slug, parent) {
   }
   const own = CATEGORIES.filter((c) => LEVELS.includes(cov?.[c]));
   return {
-    ...meta, slug, dir, css, design, cover, themes, created: day(meta.created ?? parent?.created), updated: day(meta.updated ?? parent?.updated),
+    ...meta, slug, dir, css, design, cover, palettes: Array.isArray(palettes) ? palettes : [], dark: meta.dark ?? parent?.dark ?? false, created: day(meta.created ?? parent?.created), updated: day(meta.updated ?? parent?.updated),
     // a variant inherits the parent's levels and identity data unless it sets its own
     coverage: Object.fromEntries(CATEGORIES.map((c) => [c, own.includes(c) ? cov[c] : parent?.coverage[c] ?? 'default'])),
     hasJs: existsSync(join(dir, 'style.js')),
@@ -190,7 +207,7 @@ if (errors.length) {
 styles.sort((a, b) => b.updated.localeCompare(a.updated) || a.name.localeCompare(b.name));
 const DEFAULT = {
   slug: 'default', name: 'Default', summary: 'The template with no style applied.', status: 'published', version: 1,
-  palette: [], fonts: {}, tags: {}, good_for: [], forked_from: null, mixed_from: [], themes: ['light'], coverage: Object.fromEntries(CATEGORIES.map((c) => [c, 'default'])),
+  palette: [], fonts: {}, tags: {}, good_for: [], forked_from: null, mixed_from: [], palettes: [], dark: false, coverage: Object.fromEntries(CATEGORIES.map((c) => [c, 'default'])),
 };
 const all = [DEFAULT, ...styles];
 
@@ -223,8 +240,10 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const abs = (path) => (path ? BASE + path : null);
 const write = (path, text) => { mkdirSync(join(OUT, path, '..'), { recursive: true }); writeFileSync(join(OUT, path), text); };
 const json = (path, data) => write(path, `${JSON.stringify(data, null, 2)}\n`);
-const frameUrl = (slug, still, theme) => `/template/?style=${encodeURIComponent(slug).replace(/%2F/g, '/')}${still ? '&static=1' : ''}${theme === 'dark' ? '&theme=dark' : ''}`;
-const dark = (s) => s.themes?.includes('dark');
+const frameUrl = (slug, still, palette) => `/template/?style=${encodeURIComponent(slug).replace(/%2F/g, '/')}${still ? '&static=1' : ''}${palette ? `&palette=${palette}` : ''}`;
+// for the catalog's palette picker: [id, name, swatch colours]
+const paletteData = (s) => esc(JSON.stringify(s.palettes.map((p) => [p.id, p.name, (p.palette ?? []).slice(0, 4).map((c) => c.hex)])));
+const paletteChip = (s) => (s.palettes.length ? ` <span class="chip">${s.palettes.length + 1} palettes</span>` : '');
 // Template pages for the switcher's page selector: [key (?page= and catalog:ready page), path, label]. Thumbnails and previews use the first.
 const PAGES = [['index', '/template/', 'Home'], ['app', '/template/app.html', 'App'], ['specimen', '/template/specimen.html', 'Specimen']];
 const hash = (file) => createHash('sha256').update(readFileSync(join(UI, file))).digest('hex').slice(0, 10);
@@ -323,19 +342,19 @@ function renderCatalog() {
   // The looks a parent offers: itself (unless it names a default variant) then its variants.
   const looks = (s) => [...(s.default_variant ? [] : [[s, 'Base']]), ...variantsOf(s).map((v) => [v, v.name])];
   const hide = (s) => (s.status === 'draft' ? ' data-draft hidden' : '');
-  const row = (s) => `<li class="row" data-slug="${esc(s.slug)}" data-name="${esc(s.name)}" data-themes="${esc(s.themes.join(' '))}" data-sourced="${[...new Set([s, ...variantsOf(s)].flatMap((x) => sourced(x)))].join(' ')}"${s.default_variant ? ` data-default="${esc(s.default_variant)}"` : ''}${hide(s)}
+  const row = (s) => `<li class="row" data-slug="${esc(s.slug)}" data-name="${esc(s.name)}" data-palettes="${paletteData(s)}" data-sourced="${[...new Set([s, ...variantsOf(s)].flatMap((x) => sourced(x)))].join(' ')}"${s.default_variant ? ` data-default="${esc(s.default_variant)}"` : ''}${hide(s)}
   data-search="${esc([s, ...variantsOf(s)].flatMap((x) => [x.name, x.slug, x.summary, ...Object.values(x.tags ?? {}).flat(), ...(x.good_for ?? [])]).join(' ').toLowerCase())}">
   <button type="button" class="pick">${art(s, 36)}<span class="name">${esc(s.name)}</span></button>
   ${s.slug === 'default' ? '' : `<input type="checkbox" class="mixbox" value="${esc(s.slug)}" aria-label="Mix: ${esc(s.name)}">`}
 </li>`;
   const variantRow = (s) => (variantsOf(s).length ? `<ul class="variants" data-parent="${esc(s.slug)}" aria-label="Variants of ${esc(s.name)}" hidden>${looks(s).map(([x, name]) => `
-  <li class="variant" data-slug="${esc(x.slug)}" data-name="${esc(x.parent ? `${s.name} / ${x.name}` : s.name)}" data-themes="${esc(x.themes.join(' '))}"${hide(x)}>
+  <li class="variant" data-slug="${esc(x.slug)}" data-name="${esc(x.parent ? `${s.name} / ${x.name}` : s.name)}" data-palettes="${paletteData(x)}"${hide(x)}>
     <button type="button" class="vpick">${art(x, 24)}<span class="name">${esc(name)}</span></button>
     ${x.parent ? `<input type="checkbox" class="mixbox" value="${esc(x.slug)}" aria-label="Mix: ${esc(`${s.name} / ${x.name}`)}">` : ''}
   </li>`).join('')}</ul>` : '');
   const card = (s) => `<li class="card" data-slug="${esc(s.slug)}"${hide(s)}>
   <div class="card-media"><div class="thumb" inert><iframe title="${esc(s.name)} preview" src="${frameUrl(s.default_variant ? `${s.slug}/${s.default_variant}` : s.slug, true)}" loading="lazy" tabindex="-1"></iframe></div>${art(s, 112)}</div>
-  <h2><button type="button" class="card-open">${esc(s.name)}</button>${s.status === 'draft' ? ' <span class="draft">Draft</span>' : ''}${[s, ...variantsOf(s)].some(dark) ? ' <span class="chip">Dark</span>' : ''}</h2>
+  <h2><button type="button" class="card-open">${esc(s.name)}</button>${s.status === 'draft' ? ' <span class="draft">Draft</span>' : ''}${paletteChip(s)}</h2>
   ${strip(s.palette)}
   <p class="tags">${tagList(s).map(esc).join(' · ')}</p>
   ${chips(s)}
@@ -349,31 +368,38 @@ function renderCatalog() {
     alternates: [['application/json', '/styles.json'], ['text/plain', '/llms.txt']],
     body: `<header class="catbar" id="catbar">
   <h1 class="visually-hidden">Style catalog</h1>
-  <div class="tools">
-    <div class="views" role="group" aria-label="View">
-      <button type="button" data-view="switch" aria-pressed="true">Switcher</button>
-      <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+  <div class="toolrow">
+    <div class="tools" id="tools" popover>
+      <div class="views" role="group" aria-label="View">
+        <button type="button" data-view="switch" aria-pressed="true">Switcher</button>
+        <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+      </div>
+      <label class="filter"><span class="visually-hidden">Filter styles</span><input type="search" id="filter" placeholder="Filter" autocomplete="off"></label>
+      <details class="has-filter" id="has-filter">
+        <summary>Sourced <span id="has-count"></span></summary>
+        <div class="has-pop">${GROUPS.map(([g, cs]) => `<fieldset><legend>${g}</legend>${cs.map(([c]) => `<label><input type="checkbox" value="${c}">${label(c)}</label>`).join('')}</fieldset>`).join('\n          ')}</div>
+      </details>
+      <button type="button" id="suggest">Suggest</button>
+      <nav class="tool-links" aria-label="Pages"><a href="/board/">Board</a><a href="/coverage/">Coverage</a><a href="/sources/">Sources</a></nav>
+      <button type="button" id="bar-hide" aria-controls="catbar">Hide bar</button>
     </div>
-    <label class="filter"><span class="visually-hidden">Filter styles</span><input type="search" id="filter" placeholder="Filter" autocomplete="off"></label>
-    <details class="has-filter" id="has-filter">
-      <summary>Sourced <span id="has-count"></span></summary>
-      <div class="has-pop">${GROUPS.map(([g, cs]) => `<fieldset><legend>${g}</legend>${cs.map(([c]) => `<label><input type="checkbox" value="${c}">${label(c)}</label>`).join('')}</fieldset>`).join('\n        ')}</div>
-    </details>
-    <button type="button" id="mix" aria-pressed="false">Mix</button>
-    <button type="button" id="mix-cancel" hidden>Cancel</button>
-    <button type="button" id="suggest">Suggest</button>
-    <a class="more" id="current-more" href="/s/default/" hidden>Details</a>
-    <button type="button" id="mobile" aria-pressed="false">Mobile</button>
-    <button type="button" id="theme" aria-pressed="false" hidden>Dark</button>
-    <span class="tool-links"><a href="/board/">Board</a><a href="/coverage/">Coverage</a><a href="/sources/">Sources</a></span>
-    <button type="button" id="bar-hide" aria-controls="catbar">Hide bar</button>
+    <div class="mixgroup">
+      <button type="button" id="mix" aria-pressed="false">Mix</button>
+      <button type="button" id="mix-cancel" hidden>Cancel</button>
+    </div>
+    <button type="button" id="menu-btn" popovertarget="tools">Menu</button>
   </div>
   <ul class="list" id="list" aria-label="Styles">${all.map(row).join('\n')}</ul>
   <p class="empty" id="list-empty" hidden>No matches</p>
 </header>
 <button type="button" id="bar-show" aria-controls="catbar" hidden>Styles</button>
 <main class="stage">
-  <nav class="vbar" id="vbar" aria-label="Variants">${styles.map(variantRow).join('')}</nav>
+  <div class="dock" id="dock" aria-label="Current style" role="group">
+    <nav class="vbar" id="vbar" aria-label="Variants">${styles.map(variantRow).join('')}</nav>
+    <div class="palettes" id="palettes" role="group" aria-label="Palette" hidden></div>
+    <a class="more" id="current-more" href="/s/default/" hidden>Details</a>
+    <button type="button" id="mobile" aria-pressed="false">Mobile</button>
+  </div>
   <iframe id="frame" title="Style preview" data-pages="${esc(JSON.stringify(PAGES.map(([key, path]) => [key, path])))}"></iframe>
   <ul class="grid" id="grid" hidden>${all.map(card).join('\n')}</ul>
 </main>
@@ -430,15 +456,17 @@ ${d.frontmatter ? `<details class="frontmatter"><summary>Front matter (YAML)</su
     alternates: [['application/json', s.urls.json], ...(s.urls.design_md ? [['text/markdown', s.urls.design_md]] : [])],
     body: `${topbar()}
 <main class="detail">
-  <div class="detail-head">${art(s, 160)}<div><h1>${esc(s.name)}${s.status === 'draft' ? ' <span class="draft">Draft</span>' : ''}${dark(s) ? ' <span class="chip">Dark</span>' : ''}</h1>
+  <div class="detail-head">${art(s, 160)}<div><h1>${esc(s.name)}${s.status === 'draft' ? ' <span class="draft">Draft</span>' : ''}${paletteChip(s)}</h1>
   <p class="summary">${esc(s.summary)}</p>
   <p class="meta">${meta}</p></div></div>
-  ${s.themes.map((t) => `<div class="preview"><iframe title="${esc(s.name)} preview${s.themes.length > 1 ? `, ${t}` : ''}" src="${frameUrl(s.slug, false, t)}"></iframe></div>`).join('\n  ')}
-  <p class="preview-links"><a href="/?view=switch&amp;style=${esc(s.slug)}">Open in switcher</a> · ${s.themes.map((t) => `<a href="${esc(frameUrl(s.slug, false, t))}">Open the template page${s.themes.length > 1 ? ` (${t})` : ''}</a>`).join(' · ')}</p>
+  <div class="preview"><iframe title="${esc(s.name)} preview" src="${frameUrl(s.slug)}"></iframe></div>
+  <p class="preview-links"><a href="/?view=switch&amp;style=${esc(s.slug)}">Open in switcher</a> · <a href="${frameUrl(s.slug)}">Open the template page</a></p>
 
   <div class="facts">
     <section aria-labelledby="h-palette"><h2 id="h-palette">Palette</h2>
       <ul class="palette">${(s.palette ?? []).map((p) => `<li><button type="button" class="swatch" data-hex="${esc(p.hex)}" aria-label="Copy ${esc(p.hex)}"><span class="chip-color" style="background:${esc(p.hex)}"></span><span>${esc(p.name)}</span><code>${esc(p.hex)}</code>${p.role ? `<span class="muted">${esc(p.role)}</span>` : ''}</button></li>`).join('')}</ul>
+      ${s.palettes.map((pl) => `<h3>${esc(pl.name)} <a class="muted" href="${esc(frameUrl(s.slug, false, pl.id))}">Preview</a></h3>
+      <ul class="palette">${(pl.palette ?? []).map((p) => `<li><button type="button" class="swatch" data-hex="${esc(p.hex)}" aria-label="Copy ${esc(p.hex)}"><span class="chip-color" style="background:${esc(p.hex)}"></span><span>${esc(p.name)}</span><code>${esc(p.hex)}</code>${p.role ? `<span class="muted">${esc(p.role)}</span>` : ''}</button></li>`).join('')}</ul>`).join('')}
       <p id="hex-status" role="status" class="muted"></p>
     </section>
     <section aria-labelledby="h-fonts"><h2 id="h-fonts">Fonts</h2>
@@ -479,7 +507,7 @@ ${d.frontmatter ? `<details class="frontmatter"><summary>Front matter (YAML)</su
 
 // ---------- coverage matrix ----------
 function renderCoverage() {
-  const rows = styles.flatMap((p) => [p, ...p.variants]).map((s) => `<tr${s.parent ? ' class="variant-row"' : ''}${(s.parent ?? s).status === 'draft' || s.status === 'draft' ? ' data-draft hidden' : ''}><th scope="row"><a href="/s/${esc(s.slug)}/">${esc(s.name)}</a>${dark(s) ? ' <span class="chip">Dark</span>' : ''}</th>${CATEGORIES.map((c) => {
+  const rows = styles.flatMap((p) => [p, ...p.variants]).map((s) => `<tr${s.parent ? ' class="variant-row"' : ''}${(s.parent ?? s).status === 'draft' || s.status === 'draft' ? ' data-draft hidden' : ''}><th scope="row"><a href="/s/${esc(s.slug)}/">${esc(s.name)}</a>${paletteChip(s)}</th>${CATEGORIES.map((c) => {
     const part = s.partOf(c);
     return `<td class="lv-${part.level}"${s.parent && !s.overrides.includes(c) ? ' data-inherited' : ''}><a href="${part.css ?? part.md ?? `/s/${s.slug}/#coverage-${c}`}">${part.level}</a></td>`;
   }).join('')}</tr>`).join('\n');
@@ -560,8 +588,8 @@ function styleJson(s) {
   // a parent's files are its own; each variant lists its folder in its own style.json
   const own = s.parent ? files : files.filter((f) => !f.startsWith('variants/'));
   return {
-    slug: s.slug, name: s.name, summary: s.summary, status: s.status, version: s.version, created: s.created, updated: s.updated, themes: s.themes,
-    ...(s.palette_dark && { palette_dark: s.palette_dark }),
+    slug: s.slug, name: s.name, summary: s.summary, status: s.status, version: s.version, created: s.created, updated: s.updated, dark: s.dark,
+    palettes: s.palettes.map((p) => ({ id: p.id, name: p.name, dark: !!p.dark, palette: p.palette ?? [], preview: abs(frameUrl(s.slug, false, p.id)) })),
     forked_from: s.forked_from ?? null, mixed_from: s.mixed_from ?? [], palette: s.palette ?? [], fonts: s.fonts ?? {}, tags: s.tags ?? {},
     good_for: s.good_for ?? [], history: (s.history ?? []).map((h) => ({ ...h, date: day(h.date) })),
     coverage: s.coverage,
@@ -587,7 +615,7 @@ function styleJson(s) {
 }
 
 const entry = (s) => ({
-  slug: s.slug, name: s.name, summary: s.summary, status: s.status, version: s.version, themes: s.themes,
+  slug: s.slug, name: s.name, summary: s.summary, status: s.status, version: s.version, dark: s.dark, palettes: s.palettes.map((p) => ({ id: p.id, name: p.name, dark: !!p.dark })),
   palette: s.palette ?? [], fonts: s.fonts ?? {}, tags: s.tags ?? {}, good_for: s.good_for ?? [],
   forked_from: s.forked_from ?? null, mixed_from: s.mixed_from ?? [], coverage: s.coverage,
   json: abs(s.urls?.json), css: abs(s.urls?.css ?? '/styles/default/style.css'), js: abs(s.urls?.js), design_md: abs(s.urls?.design_md),
@@ -616,11 +644,11 @@ How to use a style in a project:
 3. Just the values: style.json "palette" (named hex colours with roles), "fonts", and "design_tokens" (DESIGN.md front matter as JSON).
 4. To find a style by description ("blue dither", "pixel TUI"), search name, summary, tags and good_for in /styles.json.
 5. Variants: a style may have variants (one identity, several looks), slug <parent>/<variant>. A variant's CSS is a layer: load the parent's style.css first, then the variant's style.css; the parent's style.js runs before the variant's. A variant's coverage is the parent's unless it overrides a category. GET /styles/<parent>/<variant>/style.json: urls.base_css and load_order say which files to load and in what order. A parent that sets default_variant means the variant that plain <parent> resolves to.
-6. Dark theme: a style whose "themes" includes "dark" ships a ready dark palette. Its CSS holds the dark tokens under :root[data-theme="dark"]; set data-theme="dark" on <html> to use it (preview: /template/?style=<slug>&theme=dark). style.json "palette_dark" lists the dark colours when given.
+6. Palettes: a style may ship alternate colour palettes ("palettes" in style.json: id, name, dark, colours). Its style.css holds each under :root[data-palette="<id>"] (plus small scoped tweaks); set data-palette="<id>" on <html> to use one (preview: /template/?style=<slug>&palette=<id>), and remount style.js when it changes. A palette with id "dark" is the style's dark counterpart; "dark": true marks any dark look (a style or a palette).
 
 ## Endpoints
 
-- [styles.json](${BASE}/styles.json): all styles in display order (Default first, then most recently updated): slug, name, summary, status, version, palette, fonts, tags, good_for, forked_from, mixed_from, coverage, json, css, js, design_md, page, cover (template page thumbnail URL), cover_art (square cover image, or null), themes (light and/or dark); a style with variants also has default_variant and variants [same fields + base_css, base_js, coverage_overrides].
+- [styles.json](${BASE}/styles.json): all styles in display order (Default first, then most recently updated): slug, name, summary, status, version, palette, fonts, tags, good_for, forked_from, mixed_from, coverage, json, css, js, design_md, page, cover (template page thumbnail URL), cover_art (square cover image, or null), dark (the base look is dark), palettes [{id, name, dark}]; a style with variants also has default_variant and variants [same fields + base_css, base_js, coverage_overrides].
 - [/styles/<slug>/style.json](${BASE}/styles/<slug>/style.json): one style: all style.yaml fields, coverage, design_tokens, cover_art, urls {page, preview, contract, json, css, js, design_md}, parts {<category>: {css, md, level}}, sections [{title, slug, category, url}], files [{path, url}], sources [{id, role, style_note, title, url, author, note, media}].
 - /styles/<slug>/style.css: the whole style. /styles/<slug>/style.js: optional behaviour module.
 - /styles/<parent>/<variant>/style.json, style.css, style.js, DESIGN.md: a variant, same layout as a style, plus urls.base_css, load_order, notes. Its CSS goes on top of the parent's.
