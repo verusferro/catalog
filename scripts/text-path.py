@@ -1,7 +1,7 @@
 #!/usr/bin/env -S ${HOME}/.local/venvs/fonts/bin/python
 """Turn a line of text into one SVG path in a given font, so covers never depend on fonts the viewer has.
 
-Usage: scripts/text-path.py FONT TEXT --size 40 --x 16 --y 200 [--anchor start|middle|end]
+Usage: scripts/text-path.py FONT TEXT --size 40 --x 16 --y 200 [--anchor start|middle|end] [--letters]
                             [--tracking 0.05] [--var wght=700 ...] [--fill '#fff'] [--attrs 'class="t"']
 FONT is a .ttf/.otf/.woff/.woff2 path or an https URL (cached in /tmp/text-path-fonts).
 --y is the baseline; --tracking is extra space per letter in em. Prints a <path>. No kerning or shaping:
@@ -21,6 +21,7 @@ ap.add_argument('--anchor', choices=['start', 'middle', 'end'], default='start')
 ap.add_argument('--tracking', type=float, default=0)
 ap.add_argument('--var', action='append', default=[])
 ap.add_argument('--fill'); ap.add_argument('--attrs', default='')
+ap.add_argument('--letters', action='store_true', help='one <path class="l" style="--i:N"> per glyph, for per-letter animation')
 a = ap.parse_args()
 
 src = a.font
@@ -50,12 +51,18 @@ for ch in a.text:
 width = sum(gs[n].width for n in names) + track * max(0, len(names) - 1)
 x0 = a.x - {'start': 0, 'middle': width / 2, 'end': width}[a.anchor] * scale
 
-pen = SVGPathPen(gs, ntos=lambda v: ('%.2f' % v).rstrip('0').rstrip('.'))
+ntos = lambda v: ('%.2f' % v).rstrip('0').rstrip('.')
+fill = f' fill="{a.fill}"' if a.fill else ''
+extra = f' {a.attrs}' if a.attrs else ''
+pen = SVGPathPen(gs, ntos=ntos)
 adv = 0
-for n in names:
+for i, n in enumerate(names):
+    if a.letters:
+        pen = SVGPathPen(gs, ntos=ntos)
     # font units, y up -> svg px, y down
     gs[n].draw(TransformPen(pen, (scale, 0, 0, -scale, x0 + adv * scale, a.y)))
     adv += gs[n].width + track
-fill = f' fill="{a.fill}"' if a.fill else ''
-extra = f' {a.attrs}' if a.attrs else ''
-print(f'<path{fill}{extra} d="{pen.getCommands()}"/>')
+    if a.letters and pen.getCommands():
+        print(f'<path class="l" style="--i:{i}"{fill}{extra} d="{pen.getCommands()}"/>')
+if not a.letters:
+    print(f'<path{fill}{extra} d="{pen.getCommands()}"/>')

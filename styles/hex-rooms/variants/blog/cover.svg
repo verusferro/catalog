@@ -1,19 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <defs><radialGradient id="g" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#bdc3c9"/><stop offset=".6" stop-color="#8b9097"/><stop offset="1" stop-color="#4a4d54"/></radialGradient></defs>
-  <rect width="256" height="256" fill="url(#g)"/>
-  <g transform="translate(150 118)" fill="#282c3e" fill-opacity=".45">
-    <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>
-      <path d="M0-120A120 120 0 0 1 84-86L52-50A70 70 0 0 0 0-70Z"/><path d="M96-72A120 120 0 0 1 120 0L72 0A70 70 0 0 0 58-40Z"/><path d="M114 24A120 120 0 0 1 52 108L30 64A70 70 0 0 0 68 38Z"/><path d="M20 116A120 120 0 0 1-70 98L-44 58A70 70 0 0 0 10 70Z"/><path d="M-84 86A120 120 0 0 1-120 0L-72 0A70 70 0 0 0-52 50Z"/><path d="M-116-30A120 120 0 0 1-62-104L-38-64A70 70 0 0 0-68-34Z"/>
-    </g>
-  </g>
-  <rect x="20" y="40" width="96" height="176" fill="#585c70" fill-opacity=".8"/>
-  <rect x="20" y="40" width="22" height="9" fill="#e02828" stroke="#fff" stroke-width="1"/>
-  <g font-family="Impact, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="900" fill="#fff">
-    <text x="24" y="92" font-size="40" transform="skewX(-7)" textLength="88" lengthAdjust="spacingAndGlyphs">grey</text>
-    <rect x="20" y="102" width="96" height="46" fill="#fff"/>
-    <text x="24" y="138" font-size="40" fill="#ff8000" transform="skewX(-7)" textLength="88" lengthAdjust="spacingAndGlyphs">zine</text>
-    <text x="24" y="186" font-size="40" transform="skewX(-7)" textLength="88" lengthAdjust="spacingAndGlyphs">MENU</text>
-  </g>
-  <circle cx="94" cy="124" r="7" fill="#ff8000"/><circle cx="94" cy="124" r="3" fill="#fff"/>
-  <g stroke="#fff" stroke-opacity=".6" stroke-width="2"><path d="M132 62h100M132 80h84M132 98h96M132 116h70"/></g>
+<defs>
+  <radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#2a2c33" stop-opacity="0"/><stop offset="1" stop-color="#2a2c33" stop-opacity=".55"/></radialGradient>
+  <clipPath id="hexclip"><polygon points="128.00,32.00 190.35,68.00 190.35,140.00 128.00,176.00 65.65,140.00 65.65,68.00"/></clipPath>
+</defs>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .sprite { animation: bob 1.6s steps(2) infinite; }
+    .ring { animation: spin 14s linear infinite; transform-box: view-box; transform-origin: 128px 104px; }
+    .tile { animation: flip 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes flip { 0%, 40% { transform: scaleX(1); fill: #ff8000; } 50% { transform: scaleX(0); fill: #ff8000; } 51% { fill: #ffffff; } 60%, 90% { transform: scaleX(1); fill: #ffffff; } 95% { transform: scaleX(0); fill: #ffffff; } 96%, 100% { fill: #ff8000; }
+  }
+  @keyframes bob { 50% { transform: translate(0, -2px); } }
+</style>
+<rect width="256" height="256" fill="#bdc3c9"/>
+<rect width="256" height="256" fill="url(#vig)"/>
+<g clip-path="url(#hexclip)"><rect width="256" height="256" fill="#6e7281"/><g class="ring"><rect x="123" y="54" width="10" height="16" fill="#ffffff" transform="rotate(0 128 104)"/><rect x="123" y="54" width="10" height="16" fill="#9ba0ab" transform="rotate(30 128 104)"/><rect x="123" y="54" width="10" height="16" fill="#9ba0ab" transform="rotate(60 128 104)"/><rect x="123" y="54" width="10" height="16" fill="#9ba0ab" transform="rotate(90 128 104)"/><rect x="123" y="54" width="10" height="16" fill="#ffffff" transform="rotate(120 128 104)"/><rect x="123" y="54" width="10" height="16" fill="#9ba0ab" transform="rotate(150 128 104)"/><rect x="123" y="54" width="10" height="16" fill="#9ba0ab" transform="rotate(180 128 104)"/><rect x="123" y="54" width="10" height="16" fill="#9ba0ab" transform="rotate(210 128 104)"/><rect x="123" y="54" width="10" height="16" fill="#ffffff" transform="rotate(240 128 104)"/><rect x="123" y="54" width="10" height="16" fill="#9ba0ab" transform="rotate(270 128 104)"/><rect x="123" y="54" width="10" height="16" fill="#9ba0ab" transform="rotate(300 128 104)"/><rect x="123" y="54" width="10" height="16" fill="#9ba0ab" transform="rotate(330 128 104)"/></g><rect class="tile" x="108" y="84" width="40" height="40" fill="#ff8000"/><path d="M116 98h24M116 106h24M116 114h14" stroke="#1e1f24" stroke-width="3"/></g>
+<polygon points="128.00,30.00 192.09,67.00 192.09,141.00 128.00,178.00 63.91,141.00 63.91,67.00" fill="none" stroke="#ffeeff" stroke-width="2.5" stroke-linejoin="round"/>
+<!-- yellow sprite pointer, the family mark -->
+<g class="sprite" shape-rendering="crispEdges"><path d="M206 24h2v2h-2zM206 26h2v2h-2zM208 26h2v2h-2zM206 28h2v2h-2zM210 28h2v2h-2zM206 30h2v2h-2zM212 30h2v2h-2zM206 32h2v2h-2zM214 32h2v2h-2zM206 34h2v2h-2zM216 34h2v2h-2zM206 36h2v2h-2zM218 36h2v2h-2zM206 38h2v2h-2zM220 38h2v2h-2zM206 40h2v2h-2zM214 40h2v2h-2zM216 40h2v2h-2zM218 40h2v2h-2zM220 40h2v2h-2zM206 42h2v2h-2zM210 42h2v2h-2zM212 42h2v2h-2zM216 42h2v2h-2zM206 44h2v2h-2zM208 44h2v2h-2zM212 44h2v2h-2zM216 44h2v2h-2zM206 46h2v2h-2zM214 46h2v2h-2zM218 46h2v2h-2zM214 48h2v2h-2zM216 48h2v2h-2z" fill="#000"/><path d="M208 28h2v2h-2zM208 30h2v2h-2zM210 30h2v2h-2zM208 32h2v2h-2zM210 32h2v2h-2zM212 32h2v2h-2zM208 34h2v2h-2zM210 34h2v2h-2zM212 34h2v2h-2zM214 34h2v2h-2zM208 36h2v2h-2zM210 36h2v2h-2zM212 36h2v2h-2zM214 36h2v2h-2zM216 36h2v2h-2zM208 38h2v2h-2zM210 38h2v2h-2zM212 38h2v2h-2zM214 38h2v2h-2zM216 38h2v2h-2zM218 38h2v2h-2zM208 40h2v2h-2zM210 40h2v2h-2zM212 40h2v2h-2zM208 42h2v2h-2zM214 42h2v2h-2zM214 44h2v2h-2zM216 46h2v2h-2z" fill="#ffd93b"/></g>
+<!-- name plate: left bar, cut bottom-right corner, hard offset shadow -->
+<path d="M28 202h208v26l-8 8H28z" fill="#000"/>
+<path d="M24 198h208v26l-8 8H24z" fill="#6e7281"/>
+<rect x="24" y="198" width="5" height="34" fill="#ff8000"/>
+<path d="M71.77 223.23Q67.82 223.23 65.85 221.55Q63.89 219.87 63.89 216.48Q63.89 214.27 64.87 212.77Q65.85 211.26 67.7 210.5Q69.54 209.73 72.1 209.73Q73.87 209.73 75.26 210.01Q76.65 210.28 77.63 210.86Q78.61 211.44 79.12 212.33Q79.63 213.23 79.63 214.46H78Q78 213.44 77.51 212.8Q77.03 212.15 76.2 211.79Q75.37 211.44 74.32 211.31Q73.28 211.17 72.15 211.17Q70.83 211.17 69.65 211.43Q68.48 211.7 67.56 212.29Q66.65 212.88 66.13 213.85Q65.61 214.83 65.61 216.22V216.68Q65.61 218.55 66.4 219.67Q67.18 220.79 68.56 221.29Q69.94 221.79 71.74 221.79Q74.08 221.79 75.44 221.29Q76.81 220.8 77.4 219.89Q78 218.99 78 217.8V217.48H71.83V216.09H79.65V223H78.44L78.22 220.99Q77.56 221.82 76.54 222.31Q75.51 222.8 74.29 223.02Q73.06 223.23 71.77 223.23ZM84.89 223V209.96H94.44Q95.7 209.96 96.57 210.46Q97.43 210.97 97.88 211.84Q98.33 212.71 98.33 213.8Q98.33 215.05 97.69 216.03Q97.04 217.01 95.81 217.42L98.67 223H96.78L94.1 217.7H86.57V223ZM86.57 216.27H94.11Q95.3 216.27 95.96 215.58Q96.62 214.89 96.62 213.82Q96.62 213.09 96.33 212.55Q96.03 212 95.47 211.7Q94.91 211.4 94.11 211.4H86.57ZM103.02 223V209.96H115.71V211.4H104.7V215.59H114.66V217.03H104.7V221.56H115.86V223ZM125.38 223V217.56L118.87 209.96H120.94L126.17 216.14H126.39L131.66 209.96H133.62L127.06 217.56V223ZM143.46 223V222.13L153.9 211.4H144.07V209.96H156.75V210.8L146.25 221.56H156.9V223ZM161.23 223V209.96H162.91V223ZM168.34 223V209.96H170.02L178.67 218.92Q178.88 219.12 179.14 219.4Q179.4 219.69 179.66 219.96Q179.92 220.23 180.1 220.44H180.24Q180.23 220.12 180.22 219.59Q180.21 219.07 180.21 218.65V209.96H181.86V223H180.31L171.59 213.95Q171.17 213.53 170.76 213.07Q170.34 212.6 170.1 212.34H169.96Q169.97 212.69 169.98 213.29Q169.98 213.88 169.98 214.39V223ZM187.28 223V209.96H199.97V211.4H188.96V215.59H198.92V217.03H188.96V221.56H200.12V223Z" fill="#fff"/>
 </svg>

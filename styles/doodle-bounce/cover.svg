@@ -1,44 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <style>
-    .hop { transform-box: fill-box; transform-origin: 50% 100%; animation: hop 1.6s infinite; }
-    .shadow { transform-box: fill-box; transform-origin: 50% 50%; animation: shadow 1.6s infinite; }
-    .tail { transform-box: fill-box; transform-origin: 0% 100%; animation: wag 1.6s ease-in-out infinite; }
-    .arc { stroke-dasharray: 3 14; animation: dash 1.6s linear infinite; }
-    @keyframes hop {
-      0%, 100% { transform: scale(1.12, .88); animation-timing-function: cubic-bezier(.2,.7,.3,1); }
-      30% { transform: translateY(-34px) scale(.92, 1.1); animation-timing-function: cubic-bezier(.7,0,.8,.3); }
-      60% { transform: translateY(0) scale(1.14, .86); animation-timing-function: ease-out; }
-      76% { transform: scale(.97, 1.04); }
-    }
-    @keyframes shadow { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(.6); } }
-    @keyframes wag { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
-    @keyframes dash { to { stroke-dashoffset: -34; } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-  </style>
-  <rect width="256" height="256" fill="#fff"/>
-  <!-- tiles: the name plaque and two side pockets -->
-  <rect x="8" y="10" width="240" height="104" rx="26" fill="#f3f3f3"/>
-  <rect x="12" y="128" width="28" height="84" rx="12" fill="#f3f3f3"/>
-  <rect x="216" y="128" width="28" height="84" rx="12" fill="#f3f3f3"/>
-  <!-- name: heavy rounded strokes, bouncing baseline, marigold drop -->
-  <defs><g id="n"><path transform="translate(23.5 26) rotate(-3 12 15)" d="M0 0H10Q24 0 24 15Q24 30 10 30H0Z"/><path transform="translate(60.5 23) rotate(0 12 15)" d="M12 0Q24 0 24 15Q24 30 12 30Q0 30 0 15Q0 0 12 0Z"/><path transform="translate(97.5 28) rotate(3 12 15)" d="M12 0Q24 0 24 15Q24 30 12 30Q0 30 0 15Q0 0 12 0Z"/><path transform="translate(134.5 24) rotate(0 12 15)" d="M0 0H10Q24 0 24 15Q24 30 10 30H0Z"/><path transform="translate(171.5 28) rotate(-3 12 15)" d="M0 0V30H24"/><path transform="translate(208.5 26) rotate(2 12 15)" d="M24 0H0V30H24M0 15H18"/><path transform="translate(23.5 73) rotate(-3 12 15)" d="M0 0V30H12Q24 30 24 22.5Q24 15 12 15H0M12 15Q21 15 21 7.5Q21 0 12 0H0"/><path transform="translate(60.5 75) rotate(0 12 15)" d="M12 0Q24 0 24 15Q24 30 12 30Q0 30 0 15Q0 0 12 0Z"/><path transform="translate(97.5 70) rotate(3 12 15)" d="M0 0V16Q0 30 12 30Q24 30 24 16V0"/><path transform="translate(134.5 74) rotate(0 12 15)" d="M0 30V0L24 30V0"/><path transform="translate(171.5 69) rotate(-3 12 15)" d="M24 5Q20 0 12 0Q0 0 0 15Q0 30 12 30Q20 30 24 25"/><path transform="translate(208.5 73) rotate(2 12 15)" d="M24 0H0V30H24M0 15H18"/></g></defs>
-  <use href="#n" x="3" y="4" fill="none" stroke="#fdb94d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <use href="#n" fill="none" stroke="#333" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <g transform="translate(128 244) scale(.98) translate(-128 -232)">
-  <!-- bounce trail -->
-  <path class="arc" d="M60 214C74 150 98 112 128 104" fill="none" stroke="#fdb94d" stroke-width="7" stroke-linecap="round"/>
-  <path class="arc" d="M196 214C182 150 158 112 128 104" fill="none" stroke="#fdb94d" stroke-width="7" stroke-linecap="round"/>
-  <!-- ground and shadow -->
-  <path d="M24 232h208" stroke="#f3f3f3" stroke-width="10" stroke-linecap="round"/>
-  <ellipse class="shadow" cx="128" cy="232" rx="54" ry="6" fill="#e4e4e4"/>
-  <!-- the cat: one ink line, a marigold tail -->
-  <g class="hop" fill="none" stroke="#333" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <path class="tail" d="M176 224c26 2 40-18 30-38c-4-8-14-8-16 0" stroke="#fdb94d"/>
-    <path d="M82 226c-12-18-12-46 0-62c-4-18-4-36 0-52l26 16c14-5 26-5 40 0l26-16c4 16 4 34 0 52c12 16 12 44 0 62c-14 6-78 6-92 0z" fill="#fff"/>
-    <circle cx="108" cy="152" r="5" fill="#333" stroke="none"/>
-    <circle cx="148" cy="152" r="5" fill="#333" stroke="none"/>
-    <path d="M120 166q4 6 8 0q4 6 8 0" stroke-width="5"/>
-    <path d="M86 160l-16-3M86 170l-15 5M170 160l16-3M170 170l15 5" stroke-width="4"/>
-  </g>
-  </g>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .l { animation: wave 2s cubic-bezier(.3,.6,.4,1) infinite; animation-delay: calc(var(--i) * 70ms); transform-box: fill-box; transform-origin: 50% 100%; }
+    .hop { animation: hop 2s infinite; transform-box: view-box; transform-origin: 128px 228px; }
+    .shadow { animation: shadow 2s infinite; transform-box: fill-box; transform-origin: center; }
+    .tail { animation: wag 1s ease-in-out infinite; transform-box: fill-box; transform-origin: 0% 100%; }
+    .dot { animation: dot 1.2s ease-in-out infinite; animation-delay: calc(var(--d) * 150ms); }
+  }
+  @keyframes wave { 0%, 40%, 100% { transform: translateY(0) scale(1, 1); } 10% { transform: translateY(-7px) scale(.94, 1.08); } 22% { transform: translateY(0) scale(1.08, .92); } 30% { transform: scale(.98, 1.02); } }
+  @keyframes hop {
+    0%, 55%, 100% { transform: translateY(0) scale(1, 1); }
+    60% { transform: translateY(0) scale(1.12, .88); animation-timing-function: cubic-bezier(.2,.7,.3,1); }
+    75% { transform: translateY(-16px) scale(.94, 1.08); animation-timing-function: cubic-bezier(.7,0,.8,.3); }
+    88% { transform: translateY(0) scale(1.12, .88); }
+    94% { transform: scale(.97, 1.03); }
+  }
+  @keyframes shadow { 0%, 60%, 88%, 100% { transform: scale(1); } 75% { transform: scale(.65); } }
+  @keyframes wag { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+  @keyframes dot { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
+</style>
+<rect width="256" height="256" fill="#fff"/>
+<!-- name: marigold drop, then ink; a same-colour round stroke softens the corners -->
+<g stroke-linejoin="round">
+  <g fill="#fdb94d" stroke="#fdb94d" stroke-width="3" transform="translate(3 4)"><path class="l" style="--i:0" d="M57.85 44.38Q57.85 53.02 53.08 57.75Q48.31 62.47 39.66 62.47Q34.45 62.47 29.79 61.77V27.92Q34.45 27.22 39.66 27.22Q48.31 27.22 53.08 31.76Q57.85 36.29 57.85 44.38ZM50.24 44.38Q50.24 33.47 40.27 33.47Q38.91 33.47 37.64 33.75V55.94Q38.91 56.22 40.27 56.22Q50.24 56.22 50.24 44.38Z"/>
+<path class="l" style="--i:1" d="M66.43 31.97Q71.15 27.22 79.1 27.22Q87.04 27.22 91.76 31.97Q96.49 36.71 96.49 44.84Q96.49 52.98 91.76 57.72Q87.04 62.47 79.1 62.47Q71.15 62.47 66.43 57.72Q61.71 52.98 61.71 44.84Q61.71 36.71 66.43 31.97ZM72.31 53.07Q74.73 55.89 79.1 55.89Q83.47 55.89 85.89 53.07Q88.31 50.25 88.31 44.84Q88.31 39.44 85.89 36.62Q83.47 33.8 79.1 33.8Q74.73 33.8 72.31 36.62Q69.88 39.44 69.88 44.84Q69.88 50.25 72.31 53.07Z"/>
+<path class="l" style="--i:2" d="M105.06 31.97Q109.79 27.22 117.73 27.22Q125.67 27.22 130.4 31.97Q135.12 36.71 135.12 44.84Q135.12 52.98 130.4 57.72Q125.67 62.47 117.73 62.47Q109.79 62.47 105.06 57.72Q100.34 52.98 100.34 44.84Q100.34 36.71 105.06 31.97ZM110.94 53.07Q113.36 55.89 117.73 55.89Q122.1 55.89 124.52 53.07Q126.94 50.25 126.94 44.84Q126.94 39.44 124.52 36.62Q122.1 33.8 117.73 33.8Q113.36 33.8 110.94 36.62Q108.52 39.44 108.52 44.84Q108.52 50.25 110.94 53.07Z"/>
+<path class="l" style="--i:3" d="M169.15 44.38Q169.15 53.02 164.38 57.75Q159.61 62.47 150.96 62.47Q145.74 62.47 141.09 61.77V27.92Q145.74 27.22 150.96 27.22Q159.61 27.22 164.38 31.76Q169.15 36.29 169.15 44.38ZM161.53 44.38Q161.53 33.47 151.57 33.47Q150.21 33.47 148.94 33.75V55.94Q150.21 56.22 151.57 56.22Q161.53 56.22 161.53 44.38Z"/>
+<path class="l" style="--i:4" d="M183.34 27.69V55.37H197.82V62H175.12V27.69Z"/>
+<path class="l" style="--i:5" d="M212.72 34.13V41.13H225.74V47.2H212.72V55.56H226.68V62H204.73V27.69H226.68V34.13Z"/>
+<path class="l" style="--i:6" d="M38.18 89.27H39.73Q46.6 89.27 46.6 85.18Q46.6 81.28 40.81 81.28Q39.36 81.28 38.18 81.56ZM38.18 95.01V104.12Q39.55 104.41 41 104.41Q44.34 104.41 45.89 103.16Q47.44 101.92 47.44 99.33Q47.44 95.01 40.34 95.01ZM54.91 100.13Q54.91 105.39 51.48 107.93Q48.05 110.47 40.67 110.47Q35.22 110.47 30.33 109.77V75.92Q34.99 75.22 40.2 75.22Q53.83 75.22 53.83 84.01Q53.83 86.97 51.91 89.09Q49.98 91.2 46.78 91.72V91.81Q50.54 92.28 52.73 94.58Q54.91 96.89 54.91 100.13Z"/>
+<path class="l" style="--i:7" d="M63.49 79.97Q68.22 75.22 76.16 75.22Q84.1 75.22 88.83 79.97Q93.55 84.71 93.55 92.84Q93.55 100.98 88.83 105.72Q84.1 110.47 76.16 110.47Q68.22 110.47 63.49 105.72Q58.77 100.98 58.77 92.84Q58.77 84.71 63.49 79.97ZM69.37 101.07Q71.79 103.89 76.16 103.89Q80.53 103.89 82.95 101.07Q85.37 98.25 85.37 92.84Q85.37 87.44 82.95 84.62Q80.53 81.8 76.16 81.8Q71.79 81.8 69.37 84.62Q66.95 87.44 66.95 92.84Q66.95 98.25 69.37 101.07Z"/>
+<path class="l" style="--i:8" d="M107.13 75.69V96.51Q107.13 104.03 112.87 104.03Q118.55 104.03 118.55 96.51V75.69H126.45V95.99Q126.45 103.14 122.92 106.8Q119.4 110.47 112.77 110.47Q106.14 110.47 102.6 106.8Q99.05 103.14 99.05 95.99V75.69Z"/>
+<path class="l" style="--i:9" d="M134.06 110V75.69H141.86L154.04 96.75H154.13V75.69H161.93V110H154.13L141.96 88.94H141.86V110Z"/>
+<path class="l" style="--i:10" d="M186.7 81.66Q181.77 81.66 178.92 84.62Q176.08 87.58 176.08 92.84Q176.08 98.02 179.04 101.02Q182 104.03 186.7 104.03Q190.79 104.03 194.79 101.45L197.04 107.27Q192.34 110.47 185.9 110.47Q177.73 110.47 172.81 105.72Q167.9 100.98 167.9 92.84Q167.9 84.62 172.67 79.92Q177.44 75.22 185.9 75.22Q192.34 75.22 197.04 78.42L194.79 84.24Q190.79 81.66 186.7 81.66Z"/>
+<path class="l" style="--i:11" d="M212.18 82.13V89.13H225.2V95.19H212.18V103.56H226.14V110H204.19V75.69H226.14V82.13Z"/>
+</g>
+  <g fill="#333" stroke="#333" stroke-width="3"><path class="l" style="--i:0" d="M57.85 44.38Q57.85 53.02 53.08 57.75Q48.31 62.47 39.66 62.47Q34.45 62.47 29.79 61.77V27.92Q34.45 27.22 39.66 27.22Q48.31 27.22 53.08 31.76Q57.85 36.29 57.85 44.38ZM50.24 44.38Q50.24 33.47 40.27 33.47Q38.91 33.47 37.64 33.75V55.94Q38.91 56.22 40.27 56.22Q50.24 56.22 50.24 44.38Z"/>
+<path class="l" style="--i:1" d="M66.43 31.97Q71.15 27.22 79.1 27.22Q87.04 27.22 91.76 31.97Q96.49 36.71 96.49 44.84Q96.49 52.98 91.76 57.72Q87.04 62.47 79.1 62.47Q71.15 62.47 66.43 57.72Q61.71 52.98 61.71 44.84Q61.71 36.71 66.43 31.97ZM72.31 53.07Q74.73 55.89 79.1 55.89Q83.47 55.89 85.89 53.07Q88.31 50.25 88.31 44.84Q88.31 39.44 85.89 36.62Q83.47 33.8 79.1 33.8Q74.73 33.8 72.31 36.62Q69.88 39.44 69.88 44.84Q69.88 50.25 72.31 53.07Z"/>
+<path class="l" style="--i:2" d="M105.06 31.97Q109.79 27.22 117.73 27.22Q125.67 27.22 130.4 31.97Q135.12 36.71 135.12 44.84Q135.12 52.98 130.4 57.72Q125.67 62.47 117.73 62.47Q109.79 62.47 105.06 57.72Q100.34 52.98 100.34 44.84Q100.34 36.71 105.06 31.97ZM110.94 53.07Q113.36 55.89 117.73 55.89Q122.1 55.89 124.52 53.07Q126.94 50.25 126.94 44.84Q126.94 39.44 124.52 36.62Q122.1 33.8 117.73 33.8Q113.36 33.8 110.94 36.62Q108.52 39.44 108.52 44.84Q108.52 50.25 110.94 53.07Z"/>
+<path class="l" style="--i:3" d="M169.15 44.38Q169.15 53.02 164.38 57.75Q159.61 62.47 150.96 62.47Q145.74 62.47 141.09 61.77V27.92Q145.74 27.22 150.96 27.22Q159.61 27.22 164.38 31.76Q169.15 36.29 169.15 44.38ZM161.53 44.38Q161.53 33.47 151.57 33.47Q150.21 33.47 148.94 33.75V55.94Q150.21 56.22 151.57 56.22Q161.53 56.22 161.53 44.38Z"/>
+<path class="l" style="--i:4" d="M183.34 27.69V55.37H197.82V62H175.12V27.69Z"/>
+<path class="l" style="--i:5" d="M212.72 34.13V41.13H225.74V47.2H212.72V55.56H226.68V62H204.73V27.69H226.68V34.13Z"/>
+<path class="l" style="--i:6" d="M38.18 89.27H39.73Q46.6 89.27 46.6 85.18Q46.6 81.28 40.81 81.28Q39.36 81.28 38.18 81.56ZM38.18 95.01V104.12Q39.55 104.41 41 104.41Q44.34 104.41 45.89 103.16Q47.44 101.92 47.44 99.33Q47.44 95.01 40.34 95.01ZM54.91 100.13Q54.91 105.39 51.48 107.93Q48.05 110.47 40.67 110.47Q35.22 110.47 30.33 109.77V75.92Q34.99 75.22 40.2 75.22Q53.83 75.22 53.83 84.01Q53.83 86.97 51.91 89.09Q49.98 91.2 46.78 91.72V91.81Q50.54 92.28 52.73 94.58Q54.91 96.89 54.91 100.13Z"/>
+<path class="l" style="--i:7" d="M63.49 79.97Q68.22 75.22 76.16 75.22Q84.1 75.22 88.83 79.97Q93.55 84.71 93.55 92.84Q93.55 100.98 88.83 105.72Q84.1 110.47 76.16 110.47Q68.22 110.47 63.49 105.72Q58.77 100.98 58.77 92.84Q58.77 84.71 63.49 79.97ZM69.37 101.07Q71.79 103.89 76.16 103.89Q80.53 103.89 82.95 101.07Q85.37 98.25 85.37 92.84Q85.37 87.44 82.95 84.62Q80.53 81.8 76.16 81.8Q71.79 81.8 69.37 84.62Q66.95 87.44 66.95 92.84Q66.95 98.25 69.37 101.07Z"/>
+<path class="l" style="--i:8" d="M107.13 75.69V96.51Q107.13 104.03 112.87 104.03Q118.55 104.03 118.55 96.51V75.69H126.45V95.99Q126.45 103.14 122.92 106.8Q119.4 110.47 112.77 110.47Q106.14 110.47 102.6 106.8Q99.05 103.14 99.05 95.99V75.69Z"/>
+<path class="l" style="--i:9" d="M134.06 110V75.69H141.86L154.04 96.75H154.13V75.69H161.93V110H154.13L141.96 88.94H141.86V110Z"/>
+<path class="l" style="--i:10" d="M186.7 81.66Q181.77 81.66 178.92 84.62Q176.08 87.58 176.08 92.84Q176.08 98.02 179.04 101.02Q182 104.03 186.7 104.03Q190.79 104.03 194.79 101.45L197.04 107.27Q192.34 110.47 185.9 110.47Q177.73 110.47 172.81 105.72Q167.9 100.98 167.9 92.84Q167.9 84.62 172.67 79.92Q177.44 75.22 185.9 75.22Q192.34 75.22 197.04 78.42L194.79 84.24Q190.79 81.66 186.7 81.66Z"/>
+<path class="l" style="--i:11" d="M212.18 82.13V89.13H225.2V95.19H212.18V103.56H226.14V110H204.19V75.69H226.14V82.13Z"/>
+</g>
+</g>
+<!-- the soft grey tile the cat lives on, with a quiet loader -->
+<rect x="20" y="132" width="216" height="108" rx="20" fill="#f8f8f8"/>
+<g fill="#c2c2c2"><circle class="dot" style="--d:0" cx="38" cy="222" r="3"/><circle class="dot" style="--d:1" cx="48" cy="222" r="3"/><circle class="dot" style="--d:2" cx="58" cy="222" r="3"/></g>
+<ellipse class="shadow" cx="128" cy="228" rx="36" ry="4.5" fill="#ebebeb"/>
+<g class="hop"><g transform="translate(128 228) scale(.8)" fill="none" stroke="#333" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+  <path class="tail" d="M40 -10c24 2 36-16 27-34c-4-7-12-7-14 0" stroke="#fdb94d"/>
+  <path d="M-44 -6c-10-15-10-38 0-52c-4-15-4-30 0-44l22 13c12-4 22-4 34 0l22-13c4 14 4 29 0 44c10 14 10 37 0 52c-12 5-66 5-78 0z" fill="#fff"/>
+  <circle cx="-17" cy="-59" r="4.5" fill="#333" stroke="none"/>
+  <circle cx="17" cy="-59" r="4.5" fill="#333" stroke="none"/>
+  <path d="M-7 -47q3.5 5 7 0q3.5 5 7 0" stroke-width="4.5"/>
+  <path d="M-41 -53l-13-3M-41 -44l-12 4M41 -53l13-3M41 -44l12 4" stroke-width="3.5"/></g></g>
 </svg>
