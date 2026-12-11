@@ -3,20 +3,29 @@
 
 const root = document.documentElement;
 const params = new URLSearchParams(location.search);
-const SLUG = /^[a-z0-9][a-z0-9-]*$/;
+const SLUG = /^[a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)?$/; // a style, or <parent>/<variant>
 const isStatic = params.get('static') === '1';
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const inFrame = window.parent !== window;
 
 if (isStatic) root.classList.add('is-static');
+// ?theme=dark: a style's dark tokens live under :root[data-theme="dark"]; set before first paint.
+if (params.get('theme') === 'dark') root.dataset.theme = 'dark';
 
-// The build injects window.__styleVersions = { slug: { css, js } } (content hashes) so cached copies never go stale.
+// The build injects window.__styleVersions = { slug: { css, js, def? } } (content hashes; def = the parent's default_variant) so cached copies never go stale.
 const versions = window.__styleVersions ?? {};
+const resolve = (slug) => (versions[slug]?.def ? `${slug}/${versions[slug].def}` : slug);
+// A variant's CSS is a layer on top of its parent's, in this order.
+const layers = (slug) => (slug.includes('/') ? [slug.split('/')[0], slug] : [slug]);
 const styleHref = (slug) => `/styles/${slug}/style.css${versions[slug]?.css ? `?v=${versions[slug].css}` : ''}`;
-const initialSlug = SLUG.test(params.get('style') ?? '') ? params.get('style') : null;
+const initialSlug = SLUG.test(params.get('style') ?? '') ? resolve(params.get('style')) : null;
 if (initialSlug) {
-  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', id: 'skin', href: styleHref(initialSlug) });
-  document.getElementById('base').after(link);
+  let prev = document.getElementById('base');
+  layers(initialSlug).forEach((slug, i) => {
+    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', id: i ? 'skin-variant' : 'skin', href: styleHref(slug) });
+    prev.after(link);
+    prev = link;
+  });
 }
 
 /* ---------------------------------------------------------------- style.js behaviour */
@@ -38,16 +47,21 @@ async function mountBehaviour(slug) {
   if (!slug) return;
   // The built manifest lists which styles ship a style.js, so styles without one cost no request.
   manifest ??= fetch('/styles.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
-  const js = (await manifest).find?.((s) => s.slug === slug)?.js;
-  if (!js) return;
-  try {
-    const url = new URL(js, location.href);
-    const mod = await import(url.pathname + url.search);
-    const result = mod.default?.({ root, doc: document, reducedMotion: reduceMotion.matches, isStatic });
-    teardown = typeof result === 'function' ? result : null;
-  } catch (err) {
-    console.error(`style.js for ${slug} failed`, err);
+  const [base, ...rest] = layers(slug);
+  const parent = (await manifest).find?.((s) => s.slug === base);
+  // The parent's behaviour runs first, then the variant's; teardown runs in reverse.
+  const stops = [];
+  for (const js of [parent?.js, ...rest.map((v) => parent?.variants?.find((x) => x.slug === v)?.js)].filter(Boolean)) {
+    try {
+      const url = new URL(js, location.href);
+      const mod = await import(url.pathname + url.search);
+      const result = mod.default?.({ root, doc: document, reducedMotion: reduceMotion.matches, isStatic });
+      if (typeof result === 'function') stops.push(result);
+    } catch (err) {
+      console.error(`style.js for ${slug} failed`, err);
+    }
   }
+  teardown = () => { for (const stop of stops.reverse()) { try { stop(); } catch (err) { console.error('style.js teardown failed', err); } } };
 }
 
 /* ---------------------------------------------------------------- links between template pages keep the style */
@@ -61,6 +75,7 @@ function syncPageLinks() {
     if (url.origin !== location.origin || !PAGE.test(url.pathname)) continue;
     if (currentSlug) url.searchParams.set('style', currentSlug); else url.searchParams.delete('style');
     if (isStatic) url.searchParams.set('static', '1');
+    if (root.dataset.theme) url.searchParams.set('theme', root.dataset.theme); else url.searchParams.delete('theme');
     a.href = url.pathname + url.search + url.hash;
   }
 }
@@ -82,35 +97,49 @@ function refreshTokens() {
 /* ---------------------------------------------------------------- style swap */
 let swapSeq = 0;
 
-function loadSheet(href) {
-  return new Promise((resolve, reject) => {
-    // media="not all" downloads and parses the sheet without applying it.
+function loadSheets(hrefs) {
+  // media="not all" downloads and parses a sheet without applying it. Inserted in order right after base.css.
+  let prev = document.getElementById('base');
+  const links = hrefs.map((href) => {
     const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href, media: 'not all' });
-    link.onload = () => resolve(link);
-    link.onerror = () => { link.remove(); reject(new Error(`Could not load ${href}`)); };
-    document.getElementById('base').after(link);
+    prev.after(link);
+    prev = link;
+    return new Promise((ok, fail) => { link.onload = () => ok(link); link.onerror = () => fail(new Error(`Could not load ${href}`)); });
+  });
+  return Promise.all(links).catch((err) => {
+    for (const l of document.querySelectorAll('link[media="not all"]')) l.remove();
+    throw err;
   });
 }
 
-async function setStyle({ slug, href, direction }) {
+async function setStyle({ slug, href, direction, theme }) {
   const seq = ++swapSeq;
-  const next = href || slug ? await loadSheet(href || styleHref(slug)) : null;
-  if (seq !== swapSeq) { next?.remove(); return false; }
+  const next = href || slug ? await loadSheets(href ? [href] : layers(slug).map(styleHref)) : [];
+  if (seq !== swapSeq) { for (const l of next) l.remove(); return false; }
 
+  const animate = 'startViewTransition' in document && typeof ViewTransition !== 'undefined'
+    && 'types' in ViewTransition.prototype && !reduceMotion.matches && !isStatic && !document.hidden;
+  let line; // the sweeping edge: exists only in the new state, so it is drawn by the new style
   const swap = async () => {
     unmountBehaviour();
-    document.getElementById('skin')?.remove();
-    if (next) { next.id = 'skin'; next.media = 'all'; }
+    for (const id of ['skin', 'skin-variant']) document.getElementById(id)?.remove();
+    if (theme === 'dark') root.dataset.theme = 'dark';
+    else if (theme === 'light') delete root.dataset.theme;
+    next.forEach((l, i) => { l.id = i ? 'skin-variant' : 'skin'; l.media = 'all'; });
+    if (animate) {
+      line = Object.assign(document.createElement('div'), { id: 'vt-line' });
+      line.setAttribute('aria-hidden', 'true');
+      document.body.append(line);
+    }
     void document.body.offsetHeight; // lay out with the new sheet so its fonts start loading
     await document.fonts.ready;
     refreshTokens();
   };
 
-  const animate = 'startViewTransition' in document && typeof ViewTransition !== 'undefined'
-    && 'types' in ViewTransition.prototype && !reduceMotion.matches && !isStatic && !document.hidden;
   if (animate) {
     const vt = document.startViewTransition({ update: swap, types: [direction === 'back' ? 'back' : 'forward'] });
     await vt.finished.catch(() => {});
+    line?.remove();
   } else {
     await swap();
   }
@@ -131,13 +160,13 @@ addEventListener('message', (e) => {
   if (!inFrame || e.source !== window.parent) return;
   const d = e.data;
   if (d?.type !== 'catalog:set-style') return;
-  const slug = d.slug ?? null;
+  const slug = d.slug ? resolve(d.slug) : null;
   const href = sameOriginHref(d.href);
   if ((slug !== null && !SLUG.test(slug)) || href === undefined) {
     window.parent.postMessage({ type: 'catalog:style-error', slug, message: 'Invalid slug or href' }, '*');
     return;
   }
-  setStyle({ slug, href, direction: d.direction }).then(
+  setStyle({ slug, href, direction: d.direction, theme: d.theme }).then(
     (applied) => applied && window.parent.postMessage({ type: 'catalog:style-applied', slug }, '*'),
     (err) => window.parent.postMessage({ type: 'catalog:style-error', slug, message: err.message }, '*'),
   );

@@ -343,3 +343,30 @@ td.lv-default a:hover, td.lv-derived a:hover { text-decoration: underline; }
 .markdown table { border-collapse: collapse; }
 .markdown th, .markdown td { border: 1px solid var(--line); padding: 4px 8px; text-align: start; }
 .markdown code { font-family: var(--mono); font-size: .92em; }
+
+/* ---------- variants and themes ---------- */
+/* variant pills float over the bottom of the preview, only for the current style when it has variants */
+.vbar { position: absolute; inset: auto 0 12px; z-index: 3; display: flex; justify-content: center; pointer-events: none; }
+[data-view=grid] .vbar { display: none; }
+.variants { display: flex; gap: 4px; max-inline-size: calc(100% - 24px); margin: 0; padding: 4px; list-style: none; overflow-x: auto; scrollbar-width: none;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--bg); box-shadow: 0 6px 20px rgb(0 0 0 / .22); pointer-events: auto; }
+.variants[hidden], .variant[hidden] { display: none; }
+.variant { position: relative; flex: none; }
+.variant .mixbox { display: none; position: absolute; inset: 0 auto auto 0; z-index: 1; margin: 0; accent-color: var(--accent); }
+[data-mixing] .variant .mixbox { display: block; }
+.vpick { display: flex; align-items: center; gap: 6px; min-block-size: 32px; padding: 3px 12px 3px 4px; border: 0; border-radius: 999px; background: none; font-size: 13px; white-space: nowrap; }
+.vpick .art { inline-size: 24px; block-size: 24px; border-radius: 50%; }
+.vpick:hover { background: var(--bg-2); }
+.vpick[aria-current=true] { background: var(--fg); color: var(--bg); }
+.card-variants { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.card-variants li[hidden] { display: none; }
+.card-variant { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 4px; min-block-size: 28px; padding: 2px 8px 2px 3px; border-radius: 999px; font-size: 12px; }
+.card-variant .art { inline-size: 20px; block-size: 20px; border-radius: 50%; }
+.variant-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.variant-list li { display: flex; gap: 12px; align-items: start; }
+.variant-list h3 { margin: 0; font-size: 15px; }
+.variant-list p { margin: 2px 0 4px; }
+.variant-row th { padding-inline-start: 20px; font-weight: 400; }
+td[data-inherited] a { opacity: .55; }
+#theme[aria-pressed=true] { background: var(--fg); color: var(--bg); }
+#theme[hidden] { display: none; }

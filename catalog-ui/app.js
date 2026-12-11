@@ -144,8 +144,7 @@ function composer(form, extra, onPosted) {
     const text = form.elements.text.value.trim();
     const lines = form.elements.links.value.split('\n').map((l) => l.trim()).filter(Boolean);
     const bad = lines.find((l) => !/^https?:\/\/\S+$/.test(l));
-    const problem = name && !name.value.trim() ? [name, 'Style name is empty']
-      : bad ? [form.elements.links, `Not a link: ${bad}`]
+    const problem = bad ? [form.elements.links, `Not a link: ${bad}`]
       : !text && !lines.length && !files.length ? [form.elements.text, 'Nothing to post'] : null;
     if (problem) {
       problem[0].setAttribute('aria-invalid', 'true');
@@ -157,7 +156,8 @@ function composer(form, extra, onPosted) {
     button.disabled = true;
     status.textContent = files.length ? 'Uploading' : 'Posting';
     try {
-      const item = await postItem({ ...extra(), ...(name && { style_name: name.value.trim() }), text, links: lines,
+      // empty name = the style session picks one; the inbox needs a name or a parent, so send a marker
+      const item = await postItem({ ...extra(), ...(name && { style_name: name.value.trim() || 'Unnamed' }), text, links: lines,
         files: await Promise.all(files.map(async (f) => ({ name: f.name, data: await dataUrl(f) }))) });
       if (!item) { status.textContent = ''; return; }
       form.reset();
@@ -186,8 +186,27 @@ function catalog() {
   const more = $('#current-more');
 
   const listed = (el) => !el.hidden;
-  const rowOf = (slug) => rows.find((r) => r.dataset.slug === slug);
-  let current = rowOf(params.get('style'))?.hidden === false ? params.get('style') : rows[0].dataset.slug;
+  const rowOf = (slug) => rows.find((r) => r.dataset.slug === slug?.split('/')[0]);
+  const variants = $$('.variant');
+  // every look in strip order: each style, then its variants
+  const looks = rows.flatMap((r) => [r, ...variants.filter((v) => v.dataset.slug.startsWith(`${r.dataset.slug}/`))]);
+  const lookOf = (slug) => looks.find((l) => l.dataset.slug === slug);
+  // plain <parent> means its default variant when it names one
+  const resolve = (slug) => (rowOf(slug)?.dataset.default && !slug.includes('/') ? `${slug}/${rowOf(slug).dataset.default}` : slug);
+  const wanted = resolve(params.get('style') ?? '');
+  let current = lookOf(wanted) && rowOf(wanted).hidden === false ? wanted : rows[0].dataset.slug;
+  // the dark preference survives switching to styles without a dark theme
+  let theme = params.get('theme') === 'dark' ? 'dark' : 'light';
+  const themes = (slug) => (lookOf(slug)?.dataset.themes ?? 'light').split(' ');
+  const shownTheme = (slug) => (theme === 'dark' && themes(slug).includes('dark') ? 'dark' : 'light');
+  const themeBtn = $('#theme');
+  themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+  themeBtn.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+    sync();
+    if (loaded) post(current, 'forward');
+  });
   const pageList = JSON.parse(frame.dataset.pages); // [[key, path]]
   const pages = pageList.map(([key]) => key);
   let page = pages.includes(params.get('page')) ? params.get('page') : pages[0];
@@ -209,6 +228,7 @@ function catalog() {
   function sync() {
     const p = new URLSearchParams({ view: document.body.dataset.view, style: current });
     if (page !== pages[0]) p.set('page', page);
+    if (theme === 'dark') p.set('theme', 'dark');
     if (stage.dataset.w) p.set('w', stage.dataset.w);
     if (drafts) p.set('drafts', '1');
     history.replaceState(null, '', `?${p}`);
@@ -219,21 +239,30 @@ function catalog() {
     sync();
     loaded = false;
     shown = current;
-    frame.src = `${pageList.find(([k]) => k === key)[1]}?style=${encodeURIComponent(current)}`;
+    frame.src = `${pageList.find(([k]) => k === key)[1]}?style=${encodeURIComponent(current).replace(/%2F/g, '/')}${shownTheme(current) === 'dark' ? '&theme=dark' : ''}`;
   }
 
   function post(slug, direction) {
     shown = slug;
-    frame.contentWindow.postMessage({ type: 'catalog:set-style', slug, href: `/styles/${slug}/style.css`, direction }, location.origin);
+    frame.contentWindow.postMessage({ type: 'catalog:set-style', slug, direction, theme: shownTheme(slug) }, location.origin);
   }
 
   function mark() {
+    const parent = current.split('/')[0];
     for (const r of rows) {
       const pick = $('.pick', r);
-      if (r.dataset.slug === current) pick.setAttribute('aria-current', 'true');
+      if (r.dataset.slug === parent) pick.setAttribute('aria-current', 'true');
       else pick.removeAttribute('aria-current');
     }
-    const name = rowOf(current).dataset.name;
+    for (const ul of $$('#vbar .variants')) ul.hidden = ul.dataset.parent !== parent;
+    for (const v of variants) {
+      const b = $('.vpick', v);
+      if (v.dataset.slug === current) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    }
+    // a toggle only where the look has both themes
+    themeBtn.hidden = !(themes(current).includes('dark') && themes(current).includes('light'));
+    const name = lookOf(current).dataset.name;
     document.title = `${name} - Style catalog`;
     more.hidden = current === 'default';
     more.href = `/s/${current}/`;
@@ -246,8 +275,9 @@ function catalog() {
   }
 
   function select(slug) {
-    if (slug === current) return;
-    const forward = rows.indexOf(rowOf(slug)) > rows.indexOf(rowOf(current));
+    slug = resolve(slug);
+    if (slug === current || !lookOf(slug)) return;
+    const forward = looks.indexOf(lookOf(slug)) > looks.indexOf(lookOf(current));
     current = slug;
     mark();
     sync();
@@ -296,11 +326,13 @@ function catalog() {
       setView('switch');
     });
   }
+  for (const v of variants) $('.vpick', v).addEventListener('click', () => select(v.dataset.slug));
   for (const c of cards) {
     $('.card-open', c).addEventListener('click', () => {
       select(c.dataset.slug);
       setView('switch');
     });
+    for (const b of $$('.card-variant', c)) b.addEventListener('click', () => { select(b.dataset.slug); setView('switch'); });
   }
 
   const hasBoxes = $$('#has-filter input');
@@ -344,7 +376,7 @@ function catalog() {
   const status = $('#mix-status');
   const mixBtn = $('#mix');
   let mode = 'mix';
-  const picked = () => rows.filter((r) => $('.mixbox', r)?.checked);
+  const picked = () => $$('.mixbox:checked').map((b) => b.closest('.row, .variant'));
   const mixText = () => {
     if (mode === 'suggest') return 'Use the style-mix skill. Pick 2 styles from the catalog that would make an interesting mix and explain why first.';
     const n = notes.value.trim();
@@ -369,6 +401,7 @@ function catalog() {
     updateMix();
   }
   $('#list').addEventListener('change', updateMix);
+  $('#vbar').addEventListener('change', updateMix);
   cancelMix.addEventListener('click', exitMix);
   function openMix(m) {
     mode = m;

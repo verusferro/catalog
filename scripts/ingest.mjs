@@ -4,7 +4,7 @@
 // Prints the source id. Re-ingesting an existing id is a no-op (delete the folder to redo).
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, extname, join, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import sharp from 'sharp';
@@ -46,10 +46,13 @@ async function processMedia(dir, file) {
   if (VID.test(file)) {
     const stem = basename(file, extname(file));
     mkdirSync(join(dir, `frames-${stem}`), { recursive: true });
-    // one frame per scene change (fallback: 1 fps), capped at 24
-    execFileSync('ffmpeg', ['-loglevel', 'error', '-i', path, '-vf', "select='gt(scene,0.25)+eq(n,0)',scale=640:-2", '-vsync', 'vfr', '-frames:v', '24', join(dir, `frames-${stem}/%03d.jpg`)]);
-    execFileSync('ffmpeg', ['-loglevel', 'error', '-i', path, '-vf', 'fps=2,scale=320:-2,tile=4x4', '-frames:v', '1', join(dir, `contact-${stem}.jpg`)]);
-    return [{ path: file, kind: 'video' }, { path: `frames-${stem}/`, kind: 'frames' }, { path: `contact-${stem}.jpg`, kind: 'contact-sheet' }];
+    // every scene change (cuts in edited videos come fast, so a low threshold), plus contact sheets covering the WHOLE video: 16 tiles per sheet, ≤128 tiles total
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-i', path, '-vf', "select='gt(scene,0.12)+eq(n,0)',scale=640:-2", '-vsync', 'vfr', '-frames:v', '120', join(dir, `frames-${stem}/%03d.jpg`)]);
+    const secs = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path]).toString()) || 60;
+    const fps = Math.min(2, 128 / secs).toFixed(3);
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-i', path, '-vf', `fps=${fps},scale=320:-2,tile=4x4`, '-vsync', 'vfr', join(dir, `contact-${stem}-%02d.jpg`)]);
+    const sheets = readdirSync(dir).filter((f) => f.startsWith(`contact-${stem}-`)).sort();
+    return [{ path: file, kind: 'video' }, { path: `frames-${stem}/`, kind: 'frames' }, ...sheets.map((s) => ({ path: s, kind: 'contact-sheet', note: `${fps} fps, 16 tiles per sheet` }))];
   }
   return [{ path: file, kind: 'file' }];
 }
@@ -132,21 +135,35 @@ async function ingestSite(url) {
       await page.screenshot({ path: join(dir, `${name}.png`), timeout: 60_000 });
       if (name === 'desktop') {
         // slow scroll so scroll-triggered motion plays in the recording, keeping a viewport shot every screen
-        const h = Math.min(await page.evaluate(() => document.documentElement.scrollHeight), 12000);
+        // pages that scroll an inner container (app shells, tern) report a 900px document: measure the tallest scroller instead
+        await page.mouse.move(720, 450);
+        const { h, inner } = await page.evaluate(() => {
+          const doc = document.documentElement.scrollHeight;
+          let best = 0;
+          for (const el of document.querySelectorAll('*')) {
+            if (el.scrollHeight > el.clientHeight + 50 && /auto|scroll/.test(getComputedStyle(el).overflowY)) best = Math.max(best, el.scrollHeight);
+          }
+          return { h: Math.min(Math.max(doc, best), 20000), inner: best > doc };
+        });
         const shots = [];
+        let last = '';
         for (let y = 0; y < h; y += 900) {
-          shots.push(await page.screenshot({ timeout: 60_000 }));
+          const shot = await page.screenshot({ timeout: 60_000 });
+          const sig = createHash('md5').update(shot).digest('hex');
+          if (sig === last) break; // wheel stopped moving anything
+          last = sig;
+          shots.push(shot);
           for (let s = 0; s < 3; s++) { await page.mouse.wheel(0, 300); await page.waitForTimeout(300); }
           await page.waitForTimeout(400);
         }
         await page.evaluate(() => scrollTo(0, 0));
         await page.waitForTimeout(500);
-        try {
-          await page.screenshot({ path: join(dir, 'desktop-full.png'), fullPage: true, clip: { x: 0, y: 0, width: 1440, height: h } });
-        } catch {
-          // some animated pages refuse a full-page capture: stitch the per-screen shots instead
-          await sharp({ create: { width: 1440, height: shots.length * 900, channels: 3, background: '#fff' } })
-            .composite(shots.map((input, i) => ({ input, left: 0, top: i * 900 }))).png().toFile(join(dir, 'desktop-full.png'));
+        const stitch = () => sharp({ create: { width: 1440, height: shots.length * 900, channels: 3, background: '#fff' } })
+          .composite(shots.map((input, i) => ({ input, left: 0, top: i * 900 }))).png().toFile(join(dir, 'desktop-full.png'));
+        if (inner) await stitch(); // a full-page screenshot cannot see inside an inner scroller
+        else {
+          try { await page.screenshot({ path: join(dir, 'desktop-full.png'), fullPage: true, clip: { x: 0, y: 0, width: 1440, height: h } }); }
+          catch { await stitch(); } // some animated pages refuse a full-page capture
         }
       }
     } catch (e) { console.error(`${name} capture stopped early:`, e.message.split('\n')[0]); }

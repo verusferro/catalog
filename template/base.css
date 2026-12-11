@@ -1801,18 +1801,39 @@ html.is-static body { pointer-events: none; }
 
 } /* end @layer base */
 
-/* Style swap from the catalog: old page slides out, new slides in (fixed chrome timing, not a style token). */
-@keyframes vt-out-left { to { translate: -100% 0; } }
-@keyframes vt-in-right { from { translate: 100% 0; } }
-@keyframes vt-out-right { to { translate: 100% 0; } }
-@keyframes vt-in-left { from { translate: -100% 0; } }
-::view-transition-old(root), ::view-transition-new(root) {
-  animation-duration: 500ms;
+/* Style swap from the catalog: the page stays put; a slanted line sweeps across, the new style behind it, the old ahead of it.
+   forward sweeps right to left, back left to right (fixed chrome timing, not a style token). The line (#vt-line, added by
+   template.js for the swap only) has its own transition name and is drawn in the new style's accent. */
+@keyframes vt-reveal-forward {
+  from { clip-path: polygon(calc(100% + 36vh) 0, 100% 0, 100% 100%, 100% 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, -36vh 100%); }
+}
+@keyframes vt-reveal-back {
+  from { clip-path: polygon(0 0, 0 0, -36vh 100%, 0 100%); }
+  to { clip-path: polygon(0 0, calc(100% + 36vh) 0, 100% 100%, 0 100%); }
+}
+@keyframes vt-line-forward { from { translate: calc(100vw + 18vh) 0; } to { translate: -18vh 0; } }
+@keyframes vt-line-back { from { translate: -18vh 0; } to { translate: calc(100vw + 18vh) 0; } }
+#vt-line {
+  position: fixed;
+  inset: -10vh auto auto 0;
+  inline-size: 3px;
+  block-size: 120vh;
+  rotate: 19.8deg; /* atan(36vh / 100vh): the same slant as the clip edge */
+  background: var(--c-accent, #fff);
+  box-shadow: 0 0 0 1px var(--c-bg, #000);
+  pointer-events: none;
+  view-transition-name: vt-line;
+}
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root), ::view-transition-group(vt-line) {
+  animation-duration: 650ms;
   animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   animation-fill-mode: both;
-  mix-blend-mode: normal;
 }
-html:active-view-transition-type(forward)::view-transition-old(root) { animation-name: vt-out-left; }
-html:active-view-transition-type(forward)::view-transition-new(root) { animation-name: vt-in-right; }
-html:active-view-transition-type(back)::view-transition-old(root) { animation-name: vt-out-right; }
-html:active-view-transition-type(back)::view-transition-new(root) { animation-name: vt-in-left; }
+::view-transition-new(root) { mix-blend-mode: normal; }
+::view-transition-new(vt-line) { animation: none; }
+html:active-view-transition-type(forward)::view-transition-new(root) { animation-name: vt-reveal-forward; }
+html:active-view-transition-type(forward)::view-transition-group(vt-line) { animation-name: vt-line-forward; }
+html:active-view-transition-type(back)::view-transition-new(root) { animation-name: vt-reveal-back; }
+html:active-view-transition-type(back)::view-transition-group(vt-line) { animation-name: vt-line-back; }

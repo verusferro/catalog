@@ -26,7 +26,7 @@ You turn references into a **style**: a re-skin of the catalog's showcase templa
 | "add to <slug>" | ingest → re-synthesize `<slug>` → bump version |
 | "fork <slug>" / chose fork after a similarity hit | copy `<slug>` to a new slug, `forked_from: <slug>`, then apply the differences |
 | "refine <slug>: <feedback>" (also from the site's feedback box) | apply feedback → bump version |
-| "process the inbox" | read `inbox/*/item.json` with `"status": "new"`. Kinds: `mix` → style-mix skill; `feedback` → refine; `submission` → intake (items with `parent` add to that submission); `comment` → read, and act if it asks for a change. Uploaded files sit next to `item.json`: ingest them by path, and ingest the `links` too. When handled, set `"status": "done"` and `"handled_by": "<slug or note>"`. Never delete or move items: the public board reads them. |
+| "process the inbox" | read `inbox/*/item.json` with `"status": "new"`. Kinds: `mix` → style-mix skill; `feedback` → refine; `submission` → intake (items with `parent` add to that submission; `style_name` "Unnamed" or empty means you name the style yourself, §4 naming); `comment` → read, and act if it asks for a change. Uploaded files sit next to `item.json`: ingest them by path, and ingest the `links` too. When handled, set `"status": "done"` and `"handled_by": "<slug or note>"`. Never delete or move items: the public board reads them. |
 
 ## 1. Ingest
 
@@ -34,10 +34,10 @@ You turn references into a **style**: a re-skin of the catalog's showcase templa
 node scripts/ingest.mjs <url|path> --note "<the owner's words, verbatim>" [--by <name>] [--all-replies] [--click "Proceed anyway"] [--wait 9000]
 ```
 - **x.com posts**: text, images, videos, and the author's own replies (`--all-replies` for everyone's). Links in posts land in `source.json.links`; ingest the ones the owner cares about as their own sources.
-- **Websites**: desktop and mobile screenshots, a per-screen scroll capture, a scroll video, and a **designlang** extraction in `extraction/` (measured colours, fonts, spacing, radii, shadows, motion via `getAnimations()`, hover/focus states, voice). Blogs, docs and app screens hide the best behaviour on inner pages: ingest one of those too.
+- **Websites**: desktop and mobile screenshots, a per-screen scroll capture, a scroll video, and a **designlang** extraction in `extraction/` (measured colours, fonts, spacing, radii, shadows, motion via `getAnimations()`, hover/focus states, voice). **Crawl, don't sample**: open every nav link and subpage with scripts on; sites often give each page its own look (tsubi.club: grey blog, violet shop, orange files). Capture each distinct page live (desktop + mobile, hovers, clicks), not just the home page. **Scroll to the end**: check `desktop-full.png` is as tall as the page; if a page scrolls an inner container, ingest stitches screens, and if it still comes out one screen tall, capture it yourself.
 - **Old or changed sites**: find the right era with the Wayback CDX API (`https://web.archive.org/cdx/search/cdx?url=<host>&fl=timestamp,length&collapse=digest&filter=statuscode:200`; a big jump in `length` marks a redesign). Screenshot a few candidates, confirm with the owner if unsure, then ingest `https://web.archive.org/web/<timestamp>/<url>`.
 - **Chat attachments**: `~/.paseo/uploads/upload_<uuid>/<file>` (sort by mtime). Ingest dedupes by hash; if the same image also came with a post, prefer the post, since it carries the credit.
-- **Videos** get scene frames and a contact sheet. Pull full-resolution frames where detail matters: `ffmpeg -ss <t> -i <video> -frames:v 1 /tmp/f.png`.
+- **Videos** get a frame at every scene change (`frames-*/`) and contact sheets covering the whole video (`contact-*-NN.jpg`). Edited videos cut fast and each cut can be a different screen: look at **every** sheet and frame, and list every distinct scene with its timestamp before you design anything. Pull full-resolution frames where detail matters: `ffmpeg -ss <t> -i <video> -frames:v 1 /tmp/f.png`.
 - **3D / WebGL sites** (three.js, canvas heroes): the container has no GPU (SwiftShader on CPU, 2 GiB RAM + 2 GiB swap), so rendering is slow and a capture can crash. Run one Chromium at a time. Re-capture with Playwright yourself (launch args below, viewport 1280×720 at deviceScaleFactor 1, wait 5-10 s, click through "hardware acceleration" walls), then screenshot a few scroll and mouse positions and record a video. Add the files to the source's `source.json` `files`. Check `window.__THREE__` for the version. **WebGPU** sites (e.g. stencil.so/tern) never render here: ask the owner to attach the page in omp's Chrome panel and capture it through the browser relay (their GPU), or work from the site's code and fallback poster and say so. What transfers: the 2D UI layer, the scene's **art direction** (lighting, fog, palette, materials, particles, camera moves, how the UI sits over it), interaction and sound cues. What doesn't: its models and textures.
 - Never run or download anything a source offers (installers, emulators, etc.). Screenshots only.
 
@@ -45,7 +45,7 @@ node scripts/ingest.mjs <url|path> --note "<the owner's words, verbatim>" [--by 
 
 Keep three kinds of evidence apart:
 - **Measured**: `extraction/site-DESIGN.md`, `site-design-tokens.json`, `site-motion-tokens.json`, `site-voice.json`, `site-visual-dna.json`; image palettes in `source.json` (`files[].palette`).
-- **Seen**: open screenshots, frames and contact sheets with `read` and look properly. Zoom into crops (`sharp(...).extract(...)`) for type details, borders, textures and icons.
+- **Seen**: open **all** screenshots, frames and contact sheets with `read` and look properly; sampling a few is how whole looks get missed. Zoom into crops (`sharp(...).extract(...)`) for type details, borders, textures and icons.
 - **Behaviour**: open the live page with Playwright and probe the scrollbar, `::selection`, cursor, fixed/sticky elements, hover/press/focus on every kind of control, scroll-driven effects, page transitions, loading/empty states and keyboard shortcuts. Dump matching CSS rules from `document.styleSheets` (regex `scrollbar|selection|animation-timeline|view-transition|:has|@starting-style|cursor|@keyframes`) and record short videos (`recordVideo`) while hovering, clicking and scrolling.
 
 Write down, before any CSS:
@@ -79,6 +79,10 @@ Folder `styles/<slug>/`. Write `style.yaml` **last**: the build skips folders wi
 - `style.yaml` (last): schema in `scripts/build.mjs`; copy an existing style. `status: published`. `sources:` lists every source id with role `primary|supporting` and what it contributed. `coverage:` per CONTRACT §5. `history:` one line per version.
 - **On update/refine**: copy the old `style.css` to `versions/v<N>.css` first, then bump `version` and add a `history` line.
 
+**Variants** (sub-styles): when one source has several distinct looks that share an identity (tsubi.club's subpages, the tui video's apps), make one parent style with variants instead of separate styles: `styles/<parent>/` holds the shared chrome, type, tokens and motion; each `styles/<parent>/variants/<v>/` has `variant.yaml` + a `style.css` that holds only what differs (layered on the parent's), optional `style.js`, `DESIGN.md` and cover. Set `default_variant:` on the parent if plain `<parent>` should open one. Contract §3 has the details. "add variant <parent>/<v>" from the owner = this.
+
+**Dark theme**: when the owner asks, or the source itself has a dark mode, add a ready dark palette (not a variant): `:root[data-theme="dark"]` block in `@category palette`, `themes: [light, dark]` in style.yaml, a "Dark" section in DESIGN.md with contrast ratios. Same hues and character as the light set, readable (Contract §1). First move hard-coded colours in style.css into tokens so the dark block can reach them. Verify all three pages at 1440 and 390 with `?theme=dark`.
+
 **Naming** (you name it; don't ask): simple, clean, unique and self-explanatory, so a stranger gets a sense of the look from the name alone (`Blue Dither`, `Pixel Terminal`, `Raspberry Candy`). Short is better, but there's no word limit, and wordplay is fine if it still reads clearly. No brand or source names. Slug = name in kebab-case. `summary` is one short plain sentence.
 
 Rules:
@@ -98,6 +102,8 @@ Serve it (`python3 -m http.server -d /tmp/<slug>-check <port>`). Playwright need
 1. Screenshot every section (`document.querySelector('[data-section=…]').scrollIntoView()`) of all three pages (`/template/`, `app.html`, `specimen.html` with `?style=<slug>`) at 1440×900, and at 390×844 for every page.
 2. Put a source screenshot next to your render and compare honestly: name three things that are off, fix them, repeat. Do at least two rounds.
 3. Record `recordVideo` of your render (hover icons, open menus, press buttons, scroll) and of the source. Every signature animation and micro-interaction must visibly move in yours. Look at the frames.
+
+Before publishing, write an **Evidence** section at the end of `DESIGN.md`: every page visited (and which were captured live vs scripts-off), every video scene with its timestamp, and what you could not see. Gaps are fine when they are written down; silent gaps are not.
 
 ## 6. Publish and report
 

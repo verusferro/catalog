@@ -32,6 +32,7 @@ catalog-ui/          the catalog's own pages (switcher, grid, detail, coverage, 
 - **Styles are judged on taste and behaviour**: type, components, motion, micro-interactions, scrollbars and reading aids, mobile differences, 3D scenes. Not just palettes. Animations on the source must move in the style.
 - **Coverage categories** (CONTRACT §5) tell what each style really offers, grouped Look / Build / Move / Adapt / Words, so styles can be mixed per category.
 - **Style names** are simple, clean, unique and self-explanatory (style-extract §4). Each style has a cover art like a game box cover.
+- **Look at everything**: crawl every subpage, scroll every page to the end, view every frame of a video. Write down what you could not capture; never sample and assume.
 - **Similar new reference → ask** the owner: update, fork, or new.
 - **No third-party integrations** (Discord, etc.) unless the owner asks. Free and local first.
 

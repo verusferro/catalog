@@ -9,6 +9,8 @@ A mix is a new style whose `style.yaml` has `mixed_from: [a, b(, c)]`. Read `AGE
 
 ## 1. Understand the parents
 
+A parent can be a variant (`<parent>/<v>`): read the parent style and the variant layer together. If a parent has a dark theme, say whether the mix keeps one.
+
 For each parent read `style.yaml`, `DESIGN.md` (especially the "why it feels this way" list) and `style.css`, and screenshot it in the template (build to `/tmp/style-check` as in style-extract §5). A mix of styles you have not looked at is a guess.
 
 ## 2. Choose (when the owner asked you to pick)
