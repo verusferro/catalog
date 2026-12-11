@@ -736,5 +736,4 @@ html { -webkit-tap-highlight-color: rgb(255 10 94 / 0.14); }
   [data-section="hero"]::after { clip-path: polygon(100% 68%, 66% 76%, 33% 83%, 0 88%, 0 100%, 100% 100%); }
   .hero-season { rotate: -3deg; margin-inline: 1rem; }
   .hero-title { font-size: clamp(2.75rem, 13.4vw, 4.5rem); }
-  .page-nav > .btn:last-child { order: -1; margin-left: auto; }
 }

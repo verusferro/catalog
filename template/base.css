@@ -1610,9 +1610,17 @@ kbd {
 .page-nav-search { flex: 1; max-width: 26rem; }
 .page-nav-search .input { width: 100%; }
 @media (width < 52rem) {
-  /* Row 1: brand and page switcher; row 2: section links or search, then the trailing action. */
-  .page-nav-links, .page-nav-search { order: 3; flex: 1 1 calc(100% - 7rem); max-width: none; }
-  .page-nav > .btn, .page-nav > .icon-btn { order: 4; }
+  /* Phones: the bar scrolls away instead of pinning ~a third of the screen.
+     Row 1: brand and the trailing action; row 2: page switcher and menu; row 3: section links or search, one scrolling line. */
+  .page-nav { position: static; row-gap: calc(var(--sp) * 2); padding-block: calc(var(--sp) * 2); }
+  .page-nav > .btn, .page-nav > .icon-btn { order: 2; margin-left: auto; }
+  .page-switch { order: 3; }
+  .page-nav > .menu-trigger { order: 4; margin-left: auto; }
+  .page-nav-links, .page-nav-search { order: 5; flex: 1 1 100%; max-width: none; }
+}
+@media (width < 30rem) {
+  /* narrow phones: the region menu keeps its icon so row 2 fits beside the page switcher */
+  .page-nav > .menu-trigger .menu-value { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 .page-app .app-frame { overflow: visible; min-height: calc(100svh - var(--nav-h, 4rem)); border: 0; border-radius: 0; box-shadow: none; }
 .page-app .app-sidebar { position: sticky; top: var(--nav-h, 4rem); z-index: 10; align-self: flex-start; flex: 0 0 15rem; height: calc(100svh - var(--nav-h, 4rem)); }

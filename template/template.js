@@ -147,7 +147,8 @@ addEventListener('message', (e) => {
 document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.page-nav');
   syncPageLinks();
-  new ResizeObserver(() => root.style.setProperty('--nav-h', `${nav.offsetHeight}px`)).observe(nav);
+  // --nav-h is the space a pinned bar covers; on phones the bar scrolls away, so 0
+  new ResizeObserver(() => root.style.setProperty('--nav-h', getComputedStyle(nav).position === 'sticky' ? `${nav.offsetHeight}px` : '0px')).observe(nav);
 
   // In-page links never navigate the frame; known targets scroll inside it.
   document.addEventListener('click', (e) => {

@@ -32,7 +32,7 @@ Light/dark: the template has no theme toggle. A style that has both modes puts t
 
 ## 2. Structure and class names (stable; styles may target them)
 
-Page: `body > header.page-nav` (top bar: `.brand`, `nav.page-nav-links` or `.page-nav-search`, `nav.page-switch` with Home / App / Specimen, a trailing button), `main > section.showcase[data-section="…"]`, `footer.page-footer`. `body[data-page]` is `index`, `app` or `specimen`. Sections have an `h2.section-title`; a `p.section-lede` only where the copy needs it. `.section-head-row` puts a control beside the title; `.split` sets the head beside the content.
+Page: `body > header.page-nav` (top bar: `.brand`, `nav.page-nav-links` or `.page-nav-search`, `nav.page-switch` with Home / App / Specimen, a trailing button), `main > section.showcase[data-section="…"]`, `footer.page-footer`. `body[data-page]` is `index`, `app` or `specimen`. Below 52rem the nav is not sticky (it scrolls away; `--nav-h` is then 0) and stacks as brand + trailing button / page switch + region menu / one scrolling line of links or search; keep it compact on phones. Sections have an `h2.section-title`; a `p.section-lede` only where the copy needs it. `.section-head-row` puts a control beside the title; `.split` sets the head beside the content.
 
 Section ids (`data-section`) by page. An id is unique within a page; the specimen repeats the component ids with every variant.
 

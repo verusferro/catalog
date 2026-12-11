@@ -240,7 +240,9 @@ function catalog() {
     more.setAttribute('aria-label', `Details: ${name}`);
     const list = $('#list');
     const li = rowOf(current);
-    list.scrollTo({ left: li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2, behavior: ready ? 'smooth' : 'instant' });
+    // on phones the whole bar scrolls (styles then tools), elsewhere the list itself
+    const sc = getComputedStyle(list).overflowX === 'visible' ? $('#catbar') : list;
+    sc.scrollTo({ left: li.offsetLeft - (sc.clientWidth - li.offsetWidth) / 2, behavior: ready ? 'smooth' : 'instant' });
   }
 
   function select(slug) {

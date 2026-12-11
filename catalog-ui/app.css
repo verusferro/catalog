@@ -216,9 +216,12 @@ dialog::backdrop { background: rgb(0 0 0 / .35); overflow: hidden; overscroll-be
 .actions [role=status] { color: var(--muted); font-size: 13px; }
 
 @media (width < 600px) {
-  #catalog { --bar-h: 124px; }
+  /* Phones: one scrolling row, styles first and the tools after them, so the preview keeps the screen. */
+  #catalog { --bar-h: 64px; }
   #mobile { display: none; }
-  .tools { block-size: 56px; }
+  .catbar { flex-direction: row; align-items: center; overflow-x: auto; scrollbar-width: none; }
+  .list { order: -1; flex: none; overflow: visible; padding-inline-end: 4px; }
+  .tools { block-size: auto; overflow: visible; padding-inline: 8px 12px; border-inline-start: 1px solid var(--line); }
   .tools :is(button, summary) { min-block-size: 40px; }
   .tools :is(a, summary) { display: inline-flex; align-items: center; min-block-size: 40px; padding-inline: 4px; }
   .tools .filter input { block-size: 40px; }
