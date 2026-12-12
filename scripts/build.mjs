@@ -215,6 +215,7 @@ if (errors.length) {
 styles.sort((a, b) => b.updated.localeCompare(a.updated) || a.name.localeCompare(b.name));
 const DEFAULT = {
   slug: 'default', name: 'Default', summary: 'The template with no style applied.', status: 'published', version: 1,
+  dir: TEMPLATE, cover: existsSync(join(TEMPLATE, 'cover.svg')) ? 'cover.svg' : null,
   palette: [], fonts: {}, tags: {}, good_for: [], forked_from: null, mixed_from: [], palettes: [], dark: false, coverage: Object.fromEntries(CATEGORIES.map((c) => [c, 'default'])),
 };
 const all = [DEFAULT, ...styles];
@@ -977,6 +978,7 @@ for (const [host, html] of HOSTS) write(`template/components/${host}.html`, `${h
 cpSync(UI, join(OUT, 'catalog-ui'), { recursive: true });
 if (existsSync(join(SITE, 'preview'))) cpSync(join(SITE, 'preview'), join(OUT, 'preview'), { recursive: true });
 write('styles/default/style.css', '');
+if (DEFAULT.cover) cpSync(join(DEFAULT.dir, DEFAULT.cover), join(OUT, 'styles/default', DEFAULT.cover));
 for (const s of every) {
   for (const f of ['style.css', 'style.js', 'DESIGN.md', 'assets', 'versions', s.cover].filter(Boolean)) {
     if (existsSync(join(s.dir, f))) cpSync(join(s.dir, f), join(OUT, 'styles', s.slug, f), { recursive: true });

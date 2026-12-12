@@ -1,59 +1,355 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
 <defs>
-  <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9ff"/><stop offset="1" stop-color="#e4e8f4"/></linearGradient>
-  <linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fb"/><stop offset=".55" stop-color="#dfe3ec"/><stop offset="1" stop-color="#c7ccd8"/></linearGradient>
-  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e8ff"/><stop offset=".6" stop-color="#b9c6f4"/><stop offset="1" stop-color="#9aaee9"/></linearGradient>
-  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.4" fill="#fff" opacity=".35"/></pattern>
-  <linearGradient id="pill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb8f5"/><stop offset=".5" stop-color="#6f8fe6"/><stop offset=".5" stop-color="#3f66d6"/><stop offset="1" stop-color="#5a80ea"/></linearGradient>
-  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <clipPath id="pc"><rect x="34" y="186" width="188" height="44" rx="22"/></clipPath>
-  <path id="name" d="M53.88 214.04C53.88 217.17 56.28 219.38 59.88 219.38C64.14 219.38 68.06 215.52 68.06 211.31C68.06 208.79 66.75 207.28 63.56 206.09C61.91 205.49 61.73 205.4 61.36 205.14C60.84 204.76 60.49 204.18 60.49 203.66C60.49 202.21 61.68 201.02 63.13 201.02C64.46 201.02 65.04 201.54 65.04 203.28H69.13C69.22 202.73 69.25 202.27 69.25 201.92C69.25 199.22 66.93 197.19 63.82 197.19C59.94 197.19 56.43 200.59 56.43 204.33C56.43 206.65 57.53 208.15 59.94 209.11C62.66 210.21 62.81 210.3 63.36 210.76C63.77 211.11 64 211.78 64 212.42C64 214.16 62.43 215.55 60.52 215.55C58.98 215.55 58.05 214.77 58.05 213.49C58.05 213.32 58.05 213.11 58.08 212.88H53.93C53.91 213.34 53.88 213.72 53.88 214.04ZM69.8 219H73.77L76.67 203.43L82.73 219H87.17L91.14 197.57H87.17L84.27 213.17L78.29 197.57H73.77ZM92.21 210.3C92.21 215.58 96.16 219.38 101.64 219.38C108.66 219.38 114.95 213.17 114.95 206.27C114.95 200.96 111.12 197.19 105.79 197.19C98.88 197.19 92.21 203.25 92.21 210.3ZM96.27 209.63C96.27 205.11 100.51 201.02 105 201.02C108.43 201.02 110.89 203.46 110.89 206.85C110.89 211.55 106.8 215.55 102.34 215.55C98.8 215.55 96.27 213.08 96.27 209.63ZM118.4 197.57 120.72 219H123.85L130.03 204.82L130.84 219H134L144.24 197.57H140.18L133.6 212.53L132.78 197.57H129.88L123.45 212.53L122.46 197.57ZM153.09 197.57 157.64 211.08 156.16 219H160.13L161.61 211.08L171.15 197.57H166.86L160.28 207.43L157.38 197.57ZM168.51 219H182.29L182.96 215.38H174.52L179.65 211.4C184 208.04 185.25 205.98 185.25 202.73C185.25 199.43 182.9 197.19 179.45 197.19C176.92 197.19 174.52 198.32 172.86 200.32C171.85 201.54 171.44 202.5 170.89 204.96H174.69C175.39 202.18 176.81 200.73 178.84 200.73C180.29 200.73 181.27 201.8 181.27 203.4C181.27 205.05 180.32 206.53 178.03 208.39L169.15 215.61ZM185.8 219H189.77L191.51 209.57L196.44 219H201.2L195.19 208.1L205.17 197.57H200.41L192.03 206.82L193.74 197.57H189.77Z"/>
+  <!-- Bright fog-lit snow room -->
+  <linearGradient id="room" x1="0" y1="0" x2=".3" y2="1">
+    <stop offset="0" stop-color="#e3ecfc"/>
+    <stop offset=".52" stop-color="#f2f6ff"/>
+    <stop offset=".8" stop-color="#ffffff"/>
+    <stop offset="1" stop-color="#eef3fc"/>
+  </linearGradient>
+
+  <!-- Grid fade mask (stronger top-left, fogged out at bottom) -->
+  <linearGradient id="gridFade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
+    <stop offset=".58" stop-color="#ffffff" stop-opacity=".45"/>
+    <stop offset=".85" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="gMask"><rect width="256" height="256" fill="url(#gridFade)"/></mask>
+
+  <!-- Server rack gradients -->
+  <linearGradient id="rackSide" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2c3345"/>
+    <stop offset="1" stop-color="#171b26"/>
+  </linearGradient>
+  <linearGradient id="rackFront" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#282f40"/>
+    <stop offset="1" stop-color="#161a24"/>
+  </linearGradient>
+
+  <!-- Hero PVM bezel (cool metallic silver-white, crisp broadcast hardware) -->
+  <linearGradient id="pvmBezel" x1="0" y1="0" x2=".15" y2="1">
+    <stop offset="0" stop-color="#f1f5fc"/>
+    <stop offset=".45" stop-color="#d8e1f2"/>
+    <stop offset="1" stop-color="#b4c3de"/>
+  </linearGradient>
+  <linearGradient id="pvmTop" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#48526b"/>
+    <stop offset="1" stop-color="#293042"/>
+  </linearGradient>
+  <linearGradient id="pvmSide" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#282f40"/>
+    <stop offset="1" stop-color="#191e2b"/>
+  </linearGradient>
+
+  <!-- Glowing ice-lavender CRT screens -->
+  <linearGradient id="crtGlass" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f4f8ff"/>
+    <stop offset=".55" stop-color="#dce7fc"/>
+    <stop offset="1" stop-color="#bfd2f8"/>
+  </linearGradient>
+  <linearGradient id="crtGlassDim" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#eef3ff"/>
+    <stop offset="1" stop-color="#c6d6f5"/>
+  </linearGradient>
+
+  <!-- CRT scanline pattern -->
+  <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse">
+    <rect width="4" height="1.2" fill="#4a6ec8" opacity=".16"/>
+  </pattern>
+
+  <!-- Traveling scan beam -->
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#ffffff" stop-opacity=".72"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+
+  <!-- Y2K sticker wordmark fill (high-contrast glossy split so SNOW pops at 44px) -->
+  <linearGradient id="snowFill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#dbe8ff"/>
+    <stop offset=".38" stop-color="#6b93eb"/>
+    <stop offset=".48" stop-color="#2c52c4"/>
+    <stop offset=".8" stop-color="#1c2a63"/>
+    <stop offset="1" stop-color="#4e77df"/>
+  </linearGradient>
+
+  <!-- Skewed Shop Yellow gloss pill (the single yellow accent) -->
+  <linearGradient id="yelPill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffe57a"/>
+    <stop offset=".47" stop-color="#ffc63d"/>
+    <stop offset=".53" stop-color="#f5a718"/>
+    <stop offset="1" stop-color="#ffd559"/>
+  </linearGradient>
+  <linearGradient id="pillShine" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".82"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+
+  <!-- Y2K swoosh emblem gradient -->
+  <linearGradient id="hexGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#9cbaf5"/>
+    <stop offset="1" stop-color="#5a82e0"/>
+  </linearGradient>
+
+  <!-- Clips for CRT glass scan beams -->
+  <clipPath id="clipHero"><rect x="106" y="137" width="86" height="64" rx="3"/></clipPath>
+  <clipPath id="clipTop"><polygon points="122,74 166,77 165,113 121,110"/></clipPath>
+  <clipPath id="clipLeft"><polygon points="18,171 84,162 90,213 24,222"/></clipPath>
+
+  <!-- Text path defs for crisp double-outline sticker lettering -->
+  <path id="tSnow" d="M18.82 48.65C18.82 53.29 22.39 56.56 27.72 56.56C34.04 56.56 39.84 50.84 39.84 44.61C39.84 40.86 37.91 38.63 33.18 36.87C30.73 35.96 30.47 35.83 29.91 35.45C29.14 34.89 28.62 34.03 28.62 33.25C28.62 31.1 30.38 29.34 32.53 29.34C34.51 29.34 35.37 30.11 35.37 32.69H41.44C41.56 31.88 41.61 31.19 41.61 30.67C41.61 26.67 38.17 23.66 33.57 23.66C27.8 23.66 22.6 28.7 22.6 34.24C22.6 37.68 24.23 39.92 27.8 41.34C31.85 42.97 32.06 43.1 32.88 43.79C33.48 44.3 33.82 45.29 33.82 46.24C33.82 48.82 31.5 50.88 28.66 50.88C26.38 50.88 25.01 49.72 25.01 47.83C25.01 47.57 25.01 47.27 25.05 46.93H18.9C18.86 47.62 18.82 48.17 18.82 48.65ZM42.64 56H48.53L52.83 32.91L61.82 56H68.4L74.29 24.22H68.4L64.1 47.36L55.24 24.22H48.53ZM76.09 43.1C76.09 50.93 81.94 56.56 90.07 56.56C100.47 56.56 109.8 47.36 109.8 37.12C109.8 29.25 104.13 23.66 96.22 23.66C85.98 23.66 76.09 32.65 76.09 43.1ZM82.11 42.11C82.11 35.4 88.39 29.34 95.06 29.34C100.13 29.34 103.78 32.95 103.78 37.98C103.78 44.95 97.72 50.88 91.1 50.88C85.85 50.88 82.11 47.23 82.11 42.11ZM115.14 24.22 118.58 56H123.22L132.38 34.97L133.58 56H138.27L153.45 24.22H147.43L137.67 46.41L136.47 24.22H132.16L122.62 46.41L121.16 24.22Z"/>
+  <path id="tY2k" d="M33.07 75.79 37.15 87.9 35.83 95H39.39L40.71 87.9L49.27 75.79H45.42L39.52 84.63L36.92 75.79ZM47.03 95H59.38L59.98 91.75H52.41L57.02 88.19C60.92 85.17 62.03 83.33 62.03 80.41C62.03 77.45 59.93 75.45 56.83 75.45C54.57 75.45 52.41 76.46 50.93 78.26C50.02 79.35 49.66 80.21 49.16 82.42H52.57C53.19 79.92 54.47 78.62 56.29 78.62C57.59 78.62 58.47 79.58 58.47 81.01C58.47 82.49 57.61 83.82 55.56 85.48L47.6 91.96ZM62.66 95H66.22L67.78 86.55L72.2 95H76.46L71.08 85.22L80.03 75.79H75.76L68.25 84.08L69.78 75.79H66.22Z"/>
 </defs>
+
 <style>
-  .moon { offset-path: path('M162 90a34 11 0 1 1 -68 0a34 11 0 1 1 68 0'); offset-rotate: 0deg; offset-distance: 12%; }
-  .f { fill: #fff; stroke: #a0bcea; stroke-width: .6; transform: translateY(var(--y)); }
+  .f { fill: #ffffff; stroke: #8fb0f0; stroke-width: .6; opacity: .92; transform: translateY(var(--y, 0px)); }
   @media (prefers-reduced-motion: no-preference) {
-    .f { animation: fall linear infinite; }
-    .sheen { animation: sheen 3.6s ease-in-out infinite; }
-    .cable { animation: sway 5s ease-in-out infinite; transform-box: view-box; transform-origin: 128px 0; }
-    .cable.b { animation-duration: 6.2s; animation-delay: -2s; }
-    .moon { animation: orbit 5s linear infinite; }
-    .spark { animation: twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .spark.b { animation-delay: -1.2s; }
+    .f { animation: snow linear infinite; }
+    .cables { transform-origin: 205px 0px; animation: sway 5.2s ease-in-out infinite; }
+    .beam1 { animation: sweep1 3.6s linear infinite; }
+    .beam2 { animation: sweep2 4.8s linear infinite; }
+    .led { animation: blink step-end infinite; }
+    .sp1 { transform-box: fill-box; transform-origin: center; animation: twk 2.8s ease-in-out infinite; }
+    .sp2 { transform-box: fill-box; transform-origin: center; animation: twk 3.4s ease-in-out -1.2s infinite; }
   }
-  @keyframes fall { from { transform: translate(0, -8px); } 50% { transform: translate(6px, 128px); } to { transform: translate(0, 264px); } }
-  @keyframes sheen { 0%, 30% { transform: translateX(-210px); } 70%, 100% { transform: translateX(210px); } }
-  @keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
-  @keyframes orbit { from { offset-distance: 12%; } to { offset-distance: 112%; } }
-  @keyframes twinkle { 0%, 100% { transform: scale(.55) rotate(0); opacity: .6; } 50% { transform: scale(1) rotate(30deg); opacity: 1; } }
+  @keyframes snow {
+    from { transform: translate(0px, -10px); opacity: .95; }
+    to { transform: translate(-14px, 268px); opacity: .75; }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-.8deg); }
+    50% { transform: rotate(.9deg); }
+  }
+  @keyframes sweep1 {
+    0% { transform: translateY(-22px); }
+    100% { transform: translateY(84px); }
+  }
+  @keyframes sweep2 {
+    0% { transform: translateY(-16px); }
+    100% { transform: translateY(58px); }
+  }
+  @keyframes blink {
+    0%, 62% { opacity: 1; }
+    63%, 100% { opacity: .2; }
+  }
+  @keyframes twk {
+    0%, 100% { transform: scale(.86) rotate(0deg); }
+    50% { transform: scale(1.18) rotate(14deg); }
+  }
 </style>
-<rect width="256" height="256" fill="url(#fog)"/>
-<path d="M16 0V256M0 16H256M48 0V256M0 48H256M80 0V256M0 80H256M112 0V256M0 112H256M144 0V256M0 144H256M176 0V256M0 176H256M208 0V256M0 208H256M240 0V256M0 240H256" stroke="#7d9de7" stroke-width="1" opacity=".16"/>
-<!-- cables hang from the ceiling into the back of the CRT -->
-<path class="cable" d="M96 -4C92 22 104 30 108 46" fill="none" stroke="#3f66d6" stroke-width="3" stroke-linecap="round"/>
-<path class="cable b" d="M170 -4C178 18 160 30 152 46" fill="none" stroke="#2d3341" stroke-width="2.5" stroke-linecap="round"/>
-<!-- CRT -->
-<ellipse cx="128" cy="170" rx="62" ry="6" fill="#7d9de7" opacity=".22"/>
-<path d="M104 150h48l8 18h-64z" fill="url(#case)" stroke="#a0bcea" stroke-width="1.5" stroke-linejoin="round"/>
-<rect x="60" y="40" width="136" height="114" rx="16" fill="url(#case)" stroke="#a0bcea" stroke-width="2"/>
-<rect x="73" y="51" width="110" height="78" rx="10" fill="#2d3341"/>
-<rect x="76" y="54" width="104" height="72" rx="8" fill="url(#glass)"/>
-<rect x="76" y="54" width="104" height="72" rx="8" fill="url(#scan)"/>
-<g transform="rotate(-14 128 90)"><ellipse cx="128" cy="90" rx="34" ry="11" fill="none" stroke="#3f66d6" stroke-width="2.2"/>
-<circle cx="128" cy="90" r="9" fill="#3f66d6" stroke="#fff" stroke-width="2"/>
-<circle class="moon" r="3.6" fill="#fff" stroke="#3f66d6" stroke-width="1.6"/></g>
-<path d="M80 60c20-5 44-4 62 0l-10 10c-16-3-34-3-48 2z" fill="#fff" opacity=".55"/>
-<g stroke="#b8bfcd" stroke-width="2" stroke-linecap="round"><path d="M76 140h22M76 145h22"/></g>
-<g fill="#eef1f7" stroke="#aab2c3" stroke-width="1.5"><circle cx="152" cy="142" r="4"/><circle cx="164" cy="142" r="4"/><circle cx="178" cy="142" r="5.5"/></g>
-<path class="spark" d="M206 52l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5z" fill="#ffc63d" stroke="#1c2a63" stroke-width="1.2" stroke-linejoin="round"/>
-<path class="spark b" d="M42 112l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="#fff" stroke="#7d9de7" stroke-width="1.2" stroke-linejoin="round"/>
-<g><circle class="f" cx="0" cy="0" r="3.0" style="animation-duration:7.4s;animation-delay:-2.3s;--y:187px"/><circle class="f" cx="136" cy="0" r="1.9" style="animation-duration:9.8s;animation-delay:-8.3s;--y:139px"/><circle class="f" cx="175" cy="0" r="2.5" style="animation-duration:10.1s;animation-delay:-2.7s;--y:96px"/><circle class="f" cx="181" cy="0" r="2.6" style="animation-duration:6.3s;animation-delay:-7.5s;--y:120px"/><circle class="f" cx="236" cy="0" r="2.8" style="animation-duration:6.6s;animation-delay:-5.6s;--y:236px"/><circle class="f" cx="176" cy="0" r="2.5" style="animation-duration:8.9s;animation-delay:-10.0s;--y:233px"/><circle class="f" cx="95" cy="0" r="1.9" style="animation-duration:10.2s;animation-delay:-3.7s;--y:39px"/><circle class="f" cx="76" cy="0" r="2.1" style="animation-duration:7.5s;animation-delay:-10.3s;--y:143px"/><circle class="f" cx="187" cy="0" r="3.0" style="animation-duration:6.3s;animation-delay:-3.0s;--y:144px"/><circle class="f" cx="130" cy="0" r="2.0" style="animation-duration:7.0s;animation-delay:-10.0s;--y:14px"/><circle class="f" cx="94" cy="0" r="1.9" style="animation-duration:9.3s;animation-delay:-10.2s;--y:132px"/><circle class="f" cx="42" cy="0" r="2.0" style="animation-duration:7.4s;animation-delay:-4.0s;--y:109px"/><circle class="f" cx="85" cy="0" r="2.3" style="animation-duration:9.1s;animation-delay:-2.6s;--y:232px"/><circle class="f" cx="117" cy="0" r="2.9" style="animation-duration:9.2s;animation-delay:-7.0s;--y:132px"/><circle class="f" cx="129" cy="0" r="2.6" style="animation-duration:10.7s;animation-delay:-4.4s;--y:181px"/><circle class="f" cx="64" cy="0" r="2.4" style="animation-duration:7.8s;animation-delay:-3.6s;--y:100px"/><circle class="f" cx="203" cy="0" r="3.0" style="animation-duration:6.6s;animation-delay:-9.0s;--y:20px"/><circle class="f" cx="104" cy="0" r="1.5" style="animation-duration:6.4s;animation-delay:-11.0s;--y:56px"/><circle class="f" cx="162" cy="0" r="1.5" style="animation-duration:8.3s;animation-delay:-6.5s;--y:35px"/><circle class="f" cx="236" cy="0" r="3.0" style="animation-duration:10.5s;animation-delay:-9.7s;--y:232px"/><circle class="f" cx="195" cy="0" r="1.8" style="animation-duration:6.1s;animation-delay:-2.7s;--y:19px"/><circle class="f" cx="0" cy="0" r="2.4" style="animation-duration:7.2s;animation-delay:-8.2s;--y:125px"/><circle class="f" cx="176" cy="0" r="1.7" style="animation-duration:10.4s;animation-delay:-2.6s;--y:96px"/><circle class="f" cx="229" cy="0" r="1.4" style="animation-duration:8.4s;animation-delay:-0.0s;--y:234px"/><circle class="f" cx="163" cy="0" r="3.0" style="animation-duration:6.1s;animation-delay:-9.9s;--y:48px"/><circle class="f" cx="248" cy="0" r="2.3" style="animation-duration:9.4s;animation-delay:-2.9s;--y:57px"/></g>
-<!-- name pill: skewed, wet-look gloss, white rim + periwinkle rim -->
-<g transform="skewX(-10) translate(36 0)">
-  <rect x="31" y="183" width="194" height="50" rx="25" fill="#7d9de7"/>
-  <rect x="34" y="186" width="188" height="44" rx="22" fill="url(#pill)" stroke="#fff" stroke-width="2.5"/>
-  <rect x="48" y="190" width="160" height="12" rx="6" fill="#fff" opacity=".5"/>
-  <g clip-path="url(#pc)"><rect class="sheen" x="70" y="186" width="60" height="44" fill="url(#sheen)" transform="translate(-210 0)"/></g>
+
+<!-- 1. Bright Fog-Lit Snow Room -->
+<rect width="256" height="256" fill="url(#room)"/>
+
+<!-- Tilted Y2K Blueprint Grid (fading into snow floor) -->
+<g mask="url(#gMask)">
+  <g transform="rotate(-4 128 128)" stroke="#9cb8f0" stroke-width=".9" opacity=".5">
+    <line x1="-24" y1="-20" x2="-24" y2="276"/><line x1="2" y1="-20" x2="2" y2="276"/><line x1="28" y1="-20" x2="28" y2="276"/><line x1="54" y1="-20" x2="54" y2="276"/><line x1="80" y1="-20" x2="80" y2="276"/><line x1="106" y1="-20" x2="106" y2="276"/><line x1="132" y1="-20" x2="132" y2="276"/><line x1="158" y1="-20" x2="158" y2="276"/><line x1="184" y1="-20" x2="184" y2="276"/><line x1="210" y1="-20" x2="210" y2="276"/><line x1="236" y1="-20" x2="236" y2="276"/><line x1="262" y1="-20" x2="262" y2="276"/><line x1="-24" y1="-20" x2="280" y2="-20"/><line x1="-24" y1="6" x2="280" y2="6"/><line x1="-24" y1="32" x2="280" y2="32"/><line x1="-24" y1="58" x2="280" y2="58"/><line x1="-24" y1="84" x2="280" y2="84"/><line x1="-24" y1="110" x2="280" y2="110"/><line x1="-24" y1="136" x2="280" y2="136"/><line x1="-24" y1="162" x2="280" y2="162"/><line x1="-24" y1="188" x2="280" y2="188"/><line x1="-24" y1="214" x2="280" y2="214"/><line x1="-24" y1="240" x2="280" y2="240"/><line x1="-24" y1="266" x2="280" y2="266"/>
+  </g>
 </g>
-<g stroke-linejoin="round"><use href="#name" fill="#1c2a63" stroke="#1c2a63" stroke-width="5"/><use href="#name" fill="#fff"/></g>
+
+<!-- 2. Sweeping Ceiling Cable Bundle (cobalt, sky, and graphite) -->
+<g class="cables" fill="none" stroke-linecap="round">
+  <path d="M 164,-8 C 148,40 132,76 122,126" stroke="#3f66d6" stroke-width="3.2"/>
+  <path d="M 164,-8 C 148,40 132,76 122,126" stroke="#8eb2ff" stroke-width=".9"/>
+  <path d="M 178,-8 C 160,36 146,82 138,130" stroke="#2d3341" stroke-width="2.4"/>
+  <path d="M 192,-8 C 176,42 164,86 158,132" stroke="#5b84e6" stroke-width="3.8"/>
+  <path d="M 192,-8 C 176,42 164,86 158,132" stroke="#b3cdff" stroke-width="1"/>
+  <path d="M 208,-8 C 198,38 190,80 186,122" stroke="#3f66d6" stroke-width="2.8"/>
+  <path d="M 224,-8 C 222,28 218,52 214,70" stroke="#232938" stroke-width="3.4"/>
+  <path d="M 238,-8 C 242,24 238,48 234,68" stroke="#5b84e6" stroke-width="3.2"/>
+  <!-- Mid-air horizontal cable loops dipping into rack -->
+  <path d="M 148,108 C 168,118 186,112 204,104" stroke="#5b84e6" stroke-width="2.4"/>
+  <path d="M 152,115 C 172,124 188,120 204,114" stroke="#3f66d6" stroke-width="1.8"/>
+</g>
+
+<!-- Background snowflakes -->
+<g><circle class="f" cx="0" cy="0" r="2.1" style="animation-duration:5.7s;animation-delay:-4.6s;--y:228px"/><circle class="f" cx="252" cy="0" r="1.8" style="animation-duration:7.5s;animation-delay:-5.6s;--y:60px"/><circle class="f" cx="255" cy="0" r="2.7" style="animation-duration:8.0s;animation-delay:-5.0s;--y:231px"/><circle class="f" cx="171" cy="0" r="2.8" style="animation-duration:7.5s;animation-delay:-9.4s;--y:225px"/><circle class="f" cx="122" cy="0" r="1.3" style="animation-duration:9.5s;animation-delay:-8.8s;--y:197px"/><circle class="f" cx="119" cy="0" r="2.3" style="animation-duration:8.3s;animation-delay:-3.5s;--y:48px"/><circle class="f" cx="116" cy="0" r="2.2" style="animation-duration:5.7s;animation-delay:-4.4s;--y:188px"/><circle class="f" cx="246" cy="0" r="1.4" style="animation-duration:6.0s;animation-delay:-3.3s;--y:171px"/><circle class="f" cx="9" cy="0" r="2.3" style="animation-duration:8.4s;animation-delay:-9.5s;--y:144px"/><circle class="f" cx="78" cy="0" r="1.3" style="animation-duration:7.6s;animation-delay:-8.6s;--y:220px"/></g>
+
+<!-- Soft snow-blue ground shadow under hardware pile -->
+<polygon points="10,232 94,218 256,232 256,256 26,252" fill="#cad8f6" opacity=".55"/>
+
+<!-- 3. Tall Dark Graphite Server Rack (far right, crisp 3D perspective) -->
+<g>
+  <!-- Left depth face -->
+  <polygon points="186,44 202,36 202,238 186,232" fill="url(#rackSide)"/>
+  <!-- Front face -->
+  <polygon points="202,36 260,42 260,244 202,238" fill="url(#rackFront)"/>
+  <!-- Top metallic edge highlight -->
+  <polyline points="186,44 202,36 260,42" fill="none" stroke="#6f7e9e" stroke-width="1.2"/>
+  <line x1="202" y1="36" x2="202" y2="238" stroke="#475370" stroke-width="1"/>
+  <!-- Rack bays & blinking LEDs -->
+  <polygon points="205,50 258,55 258,74 205,69" fill="#1a1f2d" stroke="#3c4660" stroke-width=".7"/><polygon points="208,53 255,58 255,63 208,58" fill="#2a3246"/><polygon points="210,61 236,65 236,69 210,65" fill="#111520"/><circle class="led" cx="243" cy="64" r="1.4" fill="#66a0ff" style="animation-duration:2.2s;animation-delay:0.00s"/><circle cx="249" cy="64.5" r="1.1" fill="#4c6496" opacity=".8"/><polygon points="205,75 258,80 258,99 205,94" fill="#1a1f2d" stroke="#3c4660" stroke-width=".7"/><polygon points="208,78 255,83 255,88 208,83" fill="#2a3246"/><polygon points="210,86 236,90 236,94 210,90" fill="#111520"/><circle class="led" cx="243" cy="89" r="1.4" fill="#a8ccff" style="animation-duration:3.0s;animation-delay:-0.65s"/><circle cx="249" cy="89.5" r="1.1" fill="#4c6496" opacity=".8"/><polygon points="205,100 258,105 258,124 205,119" fill="#1a1f2d" stroke="#3c4660" stroke-width=".7"/><polygon points="208,103 255,108 255,113 208,108" fill="#2a3246"/><polygon points="210,111 236,115 236,119 210,115" fill="#111520"/><circle class="led" cx="243" cy="114" r="1.4" fill="#66a0ff" style="animation-duration:3.8s;animation-delay:-1.30s"/><circle cx="249" cy="114.5" r="1.1" fill="#4c6496" opacity=".8"/><polygon points="205,125 258,130 258,149 205,144" fill="#1a1f2d" stroke="#3c4660" stroke-width=".7"/><polygon points="208,128 255,133 255,138 208,133" fill="#2a3246"/><polygon points="210,136 236,140 236,144 210,140" fill="#111520"/><circle class="led" cx="243" cy="139" r="1.4" fill="#66a0ff" style="animation-duration:2.2s;animation-delay:-1.95s"/><circle cx="249" cy="139.5" r="1.1" fill="#4c6496" opacity=".8"/><polygon points="205,150 258,155 258,174 205,169" fill="#1a1f2d" stroke="#3c4660" stroke-width=".7"/><polygon points="208,153 255,158 255,163 208,158" fill="#2a3246"/><polygon points="210,161 236,165 236,169 210,165" fill="#111520"/><circle class="led" cx="243" cy="164" r="1.4" fill="#a8ccff" style="animation-duration:3.0s;animation-delay:-2.60s"/><circle cx="249" cy="164.5" r="1.1" fill="#4c6496" opacity=".8"/><polygon points="205,175 258,180 258,199 205,194" fill="#1a1f2d" stroke="#3c4660" stroke-width=".7"/><polygon points="208,178 255,183 255,188 208,183" fill="#2a3246"/><polygon points="210,186 236,190 236,194 210,190" fill="#111520"/><circle class="led" cx="243" cy="189" r="1.4" fill="#66a0ff" style="animation-duration:3.8s;animation-delay:-3.25s"/><circle cx="249" cy="189.5" r="1.1" fill="#4c6496" opacity=".8"/><polygon points="205,200 258,205 258,224 205,219" fill="#1a1f2d" stroke="#3c4660" stroke-width=".7"/><polygon points="208,203 255,208 255,213 208,208" fill="#2a3246"/><polygon points="210,211 236,215 236,219 210,215" fill="#111520"/><circle class="led" cx="243" cy="214" r="1.4" fill="#a8ccff" style="animation-duration:2.2s;animation-delay:-3.90s"/><circle cx="249" cy="214.5" r="1.1" fill="#4c6496" opacity=".8"/>
+</g>
+
+<!-- 4. Upper Stacked Broadcast CRT (tilted perched behind hero PVM) -->
+<g>
+  <!-- 3D dark graphite rear chassis -->
+  <polygon points="116,66 130,59 183,63 172,70" fill="#3b4459"/>
+  <polygon points="172,70 183,63 182,116 171,122" fill="#1c212e"/>
+  <!-- Front metallic bezel -->
+  <polygon points="116,66 172,70 171,122 115,118" fill="url(#pvmBezel)" stroke="#627399" stroke-width="1"/>
+  <!-- Recessed inner well -->
+  <polygon points="120,72 168,75 167,115 119,112" fill="#242b3a"/>
+  <!-- Glowing glass screen -->
+  <polygon points="122,74 166,77 165,113 121,110" fill="url(#crtGlassDim)"/>
+  <g clip-path="url(#clipTop)">
+    <!-- Blueprint crosshair on screen -->
+    <line x1="143" y1="74" x2="143" y2="113" stroke="#7d9de7" stroke-width=".8" opacity=".6"/>
+    <line x1="121" y1="93" x2="166" y2="95" stroke="#7d9de7" stroke-width=".8" opacity=".6"/>
+    <circle cx="143.5" cy="94" r="9" fill="none" stroke="#7d9de7" stroke-width=".9" opacity=".55"/>
+    <rect x="120" y="72" width="48" height="44" fill="url(#scan)"/>
+    <rect class="beam2" x="120" y="74" width="48" height="12" fill="url(#beam)"/>
+  </g>
+</g>
+
+<!-- 5. Left Angled Widescreen Monitor resting in the snow (like ref-lula-desktop.png) -->
+<g>
+  <!-- Dark graphite angled frame -->
+  <polygon points="12,166 88,156 96,218 20,228" fill="#282f3f" stroke="#181c26" stroke-width="1"/>
+  <!-- Crisp top/left bevel highlight -->
+  <polyline points="20,228 12,166 88,156" fill="none" stroke="#535f7a" stroke-width="1"/>
+  <!-- Glowing white-ice screen -->
+  <polygon points="18,171 84,162 90,213 24,222" fill="url(#crtGlass)"/>
+  <g clip-path="url(#clipLeft)">
+    <!-- Fine blueprint grid inside tilted monitor -->
+    <g stroke="#7d9de7" stroke-width=".75" opacity=".5">
+      <line x1="36" y1="165" x2="42" y2="220"/>
+      <line x1="54" y1="163" x2="60" y2="218"/>
+      <line x1="71" y1="160" x2="77" y2="216"/>
+      <line x1="18" y1="186" x2="88" y2="177"/>
+      <line x1="20" y1="204" x2="90" y2="195"/>
+    </g>
+    <!-- Small Y2K diamond reticle in center -->
+    <polygon points="54,185 59,191 54,197 49,191" fill="none" stroke="#3f66d6" stroke-width="1.1" opacity=".75"/>
+    <rect x="16" y="160" width="78" height="66" fill="url(#scan)"/>
+  </g>
+</g>
+
+<!-- 6. Hero Broadcast Box CRT (Sony PVM / Trinitron style, razor-sharp 3D perspective) -->
+<g>
+  <!-- 3D Top chassis face (attached to exact rotated front corners) -->
+  <polygon points="95.52,124.49 111.52,113.49 221.47,116.56 205.47,127.56" fill="url(#pvmTop)"/>
+  <!-- 3D Right side chassis face -->
+  <polygon points="205.47,127.56 221.47,116.56 218.48,223.51 202.48,234.51" fill="url(#pvmSide)"/>
+  <!-- Crisp top chamfer highlight -->
+  <polyline points="95.52,124.49 111.52,113.49 221.47,116.56" fill="none" stroke="#6f7ea0" stroke-width="1"/>
+  <!-- Right side cooling louvers -->
+  <line x1="207.8" y1="149.1" x2="218.8" y2="141.6" stroke="#121621" stroke-width="1.6" stroke-linecap="round"/><line x1="207.5" y1="159.8" x2="218.5" y2="152.3" stroke="#121621" stroke-width="1.6" stroke-linecap="round"/><line x1="207.2" y1="170.5" x2="218.2" y2="163" stroke="#121621" stroke-width="1.6" stroke-linecap="round"/><line x1="206.9" y1="181.2" x2="217.9" y2="173.7" stroke="#121621" stroke-width="1.6" stroke-linecap="round"/><line x1="206.6" y1="191.9" x2="217.6" y2="184.4" stroke="#121621" stroke-width="1.6" stroke-linecap="round"/><line x1="206.3" y1="202.6" x2="217.3" y2="195.1" stroke="#121621" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Entire Front Face rotated uniformly with the 3D chassis -->
+  <g transform="rotate(1.6 149 179.5)">
+    <!-- Front metallic silver-white PVM bezel -->
+    <rect x="94" y="126" width="110" height="107" rx="1.5" fill="url(#pvmBezel)" stroke="#63749a" stroke-width="1.1"/>
+    <!-- Inner white top/left specular rim on bezel -->
+    <polyline points="95.2,231.5 95.2,127.2 202.5,127.2" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".85"/>
+
+    <!-- Recessed dark CRT screen frame -->
+    <rect x="102" y="133" width="94" height="72" rx="4" fill="#232938" stroke="#536182" stroke-width=".9"/>
+    <!-- Glowing ice-lavender CRT glass -->
+    <rect x="106" y="137" width="86" height="64" rx="3" fill="url(#crtGlass)"/>
+
+    <!-- Screen contents (clipped cleanly inside CRT glass) -->
+    <g clip-path="url(#clipHero)">
+      <!-- Technical Y2K blueprint grid -->
+      <g stroke="#7d9de7" stroke-width=".75" opacity=".48">
+        <line x1="127.5" y1="137" x2="127.5" y2="201"/>
+        <line x1="149" y1="137" x2="149" y2="201"/>
+        <line x1="170.5" y1="137" x2="170.5" y2="201"/>
+        <line x1="106" y1="153" x2="192" y2="153"/>
+        <line x1="106" y1="169" x2="192" y2="169"/>
+        <line x1="106" y1="185" x2="192" y2="185"/>
+      </g>
+      <!-- Crisp center reticle & corner brackets -->
+      <g stroke="#3f66d6" stroke-width="1.1" fill="none" opacity=".7">
+        <circle cx="149" cy="169" r="14"/>
+        <line x1="149" y1="150" x2="149" y2="158"/>
+        <line x1="149" y1="180" x2="149" y2="188"/>
+        <line x1="130" y1="169" x2="138" y2="169"/>
+        <line x1="160" y1="169" x2="168" y2="169"/>
+        <!-- Corner registration ticks -->
+        <polyline points="112,147 112,142 117,142"/>
+        <polyline points="181,142 186,142 186,147"/>
+        <polyline points="112,191 112,196 117,196"/>
+        <polyline points="181,196 186,196 186,191"/>
+      </g>
+      <!-- Center pulse dot -->
+      <circle cx="149" cy="169" r="2.5" fill="#3f66d6"/>
+      <!-- Fine CRT scanlines -->
+      <rect x="106" y="137" width="86" height="64" fill="url(#scan)"/>
+      <!-- Animated bright scanline beam -->
+      <rect class="beam1" x="106" y="137" width="86" height="16" fill="url(#beam)"/>
+      <!-- Diagonal glass reflection -->
+      <polygon points="106,137 154,137 132,162 106,162" fill="#ffffff" opacity=".32"/>
+    </g>
+
+    <!-- Lower Broadcast Control Strip -->
+    <g>
+      <line x1="104" y1="212" x2="104" y2="219" stroke="#6f80a3" stroke-width="1.3" stroke-linecap="round"/><line x1="108.5" y1="212" x2="108.5" y2="219" stroke="#6f80a3" stroke-width="1.3" stroke-linecap="round"/><line x1="113" y1="212" x2="113" y2="219" stroke="#6f80a3" stroke-width="1.3" stroke-linecap="round"/><line x1="117.5" y1="212" x2="117.5" y2="219" stroke="#6f80a3" stroke-width="1.3" stroke-linecap="round"/><line x1="122" y1="212" x2="122" y2="219" stroke="#6f80a3" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- Recessed micro control panel -->
+      <rect x="134" y="211" width="44" height="10" rx="1.5" fill="#2a3142"/>
+      <rect x="138" y="214" width="7" height="4" rx=".8" fill="#cbd7ef"/>
+      <rect x="148" y="214" width="7" height="4" rx=".8" fill="#cbd7ef"/>
+      <rect x="158" y="214" width="7" height="4" rx=".8" fill="#cbd7ef"/>
+      <circle class="led" cx="172" cy="216" r="1.8" fill="#5e96ff" style="animation-duration:3.2s"/>
+      <!-- Power switch square -->
+      <rect x="184" y="211" width="10" height="10" rx="1.5" fill="#9fb0d1" stroke="#536182" stroke-width=".8"/>
+      <rect x="186.5" y="213.5" width="5" height="5" rx=".6" fill="#edf2fc"/>
+    </g>
+  </g>
+</g>
+
+<!-- Crisp low-poly angular snow chunks at the base (echoing ref-lula-desktop.png) -->
+<g stroke="#b6cbf2" stroke-width=".7" stroke-linejoin="round">
+  <polygon points="12,232 23,221 35,227 30,237" fill="#ffffff"/>
+  <polygon points="23,221 35,227 30,237 25,230" fill="#d7e4fc"/>
+  <polygon points="33,235 46,220 60,226 55,238" fill="#ffffff"/>
+  <polygon points="46,220 60,226 55,238 48,230" fill="#cdddfb"/>
+  <polygon points="54,237 66,226 78,231 73,241" fill="#ffffff"/>
+  <polygon points="66,226 78,231 73,241 67,234" fill="#d7e4fc"/>
+  <polygon points="73,239 84,230 95,236 89,243" fill="#ffffff"/>
+  <polygon points="84,230 95,236 89,243 84,237" fill="#cdddfb"/>
+</g>
+
+<!-- 7. Y2K Swoosh + Faceted Hexagon Emblem (behind SNOW wordmark, inspired by ref-lula-desktop.png) -->
+<g>
+  <!-- Faceted tilted hexagon -->
+  <polygon points="104,16 144,12 162,40 140,68 100,72 82,44" fill="url(#hexGrad)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="104,16 144,12 162,40 140,68 100,72 82,44" fill="none" stroke="#5a82e0" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Dynamic Y2K crescent swoosh sweeping around hexagon -->
+  <path d="M 122,12 C 166,14 188,36 174,58 C 162,76 130,82 104,76 C 132,76 154,68 162,53 C 170,38 152,22 122,12 Z" fill="#ffffff" stroke="#5a82e0" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Sharp 4-point Y2K sparkle perched cleanly on upper-right swoosh curve -->
+  <path class="sp1" d="M 155,7 L 158.2,14.8 L 166,18 L 158.2,21.2 L 155,29 L 151.8,21.2 L 144,18 L 151.8,14.8 Z" fill="#ffffff" stroke="#3f66d6" stroke-width="1.4" stroke-linejoin="round"/>
+  <!-- Secondary tiny sparkle upper-left -->
+  <path class="sp2" d="M 16,12 L 18.2,17.8 L 24,20 L 18.2,22.2 L 16,28 L 13.8,22.2 L 8,20 L 13.8,17.8 Z" fill="#ffffff" stroke="#7d9de7" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+
+<!-- 8. SNOW Wordmark (high-contrast double-outlined Y2K sticker lettering: midnight outer -> white rim -> rich cobalt gloss fill) -->
+<g stroke-linejoin="round">
+  <use href="#tSnow" transform="translate(1.5, 2.5)" fill="none" stroke="#3f66d6" stroke-width="9" opacity=".35"/>
+  <use href="#tSnow" fill="none" stroke="#1c2a63" stroke-width="9"/>
+  <use href="#tSnow" fill="none" stroke="#ffffff" stroke-width="4.2"/>
+  <use href="#tSnow" fill="url(#snowFill)"/>
+</g>
+
+<!-- 9. Skewed Glossy Shop Yellow Pill ("Y2K" - the single yellow accent per DESIGN.md) -->
+<g>
+  <!-- Subtle periwinkle drop shadow -->
+  <g transform="translate(2, 4) skewX(-10) translate(15, 0)">
+    <rect x="16" y="70" width="84" height="33" rx="16.5" fill="#7d9de7" opacity=".45"/>
+  </g>
+  <g transform="skewX(-10) translate(15, 0)">
+    <!-- Outer periwinkle ring -->
+    <rect x="16" y="70" width="84" height="33" rx="16.5" fill="url(#yelPill)" stroke="#7d9de7" stroke-width="4.2"/>
+    <!-- Inner white gloss rim -->
+    <rect x="16" y="70" width="84" height="33" rx="16.5" fill="url(#yelPill)" stroke="#ffffff" stroke-width="2.2"/>
+    <!-- Wet-look Y2K top specular highlight bar -->
+    <rect x="23" y="73.5" width="70" height="11" rx="5.5" fill="url(#pillShine)"/>
+  </g>
+  <!-- Y2K bold italic white label with crisp midnight outline -->
+  <use href="#tY2k" fill="#ffffff" stroke="#1c2a63" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke"/>
+</g>
+
+<!-- 10. Foreground Drifting Snow (high contrast over dark server rack & CRTs) -->
+<g><circle class="f" cx="244" cy="0" r="2.6" style="animation-duration:6.6s;animation-delay:-0.6s;--y:58px"/><circle class="f" cx="40" cy="0" r="2.0" style="animation-duration:7.4s;animation-delay:-3.5s;--y:108px"/><circle class="f" cx="10" cy="0" r="2.5" style="animation-duration:8.1s;animation-delay:-2.7s;--y:6px"/><circle class="f" cx="15" cy="0" r="1.8" style="animation-duration:7.8s;animation-delay:-1.8s;--y:98px"/><circle class="f" cx="141" cy="0" r="1.2" style="animation-duration:6.0s;animation-delay:-6.7s;--y:172px"/><circle class="f" cx="232" cy="0" r="2.3" style="animation-duration:8.0s;animation-delay:-5.6s;--y:58px"/><circle class="f" cx="110" cy="0" r="1.4" style="animation-duration:5.7s;animation-delay:-2.4s;--y:98px"/><circle class="f" cx="245" cy="0" r="2.4" style="animation-duration:9.3s;animation-delay:-9.1s;--y:222px"/><circle class="f" cx="6" cy="0" r="1.7" style="animation-duration:7.8s;animation-delay:-4.5s;--y:39px"/><circle class="f" cx="194" cy="0" r="1.2" style="animation-duration:6.9s;animation-delay:-6.3s;--y:83px"/><circle class="f" cx="57" cy="0" r="1.4" style="animation-duration:9.3s;animation-delay:-0.2s;--y:57px"/><circle class="f" cx="187" cy="0" r="2.1" style="animation-duration:6.9s;animation-delay:-0.1s;--y:100px"/><circle class="f" cx="190" cy="0" r="2.2" style="animation-duration:7.2s;animation-delay:-0.2s;--y:157px"/><circle class="f" cx="120" cy="0" r="2.2" style="animation-duration:7.4s;animation-delay:-1.7s;--y:133px"/><circle class="f" cx="164" cy="0" r="1.2" style="animation-duration:6.0s;animation-delay:-2.3s;--y:246px"/><circle class="f" cx="209" cy="0" r="1.9" style="animation-duration:7.3s;animation-delay:-2.0s;--y:46px"/></g>
 </svg>
