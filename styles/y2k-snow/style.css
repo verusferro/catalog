@@ -113,6 +113,8 @@ a.link, .reading a { color: var(--c-accent); text-decoration-thickness: 2px; tex
 
 /* @category layout */
 html { background: var(--c-bg); }
+/* gradients start under transparent borders; otherwise the tile repeats into the border as a hard line at top and bottom */
+:where(*, ::before, ::after) { background-origin: border-box; }
 body { background: radial-gradient(120% 60% at 50% 0%, #fbfdff 0%, rgb(251 253 255 / 0) 70%), var(--y-grid), var(--c-bg); background-attachment: fixed; }
 .showcase { border-left: 0; }
 .section-head { border-top: 0; padding-top: 0; }
@@ -120,7 +122,8 @@ body:not([data-page="app"]) .section-head::after { content: ""; display: block; 
 .section-title::after { content: ""; position: absolute; right: -0.1em; top: -0.35em; width: 0.55em; height: 0.55em; background: var(--y-spark) center / contain no-repeat; -webkit-text-stroke: 0; filter: none; }
 .section-title::before { content: ""; position: absolute; right: 0.55em; top: -0.55em; width: 0.28em; height: 0.28em; background: var(--y-spark) center / contain no-repeat; }
 .page-nav { background: rgb(255 255 255 / 0.74); backdrop-filter: blur(12px) saturate(1.3); border-bottom: 3px solid #fff; box-shadow: 0 1px 0 var(--c-border), 0 8px 20px -10px rgb(63 102 214 / 0.35); }
-.page-nav-links { gap: calc(var(--sp) * 2); }
+/* room for the pill's rings and focus outline inside the scrolling link row, which clips its overflow */
+.page-nav-links { gap: calc(var(--sp) * 2); padding: 10px 12px; margin: -10px -12px; }
 .page-nav-links a { padding: calc(var(--sp) * 1.5) calc(var(--sp) * 4); border-radius: 999px; color: var(--c-fg); font-style: italic; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; transform: skewX(-10deg); }
 .page-nav-links a:hover { color: #fff; background: var(--y-pill); box-shadow: var(--y-ring); }
 [data-page="specimen"] .page-nav-links { gap: calc(var(--sp) * 0.75); }
@@ -203,7 +206,7 @@ body:not([data-page="app"]) .section-head::after { content: ""; display: block; 
   transform: skewX(-10deg);
   transition: translate var(--dur-2) var(--ease-emph), scale var(--dur-2) var(--ease-emph), rotate var(--dur-2) var(--ease-emph), background var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out), filter var(--dur-1) var(--ease-out);
 }
-.btn::before { content: ""; position: absolute; inset: 3px 6% 52% 6%; z-index: -1; background: linear-gradient(180deg, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.15)); border-radius: 999px; pointer-events: none; }
+.btn::before { content: ""; position: absolute; inset: 2px 4px 45%; z-index: -1; background: linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0)); border-radius: 999px 999px 40% 40% / 999px 999px 70% 70%; pointer-events: none; }
 .btn .icon { -webkit-text-stroke: 0; }
 .btn-primary { --btn-bg: initial; }
 .btn-secondary { --y-btn: var(--y-glass); --y-btn-hover: linear-gradient(180deg, #fff, #f0f5ff 55%, #dfe9fe); color: var(--y-ink); -webkit-text-stroke: 0; box-shadow: var(--y-ring), var(--shadow-2); }

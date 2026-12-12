@@ -302,9 +302,20 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     m.position.set(ax, ay, az); m.userData.ph = rnd() * 6; return m;
   };
   const cableDesk = new THREE.Group(), cableTower = new THREE.Group();
+  // A cable whose run would pass through the rack plugs into the rack's top instead.
+  const throughRack = (ax, ay, az, tx, ty, tz) => {
+    for (let u = 0; u <= 1; u += 0.05) {
+      const x = ax + (tx - ax) * u * u, y = ay + (ty - ay) * u, z = az + (tz - az) * u * u;
+      if (x > 3.7 && x < 5.7 && z > -1.6 && z < 0 && y < 4.4) return true;
+    }
+    return false;
+  };
   for (let i = 0; i < 16; i++) {
     const a = anchorsDesk[i % anchorsDesk.length];
-    cableDesk.add(mkCable(a[0] + (rnd() - 0.5) * 2.5, 11, -2 - rnd() * 2, a[0] + (rnd() - 0.5) * 1.2, a[1] * rnd() * 0.9 + 0.7, a[2] * 0.4 - 0.5, i));
+    const ax = a[0] + (rnd() - 0.5) * 2.5, az = -2 - rnd() * 2;
+    let tx = a[0] + (rnd() - 0.5) * 1.2, ty = a[1] * rnd() * 0.9 + 0.7, tz = a[2] * 0.4 - 0.5;
+    if (throughRack(ax, 11, az, tx, ty, tz)) { tx = 4.1 + rnd() * 1.2; ty = 4.25; tz = -0.6 - rnd() * 0.5; }
+    cableDesk.add(mkCable(ax, 11, az, tx, ty, tz, i));
   }
   for (let i = 0; i < 12; i++) {
     const side = i % 2 ? 1 : -1;
@@ -337,8 +348,10 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
       floorMat.map = gridTex; floorMat.color.set(0xffffff); floorMat.needsUpdate = true;
       scene.fog.near = 12; scene.fog.far = 36;
     } else {
-      const k = Math.min(Math.max(1.8 / aspect, 1), 1.7);
-      camera.fov = 30; base.set(0.4, 2.4, 14 * k); look.set(-0.7 + (aspect - 1.8) * 4, 1.7, 0);
+      // Look straight ahead with the pile's centre about 75% across, so it stays clear of the copy on the left.
+      const k = Math.min(Math.max(1.8 / aspect, 1), 1.7), d = 15 * k;
+      const cx = 2.4 - 0.5 * d * Math.tan(Math.PI / 12) * aspect;
+      camera.fov = 30; base.set(cx, 2.4, d); look.set(cx, 1.7, 0);
       scene.fog.near = 12 * k; scene.fog.far = 36 * k;
     }
     camera.aspect = aspect; camera.updateProjectionMatrix();
@@ -358,11 +371,12 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
   const byHash = new Map();
   for (const g of crts) if (g.parent === pile && g.userData.ch.id && !byHash.has(g.userData.ch.id)) byHash.set(g.userData.ch.id, g);
   const linkOf = (e) => { const a = e.target.closest?.('a[href^="#"]'); return a && byHash.has(a.hash.slice(1)) ? a : null; };
-  let hover = null, travel = null, timer = 0;
+  let hover = null, lean = null, travel = null, timer = 0;
   const setFocus = (g) => {
     if (portrait) g = null;
     if (g === hover) return;
     hover = g;
+    if (g) lean = g; // the camera eases back from the last screen it leaned toward
     for (const c of crts) {
       const { ch, sm, s } = c.userData;
       sm.map = c === g && ch.live?.image ? ch.live : ch.idle;
@@ -423,9 +437,9 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     aim.copy(look);
     const want = travel ? Math.min(1, (t - travel.t0) / TRAVEL) : hover && !still ? 0.22 : 0;
     pull = travel ? want : pull + (want - pull) * 0.08;
-    const g = travel?.g ?? hover;
+    const g = travel?.g ?? hover ?? lean;
     if (g && pull > 0.001) {
-      const k = travel ? 0.94 * (pull < 0.5 ? 4 * pull ** 3 : 1 - (-2 * pull + 2) ** 3 / 2) : pull;
+      const k = 0.94 * (travel ? (pull < 0.5 ? 4 * pull ** 3 : 1 - (-2 * pull + 2) ** 3 / 2) : pull);
       g.updateWorldMatrix(true, false);
       g.localToWorld(eye.set(0, 0.06, 1.35));
       g.localToWorld(glass.set(0, 0.06, 0.14));
