@@ -97,7 +97,7 @@ export default function mount({ doc, reducedMotion, isStatic, afterReveal }) {
   if (!canvas || !ctx) return () => cleanups.forEach((fn) => fn());
 
   const pal = PALETTES[root.dataset.palette || 'base'] || PALETTES.base;
-  const PIXEL = 4;
+  let PIXEL = 4; // phones draw at 2px so the small bulb keeps its socket, glass and filament
   let vw = 320;
   let vh = 180;
   let rafId = 0;
@@ -125,6 +125,7 @@ export default function mount({ doc, reducedMotion, isStatic, afterReveal }) {
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(160, Math.round(rect.width || 1280));
     const h = Math.max(100, Math.round(rect.height || 640));
+    PIXEL = w < 720 ? 2 : 4;
     vw = Math.max(80, Math.round(w / PIXEL));
     vh = Math.max(60, Math.round(h / PIXEL));
     if (canvas.width !== vw || canvas.height !== vh) {
@@ -145,8 +146,8 @@ export default function mount({ doc, reducedMotion, isStatic, afterReveal }) {
     let ax;
     let len;
     if (narrow) {
-      // phone: hang from the top-right, above the title, small and still
-      r = Math.max(5, Math.min(7, Math.floor((titleTop - 14) / 2.4)));
+      // phone: hang from the top-right, above the title, swaying gently
+      r = Math.max(7, Math.min(12, Math.floor((titleTop - 18) / 2.6)));
       ax = Math.round(vw * 0.82);
       len = Math.max(2, Math.floor(titleTop - r * 2 - 10));
     } else {
@@ -292,21 +293,18 @@ export default function mount({ doc, reducedMotion, isStatic, afterReveal }) {
     for (let y = 0; y < vh; y += 3) ctx.fillRect(0, y, vw, 1);
     ctx.globalAlpha = 1;
 
-    // the light goes down first, so hardware and motes sit in it. Phones get the fireflies only:
-    // at phone size the 4px bulb and its stepped halo read as a blocky smudge.
-    if (!layout.narrow) drawHalo(cx, cy, r, t);
+    // the light goes down first, so hardware and motes sit in it
+    drawHalo(cx, cy, r, t);
 
     for (const c of layout.crt) {
       const d = Math.hypot(c.x + c.w / 2 - cx, c.y + c.h / 2 - cy);
       drawCrt(c, t, Math.max(0, 1 - d / (vw * 0.45)));
     }
 
-    if (!layout.narrow) {
-      // cord from the anchor with a small stepped sag
-      ctx.fillStyle = pal.crtEdge;
-      line(ax, 0, cx, cy - r - 6, 2);
-      drawBulb(cx, cy, r);
-    }
+    // cord from the anchor with a small stepped sag
+    ctx.fillStyle = pal.crtEdge;
+    line(ax, 0, cx, cy - r - 6, 2);
+    drawBulb(cx, cy, r);
 
     for (const m of motes) {
       const my = (((m.y - t * m.speed) % 1) + 1) % 1;
