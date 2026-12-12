@@ -114,6 +114,8 @@ Radii from the source tokens: chip 6, control 8, card 12, panel/modal 16, pill 9
 - The live planet uses the [official omp.sh WebGPU renderer](https://github.com/can1357/oh-my-pi/blob/16512f6629a4d531fb6caa14016ed69658e74a19/site/src/components/Poster.tsx), pinned with its MIT notice in `assets/planet/`. The bundled WebAssembly matches the bytes served by omp.sh. It animates the field, migrating dust and grain from a real elapsed clock instead of animating a painted still.
 - The Tern look uses hue 329 and rotates the canvas 180 degrees; Magenta uses omp.sh's hue 41 and vertical flip. The selected pose is measured from the reference canvases. [src: site-stencil-so-tern-20261210] [src: site-omp-sh-20261210]
 - The scene starts when visible, pauses offscreen or in a hidden tab, and uses the still when WebGPU is unavailable, motion is paused, or a static thumbnail is requested.
+- **Cinematic planet** (scroll-driven, desktop only): the hero canvas and poster are fixed behind the page and sink 24svh, grow 14% and fade to 20% over the first 110svh of scroll, so every section is staged over the same world as in the Tern scroll capture. Phones, reduced motion and static mode keep the planet inside the hero. [src: site-stencil-so-tern-20261210 contact-desktop-scroll-1440-02.jpg]
+- **Scroll rise**: landing sections fade up 2.5rem as they enter the view (`animation-timeline: view()`); content is visible without support.
 - **Rise**: content blocks enter with `blur(4px)`, 10px down, transparent to none, delayed by `--i x 45ms + 40ms`. Off under reduced motion.
 - **Kicker sweep** (omp `sunray-sweep`): the mono note under the hero runs a light gradient across its text and a 16px glow once every 9s.
 - **Ping** (Tern `tn-ping`): the dot on success badges emits a 0.6em teal ring every 2.6s.
@@ -122,6 +124,10 @@ Radii from the source tokens: chip 6, control 8, card 12, panel/modal 16, pill 9
 - TOC: ticks fade out (180ms) and the list slides 8px in and fades up when the pointer enters the rail; it reverses on leave. Ticks change width and colour in 120ms as you scroll.
 - Not reproduced: omp's logo marquee (60s drift, colour only in the middle 10%, pauses on hover) and its underline-grow links (`scaleX` 0 to 1, 320ms); the template has no logo row.
 - `[inference]` The pop-in for menus (`scale(.97) translateY(-4px)`) comes from a keyframe in the shared CSS, not from an observed interaction.
+
+## Editorial pacing
+
+The landing page runs one idea per screen: hero at full viewport height, section titles at up to 5rem (weight 500, -0.05em), 4 to 8rem between sections, features at about 72svh. The rail is a boxed column of numbers that widens into labels on hover or focus, with the section in view marked by an accent tick (`:target-current`). Tern puts it on the right edge, omp boxes it on the left. [src: site-omp-sh-20261210 desktop.png] [src: site-stencil-so-tern-20261210]
 
 ## Voice & Content Strategy
 

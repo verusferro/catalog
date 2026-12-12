@@ -1,6 +1,10 @@
 // The live MIT-licensed WebGPU renderer from omp.sh. CSS owns the matching still posters as fallback.
 let factory;
-const loadRenderer = () => factory ??= import('./assets/planet/poster.js').then(async (module) => {
+// navigator.gpu can exist with no adapter (blocklisted GPU, headless); the renderer would then throw from inside wasm.
+const loadRenderer = () => factory ??= navigator.gpu.requestAdapter().then((adapter) => {
+  if (!adapter) throw new Error('no WebGPU adapter');
+  return import('./assets/planet/poster.js');
+}).then(async (module) => {
   await module.default();
   return module.create_stencil;
 });
@@ -45,7 +49,7 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
       if (!scene.renderer) continue;
       try {
         if (scene.dirty) {
-          const { width, height } = scene.canvas.getBoundingClientRect();
+          const { clientWidth: width, clientHeight: height } = scene.canvas;
           const w = Math.max(320, width);
           const h = Math.max(240, height);
           const scale = Math.max(0.55, Math.min(Math.max(1, devicePixelRatio), Math.sqrt(2_200_000 / (w * h))));
@@ -73,7 +77,7 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
       scene.dirty = true;
       scene.time = 0;
       // Render and present frame 0 immediately so the real WebGPU planet is visible right away.
-      const { width, height } = scene.canvas.getBoundingClientRect();
+      const { clientWidth: width, clientHeight: height } = scene.canvas;
       const w = Math.max(320, width);
       const h = Math.max(240, height);
       const scale = Math.max(0.55, Math.min(Math.max(1, devicePixelRatio), Math.sqrt(2_200_000 / (w * h))));
@@ -97,6 +101,7 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
       for (const scene of visible) scene.last = null;
     }
   }
+  // The hero planet can stay fixed while the page scrolls, so keep drawing until the hero is well past the top.
   const intersection = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       const scene = targets.get(entry.target);
@@ -104,12 +109,12 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
       else { visible.delete(scene); scene.last = null; }
     }
     sync();
-  });
+  }, { rootMargin: '60% 0px 0px 0px' });
   const resize = new ResizeObserver((entries) => {
-    for (const entry of entries) targets.get(entry.target).dirty = true;
+    for (const scene of targets.values()) scene.dirty = true;
     schedule();
   });
-  for (const host of targets.keys()) { intersection.observe(host); resize.observe(host); }
+  for (const [host, scene] of targets) { intersection.observe(host); resize.observe(host); resize.observe(scene.canvas); }
   doc.addEventListener('visibilitychange', sync);
   return (after) => {
     disposed = true;

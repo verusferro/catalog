@@ -46,6 +46,13 @@
   --ph-dither: conic-gradient(var(--ph-dither-ink) 90deg, transparent 90deg 180deg, var(--ph-dither-ink) 180deg 270deg, transparent 270deg) 0 0 / 2px 2px;
   --ph-ruler: repeating-linear-gradient(to right, var(--c-border) 0 1px, transparent 1px 50px) top left / 100% 6px no-repeat;
   --ph-grain: url(/styles/pixel-horizon/assets/grain.png) 0 0 / 160px 160px;
+  --ph-rail-left: auto;
+  --ph-rail-right: 1.25rem;
+  --ph-rail-order: 1;
+  --ph-rail-just: flex-end;
+  --ph-rail-line: transparent;
+  --ph-rail-bg: transparent;
+  --ph-rail-tick: -2px;
 
   --font-display: "Geist", system-ui, sans-serif;
   --font-body: "Geist", system-ui, sans-serif;
@@ -136,6 +143,13 @@
   --ph-hero-pose: scaleY(-1);
   --ph-poster-pose: none;
   --ph-terminal: #09090b;
+  --ph-rail-left: 1rem;
+  --ph-rail-right: auto;
+  --ph-rail-order: -1;
+  --ph-rail-just: flex-start;
+  --ph-rail-line: var(--ph-line-subtle);
+  --ph-rail-bg: rgb(0 0 0 / 0.62);
+  --ph-rail-tick: 2px;
 }
 
 /* @category typography */
@@ -223,42 +237,60 @@ main > .showcase:not([data-section="hero"], .band) .section-head,
 }
 .panel { border-color: var(--c-border); }
 
-/* Index rail: section links become a numbered column at the right edge (wide screens). */
-@media (min-width: 1200px) {
+/* Index rail (wide screens): a numbered column that opens into labels on hover, with the section in view marked where
+   :target-current exists. Tern keeps plain numbers on the right edge; omp boxes the column on the left (the --ph-rail-* tokens). */
+@media (min-width: 1280px) {
   body[data-page="index"] .page-nav-links {
     position: fixed;
-    left: 2.25rem;
+    left: var(--ph-rail-left);
+    right: var(--ph-rail-right);
     top: 50%;
     translate: 0 -50%;
     z-index: 40;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 0;
-    padding-left: 0.9rem;
-    border-left: 1px solid var(--ph-line-subtle);
+    overflow: hidden;
+    border: 1px solid var(--ph-rail-line);
+    border-radius: var(--r-md);
+    background: var(--ph-rail-bg);
+    backdrop-filter: blur(10px);
     counter-reset: ph-rail;
+    scroll-target-group: auto;
   }
   body[data-page="index"] .page-nav-links a {
     counter-increment: ph-rail;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.45rem 0;
+    justify-content: var(--ph-rail-just);
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
     font-size: 0;
     letter-spacing: 0.14em;
     color: transparent;
-    transition: color var(--dur-1) var(--ease-out), font-size 0s;
+    transition: color var(--dur-1) var(--ease-out), width var(--dur-2) var(--ease-out), font-size 0s;
   }
+  body[data-page="index"] .page-nav-links a + a { border-top: 1px solid var(--ph-rail-line); }
   body[data-page="index"] .page-nav-links a::after {
     content: counter(ph-rail, decimal-leading-zero);
-    order: -1;
+    order: var(--ph-rail-order);
+    flex: none;
+    width: 2.5rem;
+    text-align: center;
     font-size: 0.6875rem;
+    letter-spacing: 0.06em;
     color: var(--ph-dim);
     transition: color var(--dur-1);
   }
-  body[data-page="index"] .page-nav-links a:is(:hover, :focus-visible) { font-size: 0.6875rem; color: var(--c-fg); }
-  body[data-page="index"] .page-nav-links a:is(:hover, :focus-visible)::after { color: var(--c-accent); }
+  body[data-page="index"] .page-nav-links:is(:hover, :focus-within) a { width: 8.5rem; font-size: 0.6875rem; color: var(--ph-dim); }
+  body[data-page="index"] .page-nav-links a:is(:hover, :focus-visible) { color: var(--c-fg); }
+  body[data-page="index"] .page-nav-links a:is(:hover, :focus-visible)::after,
+  body[data-page="index"] .page-nav-links a:target-current::after { color: var(--c-accent); }
+  body[data-page="index"] .page-nav-links a:target-current { box-shadow: inset var(--ph-rail-tick) 0 0 var(--c-accent); }
 }
 
 /* App shell: near-black launcher, hairline sidebar. */
@@ -272,6 +304,22 @@ main > .showcase:not([data-section="hero"], .band) .section-head,
 .page-footer :is(p, li) { font-size: var(--fs-sm); }
 .footer-links a { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ph-dim); }
 .footer-links a:hover { color: var(--c-fg); }
+
+/* Editorial pacing on the landing page: one idea per screen, big titles, long breaths between sections. */
+body[data-page="index"] [data-section="hero"] { min-height: max(34rem, calc(100svh - 3.5rem)); }
+body[data-page="index"] main > .showcase:not([data-section="hero"], .band) { padding-block: clamp(4rem, 9vw, 8rem); }
+body[data-page="index"] main > .showcase:not(.band) .section-title {
+  font-size: clamp(2.5rem, 1.6rem + 4.2vw, 5rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.97;
+}
+body[data-page="index"] main > .showcase:not(.band) .section-title::before { margin-bottom: calc(var(--sp) * 5); }
+body[data-page="index"] .section-head { margin-bottom: calc(var(--sp) * 12); }
+body[data-page="index"] .split > .section-head { margin-bottom: 0; }
+@media (min-width: 52rem) {
+  body[data-page="index"] .feature { min-height: min(72svh, 34rem); }
+}
 
 /* @category imagery */
 /* The hero sits on the planet rim: grain, dithered horizon at the bottom-left, the key art pushed back. */
@@ -309,6 +357,42 @@ main > .showcase:not([data-section="hero"], .band) .section-head,
 /* screen-door dither over photos, as on the blog's pixel thumbnails */
 .media::after { background: conic-gradient(rgb(0 0 0 / 0.22) 90deg, transparent 90deg 180deg, rgb(0 0 0 / 0.22) 180deg 270deg, transparent 270deg) 0 0 / 2px 2px, var(--media-tint); }
 .pat-ink { fill: color-mix(in oklab, var(--c-accent) 60%, transparent); }
+
+/* Cinematic planet. Where scroll-driven animation exists the horizon stays fixed behind the whole page and sinks away
+   as you read (opacity and travel tied to scroll), so each section is staged over the same world. The band brings its own
+   magenta horizon back at the end. Without support, with reduced motion or in static mode it stays inside the hero. */
+@keyframes ph-recede { to { translate: 0 24svh; scale: 1.14; opacity: 0.2; } }
+@media (prefers-reduced-motion: no-preference) and (min-width: 481px) {
+  @supports (animation-timeline: scroll()) {
+    html:not(.is-static) body[data-page="index"] [data-section="hero"] { z-index: -1; background: none; }
+    html:not(.is-static) body[data-page="index"] [data-section="hero"]::before,
+    html:not(.is-static) body[data-page="index"] canvas.scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: ph-recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 110svh;
+    }
+  }
+}
+
+/* the rim crosses the copy: keep the text readable over the pixels */
+[data-section="hero"] :is(.hero-lede, .hero-note) { color: #d4d6dc; text-shadow: 0 0 10px #050507, 0 0 3px #050507; }
+.hero-copy { position: relative; isolation: isolate; }
+.hero-copy::before { content: ""; position: absolute; inset: -3rem -4rem; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgb(5 5 7 / 0.88) 55%, transparent); }
+/* App and specimen carry the same horizon as a dim fixed backdrop in the corner, so the pages read as one world. */
+body:not([data-page="index"])::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--ph-hero-poster) right bottom / max(100%, 960px) auto no-repeat;
+  opacity: 0.16;
+  transform: var(--ph-poster-pose);
+}
 
 /* @category components */
 .btn {
@@ -686,13 +770,25 @@ canvas.scene { transform: var(--ph-hero-pose); }
   .hero-note { animation: ph-rise 600ms var(--ease-out) calc(var(--i, 0) * 45ms + 40ms) both; }
 }
 
+/* Sections rise into place as they enter the viewport (scroll-driven; content is visible without support). */
+@keyframes ph-scroll-in { from { opacity: 0; translate: 0 2.5rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html:not(.is-static) body[data-page="index"] main > .showcase:not([data-section="hero"]) :is(.section-head, .feature, .stats, .quotes, .cards-top > .card, .stepper, .pricing-row > .card, .accordion, .band-inner) {
+      animation: ph-scroll-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
 /* @category interaction */
 ::selection { background: var(--selection-bg); color: var(--selection-fg); }
 .btn:hover .icon[data-icon="arrow-right"] { transform: translateX(2px); transition: transform var(--dur-1) var(--ease-out); }
 
 /* @category mobile */
 @media (max-width: 480px) {
-  [data-section="hero"]::before { background-size: 600px 375px; }
+  [data-section="hero"]::before { background-size: 1000px 625px; background-position: right bottom; }
   .band::before { background-size: 520px 325px, 160px 160px, auto; }
   .stats { border-block: 0; }
   .stat + .stat { border-left: 0; padding-left: 0; border-top: 1px solid var(--c-border); }

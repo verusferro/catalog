@@ -1,7 +1,7 @@
 name: Pixel Horizon
 summary: Near-black dev-tool pages with a dithered planet horizon, three-tone grotesk headlines and a tick-mark reading rail.
 status: published
-version: 3
+version: 4
 created: 2026-12-11
 updated: 2026-12-12
 dark: true
@@ -81,3 +81,6 @@ history:
   - version: 3
     date: 2026-12-12
     summary: Replaced the approximate planet motion with the renderer used by omp.sh, framed to match each reference.
+  - version: 4
+    date: 2026-12-12
+    summary: Paced the landing page like the reference, with a full-height hero and large section titles. The horizon now stays fixed and recedes as you scroll while sections rise in. The index rail is a boxed column that opens into labels and marks the section in view. App and specimen carry the horizon as a dim backdrop, and the renderer no longer starts without a WebGPU adapter.
