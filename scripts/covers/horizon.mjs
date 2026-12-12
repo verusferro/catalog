@@ -1,71 +1,222 @@
 import { execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-const sharp = createRequire('/workspace/catalog/')('sharp');
-const CAT = '/workspace/catalog';
+import { join, resolve } from 'node:path';
+
+const CAT = resolve(import.meta.dirname, '../..');
+const sharp = createRequire(join(CAT, 'package.json'))('sharp');
+const OUT = join(CAT, 'styles/pixel-horizon/cover.svg');
 const F = 'https://github.com/google/fonts/raw/main/ofl/geist/Geist%5Bwght%5D.ttf';
-const tp = (t, size, x, y, w = 600) => execFileSync(`${CAT}/scripts/text-path.py`, [F, t, '--size', size, '--x', x, '--y', y, '--var', `wght=${w}`, '--tracking', '-0.04']).toString().match(/d="([^"]+)"/)[1];
 
-// the style's palette, hue-rotated 329deg as on Tern (style.js palette())
-const rotm = (deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return [
-  [0.213 + c * 0.787 - s * 0.213, 0.715 - c * 0.715 - s * 0.715, 0.072 - c * 0.072 + s * 0.928],
-  [0.213 - c * 0.213 + s * 0.143, 0.715 + c * 0.285 + s * 0.14, 0.072 - c * 0.072 - s * 0.283],
-  [0.213 - c * 0.213 - s * 0.787, 0.715 - c * 0.715 + s * 0.715, 0.072 + c * 0.928 + s * 0.072]]; };
-const M = rotm(329), rot = (v) => M.map((r) => Math.round(Math.min(255, Math.max(0, r[0] * v[0] + r[1] * v[1] + r[2] * v[2]))));
-const SKY = rot([56, 189, 248]), VIOLET = rot([192, 132, 252]), PLUM = rot([70, 15, 85]), BLACK = [5, 5, 7];
-const hex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
-
-let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-// limb: the planet is the inside of a big circle rising from the bottom-left
-const CX = -60, CY = 560, R = 436;
-// visible span of the limb: from the left edge to the bottom edge
-const A0 = Math.atan2(128 - CY, 0 - CX) - 0.02, A1 = Math.atan2(256 - CY, Math.sqrt(R * R - (256 - CY) ** 2)) + 0.02;
-const W = 256, px = Buffer.alloc(W * W * 4);
-const L = 4, Y = 34, Z = 160, D = 3, V = 9;
-for (let j = 0; j < W; j += 2) for (let i = 0; i < W; i += 2) {
-  const q = R - Math.hypot(i + 1 - CX, j + 1 - CY);
-  let c = BLACK;
-  if (q >= 0) {
-    if (q < 2.2) c = SKY;
-    else {
-      const A = Math.exp(-q / L), H = Math.exp(-q / Y) * Math.min(1, q / D) * 0.85, Wd = Math.exp(-q / Z) * Math.min(1, q / V) * 0.7, o = rnd();
-      c = o < A ? SKY : o < A + H ? VIOLET : o < Math.min(1, A + H + Wd) ? PLUM : BLACK;
+function lettering() {
+  try {
+    const tp = (t, size, x, y, w = 600) => execFileSync(
+      join(CAT, 'scripts/text-path.py'),
+      [F, t, '--size', String(size), '--x', String(x), '--y', String(y), '--var', `wght=${w}`, '--tracking', '-0.04'],
+      { stdio: ['ignore', 'pipe', 'ignore'] },
+    ).toString().match(/d="([^"]+)"/)[1];
+    return [tp('Pixel', 48, 18, 60), tp('Horizon', 48, 18, 108)];
+  } catch {
+    if (existsSync(OUT)) {
+      const prev = readFileSync(OUT, 'utf8');
+      const p1 = prev.match(/<path d="([^"]+)" fill="url\(#tt\)"\/>/)?.[1];
+      const p2 = prev.match(/<path d="([^"]+)" fill="#ededed"\/>/)?.[1];
+      if (p1 && p2) return [p1, p2];
     }
-  } else if (rnd() < 0.012) c = [200, 200, 210]; // a few faint stars
-  for (const [di, dj] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const o = ((j + dj) * W + i + di) * 4; px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = 255; }
+    throw new Error('Could not generate Geist lettering paths via scripts/text-path.py');
+  }
 }
-const png = await sharp(px, { raw: { width: W, height: W, channels: 4 } }).png({ palette: true, colours: 16, compressionLevel: 9 }).toBuffer();
 
-// dust: grains just outside the limb that swing along it (rotation about the circle centre), as on the live planet
-let dust = '';
-for (let n = 0; n < 110; n++) {
-  const th = A0 + rnd() * (A1 - A0), out = Math.pow(rnd(), 2.2) * 26 + 2;
-  const x = CX + (R + out) * Math.cos(th), y = CY + (R + out) * Math.sin(th);
-  if (x < 0 || x > W || y < 0 || y > W) continue;
-  const s = rnd() < 0.25 ? 2 : 1.4, sw = (1 + rnd() * 2.5).toFixed(2), dur = (4 + rnd() * 5).toFixed(1), del = (-rnd() * 9).toFixed(1);
-  dust += `<rect class="g" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${s}" height="${s}" style="--s:${sw}deg;animation-duration:${dur}s;animation-delay:${del}s"/>`;
+// Hue-rotated palette matching poster_bg.wasm (Tern orientation = 329 deg)
+const rotm = (deg) => {
+  const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+  return [
+    [0.213 + c * 0.787 - s * 0.213, 0.715 - c * 0.715 - s * 0.715, 0.072 - c * 0.072 + s * 0.928],
+    [0.213 - c * 0.213 + s * 0.143, 0.715 + c * 0.285 + s * 0.14, 0.072 - c * 0.072 - s * 0.283],
+    [0.213 - c * 0.213 - s * 0.787, 0.715 - c * 0.715 + s * 0.715, 0.072 + c * 0.928 + s * 0.072],
+  ];
+};
+const M = rotm(329);
+const clamp = (v) => Math.round(Math.min(255, Math.max(0, v)));
+const rot = (v) => M.map((r) => clamp(r[0] * v[0] + r[1] * v[1] + r[2] * v[2]));
+const SKY = rot([56, 189, 248]);
+const VIOLET = rot([192, 132, 252]);
+const PLUM = rot([70, 15, 85]);
+const BLACK = [5, 5, 7];
+const TAU = Math.PI * 2;
+
+// Exact u32 hash from poster_bg.wasm WGSL
+function hashU32(value) {
+  let mixed = value >>> 0;
+  mixed = Math.imul((mixed ^ (mixed >>> 16)) >>> 0, 0x7feb352d) >>> 0;
+  mixed = Math.imul((mixed ^ (mixed >>> 15)) >>> 0, 0x846ca68b) >>> 0;
+  return (mixed ^ (mixed >>> 16)) >>> 0;
 }
-const arc = (r) => { const a0 = A0, a1 = A1; return `M${(CX + r * Math.cos(a0)).toFixed(1)} ${(CY + r * Math.sin(a0)).toFixed(1)}A${r} ${r} 0 0 1 ${(CX + r * Math.cos(a1)).toFixed(1)} ${(CY + r * Math.sin(a1)).toFixed(1)}`; };
+const random01 = (v) => (hashU32(v) >>> 8) / 16777216;
+
+// Concave eclipse geometry matching the live Tern WebGPU pose:
+// dark eclipse interior in upper-right, glowing dithered corona in bottom-left.
+const W = 256;
+const CX = 286, CY = -86, R = 354;
+const SCALE = 0.42; // proportional to 256px cover vs full viewport
+const A0 = Math.atan2(256 - CY, 206 - CX) - 0.04; // bottom edge intersection (~206, 256)
+const A1 = Math.atan2(122 - CY, 0 - CX) + 0.04;   // left edge intersection (~0, 122)
+
+function vignette(x, y) {
+  const dx = x - W * 0.5, dy = y - W * 0.5;
+  const n = Math.hypot(dx, dy) / (1600 * SCALE);
+  return Math.max(0.28, 1 - n * n * n);
+}
+
+// Render 4 staggered frames of the living 2px dithered corona + rim glimmer.
+// Frame 0 includes the dark grainy eclipse void; frames 1-3 are transparent outside the corona.
+const FRAMES = 4;
+const framePngs = [];
+for (let f = 0; f < FRAMES; f++) {
+  const px = Buffer.alloc(W * W * 4);
+  const simFrame = f * 30;
+  const glimmerPhase = (f / FRAMES) * TAU;
+  const cols = Math.ceil(W * 0.5);
+
+  for (let y = 0; y < W; y += 2) {
+    for (let x = 0; x < W; x += 2) {
+      const dx = x - CX, dy = y - CY;
+      const radial = Math.hypot(dx, dy);
+      const rimDist = radial - R;
+      const cellIndex = (y >> 1) * cols + (x >> 1);
+
+      if (rimDist < 0) {
+        if (f === 0) {
+          // Dark eclipse void with subtle sparse grain matching grade_fragment
+          const gv = random01((cellIndex ^ 0xc2b2ae35) >>> 0);
+          let c = BLACK;
+          if (gv < 0.045) c = gv < 0.022 ? [2, 2, 3] : [13, 13, 16];
+          for (let dj = 0; dj < 2; dj++) {
+            for (let di = 0; di < 2; di++) {
+              const o = ((y + dj) * W + (x + di)) * 4;
+              px[o] = c[0];
+              px[o + 1] = c[1];
+              px[o + 2] = c[2];
+              px[o + 3] = 255;
+            }
+          }
+        }
+        continue;
+      }
+
+      const shade = vignette(x + 1, y + 1);
+      const theta = Math.atan2(dy, dx);
+      const glim = 1 + 0.18 * Math.sin(theta * 18 - glimmerPhase);
+
+      let ink = null;
+      if (rimDist < 5.0 * SCALE) {
+        ink = SKY.map((c) => clamp(c * shade * glim));
+      } else {
+        const skyP = Math.exp(-rimDist / (14.0 * SCALE));
+        const violetP = Math.exp(-rimDist / (120.0 * SCALE)) * Math.min(1, rimDist / (10.0 * SCALE)) * 0.85;
+        const plumP = Math.exp(-rimDist / (600.0 * SCALE)) * Math.min(1, rimDist / (30.0 * SCALE)) * 0.7;
+        const total = Math.min(1, skyP + violetP + plumP);
+
+        if (total > 0.003) {
+          const bucket = hashU32(cellIndex ^ 0x85ebca6b) % 90;
+          const generation = Math.floor((simFrame + 89 - bucket) / 90);
+          const roll = random01((cellIndex ^ Math.imul(generation, 0xc2b2ae35) ^ 0x20260712) >>> 0);
+          if (roll < skyP) ink = SKY.map((c) => clamp(c * shade * glim));
+          else if (roll < skyP + violetP) ink = VIOLET.map((c) => clamp(c * shade));
+          else if (roll < total) ink = PLUM.map((c) => clamp(c * shade));
+        }
+      }
+
+      const outC = ink ?? BLACK;
+      for (let dj = 0; dj < 2; dj++) {
+        for (let di = 0; di < 2; di++) {
+          const o = ((y + dj) * W + (x + di)) * 4;
+          px[o] = outC[0];
+          px[o + 1] = outC[1];
+          px[o + 2] = outC[2];
+          px[o + 3] = 255;
+        }
+      }
+    }
+  }
+
+  const buf = await sharp(px, { raw: { width: W, height: W, channels: 4 } })
+    .png({ palette: true, colours: 16, compressionLevel: 9 })
+    .toBuffer();
+  framePngs.push(buf);
+}
+
+// Migrating silver dust particles (matching particle_vertex in poster_bg.wasm):
+// spawn along the concave rim and drift radially into the dark eclipse interior
+// with subtle tangential wave wander, fading in off the rim and fading out into the void.
+let dust = '';
+for (let i = 0; i < 82; i++) {
+  const seed = hashU32((i ^ 0xa511e9b3) >>> 0);
+  const thetaBase = A0 + (A1 - A0) * random01(seed);
+  const maxDepth = Math.max(14 * SCALE, 108 * (1 - Math.cbrt(random01(seed ^ 0x63d83595))));
+  const staticFrac = 0.14 + random01(seed ^ 0xc2b2ae35) * 0.72;
+  const wanderAmp = (random01(seed ^ 0x27d4eb2f) - 0.5) * 7.5;
+
+  const ptAt = (frac) => {
+    const depth = maxDepth * frac;
+    const rad = R - depth;
+    const th = thetaBase + (wanderAmp * Math.sin(frac * Math.PI)) / Math.max(rad, 1);
+    return [CX + rad * Math.cos(th), CY + rad * Math.sin(th)];
+  };
+
+  const [x0, y0] = ptAt(staticFrac);
+  if (x0 < 2 || x0 > W - 2 || y0 < 2 || y0 > W - 2) continue;
+  const [xStart, yStart] = ptAt(0);
+  const [xMid, yMid] = ptAt(0.5);
+  const [xEnd, yEnd] = ptAt(1);
+
+  const s = random01(seed ^ 0x165667b1) < 0.28 ? 2 : 1.5;
+  const op = (0.45 + 0.55 * vignette(x0, y0)).toFixed(2);
+  const staticOp = (
+    Number(op) * Math.min(1, staticFrac / 0.16, (1 - staticFrac) / 0.25)
+  ).toFixed(2);
+  const dur = (3.8 + random01(seed ^ 0x9e3779b9) * 3.4).toFixed(1);
+  const del = (-staticFrac * Number(dur)).toFixed(2);
+
+  dust += `<rect class="p" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${s}" height="${s}" opacity="${staticOp}" style="--ax:${(xStart - x0).toFixed(1)}px;--ay:${(yStart - y0).toFixed(1)}px;--mx:${(xMid - x0).toFixed(1)}px;--my:${(yMid - y0).toFixed(1)}px;--bx:${(xEnd - x0).toFixed(1)}px;--by:${(yEnd - y0).toFixed(1)}px;--op:${op};animation-duration:${dur}s;animation-delay:${del}s"/>`;
+}
+
+const [pixelPath, horizonPath] = lettering();
+const imgTag = (buf, cls = '') =>
+  `<image${cls ? ` class="${cls}"` : ''} href="data:image/png;base64,${buf.toString('base64')}" width="256" height="256" style="image-rendering:pixelated"/>`;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
 <defs>
   <linearGradient id="tt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34e4c9"/><stop offset="1" stop-color="#8f9bff"/></linearGradient>
-  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
 </defs>
 <style>
+  .cf { opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
-    .g { animation: swing ease-in-out infinite alternate; transform-box: view-box; transform-origin: ${CX}px ${CY}px; }
-    .wave { animation: wave 7s linear infinite; }
+    .f1 { animation: f1 3.6s steps(1, end) infinite; }
+    .f2 { animation: f2 3.6s steps(1, end) infinite; }
+    .f3 { animation: f3 3.6s steps(1, end) infinite; }
+    .p { animation: drift linear infinite; }
   }
-  @keyframes swing { from { transform: rotate(calc(var(--s) * -1)); } to { transform: rotate(var(--s)); } }
-  @keyframes wave { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -320; } }
+  @keyframes f1 { 0%, 24.9%, 50%, 100% { opacity: 0; } 25%, 49.9% { opacity: 1; } }
+  @keyframes f2 { 0%, 49.9%, 75%, 100% { opacity: 0; } 50%, 74.9% { opacity: 1; } }
+  @keyframes f3 { 0%, 74.9% { opacity: 0; } 75%, 100% { opacity: 1; } }
+  @keyframes drift {
+    0% { transform: translate(var(--ax), var(--ay)); opacity: 0; }
+    14% { opacity: var(--op); }
+    50% { transform: translate(var(--mx), var(--my)); opacity: var(--op); }
+    76% { opacity: var(--op); }
+    100% { transform: translate(var(--bx), var(--by)); opacity: 0; }
+  }
 </style>
-<image href="data:image/png;base64,${png.toString('base64')}" width="256" height="256" style="image-rendering:pixelated"/>
-<path class="wave" d="${arc(R)}" fill="none" stroke="${hex(SKY)}" stroke-width="6" stroke-dasharray="90 230" opacity=".9" filter="url(#soft)"/>
-<g fill="#f4f4f6">${dust}</g>
-<path d="${tp('Pixel', 48, 18, 60)}" fill="url(#tt)"/>
-<path d="${tp('Horizon', 48, 18, 108)}" fill="#ededed"/>
+${imgTag(framePngs[0])}
+${imgTag(framePngs[1], 'cf f1')}
+${imgTag(framePngs[2], 'cf f2')}
+${imgTag(framePngs[3], 'cf f3')}
+<g fill="#e4e6ee">${dust}</g>
+<path d="${pixelPath}" fill="url(#tt)"/>
+<path d="${horizonPath}" fill="#ededed"/>
 </svg>
 `;
-writeFileSync(`${CAT}/styles/pixel-horizon/cover.svg`, svg);
-console.log(svg.length, png.length, hex(SKY), hex(VIOLET), hex(PLUM));
+
+writeFileSync(OUT, svg);
+console.log('cover.svg bytes:', svg.length, 'png bytes:', framePngs.map((b) => b.length));
