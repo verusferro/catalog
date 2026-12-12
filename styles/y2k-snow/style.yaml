@@ -1,7 +1,7 @@
 name: Snow Y2K
 summary: A bright snowy room of CRTs and blue cables, with skewed glossy pill buttons and chrome italic lettering.
 status: published
-version: 5
+version: 6
 created: 2026-12-11
 updated: 2026-12-12
 palette:
@@ -61,3 +61,6 @@ history:
   - version: 5
     date: 2026-12-12
     summary: The CRT pile now tunes to the page. Idle screens carry each section's title; pointing at or focusing a section link switches its CRT on to that section's picture, and following one flies the camera into the screen first. On phones the hero opens around a tall CRT tower whose centred screen switches on as you scroll. Cables hang behind the hardware, the big panel plays the key art, the season notice docks under the pile, the featured game sits on a desktop CRT, every picture gets CRT glass, and the key art stands in when WebGL is unavailable.
+  - version: 6
+    date: 2026-12-13
+    summary: The pile CRTs are clickable. Hovering one switches it on like its link, clicking it flies the camera to that section.

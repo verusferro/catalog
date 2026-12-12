@@ -506,16 +506,18 @@ function renderDetail(s) {
   </div></li>`).join('')}</ul></section>` : '';
   const tags = Object.entries(s.tags ?? {}).filter(([, v]) => [v].flat().length).map(([k, v]) => `<dt>${esc(k.replace(/_/g, ' '))}</dt><dd>${[v].flat().map(esc).join(', ')}</dd>`).join('');
   const layers = s.parent ? [s.parent, s] : [s];
+  const use = useOf(s);
   const coverage = GROUPS.map(([g, cs]) => {
     const rows = cs.map(([c]) => {
       const parts = layers.map(layer => ({ layer, ...layer.partOf(c) }));
       if (!parts.some(p => p.css || p.md) && s.coverage[c] === 'default') return '';
       const links = (key, name) => parts.filter(p => p[key]).map(p =>
         `<a href="${p[key]}">${s.parent ? esc(p.layer.name) : name}</a>`).join(' + ');
-      return `<tr id="coverage-${c}"><th scope="row">${label(c)}</th><td>${s.coverage[c]}</td><td>${links('css', 'CSS')}</td><td>${links('md', 'Notes')}</td></tr>`;
+      return `<tr id="coverage-${c}"><th scope="row">${label(c)}</th><td>${s.coverage[c]}</td><td>${use.parts[c]?.implementation ?? ''}</td><td>${links('css', 'CSS')}</td><td>${links('md', 'Notes')}</td></tr>`;
     }).join('');
-    return rows ? `<tr class="group"><th colspan="4">${g}</th></tr>${rows}` : '';
+    return rows ? `<tr class="group"><th colspan="5">${g}</th></tr>${rows}` : '';
   }).join('');
+  const components = Object.entries(use.components).map(([h, c]) => `<li><strong>${esc(h)}</strong> <a href="${c.demo}">On its own</a> · <a href="${c.markup}">Markup</a> · <a href="${c.js.module}">Module</a> (<code>presentations['${esc(h)}']</code>) · <a href="${c.runtime}">Mount helper</a></li>`).join('');
   const design = s.design?.sections.map(sec => `<li><a href="${s.sectionUrl(sec)}">${esc(sec.title)}</a></li>`).join('');
   const versions = join(s.dir, 'versions');
   const history = (s.history ?? []).map((h) => `<li><span class="when">v${esc(h.version)} · ${esc(day(h.date))}</span> ${esc(h.summary)}${
@@ -547,10 +549,13 @@ function renderDetail(s) {
   <p class="meta">Use <a href="/template/base.css">base CSS</a> and <a href="/template/CONTRACT.md">template markup</a> with the <a href="/template/template.js">runtime</a>. For a single part, start with tokens and keep relative assets from the JSON file list.</p>
   ${coverage ? `<section aria-labelledby="h-coverage"><h2 id="h-coverage">Parts</h2>
     <div class="matrix-wrap" tabindex="0" role="region" aria-label="Style parts"><table class="coverage-table">
-      <thead><tr><th scope="col">Category</th><th scope="col">Evidence</th><th scope="col">CSS</th><th scope="col">Design</th></tr></thead>
+      <thead><tr><th scope="col">Category</th><th scope="col">Evidence</th><th scope="col">Build</th><th scope="col">CSS</th><th scope="col">Design</th></tr></thead>
       <tbody>${coverage}</tbody>
     </table></div>
+    <p class="meta">Evidence: sourced, derived or default. Build: themed (CSS over the shared markup), structural (a presentation rearranges the component) or standalone (style.js draws its own).</p>
   </section>` : ''}
+  ${components ? `<section aria-labelledby="h-components"><h2 id="h-components">Components</h2><ul class="plain">${components}</ul>
+    <p class="meta">Each runs without the scene or the rest of the style. Add <code>?tokens=&lt;slug&gt;</code> to the demo to try another style's tokens.</p></section>` : ''}
   ${variants}
   ${srcs ? `<section aria-labelledby="h-sources"><h2 id="h-sources">References</h2><ul class="plain">${srcs}</ul></section>` : ''}
   <div class="reference-folds">
@@ -763,8 +768,14 @@ function cssRefs(css, at) {
 }
 
 // Everything an agent needs to reuse a style or variant, parent layers resolved: load order, each category's CSS + notes + dependencies, assets, behavior.
+// implementation (separate from the evidence level): themed = CSS over the shared markup; structural = a presentation rearranges the
+// component's own nodes (components only); standalone = style.js draws something of its own (scene only).
 function useOf(s) {
   const chain = chainOf(s);
+  const presentations = {};
+  for (const x of chain) for (const host of jsInfo(x).hosts) presentations[host] = { js: abs(x.urls.js), from: x.slug }; // a variant replaces only the hosts it supplies
+  const js = chain.filter((x) => x.hasJs);
+  const mount = js.some((x) => jsInfo(x).mount);
   const parts = {};
   for (const cat of PART_NAMES) {
     const layers = chain.filter((x) => x.parts.has(cat));
@@ -772,21 +783,50 @@ function useOf(s) {
     if (!layers.length && !md.length) continue;
     const refs = layers.map((x) => cssRefs(rebase(x.parts.get(cat)), `/styles/${x.slug}/parts/${cat}.css`));
     parts[cat] = {
-      level: cat === 'tokens' ? null : s.coverage[cat], css: layers.map((x) => abs(x.partOf(cat).css)), md: md.map(abs),
+      level: cat === 'tokens' ? null : s.coverage[cat],
+      implementation: cat === 'tokens' ? null : cat === 'scene' && mount && s.coverage.scene !== 'default' ? 'standalone'
+        : cat === 'components' && Object.keys(presentations).length ? 'structural' : layers.length ? 'themed' : null,
+      css: layers.map((x) => abs(x.partOf(cat).css)), md: md.map(abs),
       needs: [...new Set(refs.flatMap((r) => r.local))], remote: [...new Set(refs.flatMap((r) => r.remote))],
     };
   }
-  const presentations = {};
-  for (const x of chain) for (const host of jsInfo(x).hosts) presentations[host] = { js: abs(x.urls.js), from: x.slug }; // a variant replaces only the hosts it supplies
-  const js = chain.filter((x) => x.hasJs);
+  // A reusable control: the host's markup, the CSS it reads, the module that frames it and the runtime that mounts the frame.
+  const components = Object.fromEntries(Object.entries(presentations).filter(([h]) => HOSTS.has(h)).map(([h, p]) => [h, {
+    markup: abs(`/template/components/${h}.html`),
+    css: [abs('/template/base.css'), ...['tokens', 'typography', 'components'].flatMap((c) => parts[c]?.css ?? [])],
+    needs: ['tokens', 'typography', 'components'].flatMap((c) => parts[c]?.needs ?? []),
+    js: { module: p.js, export: 'presentations', key: h, from: p.from },
+    runtime: abs('/template/present.js'),
+    actions: "The host's own links and buttons: the frame only moves them, so keep their href, aria-current and listeners.",
+    demo: abs(`/styles/${s.slug}/components/${h}.html`),
+  }]));
   return {
     load: { css: chain.map((x) => abs(x.urls.css)), js: js.map((x) => abs(x.urls.js)) },
     parts,
+    components,
     assets: chain.flatMap((x) => ownFiles(x).filter((f) => f.startsWith('assets/')).map((f) => ({ path: f, url: abs(`/styles/${x.slug}/${f}`) }))),
-    behavior: { mount: js.some((x) => jsInfo(x).mount), presentations, imports: [...new Set(js.flatMap((x) => [...jsImports(`/styles/${x.slug}/style.js`)].slice(1)))].map(abs) },
+    behavior: { mount, presentations, imports: [...new Set(js.flatMap((x) => [...jsImports(`/styles/${x.slug}/style.js`)].slice(1)))].map(abs) },
     sources: [...new Set(chain.flatMap((x) => (x.sources ?? []).map((r) => r.id)))],
   };
 }
+// Standalone page for one component: shared base CSS, the style's tokens/typography/components layers, the host markup and its frame.
+// ?tokens=<slug> swaps in another style's tokens to try a mix.
+const componentDemo = (s, host, c) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(s.name)}: ${esc(host)} on its own</title>
+${c.css.map((u) => `<link rel="stylesheet" href="${esc(new URL(u, BASE).pathname)}"${u.includes('/parts/tokens.css') ? ' data-tokens' : ''}>`).join('\n')}
+<script>{ const t = new URLSearchParams(location.search).get('tokens'), ls = document.querySelectorAll('link[data-tokens]');
+  if (/^[a-z0-9][a-z0-9-]*$/.test(t ?? '') && ls.length) { ls[0].href = '/styles/' + t + '/parts/tokens.css'; for (const l of [...ls].slice(1)) l.remove(); } }</script>
+</head><body style="padding:24px">
+${HOSTS.get(host)}
+<script type="module">
+import { present } from '/template/present.js';
+import { presentations } from '${esc(new URL(c.js.module, BASE).pathname)}';
+present(document.querySelector('[data-component="${esc(host)}"]'), presentations['${esc(host)}']);
+document.documentElement.dataset.presentationReady = '';
+</script>
+</body></html>
+`;
 const agentOf = (s) => {
   if (!s.urls) return { use: null, provides: [], kinds: [], presentations: [], sources: [], load: { css: [], js: [] } }; // the Default pseudo-style
   const use = useOf(s);
@@ -874,7 +914,7 @@ Worked example, resolved from live data: the "${exCat}" of ${ex.slug}${ex.parent
 
 1. Find a style: GET ${BASE}/styles.json (JSON array, Default first). Match your words against name, summary, tags, good_for, provides, kinds. A style with variants has them in variants[]; a variant slug is <parent>/<variant> and plain <parent> resolves to default_variant when set.
 2. Resolve it: GET the entry's json URL (/styles/<slug>/style.json). Read use: everything to reuse, parent layers already resolved.
-3. Take only what you need: use.parts.<category>.css (ordered layers, parent first), .md (the design note for that part), .needs (files its CSS loads), .remote (external, e.g. fonts). use.parts.tokens is the custom properties every other part reads. use.assets lists the style's asset files, use.behavior its style.js, imports and presentations.
+3. Take only what you need: use.parts.<category>.css (ordered layers, parent first), .md (the design note for that part), .needs (files its CSS loads), .remote (external, e.g. fonts), .level (evidence) and .implementation (themed, structural or standalone). use.parts.tokens is the custom properties every other part reads. use.assets lists the style's asset files, use.behavior its style.js, imports and presentations. use.components.<host> is one control ready to lift on its own: markup, css (in order), needs, js {module, export, key}, runtime (the mount helper) and a working demo page.
 ${example}
 Rules: JSON and CSS here are canonical; do not scrape the HTML pages. All URLs in the JSON are absolute and fetchable as given. Private capture notes and raw submissions are not published in any reference; sources carry only link, credit, role, evidence counts and limits.
 
@@ -886,11 +926,13 @@ Rules: JSON and CSS here are canonical; do not scrape the HTML pages. All URLs i
 ${GROUPS.flatMap(([g, cs]) => cs.map(([c, def]) => `  - ${c} (${g}): ${def}`)).join('\n')}
 - Variant: one identity, another look. Its CSS only overrides what differs, so load the parent's style.css, then the variant's; the parent's style.js runs before the variant's. Coverage is the parent's unless overridden (coverage_overrides, inherits.categories). Alternate palettes: set data-palette="<id>" on <html> (palettes[] in style.json; preview ${BASE}/template/?style=<slug>&palette=<id>) and remount style.js when it changes; "dark": true marks a dark look.
 - Behavior: style.js may export a default mount({ root, doc, reducedMotion, isStatic, afterReveal }) returning a teardown, and/or presentations, an object keyed by component host (CONTRACT.md §4; today page-switch, the Home / App / Specimen links). use.behavior.presentations maps each host to the module that supplies it (a variant replaces only the hosts it names). Modules import siblings such as ../assets/stage.js: fetch use.behavior.imports too.
+- Reusing one control: put the markup in your page, link use.components.<host>.css, then in a module: import { present } from runtime; import { presentations } from js.module; present(hostElement, presentations[key]). Only the named export is imported, so the style's scene and default mount never run. The frame moves the host's own links and buttons, so their hrefs, state and listeners keep working. To mix, load another style's tokens instead (the demo accepts ?tokens=<slug>).
 
 ## Reference
 
 - ${BASE}/styles.json: entry = slug, name, summary, status, version, dark, palettes [{id, name, dark}], palette, fonts, tags, good_for, forked_from, mixed_from, coverage, provides (categories with CSS of its own), kinds (variant-layer, css, behavior, presentation:<host>, assets, palettes, scene), presentations (hosts, inherited included), sources (ids, inherited included), load {css, js} (in order), json, css, js, design_md, page, cover, cover_art; a variant adds base_css, base_js, coverage_overrides; a parent adds default_variant and variants[].
-- /styles/<slug>/style.json (variant: /styles/<parent>/<variant>/style.json): the entry fields plus use {load, parts, assets, behavior, sources}, urls, parts (own rules only), sections [{title, slug, category, url}], files [{path, url}], design_tokens, history, sources [{id, role, style_note, title, type, url, author, page, media}]; a variant adds inherits, load_order, js_load_order.
+- /styles/<slug>/style.json (variant: /styles/<parent>/<variant>/style.json): the entry fields plus use {load, parts, components, assets, behavior, sources}, urls, parts (own rules only), sections [{title, slug, category, url}], files [{path, url}], design_tokens, history, sources [{id, role, style_note, title, type, url, author, page, media}]; a variant adds inherits, load_order, js_load_order.
+- /template/components/<host>.html: a component host's markup; /template/present.js: the mount helper (generated from template.js); /styles/<slug>/components/<host>.html: one style's component on its own.
 - /styles/<slug>/style.css, style.js, parts/<category>.css, DESIGN.md, sections/<section>.md, assets/...: the files themselves.
 - ${BASE}/sources.json: one record per reference: id, type, title, url, archived_from, author, captured_at, page (/sources/#<id>), evidence {kind, screenshots, videos, contact_sheets}, limits, used_by [{slug, role, used_for, json}], media.
 - Reference pages (not in the visitor navigation): /s/<slug>/ and /s/<parent>/<variant>/, /s/<slug>/#coverage-<category>, ${BASE}/coverage/, /sources/#<source-id>.
@@ -909,10 +951,18 @@ ${styles.flatMap((s) => [s, ...s.variants]).map(line).join('\n') || '- (none yet
 `;
 };
 
+// Component hosts in the shared markup, with page links made absolute so the snippet works anywhere.
+const HOSTS = new Map([...readFileSync(join(TEMPLATE, 'index.html'), 'utf8').matchAll(/<(\w+)\b[^>]*\bdata-component="([\w-]+)"[^>]*>[\s\S]*?<\/\1>/g)]
+  .map((m) => [m[2], m[0].replace(/href="(?![a-z]+:|\/|#)([^"]+)"/g, 'href="/template/$1"')]));
+const PRESENT = readFileSync(join(TEMPLATE, 'template.js'), 'utf8').match(/^function present\(host, render\) \{[\s\S]*?^\}$/m)?.[0];
+if (!PRESENT) throw new Error('template.js: function present(host, render) not found; /template/present.js is generated from it');
+
 // ---------- write ----------
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(TEMPLATE, join(OUT, 'template'), { recursive: true });
+write('template/present.js', `// Generated from template.js by scripts/build.mjs. Mounts a style's component presentation outside the template.\nexport ${PRESENT}\n`);
+for (const [host, html] of HOSTS) write(`template/components/${host}.html`, `${html}\n`);
 // Version the template's own css/js and hand it the style versions, so cached copies never go stale.
 {
   const tHash = (f) => createHash('sha256').update(readFileSync(join(TEMPLATE, f))).digest('hex').slice(0, 10);
@@ -934,6 +984,7 @@ for (const s of every) {
   for (const [name, css] of s.parts) write(`styles/${s.slug}/parts/${name}.css`, `/* ${s.slug}: ${name} part of style.css */\n${rebase(css)}`);
   for (const sec of s.design?.sections ?? []) write(`styles/${s.slug}/sections/${sec.slug}.md`, `${sec.md.trimEnd()}\n`);
   write(`s/${s.slug}/index.html`, renderDetail(s));
+  for (const [host, c] of Object.entries(useOf(s).components)) write(`styles/${s.slug}/components/${host}.html`, componentDemo(s, host, c));
 }
 for (const src of sources.values()) {
   for (const f of media(src).copy) cpSync(join(SOURCES, src.id, f), join(OUT, 'sources', src.id, f));

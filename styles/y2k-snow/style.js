@@ -403,18 +403,43 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     travel = null; setFocus(null);
     replaying = true; a.click(); replaying = false;
   };
+  // The pile's CRTs are targets too: pointing at one lights it like its link, clicking it follows that link.
+  const hero = canvas.closest('[data-section="hero"]');
+  const pileCrts = crts.filter((g) => g.parent === pile && g.userData.ch.id);
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  let tv = null;
+  const crtAt = (e) => {
+    if (portrait || !onscreen || !e.target.closest?.('[data-section="hero"]') || e.target.closest('a, button, input, select, textarea, label, .hero-copy, .hero-season')) return null;
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
+    ray.setFromCamera(ndc, camera);
+    let o = ray.intersectObjects(pileCrts, true)[0]?.object;
+    while (o && !pileCrts.includes(o)) o = o.parent;
+    return o ?? null;
+  };
+  const linkTo = (g) => document.querySelector(`a[href="#${g.userData.ch.id}"]`);
+  const onTv = (e) => {
+    if (travel) return;
+    const g = crtAt(e);
+    if (g === tv) return;
+    if (tv && !g) setFocus(byHash.get(linkOf(e)?.hash.slice(1)) ?? null);
+    tv = g;
+    hero.style.cursor = g ? 'pointer' : '';
+    if (g) setFocus(g);
+  };
   const onClick = (e) => {
-    if (replaying || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || portrait || !onscreen || travel) return;
-    const a = linkOf(e);
+    if (replaying || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || travel) return;
+    const g = linkOf(e) ? null : crtAt(e);
+    const a = g ? linkTo(g) : linkOf(e);
     if (!a) return;
+    if (still || portrait || !onscreen) { if (g) { e.preventDefault(); go(a); } return; }
     e.preventDefault();
     e.stopImmediatePropagation();
-    setFocus(byHash.get(a.hash.slice(1)));
+    setFocus(g ?? byHash.get(a.hash.slice(1)));
     travel = { g: hover, t0: performance.now() };
     timer = setTimeout(go, TRAVEL + 100, a);
   };
-  const onOver = (e) => { if (!travel && !portrait) setFocus(byHash.get(linkOf(e)?.hash.slice(1)) ?? null); };
-  const onOut = (e) => { if (!travel && !e.relatedTarget) setFocus(null); };
+  const onOver = (e) => { if (!travel && !portrait && !tv) setFocus(byHash.get(linkOf(e)?.hash.slice(1)) ?? null); };
 
   // ---- loop
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
@@ -471,11 +496,10 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
   document.addEventListener('visibilitychange', sync);
-  if (!still) {
-    addEventListener('pointermove', onMove, { passive: true });
-    document.addEventListener('click', onClick, true);
-  }
+  if (!still) addEventListener('pointermove', onMove, { passive: true });
   if (!isStatic) {
+    document.addEventListener('click', onClick, true);
+    addEventListener('pointermove', onTv, { passive: true });
     document.addEventListener('pointerover', onOver);
     document.addEventListener('focusin', onOver);
     document.addEventListener('focusout', onOut);
@@ -491,6 +515,8 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     io.disconnect(); ro.disconnect();
     document.removeEventListener('visibilitychange', sync);
     removeEventListener('pointermove', onMove);
+    removeEventListener('pointermove', onTv);
+    hero.style.cursor = '';
     document.removeEventListener('click', onClick, true);
     document.removeEventListener('pointerover', onOver);
     document.removeEventListener('focusin', onOver);

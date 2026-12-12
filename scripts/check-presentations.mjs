@@ -116,6 +116,23 @@ try {
   await snow.locator('.page-nav-links a[href="#news"]').click();
   assert(await top('news') > 200, 'Snow: the link should wait for the camera trip');
   assert(await arrives('news'), 'Snow: the link must reach its section after the trip');
+  // The pile's CRTs are links too: pointing at one shows a pointer, clicking it follows that CRT's section link.
+  await toTop();
+  await page.waitForTimeout(300);
+  const box = await page.locator('#frame').boundingBox();
+  const cursor = () => snow.locator('[data-section="hero"]').evaluate(el => el.style.cursor);
+  let spot = null;
+  for (let x = box.x + box.width * 0.55; !spot && x < box.x + box.width * 0.9; x += 30)
+    for (let y = box.y + 300; !spot && y < box.y + Math.min(box.height, 700); y += 30) {
+      await page.mouse.move(x, y);
+      if (await cursor() === 'pointer') spot = { x, y };
+    }
+  assert(spot, 'Snow: no CRT in the pile responds to the pointer');
+  await page.mouse.click(spot.x, spot.y);
+  let landed = null;
+  for (let i = 0; i < 40 && !landed; i++, await page.waitForTimeout(100))
+    for (const id of ['game', 'news', 'roadmap', 'editions', 'faq']) if (Math.abs(await top(id)) < 120) landed = id;
+  assert(landed, 'Snow: clicking a CRT must reach its section');
   // Snow's capture handler stops a section click before it reaches the link; after teardown it must reach it.
   const reaches = () => snow.locator('.page-nav-links a[href="#faq"]').evaluate(a => {
     let hit = false;
