@@ -312,6 +312,9 @@ function catalog() {
       else b.removeAttribute('aria-current');
     }
     renderPicker();
+    const feedback = $('#style-feedback');
+    feedback.hidden = current === 'default';
+    feedback.href = `/board/?style=${encodeURIComponent(current)}`;
     const name = lookOf(current).dataset.name;
     document.title = `${name} - Style catalog`;
     const list = $('#list');
@@ -488,10 +491,11 @@ function catalog() {
 }
 
 function detail() {
-  const slug = document.body.dataset.slug;
   const hexStatus = $('#hex-status');
   for (const b of $$('.swatch')) b.addEventListener('click', () => copy(b.dataset.hex, hexStatus, `Copied ${b.dataset.hex}`));
+}
 
+function discussion(slug) {
   const fb = $('#feedback');
   const out = $('#fb-prompt');
   const copyBtn = $('#fb-copy');
@@ -520,8 +524,23 @@ function detail() {
 }
 
 async function board() {
-  const id = new URLSearchParams(location.search).get('id');
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const slug = params.get('style');
   const status = $('#board-status');
+  if (slug && !id) {
+    $('#board-list').hidden = true;
+    $('.crumb').hidden = false;
+    const styles = await getJson('/styles.json').catch(() => null);
+    if (!styles) { status.textContent = 'Styles could not be loaded'; return; }
+    const style = styles.flatMap(s => [s, ...(s.variants ?? [])]).find(s => s.slug === slug);
+    if (!style || slug === 'default') { status.textContent = 'Style not found'; return; }
+    $('#board-title').textContent = style.name;
+    document.title = `${style.name} feedback - Board`;
+    $('#style-thread').hidden = false;
+    discussion(slug);
+    return;
+  }
   let items;
   try {
     items = await getJson('/api/items');

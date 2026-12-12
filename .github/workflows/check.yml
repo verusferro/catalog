@@ -2,17 +2,76 @@ name: Catalog check
 
 on: [push, pull_request]
 
+# Read-only, no secrets, no publishing. Pull requests compare against the base commit in a private artifact.
 permissions:
   contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      REVIEW_ALLOW_EMPTY: '1'
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
       - run: npm run check
+
+      # Browser checks run against the branch build, served locally with its own origin in the generated URLs.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install --with-deps chromium
+      - name: Build and serve this branch
+        run: |
+          npm run check -- --out "$RUNNER_TEMP/current" --base http://127.0.0.1:8000
+          python3 -m http.server --bind 127.0.0.1 --directory "$RUNNER_TEMP/current" 8000 &
+          for i in $(seq 30); do curl -fs http://127.0.0.1:8000/styles.json >/dev/null && break; sleep 1; done
+      - run: node scripts/check-presentations.mjs http://127.0.0.1:8000
+      - run: node scripts/check-discovery.mjs http://127.0.0.1:8000
+
+      # Visual diff: pull requests only. The base is built from its own commit with no token and no secrets;
+      # capture and comparison always use this branch's scripts. Docs-only changes capture nothing.
+      - name: Choose families
+        id: scope
+        if: github.event_name == 'pull_request'
+        run: echo "families=$(node scripts/compare-presentations.mjs families ${{ github.event.pull_request.base.sha }})" >> "$GITHUB_OUTPUT"
+      - name: Build and serve the base
+        if: steps.scope.outputs.families != 'none' && github.event_name == 'pull_request'
+        run: |
+          git worktree add "$RUNNER_TEMP/base-src" ${{ github.event.pull_request.base.sha }}
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/base-src/node_modules"
+          (cd "$RUNNER_TEMP/base-src" && node scripts/build.mjs --out "$RUNNER_TEMP/base" --base http://127.0.0.1:8001)
+          python3 -m http.server --bind 127.0.0.1 --directory "$RUNNER_TEMP/base" 8001 &
+          for i in $(seq 30); do curl -fs http://127.0.0.1:8001/styles.json >/dev/null && break; sleep 1; done
+      - name: Capture and compare
+        if: steps.scope.outputs.families != 'none' && github.event_name == 'pull_request'
+        run: |
+          set -o pipefail
+          fam="${{ steps.scope.outputs.families }}"; [ "$fam" = all ] && fam=""
+          node scripts/review-presentations.mjs http://127.0.0.1:8001 "$RUNNER_TEMP/shots/base" $fam || echo "Base capture reported errors; they are ignored."
+          node scripts/review-presentations.mjs http://127.0.0.1:8000 "$RUNNER_TEMP/shots/current" $fam
+          mkdir -p "$RUNNER_TEMP/review"
+          node scripts/compare-presentations.mjs diff "$RUNNER_TEMP/shots/base" "$RUNNER_TEMP/shots/current" "$RUNNER_TEMP/review" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Note skipped visual diff
+        if: steps.scope.outputs.families == 'none'
+        run: echo "No style, template or tooling files changed; visual diff skipped." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.scope.outputs.families != 'none' && github.event_name == 'pull_request'
+        with:
+          name: presentation-diff
+          path: ${{ runner.temp }}/review
+          retention-days: 14
+          if-no-files-found: ignore

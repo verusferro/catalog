@@ -23,13 +23,26 @@ for (const style of manifest) {
     }
   }
 }
-if (!routes.length) throw Error('No matching styles');
+if (!routes.length) {
+  // PR comparison asks for families a side may not have (added or removed styles).
+  if (!process.env.REVIEW_ALLOW_EMPTY) throw Error('No matching styles');
+  await mkdir(out, { recursive: true });
+  await writeFile(join(out, 'report.json'), JSON.stringify({ captures: [], errors: [] }));
+  console.log('No matching styles; wrote an empty report.');
+  process.exit(0);
+}
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--enable-unsafe-swiftshader'] });
 const report = { chromium: browser.version(), captures: [], errors: [] };
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce', deviceScaleFactor: 1 });
   page.setDefaultTimeout(8000);
+  // Remove time and randomness noise so two builds differ only by what changed.
+  await page.clock.setFixedTime(new Date('2026-01-15T12:00:00Z'));
+  await page.addInitScript(() => {
+    let s = 0x9e3779b9;
+    Math.random = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  });
   // Use only local resources so remote fonts cannot change between comparisons.
   await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
   page.on('pageerror', e => report.errors.push([page.url(), e.message]));
@@ -51,7 +64,7 @@ try {
         links: [...document.querySelectorAll('.page-switch a')].map(a => a.getAttribute('href')),
         current: document.querySelector('.page-switch [aria-current="page"]')?.textContent.trim(),
       }));
-      await page.screenshot({ path: join(out, `${name}.jpg`), quality: 80, animations: 'disabled', fullPage: true });
+      await page.screenshot({ path: join(out, `${name}.jpg`), quality: 80, animations: 'disabled', caret: 'hide', fullPage: true });
       if (decodeURIComponent(route) === '/template/index.html?style=hex-rooms/home') {
         const color = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
         data.rest = await color();
