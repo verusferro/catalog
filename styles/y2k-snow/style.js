@@ -266,7 +266,7 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
   // ---- phone composition: a tower of CRTs in front of a grid wall
   const tower = new THREE.Group();
   [{ x: 0.1, ry: 0.1 }, { x: -0.25, ry: -0.14 }, { x: 0.2, ry: 0.12, dark: true }].forEach((o, i) =>
-    tower.add(crt({ x: o.x, y: 0.7 + i * 1.5, z: 0, ry: o.ry, rz: o.x * 0.1, s: 1.9, screen: i, dark: o.dark })));
+    tower.add(crt({ x: o.x, y: 1.05 + i * 2, z: 0, ry: o.ry, s: 1.9, screen: i, dark: o.dark }))); // each set stands on the one below: 1.93 tall, 2 apart
   scene.add(tower);
 
   const wall = new THREE.Mesh(keep(new THREE.PlaneGeometry(60, 40)), keep(new THREE.MeshBasicMaterial({ map: gridTex, fog: true })));
@@ -334,13 +334,13 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     gridTex.repeat.set(30, 30);
     floorMat.map = null; floorMat.color.set(0xf1f4fc); floorMat.needsUpdate = true;
     if (portrait) {
-      // Fit the tower (about 4.9 x 2.1 units, centred at y 2.2) into the open band between the lede and the buttons.
+      // Fit the tower (about 6 x 2.1 units, centred at y 3) into the open band between the lede and the buttons.
       const r = canvas.getBoundingClientRect();
       const top = (document.querySelector('.hero-lede')?.getBoundingClientRect().bottom ?? r.top + H * 0.3) - r.top;
       const bottom = (document.querySelector('.hero-actions')?.getBoundingClientRect().top ?? r.top + H * 0.7) - r.top;
-      const ppw = Math.min(Math.max(bottom - top, 200) * 0.9 / 4.9, (0.8 * W) / 2.1);
+      const ppw = Math.min(Math.max(bottom - top, 200) * 0.9 / 6, (0.8 * W) / 2.1);
       const d = H / (ppw * 2 * Math.tan(Math.PI / 9));
-      const y = 2.2 + ((top + bottom) / 2 - H / 2) / ppw;
+      const y = 3 + ((top + bottom) / 2 - H / 2) / ppw;
       camera.fov = 40; base.set(0, y, d); look.set(0, y, 0);
       floorMat.map = gridTex; floorMat.color.set(0xffffff); floorMat.needsUpdate = true;
       scene.fog.near = d - 3; scene.fog.far = d + 25;
