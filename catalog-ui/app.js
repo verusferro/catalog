@@ -180,16 +180,10 @@ function setupCoverPreview(dock, variants) {
   preview.setAttribute('aria-hidden', 'true');
   dock.after(preview);
   let active;
-  let closeTimer;
 
   function close() {
-    clearTimeout(closeTimer);
     active = null;
     preview.classList.remove('open', 'glide');
-  }
-  function leave() {
-    clearTimeout(closeTimer);
-    closeTimer = setTimeout(close, 100);
   }
   function place() {
     if (!active) return;
@@ -203,9 +197,9 @@ function setupCoverPreview(dock, variants) {
     preview.style.setProperty('--origin', `${$('.art', active).getBoundingClientRect().left + 12 - left}px`);
   }
   function show(button) {
-    clearTimeout(closeTimer);
     if (active === button) return;
-    preview.classList.toggle('glide', !!active);
+    // Glide across the gap between buttons if the previous cover is still fading.
+    preview.classList.toggle('glide', getComputedStyle(preview).visibility === 'visible');
     active = button;
     preview.replaceChildren($('.art', button).cloneNode());
     place();
@@ -214,12 +208,10 @@ function setupCoverPreview(dock, variants) {
   for (const variant of variants) {
     const button = $('.vpick', variant);
     button.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') show(button); });
-    button.addEventListener('pointerleave', leave);
+    button.addEventListener('pointerleave', () => { if (active === button) close(); });
     button.addEventListener('focus', () => { if (button.matches(':focus-visible')) show(button); });
     button.addEventListener('blur', () => { if (active === button) close(); });
   }
-  preview.addEventListener('pointerenter', () => clearTimeout(closeTimer));
-  preview.addEventListener('pointerleave', leave);
   dock.addEventListener('scroll', place);
   window.addEventListener('resize', place);
   return close;
