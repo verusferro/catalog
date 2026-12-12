@@ -212,7 +212,7 @@ if (errors.length) {
   process.exit(1);
 }
 
-styles.sort((a, b) => b.updated.localeCompare(a.updated) || a.name.localeCompare(b.name));
+styles.sort((a, b) => a.name.localeCompare(b.name)); // a stable order: revising a style must not move it in the Switcher
 const DEFAULT = {
   slug: 'default', name: 'Default', summary: 'The template with no style applied.', status: 'published', version: 1,
   dir: TEMPLATE, cover: existsSync(join(TEMPLATE, 'cover.svg')) ? 'cover.svg' : null,
