@@ -173,6 +173,58 @@ function composer(form, extra, onPosted) {
   });
 }
 
+// Keep the enlarged art outside the horizontally scrolling dock's clip.
+function setupCoverPreview(dock, variants) {
+  const preview = document.createElement('div');
+  preview.className = 'cover-preview';
+  preview.setAttribute('aria-hidden', 'true');
+  dock.after(preview);
+  let active;
+  let closeTimer;
+
+  function close() {
+    clearTimeout(closeTimer);
+    active = null;
+    preview.classList.remove('open', 'glide');
+  }
+  function leave() {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(close, 100);
+  }
+  function place() {
+    if (!active) return;
+    const button = active.getBoundingClientRect();
+    const bounds = dock.getBoundingClientRect();
+    if (!button.width || button.right <= bounds.left || button.left >= bounds.right) return close();
+    const width = preview.offsetWidth;
+    const left = Math.max(10, Math.min(button.left + button.width / 2 - width / 2, innerWidth - width - 10));
+    preview.style.left = `${left}px`;
+    preview.style.bottom = `${innerHeight - button.top}px`;
+    preview.style.setProperty('--origin', `${$('.art', active).getBoundingClientRect().left + 12 - left}px`);
+  }
+  function show(button) {
+    clearTimeout(closeTimer);
+    if (active === button) return;
+    preview.classList.toggle('glide', !!active);
+    active = button;
+    preview.replaceChildren($('.art', button).cloneNode());
+    place();
+    if (active) preview.classList.add('open');
+  }
+  for (const variant of variants) {
+    const button = $('.vpick', variant);
+    button.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') show(button); });
+    button.addEventListener('pointerleave', leave);
+    button.addEventListener('focus', () => { if (button.matches(':focus-visible')) show(button); });
+    button.addEventListener('blur', () => { if (active === button) close(); });
+  }
+  preview.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+  preview.addEventListener('pointerleave', leave);
+  dock.addEventListener('scroll', place);
+  window.addEventListener('resize', place);
+  return close;
+}
+
 function catalog() {
   const params = new URLSearchParams(location.search);
   const drafts = params.get('drafts') === '1';
@@ -187,6 +239,7 @@ function catalog() {
   const listed = (el) => !el.hidden;
   const rowOf = (slug) => rows.find((r) => r.dataset.slug === slug?.split('/')[0]);
   const variants = $$('.variant');
+  const closePreview = setupCoverPreview($('#dock'), variants);
   // every look in strip order: each style, then its variants
   const looks = rows.flatMap((r) => [r, ...variants.filter((v) => v.dataset.slug.startsWith(`${r.dataset.slug}/`))]);
   const lookOf = (slug) => looks.find((l) => l.dataset.slug === slug);
@@ -285,6 +338,7 @@ function catalog() {
     slug = resolve(slug);
     if (slug === current || !lookOf(slug)) return;
     const forward = looks.indexOf(lookOf(slug)) > looks.indexOf(lookOf(current));
+    closePreview();
     current = slug;
     mark();
     sync();
@@ -292,6 +346,7 @@ function catalog() {
   }
 
   function setView(view) {
+    closePreview();
     document.body.dataset.view = view;
     for (const b of $$('.views button')) b.setAttribute('aria-pressed', String(b.dataset.view === view));
     $('#grid').hidden = view !== 'grid';
@@ -383,6 +438,7 @@ function catalog() {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    closePreview();
     if (mixing) exitMix();
   });
 
