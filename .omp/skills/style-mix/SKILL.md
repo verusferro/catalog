@@ -5,7 +5,7 @@ description: Mix 2-3 catalog styles into a new style, or pick an interesting pai
 
 # style-mix
 
-A mix is a new style whose `style.yaml` has `mixed_from: [a, b(, c)]`. Read `AGENTS.md`, `template/CONTRACT.md`, and `.omp/skills/style-extract/SKILL.md` (sections 4-6 apply here unchanged).
+A mix is a new style whose `style.yaml` has `mixed_from: [a, b(, c)]`. Use the [project brief](../../../AGENTS.md) for shared decisions. Start with the split below; consult the [style recipe](../style-extract/SKILL.md) only for the build and review steps you need.
 
 ## 1. Understand the parents
 

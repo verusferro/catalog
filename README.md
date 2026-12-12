@@ -1,5 +1,7 @@
 # Style Catalog
 
+**[Start here: project guidelines for any agent](AGENTS.md)**. This README covers installation and local development.
+
 A catalog of UI styles applied to the same three-page showcase, Halcyon Drift. Compare layers and variants in the switcher or grid, or consume the style JSON, CSS and design notes directly. The hosted catalog is at [catalog.verusferro.com](https://catalog.verusferro.com).
 
 ## Run locally
@@ -53,4 +55,4 @@ CADDY
 | `scripts/` | Build, source ingest, cover generation and review |
 | `inbox-service/` | Optional inbox API |
 
-Start with [Contributing](CONTRIBUTING.md). For software-rendered WebGPU captures, see [the tested Linux setup](CPU-WEBGPU-HANDOFF.md). The reference archive is for this private project. Do not mirror it publicly or assume its assets share a license with the code.
+See the [PR checklist](CONTRIBUTING.md) or [Linux WebGPU setup](docs/webgpu.md) when needed. The reference archive is private. Do not mirror it publicly or assume its assets share a license with the code.

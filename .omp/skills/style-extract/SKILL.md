@@ -5,18 +5,7 @@ description: Turn the owner's references (images, websites, x.com posts, videos,
 
 # style-extract
 
-You turn references into a **style**: a re-skin of the catalog's showcase template (a 3-page fictional sci-fi co-op game, "Halcyon Drift"), plus the evidence and reasoning behind it. Read `AGENTS.md` (repo layout) and `template/CONTRACT.md` (what a skin can change, the coverage categories) before starting.
-
-## What the owner wants
-
-- **Taste, not colours.** Someone flipping to your style in the switcher should feel the source immediately, at full size, across type, buttons, forms, charts, widgets, motion and micro-interactions. Every value traces back to a reference.
-- **Behaviour counts as much as looks.** Scrollbars, reading aids, sticky rails, hover/press feedback and scroll effects are part of a style.
-- **Motion is loved.** If something moves on the source (a rotating planet, drifting particles, a looping logo, a blinking cursor), it moves in the style. A still picture of a moving thing is a bug. Micro-interactions (icon hover animations, button press, toggles, dropdown/menu/accordion open and close, toasts) get the same care.
-- **Mobile can differ.** When the source does something explicitly different on phones, reproduce that too. A separate phone UI is encouraged; just never remove template elements (sign-in, cards, links): move them, change their form or put them behind a menu (CONTRACT §6).
-- **Similar means ask.** If a new reference is close to an existing style, tell the owner and offer update / fork / new. Never silently create a near-duplicate.
-- **References sent together form one style.** Combine them; don't compare them.
-- **No unnecessary words.** Anything a visitor reads follows `docs/llm-ui-smells.md`: labels and data, no ledes, no helper sentences.
-- **Agents are the main readers.** Keep `style.yaml`, `DESIGN.md` sections and `@category` blocks precise, so an agent can take one category from your style ("only its widgets") without the rest.
+Use the [project brief](../../../AGENTS.md) for design decisions and release policy. This is the task recipe. Consult the [contract](../../../template/CONTRACT.md) by section when implementing a style, not as another onboarding checklist.
 
 ## 0. Modes
 
@@ -38,7 +27,7 @@ node scripts/ingest.mjs <url|path> --note "<the owner's words, verbatim>" [--by 
 - **Old or changed sites**: find the right era with the Wayback CDX API (`https://web.archive.org/cdx/search/cdx?url=<host>&fl=timestamp,length&collapse=digest&filter=statuscode:200`; a big jump in `length` marks a redesign). Screenshot a few candidates, confirm with the owner if unsure, then ingest `https://web.archive.org/web/<timestamp>/<url>`.
 - **Chat attachments**: `~/.paseo/uploads/upload_<uuid>/<file>` (sort by mtime). Ingest dedupes by hash; if the same image also came with a post, prefer the post, since it carries the credit.
 - **Videos** get a frame at every scene change (`frames-*/`) and contact sheets covering the whole video (`contact-*-NN.jpg`). Edited videos cut fast and each cut can be a different screen: look at **every** sheet and frame, and list every distinct scene with its timestamp before you design anything. Pull full-resolution frames where detail matters: `ffmpeg -ss <t> -i <video> -frames:v 1 /tmp/f.png`.
-- **3D / WebGL sites** (three.js, canvas heroes): the container has no GPU (SwiftShader on CPU, 2 GiB RAM + 2 GiB swap), so rendering is slow and a capture can crash. Run one Chromium at a time. Re-capture with Playwright yourself (launch args below, viewport 1280×720 at deviceScaleFactor 1, wait 5-10 s, click through "hardware acceleration" walls), then screenshot a few scroll and mouse positions and record a video. Add the files to the source's `source.json` `files`. Check `window.__THREE__` for the version. **WebGPU** sites (e.g. stencil.so/tern) render on the CPU, but only in *headed* Chromium under Xvfb (headless gives a white or broken canvas): start `Xvfb -displayfd 1 -nolisten tcp -screen 0 1280x720x24`, set `DISPLAY=:<printed number>`, and launch `chromium.launch({ channel: 'chromium', headless: false, args: ['--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader', '--enable-features=Vulkan,SkiaGraphite', '--use-angle=swiftshader', '--use-vulkan=swiftshader', '--disable-vulkan-surface', '--disable-features=CDPScreenshotNewSurface'] })` (details: `CPU-WEBGPU-HANDOFF.md`). Screenshots first, a few seconds apart, to see the motion; video only if needed. Chromium's sandbox is off in this container, so only open the owner's references this way; for anything untrusted use the owner's Chrome through the browser relay. What transfers: the 2D UI layer, the scene's **art direction** (lighting, fog, palette, materials, particles, camera moves, how the UI sits over it), interaction and sound cues. What doesn't: its models and textures.
+- **3D / WebGL:** one Chromium at 1280×720, DPR 1 (flags in §5). Capture the settled scene, scroll and pointer states, then motion. Add evidence to `source.json` and record the renderer version if available. For WebGPU use the [headed SwiftShader recipe and isolation rules](../../../docs/webgpu.md). Study lighting, fog, materials, camera, sound and how controls occupy the scene. Do not assume permission to reuse models or textures.
 - Never run or download anything a source offers (installers, emulators, etc.). Screenshots only.
 
 ## 2. Look
@@ -120,9 +109,4 @@ Before publishing, write an **Evidence** section at the end of `DESIGN.md`: ever
 
 ## 6. Publish and report
 
-```bash
-node scripts/build.mjs --check && node scripts/build.mjs
-```
-Commit (`feat(style): add <slug>` / `fix(style): refine <slug> v<N>`). Reply to the owner with: the link `https://catalog.verusferro.com/?style=<slug>`, the "why it feels this way" list, the coverage table, stand-ins and guesses, and anything you couldn't capture.
-
-If you were spawned by a site-builder session, skip publishing and committing: report back, and the integrator does both.
+Follow **Working and shipping** in the [project brief](../../../AGENTS.md). If delegated, leave commit and deployment to the integrator. Report the preview or verified live URL, defining traits, coverage, stand-ins and capture gaps.
