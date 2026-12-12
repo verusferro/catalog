@@ -288,9 +288,11 @@ main > .showcase:not([data-section="hero"], .band) .section-head,
   inset: 0;
   z-index: -3;
   pointer-events: none;
-  background: var(--ph-hero-poster) right bottom / 1280px 800px no-repeat;
+  background: var(--ph-hero-poster) center / cover no-repeat;
   transform: var(--ph-poster-pose);
 }
+[data-section="hero"]:has(canvas.scene.ph-live)::before,
+.band:has(.ph-planet.ph-live)::before { visibility: hidden; }
 /* the horizon replaces the key art, as on the source landing pages */
 [data-section="hero"] .hero-art { display: none; }
 .hero-copy { position: relative; isolation: isolate; }
@@ -309,7 +311,7 @@ main > .showcase:not([data-section="hero"], .band) .section-head,
   image-rendering: pixelated;
   border-block: 1px solid var(--ph-line-subtle);
 }
-.band::before { background: url(assets/horizon-magenta.png) right bottom / 1000px 625px no-repeat, var(--ph-grain), var(--c-bg); }
+.band::before { background: url(assets/horizon-magenta.png) center / cover no-repeat, var(--ph-grain), var(--c-bg); }
 .band-inner { image-rendering: auto; }
 .band .section-title { font-size: var(--fs-3xl); }
 .band .section-title::first-line { color: var(--c-fg); }
@@ -680,7 +682,6 @@ canvas.scene { transform: var(--ph-hero-pose); }
 @keyframes ph-ping { 0% { box-shadow: 0 0 rgb(52 228 201 / 0.55); } 70%, to { box-shadow: 0 0 0 0.6em rgb(52 228 201 / 0); } }
 @keyframes ph-sweep { 0% { text-shadow: none; background-position: 100% 0; } 8% { text-shadow: 0 0 16px rgb(143 155 255 / 0.65); } 18%, to { text-shadow: none; background-position: 0 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  :is(canvas.scene, .ph-planet).ph-live { animation: ph-planet-in 450ms var(--ease-out) both; }
   .brand:hover .brand-ring { animation: ph-flap 900ms var(--ease-out); transform-box: fill-box; transform-origin: 50% 80%; }
   .badge-success::before { animation: ph-ping 2600ms var(--ease-out) infinite; }
   .hero-note {

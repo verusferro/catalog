@@ -1,9 +1,10 @@
-// The live MIT-licensed WebGPU renderer from omp.sh. CSS owns the still posters.
+// The live MIT-licensed WebGPU renderer from omp.sh. CSS owns the matching still posters as fallback.
 let factory;
 const loadRenderer = () => factory ??= import('./assets/planet/poster.js').then(async (module) => {
   await module.default();
   return module.create_stencil;
 });
+if (typeof navigator !== 'undefined' && navigator.gpu) void loadRenderer().catch(() => {});
 
 export default function mount({ root, doc, reducedMotion, isStatic, afterReveal }) {
   if (reducedMotion || isStatic || !navigator.gpu) return;
@@ -65,14 +66,23 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
   async function boot(scene) {
     scene.started = true;
     try {
-      await afterReveal;
-      if (disposed) return;
       const create = await loadRenderer();
+      if (disposed) return;
+      await afterReveal;
       if (disposed) return;
       scene.renderer = await create(scene.canvas, scene.hue);
       if (disposed) { release(scene); return; }
       scene.dirty = true;
       scene.time = 0;
+      // Render and present the first live frame immediately so there is no blank/static flash.
+      const { width, height } = scene.canvas.getBoundingClientRect();
+      const w = Math.max(320, width);
+      const h = Math.max(240, height);
+      const scale = Math.max(0.55, Math.min(Math.max(1, devicePixelRatio), Math.sqrt(2_200_000 / (w * h))));
+      scene.renderer.resize(Math.round(w * scale), Math.round(h * scale));
+      scene.dirty = false;
+      scene.renderer.render(0);
+      scene.presented = scene.canvas.classList.toggle('ph-live', true);
       schedule();
     } catch (error) {
       if (!disposed) console.warn('Pixel Horizon WebGPU unavailable; showing the still poster.', error);
