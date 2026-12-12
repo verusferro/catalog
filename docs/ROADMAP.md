@@ -47,7 +47,7 @@ The visitor experience and the implementation reference have different jobs. Des
 
 ## First implementation checkpoint
 
-**Phase 2 direction approved. Next: Snow Y2K and the agent reference path.** Compare [previous desktop](presentations/hex-before.webp), [revised desktop](presentations/hex-rooms.webp) and [phone](presentations/hex-phones.webp). Rows: Home, Blog, Files, Network, Shop. Columns: landing page and launcher. Specimen retains the shared order and room navigation.
+**Phase 2 approved; agent reference path done. Phase 3 review candidate: Snow Y2K [room](presentations/snow-room.webp), [camera travel](presentations/snow-travel.webp), [app CRT](presentations/snow-app.webp).** Compare [previous desktop](presentations/hex-before.webp), [revised desktop](presentations/hex-rooms.webp) and [phone](presentations/hex-phones.webp). Rows: Home, Blog, Files, Network, Shop. Columns: landing page and launcher. Specimen retains the shared order and room navigation.
 
 The launch stage separates the release notice from the controls. Blog uses an editorial spread and an index. Files uses hexagonal library cells and a viewer. Network leaves the left side for the point cloud. Shop reserves a display stage and a thumbnail rail. [Ember Hex on touch](presentations/ember-touch.webp) no longer inherits a desktop scrollbar. Check on a physical phone too; emulation does not replicate every browser's native scroll indicator.
 
