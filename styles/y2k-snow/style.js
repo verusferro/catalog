@@ -81,8 +81,9 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
       const THREE = await import('./assets/three/three.module.min.js');
       if (!dead) stop = buildScene(THREE, canvas, { reducedMotion, isStatic });
     };
-    void Promise.resolve(afterReveal).then(start).catch((err) => console.error('snow scene failed', err));
-    undo.push((after) => { dead = true; stop(after); });
+    // Without WebGL the hero falls back to the key art (see .y2k-no-scene in style.css).
+    void Promise.resolve(afterReveal).then(start).catch((err) => { if (!dead) root.classList.add('y2k-no-scene'); console.error('snow scene failed', err); });
+    undo.push((after) => { dead = true; root.classList.remove('y2k-no-scene'); stop(after); });
   }
 
   return (after) => { for (const u of undo.reverse()) u(after); };
@@ -133,7 +134,10 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     g.save(); g.translate(128, 98); g.rotate(-0.2);
     g.strokeStyle = '#7d9de7'; g.lineWidth = 7; g.beginPath(); g.ellipse(0, 0, 104, 34, 0, 0, Math.PI * 2); g.stroke();
     g.restore();
-    g.font = 'italic 900 42px "TeX Gyre Adventor", "Century Gothic", system-ui, sans-serif';
+    const font = (px) => `italic 900 ${px}px "TeX Gyre Adventor", "Century Gothic", system-ui, sans-serif`;
+    let px = 42;
+    g.font = font(px);
+    while (px > 18 && g.measureText(word).width > 210) g.font = font(px -= 2);
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.lineJoin = 'round'; g.lineWidth = 10; g.strokeStyle = '#ffffff'; g.strokeText(word, 128, 98);
     g.lineWidth = 3; g.strokeStyle = '#4a6fe0'; g.strokeText(word, 128, 98);
@@ -141,7 +145,30 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     star(g, 214, 40, 15, '#ffffff'); star(g, 214, 40, 15, 'rgba(90,120,220,.5)'); star(g, 212, 38, 12, '#ffffff'); star(g, 44, 150, 8, '#ffffff');
     return tex(c);
   };
-  const screens = ['SALVAGE', 'DRIFT', 'TUG-4', 'RINGS'].map(screenTex);
+
+  // Product media cropped to fill a screen of w x h; the texture fills in when the file arrives.
+  const loader = new THREE.TextureLoader();
+  const photo = (img, w, h, done) => {
+    if (!img) return null;
+    const t = keep(loader.load(img.currentSrc || img.src, () => {
+      const a = t.image.width / t.image.height, s = w / h;
+      if (a > s) { t.repeat.set(s / a, 1); t.offset.set((1 - s / a) / 2, 0); } else { t.repeat.set(1, a / s); t.offset.set(0, (1 - a / s) / 2); }
+      done();
+    }));
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  };
+  const redraw = () => { if (!raf) draw(performance.now()); };
+
+  // ---- channels: one per section the visitor can jump to from the nav or the hero. An idle screen
+  // carries the section's own title; a selected screen switches on to the section's first image.
+  const ids = [...new Set([...document.querySelectorAll('.page-nav-links a[href^="#"], .hero a[href^="#"]')].map((a) => a.hash.slice(1)))];
+  const channels = ids.map((id) => document.getElementById(id)).filter((sec) => sec?.matches('[data-section]:not([data-section="hero"])')).map((sec) => ({
+    id: sec.id,
+    idle: screenTex(sec.querySelector('.section-title')?.textContent.trim().toUpperCase() ?? ''),
+    live: photo(sec.querySelector('img'), 0.86, 0.64, redraw),
+  }));
+  if (!channels.length) channels.push({ id: null, idle: screenTex(''), live: null });
 
   const scanC = document.createElement('canvas'); scanC.width = 4; scanC.height = 128;
   { const g = scanC.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 128);
@@ -169,6 +196,7 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
   const screenGeo = keep(new THREE.PlaneGeometry(0.86, 0.64));
   const frameGeo = keep(new THREE.PlaneGeometry(0.98, 0.76)), frameMat = M(0x9aa1b6);
 
+  const crts = [];
   const crt = (opts) => {
     const g = new THREE.Group();
     const [body, back] = opts.dark ? [dark, darkBack] : [silver, silverBack];
@@ -177,13 +205,16 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     g.add(box(back, 0.6, 0.08, 0.5, 0, -0.5, -0.3));
     const fr = new THREE.Mesh(frameGeo, opts.dark ? slab : frameMat); fr.position.set(0, 0.06, 0.141); g.add(fr);
     for (const k of [-1, 0, 1]) g.add(box(opts.dark ? slab : frameMat, 0.05, 0.05, 0.02, 0.3 + k * 0.07, -0.36, 0.145));
-    const sm = keep(new THREE.MeshBasicMaterial({ map: screens[opts.screen % screens.length], fog: false }));
+    const ch = channels[opts.screen % channels.length];
+    const sm = keep(new THREE.MeshBasicMaterial({ map: ch.idle, fog: false }));
     const s = new THREE.Mesh(screenGeo, sm); s.position.set(0, 0.06, 0.142); g.add(s);
     const sc = keep(new THREE.MeshBasicMaterial({ map: scanTex, transparent: true, depthWrite: false, fog: false }));
     const o = new THREE.Mesh(screenGeo, sc); o.position.set(0, 0.06, 0.145); g.add(o);
-        g.position.set(opts.x, opts.y, opts.z);
+    g.position.set(opts.x, opts.y, opts.z);
     g.rotation.set(opts.rx || 0, opts.ry || 0, opts.rz || 0);
     g.scale.setScalar(opts.s || 1);
+    g.userData = { ch, sm, s, on: 0 };
+    crts.push(g);
     return g;
   };
 
@@ -194,14 +225,17 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     { x: 1.9, y: 0.52, z: 0.7, ry: -0.3, s: 1.0, screen: 1 },
     { x: 1.3, y: 1.45, z: 0.1, ry: 0.3, rz: 0.04, s: 1.1, screen: 2, dark: true },
     { x: 0.7, y: 2.3, z: -0.4, ry: 0.5, rz: 0.12, s: 1.0, screen: 3 },
-    { x: 2.9, y: 1.15, z: 0.4, ry: -0.55, rz: -0.08, s: 1.0, screen: 0 },
-    { x: 3.5, y: 0.5, z: 1.3, ry: -0.7, s: 0.8, screen: 1, dark: true },
+    { x: 2.9, y: 1.15, z: 0.4, ry: -0.55, rz: -0.08, s: 1.0, screen: 4 },
+    { x: 3.5, y: 0.5, z: 1.3, ry: -0.7, s: 0.8, screen: 5, dark: true },
   ].forEach((o) => pile.add(crt(o)));
 
   const flat = new THREE.Group();
   flat.add(box(dark, 2.7, 1.75, 0.12, 0, 0, 0));
-  const flatScreen = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.4, 1.45)), keep(new THREE.MeshBasicMaterial({ map: gridTex.clone(), fog: false })));
-  flatScreen.material.map.repeat.set(4, 2.4); flatScreen.material.map.needsUpdate = true;
+  const flatMat = keep(new THREE.MeshBasicMaterial({ map: gridTex.clone(), fog: false }));
+  const flatScreen = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.4, 1.45)), flatMat);
+  flatMat.map.repeat.set(4, 2.4); flatMat.map.needsUpdate = true;
+  // the big panel plays the hero key art once it has loaded
+  const art = photo(document.querySelector('[data-section="hero"] .hero-art img'), 2.4, 1.45, () => { flatMat.map = art; flatMat.needsUpdate = true; redraw(); });
   flatScreen.position.z = 0.065; flat.add(flatScreen);
   flat.position.set(2.6, 1.0, -1.3); flat.scale.setScalar(0.8); flat.rotation.set(-0.1, 0.25, 0.1);
   pile.add(flat);
@@ -319,10 +353,50 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     if (!raf) draw(clock0);
   }
 
+  // ---- channel focus and camera travel. Pointing at or focusing an in-page link lights its CRT and
+  // leans the camera in; activating it flies the camera into that screen, then follows the link.
+  const byHash = new Map();
+  for (const g of crts) if (g.parent === pile && g.userData.ch.id && !byHash.has(g.userData.ch.id)) byHash.set(g.userData.ch.id, g);
+  const linkOf = (e) => { const a = e.target.closest?.('a[href^="#"]'); return a && byHash.has(a.hash.slice(1)) ? a : null; };
+  let hover = null, travel = null, timer = 0;
+  const setFocus = (g) => {
+    if (portrait) g = null;
+    if (g === hover) return;
+    hover = g;
+    for (const c of crts) {
+      const { ch, sm, s } = c.userData;
+      sm.map = c === g && ch.live?.image ? ch.live : ch.idle;
+      sm.color.setScalar(g && c !== g ? 0.7 : 1);
+      s.scale.y = 1;
+    }
+    if (g) g.userData.on = performance.now();
+    redraw();
+  };
+  // Runs in the capture phase ahead of the template's in-page scrolling, then replays the click to it.
+  const TRAVEL = 650;
+  let replaying = false;
+  const go = (a) => {
+    travel = null; setFocus(null);
+    replaying = true; a.click(); replaying = false;
+  };
+  const onClick = (e) => {
+    if (replaying || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || portrait || !onscreen || travel) return;
+    const a = linkOf(e);
+    if (!a) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    setFocus(byHash.get(a.hash.slice(1)));
+    travel = { g: hover, t0: performance.now() };
+    timer = setTimeout(go, TRAVEL + 100, a);
+  };
+  const onOver = (e) => { if (!travel) setFocus(byHash.get(linkOf(e)?.hash.slice(1)) ?? null); };
+  const onOut = (e) => { if (!travel && !e.relatedTarget) setFocus(null); };
+
   // ---- loop
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
   const onMove = (e) => { mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = (e.clientY / innerHeight) * 2 - 1; };
-  let clock0 = 0, raf = 0, onscreen = true, last = 0;
+  const eye = new THREE.Vector3(), aim = new THREE.Vector3(), glass = new THREE.Vector3();
+  let clock0 = 0, raf = 0, onscreen = true, last = 0, pull = 0;
   function draw(t) {
     const s = t / 1000;
     if (!still) {
@@ -337,10 +411,28 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
       snowGeo.attributes.position.needsUpdate = true;
       scanTex.offset.y = -((s * 0.18) % 1);
       leds.forEach((m, i) => m.color.setHex(m.userData.hex).multiplyScalar(Math.sin(s * 3 + i * 1.7) > 0.2 ? 1 : 0.25));
+      // switch-on: the picture opens from a bright line
+      if (hover) {
+        const k = Math.min(1, Math.max(0, t - hover.userData.on) / 280);
+        hover.userData.s.scale.y = 0.03 + 0.97 * (1 - (1 - k) ** 3);
+        hover.userData.sm.color.setScalar(1 + 0.6 * (1 - k));
+      }
     }
     const sway = still ? 0 : 1;
     camera.position.set(base.x + (mouse.sx * 0.7 + Math.sin(s * 0.17) * 0.18) * sway, base.y - mouse.sy * 0.3 * sway + Math.sin(s * 0.13) * 0.08 * sway, base.z);
-    camera.lookAt(look);
+    aim.copy(look);
+    const want = travel ? Math.min(1, (t - travel.t0) / TRAVEL) : hover && !still ? 0.22 : 0;
+    pull = travel ? want : pull + (want - pull) * 0.08;
+    const g = travel?.g ?? hover;
+    if (g && pull > 0.001) {
+      const k = travel ? 0.94 * (pull < 0.5 ? 4 * pull ** 3 : 1 - (-2 * pull + 2) ** 3 / 2) : pull;
+      g.updateWorldMatrix(true, false);
+      g.localToWorld(eye.set(0, 0.06, 1.35));
+      g.localToWorld(glass.set(0, 0.06, 0.14));
+      camera.position.lerp(eye, k);
+      aim.lerp(glass, k);
+    }
+    camera.lookAt(aim);
     renderer.render(scene, camera);
   }
   const frame = (t) => { raf = requestAnimationFrame(frame); if (t - last > 20) { last = t; draw(t); } };
@@ -354,16 +446,29 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
   document.addEventListener('visibilitychange', sync);
-  if (!still) addEventListener('pointermove', onMove, { passive: true });
+  if (!still) {
+    addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('click', onClick, true);
+  }
+  if (!isStatic) {
+    document.addEventListener('pointerover', onOver);
+    document.addEventListener('focusin', onOver);
+    document.addEventListener('focusout', onOut);
+  }
   resize();
   draw(0);
   sync();
 
   return (afterReveal) => {
     if (raf) cancelAnimationFrame(raf); raf = 0;
+    clearTimeout(timer);
     io.disconnect(); ro.disconnect();
     document.removeEventListener('visibilitychange', sync);
     removeEventListener('pointermove', onMove);
+    document.removeEventListener('click', onClick, true);
+    document.removeEventListener('pointerover', onOver);
+    document.removeEventListener('focusin', onOver);
+    document.removeEventListener('focusout', onOut);
     const dispose = () => {
       scene.traverse((o) => { o.geometry?.dispose?.(); });
       disposables.forEach((d) => d.dispose?.());
