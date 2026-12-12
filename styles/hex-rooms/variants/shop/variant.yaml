@@ -1,7 +1,7 @@
 name: Violet Hologram
 summary: A violet grid room where a hologram turns in a hexagon frame above a glowing ring, with pink highlight titles.
 status: published
-version: 2
+version: 3
 dark: true
 palette:
   - { name: Violet, hex: "#402484", role: "backdrop" }
@@ -28,6 +28,7 @@ sources:
     role: primary
     note: /shop captured live (live-shop-*, live-shop.webm).
 coverage:
+  layout: derived
   palette: sourced
   typography: sourced
   imagery: derived
@@ -42,3 +43,6 @@ history:
   - version: 2
     date: 2026-12-12
     summary: Improved danger button contrast and kept white labels legible on violet buttons in all states.
+  - version: 3
+    date: 2026-12-12
+    summary: Give the hologram its own stage next to the order panel and add a game rail on wide screens.

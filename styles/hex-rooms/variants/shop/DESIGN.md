@@ -47,7 +47,7 @@ BIZ UDMincho 700 for titles and prices; BIZ UDGothic for body. The source also u
 
 ## Layout
 
-Rail, stage, text in the source. In the template the hologram stands in the hero between the copy and the season card; on phones it moves to the top right and fades to 70%.
+The source pairs a rail with a stage and item details. The hologram stands left of the order panel on wide screens and above it on phones. A library rail of hexagonal thumbnails runs beside the featured title where space permits. [inference]
 
 ## Elevation & Depth
 

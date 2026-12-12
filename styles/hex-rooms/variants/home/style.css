@@ -18,6 +18,21 @@ body::before {
 }
 @keyframes hx-drift { to { background-position: var(--hx-grid) calc(var(--hx-grid) * -1); } }
 
+/* Keep the stage clear between the upper release notice and the launch controls. */
+[data-section="hero"] { padding-block: 2.5rem; align-items: stretch; }
+.hero { grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); }
+.hero-season { align-self: start; display: grid; grid-template-columns: 26% 1fr; }
+.hero-season .card-media { aspect-ratio: auto; }
+.hero-season .card-body { padding: .85rem; font-size: .8rem; }
+.hero-season .card-title { font-size: 1rem; }
+.hero-title { max-inline-size: 9ch; }
+.library .game { border-radius: 0; border-inline-start: 4px solid var(--hx-line); }
+.library .game .card-media { aspect-ratio: 1.35; }
+@media (width < 60rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block-start: clamp(8rem, 28vw, 16rem); }
+  .hero-season { max-inline-size: 27rem; }
+}
+
 /* @category imagery */
 [data-section="hero"] { background: var(--c-accent); }
 

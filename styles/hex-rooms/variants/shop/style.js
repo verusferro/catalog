@@ -9,11 +9,11 @@ const hex = (c, x, y, r, rot = Math.PI / 2) => { c.beginPath(); for (let i = 0; 
 
 export default function mount(ctx) {
   return stage(ctx, (c, { w, h, t, hero, px }) => {
-    const wide = w > 760;
-    const alpha = hero ? (wide ? 1 : 0.7) : 0.35;
-    const base = hero ? (wide ? Math.min(h * 0.25, w * 0.22) : w * 0.26) : Math.min(h * 0.14, w * 0.14);
-    const cx = hero ? (wide ? w * 0.6 : w * 0.72) : w * 0.86;
-    const floorY = hero ? h * (wide ? 0.7 : 0.2) : h * 0.9;
+    const wide = w >= 832;
+    const alpha = hero ? 1 : 0.35;
+    const base = hero ? (wide ? Math.min(h * 0.26, w * 0.18) : Math.min(w * 0.28, 132)) : Math.min(h * 0.14, w * 0.14);
+    const cx = hero ? (wide ? Math.max(w * 0.28, w / 2 - 300) : w / 2) : w * 0.86;
+    const floorY = hero ? (wide ? h * 0.78 : base * 2.55) : h * 0.9;
     const bob = Math.sin(t * 1.4) * base * 0.05;
     const midY = floorY - base * 1.15 + bob;
     c.save();

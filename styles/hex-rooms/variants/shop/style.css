@@ -65,6 +65,32 @@ body::before {
 .section-title::before { display: none; }
 .section-head { border-bottom: 1px dotted rgb(243 180 255 / 0.7); padding-bottom: calc(var(--sp) * 3); }
 
+/* Leave a dedicated display area for the hologram, separate from the order panel. */
+[data-section="hero"] { align-items: center; padding-block: 3rem; }
+.hero { grid-template-columns: minmax(0, 1fr); margin-left: 52%; gap: 2rem; }
+.hero-copy .hero-title { font-size: clamp(2rem, 3.7vw, 3.75rem); }
+.hero-lede { border-top: 1px dashed var(--hx-line); padding-top: 1.25rem; }
+.hero-season { display: grid; grid-template-columns: 30% 1fr; }
+.hero-season .card-media { aspect-ratio: auto; }
+.hero-season .card-body { padding: .875rem; }
+.library .game .card-media { aspect-ratio: 1; clip-path: var(--hx-hex); margin: 1rem; }
+.library .game .card-title { color: var(--c-accent); }
+@media (width >= 72rem) {
+  [data-section="library"] { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 0 2rem; align-items: start; }
+  [data-section="library"] .section-head { grid-column: 1 / -1; }
+  .game-featured { grid-row: 2; grid-column: 2; grid-template-columns: minmax(0, 1fr); }
+  .game-featured .card-media { aspect-ratio: 1.8; min-height: 0; }
+  .library { grid-row: 2; grid-column: 1; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .library .game { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: center; }
+  .library .game .card-media { margin: .3rem; }
+  .library .game .card-body { padding: 1rem 3.5rem 1rem .375rem; overflow-wrap: anywhere; }
+  .library .game .card-menu { top: 50%; translate: 0 -50%; }
+}
+@media (width < 52rem) {
+  .hero { margin-left: 0; padding-top: min(77vw, 22rem); }
+  .hero-season { max-width: none; }
+}
+
 /* @category typography */
 h1, h2, h3, h4, .card-title, .stat-value, .price-amount, .clock-time, .phone-temp, .profile-stats dd { font-family: var(--font-display); font-stretch: 100%; font-weight: 700; }
 .hero-title { font-family: var(--font-display); font-weight: 700; font-stretch: 100%; line-height: 1.05; text-shadow: 0 0 28px rgb(243 180 255 / 0.55); }
@@ -121,7 +147,6 @@ a.card::after { background: #ffafdf; }
 .progress::-webkit-progress-value, .loading-bar > span, .reading-progress > span { background: var(--hx-hatch-ink), #ffafdf; background-size: 4px 4px, auto; box-shadow: 0 0 10px rgb(255 175 223 / 0.6); }
 
 /* @category reading */
-html::-webkit-scrollbar-thumb { background: #f3b4ff; border-color: #2a1668; }
 .toc a { color: var(--c-fg-muted); border-left-color: rgb(243 180 255 / 0.45); }
 .toc a[aria-current="true"] { color: #fff; border-left-color: #ffafdf; }
 :where(.prose, .reading) blockquote { border-left-color: #ffafdf; }

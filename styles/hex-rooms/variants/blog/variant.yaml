@@ -1,7 +1,7 @@
 name: Grey Zine
 summary: Slate panels on a vignetted grey ground, warped white titles that flip to orange tiles, mono text and a ring of blocks turning behind.
 status: published
-version: 3
+version: 4
 dark: true
 palette:
   - { name: Ash, hex: "#bdc3c9", role: "backdrop before the vignette" }
@@ -27,6 +27,7 @@ sources:
     role: primary
     note: /blog and /blog/timeline-1 captured live (live-blog-*, live-blog-timeline-1-*, live-blog.webm, live-blog-timeline-1.webm).
 coverage:
+  layout: derived
   palette: sourced
   typography: sourced
   imagery: derived
@@ -45,3 +46,6 @@ history:
   - version: 3
     date: 2026-12-12
     summary: Inherit the family page rail without painting slate over the current-page marker.
+  - version: 4
+    date: 2026-12-12
+    summary: Pair an editorial masthead with a season window and turn the game grid into an index.

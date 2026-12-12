@@ -49,7 +49,7 @@ Archivo at width 62% and weight 900 for titles, lowercase, skewed -7deg and scal
 
 ## Layout
 
-Two columns in the source: a narrow list of posts and a wide panel. The template's own grids are kept; cards become list rows. Reading measure 58ch.
+The source pairs a narrow post index and a wide reader. Here a slate masthead sits beside a season window; on phones the window follows the masthead. Library games are horizontal rows with a dedicated menu column. Reading measure 58ch. [inference]
 
 ## Elevation & Depth
 

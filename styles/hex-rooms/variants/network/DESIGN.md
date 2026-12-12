@@ -43,7 +43,7 @@ DotGothic16 for display, a stand-in for the source's Basis33; BIZ UDGothic for e
 
 ## Layout
 
-Text block right, cloud left, a character illustration bottom-right in the source (artwork, not reproduced). Template layout stays.
+Text and a compact season listing sit on the right, with a clear area for the turning cloud at left. The library is a directory of horizontal image and text entries. The source's character illustration is not reproduced. [inference]
 
 ## Elevation & Depth
 

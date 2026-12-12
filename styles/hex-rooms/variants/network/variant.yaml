@@ -1,7 +1,7 @@
 name: Orange Halftone
 summary: "Pale grey graph paper with orange stipple, a point-cloud book tumbling on the left and pixel type on the right."
 status: published
-version: 2
+version: 3
 palette:
   - { name: Fog, hex: "#ebebeb", role: "backdrop (source CSS)" }
   - { name: Orange, hex: "#ff732d", role: "stipple, wordmark, accent (source CSS)" }
@@ -24,6 +24,7 @@ sources:
     role: primary
     note: /network captured live (live-network-*, live-network.webm).
 coverage:
+  layout: derived
   palette: sourced
   typography: sourced
   imagery: sourced
@@ -38,3 +39,6 @@ history:
   - version: 2
     date: 2026-12-12
     summary: Darkened orange header icons and made danger buttons readable in all states.
+  - version: 3
+    date: 2026-12-12
+    summary: Align the hero index opposite the particle cloud and use horizontal directory entries for the library.

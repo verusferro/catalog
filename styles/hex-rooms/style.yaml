@@ -1,7 +1,7 @@
 name: Hex Rooms
 summary: "One chrome, five colour rooms: wide thin caps, hard offset shadows, hexagon frames and a yellow sprite pointer."
 status: published
-version: 5
+version: 6
 created: 2026-12-11
 updated: 2026-12-12
 default_variant: home
@@ -62,3 +62,6 @@ history:
   - version: 5
     date: 2026-12-12
     summary: Replaced the pill around the page links with a shared cut-corner console rail for all five rooms.
+  - version: 6
+    date: 2026-12-12
+    summary: Use native scrolling on touch screens and keep room-colored desktop tracks.

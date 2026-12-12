@@ -66,6 +66,29 @@ body::before {
 .page-nav { border-bottom-color: rgb(255 255 255 / 0.3); }
 .section-title::before { width: 3rem; height: 1.1rem; border: 1px solid #fff; border-radius: 2px; background: linear-gradient(#f04040, #a00d0d); clip-path: none; }
 
+/* Editorial spread: a narrow masthead and a wide story window. */
+[data-section="hero"] { align-items: center; padding-block: 3rem; }
+.hero { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.25rem; align-items: stretch; }
+.hero-copy { padding: clamp(1rem, 3vw, 3rem); background: var(--c-surface); align-content: start; }
+.hero-copy .hero-title { font-size: clamp(3rem, 6vw, 6.5rem); text-wrap: balance; }
+.hero-actions { flex-direction: column; align-items: start; }
+.hero .hero-season { justify-content: end; background-color: rgb(36 41 58 / .62); }
+.hero-season .card-media { flex: 1 0 auto; aspect-ratio: 2.6; }
+.hero-season .card-body { flex: none; gap: 1.25rem; }
+.hero-season .card-title { font-size: clamp(2.4rem, 5vw, 5rem); }
+.library { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.library .game { display: grid; grid-template-columns: 20% 1fr; align-items: center; padding-right: 4rem; border-bottom: 1px solid var(--c-border); }
+.library .game .card-media { aspect-ratio: 1.6; }
+.library .game .card-body { min-width: 0; gap: .875rem; }
+.library .game .card-title { font-size: clamp(1.4rem, 3vw, 2.75rem); }
+.library .game .card-menu { top: 50%; translate: 0 -50%; }
+@media (width < 52rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-season { max-width: none; }
+  .hero-actions { flex-direction: row; }
+  .library .game .card-media { aspect-ratio: .75; }
+}
+
 /* @category typography */
 .hero-lede, .hero-note { color: var(--c-fg); } /* full white: the slate page leaves no room for translucent text */
 h1, h2, h3, h4, .card-title, .stat-value, .price-amount, .clock-time, .phone-temp, .profile-stats dd { font-stretch: 62%; font-weight: 900; letter-spacing: -0.02em; }
@@ -121,7 +144,6 @@ a.card::after { background: #000; filter: none; }
 .progress::-webkit-progress-value, .loading-bar > span, .reading-progress > span { background: var(--hx-hatch-ink), #ff8000; background-size: 4px 4px, auto; }
 
 /* @category reading */
-html::-webkit-scrollbar-thumb { background: #ffeeff; border-color: #6e7281; }
 .toc a { color: var(--c-fg-muted); border-left-color: rgb(255 255 255 / 0.5); }
 .toc a[aria-current="true"] { color: #fff; border-left-color: #ff8000; }
 :where(.prose, .reading) blockquote { border-left-color: #ff8000; }

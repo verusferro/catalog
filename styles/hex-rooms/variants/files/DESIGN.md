@@ -48,7 +48,7 @@ BIZ UDMincho 700 uppercase for titles; BIZ UDGothic for body and labels; labels 
 
 ## Layout
 
-Lattice left, viewer right, in the source. Template grids stay; the lattice is the backdrop of the index hero and a fixed layer behind the other pages.
+The hero pairs a launch panel with a cut-corner viewer. In the library the hexagonal cells sit left of a featured-game viewer at wide widths; smaller screens stack the viewer above the cells. The menu stays outside the hexagon's clipping path. [inference]
 
 ## Elevation & Depth
 

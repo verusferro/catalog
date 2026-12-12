@@ -109,6 +109,7 @@
 
   --measure: 64ch;
   --scrollbar-width: auto;
+  --scrollbar-thumb: var(--c-fg-muted);
   --selection-bg: #000;
   --selection-fg: #a1c8bc;
   --caret: #000;
@@ -131,6 +132,10 @@ body {
 }
 .page-nav-links { gap: calc(var(--sp) * 3.5); }
 .page-nav .btn-sm { padding-inline: calc(var(--sp) * 4) calc(var(--sp) * 3); }
+/* Reserve enough width for the longest launch title beside the artwork. */
+@media (width >= 60rem) {
+  .game-featured { grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr); }
+}
 .section-head { margin-bottom: calc(var(--sp) * 10); }
 .section-title { font-stretch: 125%; }
 .section-title::before {
@@ -450,10 +455,16 @@ kbd { background: var(--hx-line); color: var(--hx-on-line); border: 0; border-ra
 .loading-bar > span { background: var(--hx-hatch-ink), var(--c-accent); background-size: 4px 4px, auto; border-radius: 0; }
 
 /* @category reading */
-html::-webkit-scrollbar { width: 16px; height: 12px; }
-html::-webkit-scrollbar-track { background: rgb(0 0 0 / 0.14); border-radius: 2px; }
-html::-webkit-scrollbar-thumb { background: var(--c-bg); border: 2px solid var(--hx-line); border-radius: 4px; }
-html::-webkit-scrollbar-thumb:hover { background: linear-gradient(135deg, var(--hx-line) 0 20%, transparent 20% 30%, var(--hx-line) 30% 50%, transparent 50% 100%) 0 0 / 4px 4px, var(--c-bg); }
+/* Never turn the phone's overlay indicator into a permanent desktop gutter. */
+@media (pointer: coarse), (hover: none), (width < 600px) {
+  html { overflow-y: auto; scrollbar-gutter: auto; }
+}
+@media (pointer: fine) and (hover: hover) and (width >= 600px) and (forced-colors: none) {
+  html::-webkit-scrollbar { width: 16px; height: 12px; background: var(--c-bg); }
+  html::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+  html::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border: 2px solid var(--c-bg); border-radius: 4px; }
+  html::-webkit-scrollbar-thumb:hover { background: var(--hx-hatch), var(--scrollbar-thumb); }
+}
 .toc a { color: var(--c-fg-muted); border-left: 2px solid var(--hx-line); text-transform: uppercase; font-size: var(--fs-xs); transition: border-left-width var(--dur-2) var(--ease-out), padding var(--dur-2) var(--ease-out), color var(--dur-1) var(--ease-out); }
 .toc a:hover { color: var(--c-fg); border-left-width: 8px; }
 .toc a[aria-current="true"] { color: var(--c-fg); border-left: 12px solid var(--c-accent); }

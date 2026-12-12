@@ -84,6 +84,24 @@ try {
   await frame.getByRole('link', { name: 'Specimen', exact: true }).first().click();
   await frame.locator('body[data-page="specimen"] .page-switch[data-presented]').waitFor();
 
+  // A desktop ::-webkit-scrollbar forces a permanent gutter in Android Chrome.
+  const phone = await browser.newPage({ baseURL: origin, isMobile: true, hasTouch: true,
+    viewport: { width: 362, height: 740 }, reducedMotion: 'reduce' });
+  await phone.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  for (const room of rooms) {
+    await phone.goto(`/?style=${room.slug}`);
+    const root = phone.frameLocator('#frame').locator('html[data-presentation-ready]');
+    await root.waitFor({ timeout: 6000 });
+    const native = await root.evaluate(el => {
+      const style = getComputedStyle(el);
+      return style.scrollbarGutter === 'auto' && style.scrollbarWidth === 'auto' &&
+        style.scrollbarColor === 'auto' && getComputedStyle(el, '::-webkit-scrollbar').width !== '16px';
+    });
+    assert(native, `Desktop scrollbar on touch: ${room.slug}`);
+  }
+  await phone.close();
+  console.log('Native phone scrolling across all rooms');
+
   // A failed optional import must not strand people in this room.
   await page.route('**/styles/hex-rooms/style.js*', route => route.abort());
   await page.goto('/template/app.html?style=hex-rooms');

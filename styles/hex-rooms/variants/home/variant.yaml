@@ -1,7 +1,7 @@
 name: Mint Grid
 summary: A mint ground under a drifting white grid, with a twisting grey beam on a black stage.
 status: published
-version: 4
+version: 5
 tags:
   aesthetic: [console, low-poly-3d, grid, hard-shadow]
   mood: [crisp, playful, techno]
@@ -15,6 +15,7 @@ sources:
     role: primary
     note: Black intro stage with the drifting grid and twisting beam, mint backdrop, left-bar nav and hard white offset shadows. Room selection belongs to the catalog.
 coverage:
+  layout: derived
   scene: sourced
   motion: sourced
 history:
@@ -27,3 +28,6 @@ history:
   - version: 4
     date: 2026-12-12
     summary: Keep the mint backdrop on page and section link hover and keyboard focus.
+  - version: 5
+    date: 2026-12-12
+    summary: Separate the launch controls from the upper release notice and use landscape library tiles.

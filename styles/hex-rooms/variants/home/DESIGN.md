@@ -82,7 +82,7 @@ Why it feels this way:
 
 ## Layout
 
-Centered column of 76rem; sections separated by white hairlines with a small hatched tab above each title. The hero is a black stage that carries the grid and the beam; everything below is mint. Panels sit in even grids with 16-24px gaps. [inferred from the source's one-screen home]
+The black hero holds an upper-right release notice and lower-left launch controls with space for the twisting beam. Phones stack the two below the beam. The library uses wide, white-edged tiles. Below the stage the page stays mint. [inference from the source's one-screen home]
 
 ## Elevation & Depth
 
@@ -116,7 +116,7 @@ Friendly, third-person, caps for headings: "TRINKET OUT NOW!!", "JOIN THE DISCOR
 - **Checkbox, radio, switch, range, progress**: black marks on white 40%; hatch on off and filled states.
 - **Tabs, app nav, TOC**: the same left bar; the active item holds the 12px bar in black.
 - **Toast**: black with mint text. **Tooltip**: white. **Dialog**: lit panel on a black 80% scrim.
-- **Scrollbar**: 16px, mint thumb with a 2px white border; hover fills the thumb with hatching. **Selection**: black on mint.
+- **Scrollbar**: native on touch and narrow screens. On desktop, a deep teal thumb over mint with hatching on hover. **Selection**: black on mint.
 - **Cursor**: crosshair on controls (the source hides the cursor on desktop and draws small animated sprites).
 
 ## Do's and Don'ts

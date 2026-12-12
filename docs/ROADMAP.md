@@ -37,7 +37,9 @@ Use the current [section inventory](../template/CONTRACT.md#2-structure-and-clas
 
 ## First implementation checkpoint
 
-**Next: room compositions in phase 2.** The shared navigation is implemented. The differences below are the first component pass, not a completed room redesign. Start by comparing each room's source captures with its Home, App and Specimen pages. Pick a real composition problem and demonstrate it on a narrow phone and a desktop before adding another runtime abstraction.
+**Phase 2: ready for owner review, not yet approved.** Compare [previous desktop](presentations/hex-before.webp), [revised desktop](presentations/hex-rooms.webp) and [phone](presentations/hex-phones.webp). Rows: Home, Blog, Files, Network, Shop. Columns: landing page and launcher. Specimen retains its shared order and the same room navigation. Review these before locking the pattern; the next pilot is Snow Y2K.
+
+The launch stage separates the release notice from the controls. Blog uses an editorial spread and an index. Files uses hexagonal library cells and a viewer. Network leaves the left side for the point cloud. Shop reserves a display stage and a thumbnail rail. [Ember Hex on touch](presentations/ember-touch.webp) no longer inherits a desktop scrollbar. Check on a physical phone too; emulation does not replicate every browser's native scroll indicator.
 
 | Change | Evidence |
 | --- | --- |
