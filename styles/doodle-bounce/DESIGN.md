@@ -207,3 +207,11 @@ Don't:
 - use colour for emphasis where weight or motion works
 - loop motion on anything the reader is trying to read
 - copy the site's characters or logo; draw your own doodles
+
+## Physical toys and presses
+
+The tiles in the margins are not the only things that move: the toy box has loose blocks in it [src: site-yuidot-net-20261210 thumb-desktop-full.webp, the tile margins and the tossed shapes in the playground section].
+
+- **Blocks.** On desktop with a mouse (75rem and wider), six decorative blocks (ink ball, marigold heart, pink star, paper die, sand button) drop onto the hero's loader tiles one after another, squash on landing and settle, three in each margin. They are thrown by dragging, poked into the air by a tap, and shoulder each other aside. They stay in the margins beside the 46rem column, so they never cover the hero art, copy or actions. They are `aria-hidden` and take no focus. Static mode, reduced motion, touch and narrow windows leave only the tiles.
+- **Springs.** A pressed pill, round button, card, tab or pager link squashes in 70 ms and springs back past rest on release (`--db-spring`, a damped spring written as `linear()`). The black pill also sinks 2 px onto its own edge while held. The 160 ms up-left hover lift is unchanged.
+- **Palettes.** Blocks take the palette's ink, marigold, pink, paper and sand, so Dark, Paper Amber and Plum Amber work without extra rules.

@@ -122,6 +122,8 @@
   --ease-in-out: cubic-bezier(0.45, 0, 0.3, 1);
   --ease-emph: linear(0, 0.453 6%, 0.776 12%, 1.021 20%, 1.164 30%, 1.22 45%, 1.077 56%, 0.91 68%, 0.982 77%, 1.04 85%, 1);
   --db-stagger: 60ms;
+  /* a pressed thing springs back past rest, then settles */
+  --db-spring: linear(0, 0.185, 0.597, 1.022, 1.309, 1.4, 1.324, 1.158, 0.988, 0.875, 0.84, 0.872, 0.938, 1.006, 1.051, 1.064, 1.051, 1.024, 0.997, 0.98, 0.974, 0.98, 1);
 
   /* media: a 10 % grey veil over photos that lifts on hover */
   --media-filter: none;
@@ -1054,6 +1056,47 @@ a.card:active, .card.game:active, .hero-season:active { translate: 0 0; scale: 1
   .hold-btn.is-holding { animation: none; }
   :is(.icon-btn, .btn, .menu-item, .app-nav a) > .icon { animation: none !important; }
 }
+
+/* pressed things are objects: on release the squash springs back past rest (the :active rules above keep their quick 60-80 ms press) */
+.btn:not(.btn-ghost), .icon-btn, a.card, .card.game, .hero-season, .tabs [role="tab"], .pagination a, .segmented span { transition-property: translate, scale, box-shadow, background-color, color; transition-duration: var(--dur-1), 560ms, var(--dur-1), var(--dur-1), var(--dur-1); transition-timing-function: var(--ease-out), var(--db-spring), var(--ease-out), var(--ease-out), var(--ease-out); }
+.btn:is(:active, .is-active):not(:disabled), .icon-btn:active:not(:disabled), a.card:active, .card.game:active, .hero-season:active { transition-duration: 70ms, 70ms, 70ms, 70ms, 70ms; transition-timing-function: var(--ease-out); }
+/* the primary pill is a key: pressing it sinks it onto its own edge */
+.btn-primary:not(.btn-ghost):is(:active, .is-active):not(:disabled) { translate: 0 2px; scale: 1.05 0.9; }
+
+/* toys: loose blocks dropped on the loader tiles in the hero margins; style.js drives them (decorative, desktop with a mouse) */
+[data-section="hero"] { position: relative; }
+.db-toys { position: absolute; inset: 0; z-index: -3; pointer-events: none; overflow: clip; }
+.db-toy {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  color: var(--g);
+  background: var(--b);
+  border-radius: var(--rad, 50%);
+  box-shadow: 0 var(--lift, 3px) calc(var(--lift, 3px) * 3) rgb(0 0 0 / 0.18), inset 0 -4px 0 rgb(0 0 0 / 0.08);
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.db-toy::before { content: ""; width: 46%; height: 46%; background: currentcolor; mask: var(--m, none) center / contain no-repeat; border-radius: var(--gr, 50%); }
+.db-toy.is-held { --lift: 12px; cursor: grabbing; }
+.db-toy[data-k="ink"] { --b: var(--c-fg); --g: var(--c-on-accent); --s: 4.25rem; }
+.db-toy[data-k="sun"] { --b: var(--c-accent-2); --g: var(--db-ink, #333); --s: 4.5rem; --rad: 28%; --m: url(assets/icons/heart-fill.svg); --gr: 0; }
+.db-toy[data-k="pink"] { --b: var(--db-pink); --g: #fff; --s: 3.5rem; --m: url(assets/icons/star-fill.svg); --gr: 0; }
+.db-toy[data-k="paper"] { --b: var(--db-paper); --g: var(--c-fg); --s: 4rem; --rad: 24%; }
+.db-toy[data-k="sand"] { --b: var(--db-sand); --g: var(--c-fg); --s: 3.25rem; }
+.db-toy[data-k="ink"]::before { width: 18%; height: 18%; transform: translate(-70%, -30%); box-shadow: 220% 0 0 currentcolor; }
+.db-toy[data-k="sand"]::before { width: 34%; height: 34%; }
+
 
 /* @category mobile */
 @media (max-width: 480px) {
