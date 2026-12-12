@@ -1,7 +1,7 @@
 name: Hex Rooms
 summary: "One chrome, five colour rooms: wide thin caps, hard offset shadows, hexagon frames and a yellow sprite pointer."
 status: published
-version: 3
+version: 4
 created: 2026-12-11
 updated: 2026-12-12
 default_variant: home
@@ -56,3 +56,6 @@ history:
   - version: 3
     date: 2026-12-12
     summary: Improved field error, danger button, and focus contrast across the rooms.
+  - version: 4
+    date: 2026-12-12
+    summary: Kept the yellow cursor centered on the pointer when hovering and pressing controls.

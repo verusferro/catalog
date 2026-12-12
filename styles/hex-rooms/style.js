@@ -14,7 +14,8 @@ export default function mount({ root, doc, reducedMotion, isStatic }) {
     raf = 0;
     x += (tx - x) * 0.35;
     y += (ty - y) * 0.35;
-    el.style.transform = `translate(${x}px, ${y}px)`;
+    // Position outside the sprite's hover rotation and press scale.
+    el.style.translate = `${x}px ${y}px`;
     if (Math.abs(tx - x) + Math.abs(ty - y) > 0.3) raf = requestAnimationFrame(tick);
   };
   const move = (e) => {
@@ -22,7 +23,8 @@ export default function mount({ root, doc, reducedMotion, isStatic }) {
     tx = e.clientX; ty = e.clientY;
     if (el.hidden) { x = tx; y = ty; el.hidden = false; root.classList.add('hx-sprite'); }
     el.classList.toggle('is-link', !!e.target.closest?.(LINKS));
-    if (reducedMotion) { x = tx; y = ty; el.style.transform = `translate(${x}px, ${y}px)`; } else if (!raf) raf = requestAnimationFrame(tick);
+    if (reducedMotion) { x = tx; y = ty; tick(); }
+    else if (!raf) raf = requestAnimationFrame(tick);
   };
   const down = () => el.classList.add('is-down');
   const up = () => el.classList.remove('is-down');
