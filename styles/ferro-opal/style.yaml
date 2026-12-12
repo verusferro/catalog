@@ -1,7 +1,7 @@
 name: Ferro Opal
-summary: Procedural GLSL ES 3.00 materials — black opal, Airy thin-film iridescence, and hammered copper — driving both live WebGL2 scenes and UI surfaces.
+summary: Procedural GLSL material studies — a black opal cabochon, a hammered copper vase and thin-film bubbles — lit by the pointer, with the same lamp casting glints and shadows across the UI.
 status: published
-version: 1
+version: 2
 created: 2026-12-12
 updated: 2026-12-12
 dark: true
@@ -44,7 +44,7 @@ good_for:
 sources:
   - id: gh-gokayfem-glsl-studies-20261212
     role: primary
-    note: Vendored MIT GLSL ES 3.00 modules (10_opal, 06_thinfilm, 05_hammered, 00_common) rendered via WebGL2 for hero scenes and stylesheet UI material maps.
+    note: Vendored MIT GLSL ES 3.00 modules (10_opal, 06_thinfilm, 05_hammered, 00_common) rendered via WebGL2 for hero scenes and stylesheet UI material maps. The hero objects follow the three study renders (10_opal.jpg, 06_thinfilm.jpg, 05_hammered.jpg).
 coverage:
   palette: sourced
   typography: derived
@@ -61,3 +61,4 @@ coverage:
   interaction: derived
 history:
   - { version: 1, date: 2026-12-12, summary: "Initial Ferro Opal style with live WebGL2 opal, thin-film, and hammered copper shader surfaces and three material palettes." }
+  - { version: 2, date: 2026-12-12, summary: "Hero is now one lit object per palette, staged as in the reference: a black opal cabochon, a hammered copper vase on dunes and thin-film bubbles on a pale tiled floor. The pointer is the lamp and idle light orbits slowly. The same lamp puts a specular glint on the surface under the pointer, steers primary button iridescence and points UI shadows away from it. Phone shows the object in its own stage above the copy. Posters re-baked from the shader." }

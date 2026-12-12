@@ -24,6 +24,9 @@
 
   /* Pre-baked GLSL ES 3.00 material maps (06_thinfilm, 05_hammered, 07_knurl, 09_strata, 10_opal) */
   --fo-hero-poster: url(assets/mats/hero-opal.webp);
+  --fo-hero-poster-m: url(assets/mats/hero-opal-m.webp);
+  --fo-glint-rgb: 255 244 232;
+  --fo-glint-max: 0.15;
   --fo-mat-accent: url(assets/mats/mat-opal-accent.webp);
   --fo-mat-surface: url(assets/mats/mat-opal-surface.webp);
   --fo-mat-knurl: url(assets/mats/mat-knurl-dark.webp);
@@ -69,9 +72,12 @@
   --border-style: solid;
   --divider: 1px solid var(--c-border);
 
-  --shadow-1: inset 0 1px 0 var(--fo-rim), 0 6px 18px rgb(0 0 0 / 0.42);
-  --shadow-2: inset 0 1px 0 var(--fo-rim), 0 14px 34px rgb(0 0 0 / 0.54);
-  --shadow-3: inset 0 1px 0 var(--fo-rim), 0 24px 60px rgb(0 0 0 / 0.66);
+  /* the lamp (style.js) sets --fo-sx / --fo-sy: shadows fall away from the pointer */
+  --fo-ox: calc(var(--fo-sx, 0) * 1px);
+  --fo-oy: calc(var(--fo-sy, 0) * 1px);
+  --shadow-1: inset 0 1px 0 var(--fo-rim), var(--fo-ox) calc(6px + var(--fo-oy)) 18px rgb(0 0 0 / 0.42);
+  --shadow-2: inset 0 1px 0 var(--fo-rim), calc(var(--fo-ox) * 1.6) calc(14px + var(--fo-oy) * 1.6) 34px rgb(0 0 0 / 0.54);
+  --shadow-3: inset 0 1px 0 var(--fo-rim), calc(var(--fo-ox) * 2.4) calc(24px + var(--fo-oy) * 2.4) 60px rgb(0 0 0 / 0.66);
 
   --sp: 0.25rem;
   --container: 74rem;
@@ -120,6 +126,9 @@
   --c-chart-3: #f2c179;
   --c-chart-4: #b87a68;
   --fo-hero-poster: url(assets/mats/hero-copper.webp);
+  --fo-hero-poster-m: url(assets/mats/hero-copper-m.webp);
+  --fo-glint-rgb: 255 206 170;
+  --fo-glint-max: 0.17;
   --fo-mat-accent: url(assets/mats/mat-copper-accent.webp);
   --fo-mat-surface: url(assets/mats/mat-copper-surface.webp);
   --fo-mat-knurl: url(assets/mats/mat-knurl-copper.webp);
@@ -153,6 +162,9 @@
   --c-chart-3: #9333ea;
   --c-chart-4: #d97706;
   --fo-hero-poster: url(assets/mats/hero-porcelain.webp);
+  --fo-hero-poster-m: url(assets/mats/hero-porcelain-m.webp);
+  --fo-glint-rgb: 15 118 110;
+  --fo-glint-max: 0.11;
   --fo-mat-accent: url(assets/mats/mat-porcelain-accent.webp);
   --fo-mat-surface: url(assets/mats/mat-porcelain-surface.webp);
   --fo-mat-knurl: url(assets/mats/mat-knurl-light.webp);
@@ -166,9 +178,9 @@
   --fo-nav-bg: rgb(241 244 248 / 0.86);
   --fo-on-shader: #07191a;
   --c-on-media: #141922;
-  --shadow-1: inset 0 1px 0 var(--fo-rim), 0 4px 12px rgb(15 23 42 / 0.08);
-  --shadow-2: inset 0 1px 0 var(--fo-rim), 0 12px 28px rgb(15 23 42 / 0.12);
-  --shadow-3: inset 0 1px 0 var(--fo-rim), 0 22px 50px rgb(15 23 42 / 0.16);
+  --shadow-1: inset 0 1px 0 var(--fo-rim), var(--fo-ox) calc(4px + var(--fo-oy)) 12px rgb(15 23 42 / 0.08);
+  --shadow-2: inset 0 1px 0 var(--fo-rim), calc(var(--fo-ox) * 1.6) calc(12px + var(--fo-oy) * 1.6) 28px rgb(15 23 42 / 0.12);
+  --shadow-3: inset 0 1px 0 var(--fo-rim), calc(var(--fo-ox) * 2.4) calc(22px + var(--fo-oy) * 2.4) 50px rgb(15 23 42 / 0.16);
   --scrollbar-thumb: rgb(20 25 34 / 0.24);
 }
 
@@ -244,6 +256,9 @@ h1, h2, h3, .section-title, .hero-title, .card-title, .feature-title { font-fami
   pointer-events: none;
 }
 [data-section="hero"]:has(canvas.scene.fo-live)::before { visibility: hidden; }
+@media (max-width: 959px) {
+  [data-section="hero"]::before { background: var(--fo-hero-poster-m) center top / auto var(--fo-stage) no-repeat; }
+}
 [data-section="hero"] .hero-art { display: none; }
 canvas.scene, .fo-band-canvas { visibility: hidden; }
 canvas.scene.fo-live, .fo-band-canvas.fo-live { visibility: visible; }
@@ -273,10 +288,17 @@ canvas.scene.fo-live, .fo-band-canvas.fo-live { visibility: visible; }
 }
 
 /* @category components */
+.hero-copy { --fo-glint: linear-gradient(transparent, transparent); }
+/* Specular glint under the pointer (--px/--py set by style.js on the surface it is over). */
+.card, .stat, .pricing, .phone, .btn, .badge, .tag, .accordion details, .quotes blockquote, .menu, dialog.dialog {
+  --fo-glint: radial-gradient(220px circle at var(--px, 50%) var(--py, 50%), rgb(var(--fo-glint-rgb) / var(--fo-glint-a, 0)), transparent 72%);
+}
+.is-lit { --fo-glint-a: var(--fo-glint-max); }
 /* Every card, panel, pricing slab, dialog, and phone uses sculpted hammered-mineral GLSL + iridescent shader rim */
 .card, .pricing, .phone, .menu, dialog.dialog, .quotes blockquote {
   border: 1px solid transparent;
   background:
+    var(--fo-glint) padding-box,
     linear-gradient(var(--fo-card-tint), var(--fo-card-tint)) padding-box,
     var(--fo-mat-surface) 0 0 / 240px 240px padding-box,
     var(--fo-mat-accent) 0 0 / 240% 240% border-box;
@@ -309,15 +331,16 @@ canvas.scene.fo-live, .fo-band-canvas.fo-live { visibility: visible; }
 }
 .btn-primary, .hold-btn {
   background-color: var(--c-accent);
-  background-image: var(--fo-mat-accent);
-  background-size: 220% 220%;
-  background-position: 15% 50%;
+  background-image: var(--fo-glint), var(--fo-mat-accent);
+  background-size: auto, 220% 220%;
+  background-position: 0 0, var(--pxp, 15%) 50%;
   color: var(--fo-on-shader);
   border-color: rgb(255 255 255 / 0.3);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 10px 26px -10px color-mix(in oklab, var(--c-accent) 70%, transparent);
 }
 .btn-secondary {
   background:
+    var(--fo-glint) padding-box,
     linear-gradient(var(--fo-knurl-tint), var(--fo-knurl-tint)) padding-box,
     var(--fo-mat-knurl) 0 0 / 120px 120px padding-box,
     var(--fo-mat-accent) 0 0 / 200% 200% border-box;
@@ -331,6 +354,7 @@ canvas.scene.fo-live, .fo-band-canvas.fo-live { visibility: visible; }
   border-radius: var(--r-pill);
   border: 1px solid transparent;
   background:
+    var(--fo-glint) padding-box,
     linear-gradient(var(--fo-knurl-tint), var(--fo-knurl-tint)) padding-box,
     var(--fo-mat-knurl) 0 0 / 96px 96px padding-box,
     var(--fo-mat-accent) 0 0 / 200% 200% border-box;
@@ -369,12 +393,13 @@ canvas.scene.fo-live, .fo-band-canvas.fo-live { visibility: visible; }
   border-radius: var(--r-md);
   margin-bottom: calc(var(--sp) * 2.5);
   border: 1px solid var(--c-border);
-  background: linear-gradient(var(--fo-card-tint), var(--fo-card-tint)), var(--fo-mat-surface) 0 0 / 220px 220px;
+  background: var(--fo-glint), linear-gradient(var(--fo-card-tint), var(--fo-card-tint)), var(--fo-mat-surface) 0 0 / 220px 220px;
   padding-inline: calc(var(--sp) * 4);
 }
 .accordion details[open] {
   border-color: transparent;
   background:
+    var(--fo-glint) padding-box,
     linear-gradient(var(--fo-card-tint), var(--fo-card-tint)) padding-box,
     var(--fo-mat-surface) 0 0 / 220px 220px padding-box,
     var(--fo-mat-accent) 0 0 / 220% 220% border-box;
@@ -397,6 +422,7 @@ canvas.scene.fo-live, .fo-band-canvas.fo-live { visibility: visible; }
   border-radius: var(--r-md);
   border: 1px solid transparent;
   background:
+    var(--fo-glint) padding-box,
     linear-gradient(var(--fo-card-tint), var(--fo-card-tint)) padding-box,
     var(--fo-mat-surface) 0 0 / 220px 220px padding-box,
     var(--fo-mat-accent) 0 0 / 240% 240% border-box;
@@ -473,7 +499,7 @@ canvas.scene.fo-live, .fo-band-canvas.fo-live { visibility: visible; }
   100% { background-position: 0 0, 0 0, 0% 50%; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .btn-primary, .hold-btn, .progress > span, .meter > span, .reading-progress > span, .section-title::after, .stat::before, .tabs [role="tab"][aria-selected="true"]::after {
+  .progress > span, .meter > span, .reading-progress > span, .section-title::after, .stat::before, .tabs [role="tab"][aria-selected="true"]::after {
     animation: fo-irid 8s ease-in-out infinite;
   }
   .pricing.is-featured, .hero-season, .stat {
@@ -487,8 +513,8 @@ canvas.scene.fo-live, .fo-band-canvas.fo-live { visibility: visible; }
   outline-offset: 2px;
 }
 .btn-primary { transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out), background-position var(--dur-2) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .btn-primary { transition-property: box-shadow; } }
 .btn-primary:hover:not(:disabled) {
-  background-position: 85% 50%;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.58), 0 14px 34px -10px color-mix(in oklab, var(--c-accent) 90%, transparent);
 }
 .card, .stat, .pricing { transition: box-shadow var(--dur-1) var(--ease-out), translate var(--dur-1) var(--ease-out); }
@@ -505,7 +531,8 @@ a.card:hover, .card.game:hover, .stat:hover {
     border-radius: var(--r-lg);
     border: 1px solid transparent;
     background:
-      linear-gradient(var(--fo-card-tint), var(--fo-card-tint)) padding-box,
+      var(--fo-glint) padding-box,
+    linear-gradient(var(--fo-card-tint), var(--fo-card-tint)) padding-box,
       var(--fo-mat-surface) 0 0 / 220px 220px padding-box,
       var(--fo-mat-accent) 0 0 / 220% 220% border-box;
     backdrop-filter: blur(12px);
@@ -513,4 +540,17 @@ a.card:hover, .card.game:hover, .stat:hover {
   .hero-actions { flex-direction: column; width: 100%; }
   .hero-actions .btn { width: 100%; justify-content: center; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--sp) * 3); }
+}
+
+/* @category scene */
+[data-section="hero"] { --fo-stage: 0px; }
+@media (max-width: 959px) {
+  [data-section="hero"] { --fo-stage: 272px; padding-top: calc(var(--fo-stage) + 1.5rem); }
+}
+@media (max-width: 480px) {
+  [data-section="hero"] { --fo-stage: 240px; padding-top: calc(var(--fo-stage) + 1rem); }
+}
+@media (max-width: 360px) {
+  .hero-title { font-size: clamp(2rem, 12.5vw, 2.6rem); }
+  .hero-copy { min-width: 0; padding: calc(var(--sp) * 4); }
 }

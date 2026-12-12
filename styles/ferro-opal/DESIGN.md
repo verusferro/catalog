@@ -102,3 +102,14 @@ Don't:
 - Source repository: `https://github.com/gokayfem/glsl-studies` (MIT license, vendored in `assets/shaders/LICENSE.txt`).
 - Vendored GLSL ES 3.00 modules: `00_common.glsl`, `06_thinfilm.glsl`, `10_opal.glsl`, `05_hammered.glsl`.
 - Verified live compilation and rendering in Chromium WebGL2 (SwiftShader) at 1440×900 and 390×844 across Base, Copper, and Porcelain palettes.
+
+## Revision 2: lit objects and a pointer lamp
+
+The reference is three renders of one idea: a single material object under a single light [src: gh-gokayfem-glsl-studies-20261212 10_opal.jpg, 06_thinfilm.jpg, 05_hammered.jpg]. The hero now stages exactly that, one object per palette, drawn by one WebGL2 fragment shader.
+
+- **Base:** black opal cabochon on a dark ground, tilted, with Voronoi colour-play patches whose flash depends on the half vector, plus a hard white specular dot [src: 10_opal.jpg].
+- **Copper:** raymarched hammered vase on a rippled dune floor. Facets are shaded from the offset to each cell's point, so there are no square grid seams [src: 05_hammered.jpg].
+- **Porcelain:** thin-film bubbles on a pale tiled floor with cast shadows and a film that shifts hue with thickness and angle [src: 06_thinfilm.jpg].
+- **Lamp:** the pointer moves the light (touch drags it too). Idle, the light orbits slowly. Reduced motion draws one still frame and still re-lights on pointer move. The closing band shows a close-up of the same material under the same lamp (desktop).
+- **UI lighting:** the surface under the pointer (cards, buttons, badges, accordion, menus) gets a radial specular glint, the primary button's iridescence slides with the pointer, and shadows on the whole page point away from the lamp.
+- **Phone:** the object sits in its own stage above the copy plate, so nothing overlaps. Phone posters (`hero-*-m.webp`) are baked from the shader and used when WebGL2 is missing or in static mode.
