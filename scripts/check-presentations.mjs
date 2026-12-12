@@ -145,6 +145,27 @@ try {
   await noScene.close();
   console.log('Snow camera trip, swap cleanup and no-WebGL fallback');
 
+  // Pilots and palettes share one document: a chosen palette survives a trip through both pilots,
+  // and each swap leaves exactly one scene canvas and no foreign presentation behind.
+  await page.goto('/?style=blue-dither&palette=dark');
+  const doc = page.frameLocator('#frame').locator('html');
+  await doc.and(page.frameLocator('#frame').locator('html[data-palette="dark"]')).waitFor();
+  for (const slug of ['y2k-snow', 'hex-rooms', 'blue-dither']) {
+    await pick(slug);
+    await page.waitForTimeout(700);
+    const state = await doc.evaluate(el => ({
+      palette: el.dataset.palette ?? null,
+      canvases: el.ownerDocument.querySelectorAll('canvas.scene').length,
+      presented: el.ownerDocument.querySelectorAll('[data-presented]').length,
+      noScene: el.classList.contains('y2k-no-scene'),
+    }));
+    assert.equal(state.canvases, 1, `${slug}: scene canvases`);
+    assert.equal(state.noScene, false, `${slug}: stale Snow fallback class`);
+    assert.equal(state.presented, slug === 'hex-rooms' ? 1 : 0, `${slug}: presentations`);
+    assert.equal(state.palette, slug === 'blue-dither' ? 'dark' : null, `${slug}: palette`);
+  }
+  console.log('Palette survives a trip through both pilots; one canvas, no stale presentation');
+
   // A failed optional import must not strand people in this room.
   await page.route('**/styles/hex-rooms/style.js*', route => route.abort());
   await page.goto('/template/app.html?style=hex-rooms');
