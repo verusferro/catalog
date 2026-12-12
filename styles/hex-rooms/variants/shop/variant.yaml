@@ -16,9 +16,9 @@ fonts:
   body: BIZ UDGothic (mono)
   mono: BIZ UDGothic
 tags:
-  mood: [glowing, game-menu, sci-fi]
-  movement: [hologram, turntable, light cone]
-  palette: [violet, lilac, pink]
+  aesthetic: [hologram, game-ui, sci-fi]
+  mood: [glowing, sleek, futuristic]
+  surface: [dark, glow, grid]
 good_for:
   - merch and product showcases
   - game stores and inventory screens
@@ -35,7 +35,6 @@ coverage:
   components: derived
   motion: sourced
   interaction: sourced
-  mobile: derived
 history:
   - version: 1
     date: 2026-12-11

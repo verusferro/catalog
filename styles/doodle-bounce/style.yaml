@@ -58,9 +58,9 @@ fonts:
   hand: Yomogi 400 (handwritten notes, captions, tooltips)
   mono: M PLUS 1 Code 400 (stand-in; the source shows no code)
 tags:
-  mood: [playful, cute, soft, friendly, toy-like]
-  movement: [squash-and-stretch, hand-drawn, japanese web, micro-motion]
-  palette: [white, soft grey, ink, one warm accent]
+  aesthetic: [hand-drawn, japanese-web, tactile, micro-motion]
+  mood: [playful, cute, soft, friendly]
+  surface: [light, dark, paper, flat]
 good_for:
   - portfolios of motion and UI designers
   - personal homepages and fan sites
@@ -77,17 +77,16 @@ coverage:
   palette: sourced
   typography: sourced
   icons: derived
+  imagery: sourced
+  scene: default
+  layout: sourced
   components: sourced
   widgets: derived
   data: derived
-  layout: sourced
-  imagery: sourced
-  scene: default
+  reading: derived
+  mobile: default
   motion: sourced
   interaction: sourced
-  mobile: sourced
-  reading: derived
-  voice: sourced
 history:
   - version: 1
     date: 2026-12-11

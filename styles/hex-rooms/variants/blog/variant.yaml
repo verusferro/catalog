@@ -15,9 +15,9 @@ fonts:
   body: BIZ UDGothic (mono)
   mono: BIZ UDGothic
 tags:
-  mood: [zine, raw, quiet]
-  movement: [slow rotation, hover flip]
-  palette: [grey, orange, white]
+  aesthetic: [zine, editorial, low-poly-3d]
+  mood: [raw, quiet, moody]
+  surface: [dark, matte, grid]
 good_for:
   - blogs and changelogs
   - post lists beside a reader
@@ -35,7 +35,6 @@ coverage:
   reading: sourced
   motion: sourced
   interaction: sourced
-  mobile: derived
 history:
   - version: 1
     date: 2026-12-11

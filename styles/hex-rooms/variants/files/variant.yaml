@@ -15,9 +15,9 @@ fonts:
   body: BIZ UDGothic (mono)
   mono: BIZ UDGothic
 tags:
-  mood: [warm, game-asset, techy]
-  movement: [cell fade-in, glow wave, hover glow]
-  palette: [black, orange]
+  aesthetic: [game-ui, hex-grid, sci-fi]
+  mood: [warm, techy, focused]
+  surface: [dark, grid, glow]
 good_for:
   - asset libraries and downloads
   - file browsers with a preview panel
@@ -34,7 +34,6 @@ coverage:
   components: derived
   motion: sourced
   interaction: sourced
-  mobile: derived
 history:
   - version: 1
     date: 2026-12-11

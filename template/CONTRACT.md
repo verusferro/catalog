@@ -117,20 +117,19 @@ Each style declares in `style.yaml` how far it goes in each category, so people 
 |---|---|---|---|
 | **Look** | `palette` | colour roles, light/dark | foundations (specimen) |
 | | `typography` | families, scale, case, tracking | type (specimen), everywhere |
-| | `icons` | icon set and how icons are drawn | `.icon` everywhere |
+| | `icons` | custom icon set and icon styling | `.icon` everywhere |
 | | `imagery` | photo treatment, textures, patterns, illustration | hero, band, photos everywhere |
-| | `scene` | 3D/WebGL/canvas scenes drawn by `style.js` into `canvas.scene` | hero (index) |
-| **Build** | `components` | buttons, forms, cards, navigation, feedback | specimen sections; features, news, editions, faq (index); settings (app) |
-| | `widgets` | player, calendar, chat, notifications, clock… | widgets (specimen), activity (app) |
+| | `scene` | 3D/WebGL/WebGPU/canvas hero scenes drawn by `style.js` into `canvas.scene` | hero (index) |
+| **Build** | `layout` | grid, density, app shells, page structure | app, library (app), page structure |
+| | `components` | buttons, forms, cards, navigation, feedback | specimen sections; features, news, editions, faq (index); settings (app) |
+| | `widgets` | player, calendar, chat, notifications, clock | widgets (specimen), activity (app) |
 | | `data` | charts, stats, tables | data (specimen), progress (app), community (index) |
-| | `layout` | grid, density, app shells | app, library (app), page structure |
 | | `reading` | long-form type, TOC, progress, scrollbar, selection | reading (app) |
-| **Move** | `motion` | the big movements: page and section enter/exit, scroll effects, transitions between states and pages, overall timing and easing | motion (specimen), page load, scroll |
-| | `interaction` | micro-interactions: how a single control answers you: icon hover animations, button press, toggle flip, dropdown/menu/accordion open and close, toast in/out, focus rings, cursor | every interactive element |
-| **Adapt** | `mobile` | something explicitly different on small or touch screens (layout, navigation, scene, interactions), not just responsive reflow | all pages at ≤ 480px |
-| **Words** | `voice` | how the copy talks (DESIGN.md only) | none |
+| | `mobile` | dedicated phone UI that changes chrome, layout, or scene on mobile (not basic responsive reflow) | all pages at ≤ 480px |
+| **Move** | `motion` | page/section entrances, ambient animations, transitions, overall timing and easing | motion (specimen), page load, scroll |
+| | `interaction` | micro-interactions: hover/press feedback, toggles, menus, focus rings, cursor | every interactive element |
 
-Level per category: `sourced` (seen in the references), `derived` (extrapolated in the references' spirit), `default` (left at the template default).
+Level per category: `sourced` (seen in the references), `derived` (extrapolated in the references' spirit), `default` (left at the template default). Voice & copy tone live in each style's `DESIGN.md` rather than as a CSS coverage column.
 
 ## 6. Rules for style authors
 

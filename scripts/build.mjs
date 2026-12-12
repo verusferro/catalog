@@ -38,11 +38,9 @@ const PALETTE_BANNED_TOKENS = /^--(font-|fw-|ls-|lh-|tt-|fs-|r-|bw$|border-style
 const paletteProp = (prop) => (prop.startsWith('--') ? !PALETTE_BANNED_TOKENS.test(prop) : PALETTE_PROPS.test(prop));
 // Coverage groups and categories as in template/CONTRACT.md §5: [group, [[category, definition]]].
 const GROUPS = [
-  ['Look', [['palette', 'colour roles, light/dark'], ['typography', 'families, scale, case, tracking'], ['icons', 'icon set and how icons are drawn'], ['imagery', 'photo treatment, textures, patterns, illustration'], ['scene', '3D/WebGL/canvas scenes drawn by style.js into canvas.scene']]],
-  ['Build', [['components', 'buttons, forms, cards, navigation, feedback'], ['widgets', 'player, calendar, chat, notifications, clock'], ['data', 'charts, stats, tables'], ['layout', 'grid, density, app shells'], ['reading', 'long-form type, TOC, progress, scrollbar, selection']]],
-  ['Move', [['motion', 'page and section enter/exit, scroll effects, transitions between states and pages, overall timing and easing'], ['interaction', 'micro-interactions: how a single control answers you: icon hover animations, button press, toggle flip, dropdown/menu/accordion open and close, toast in/out, focus rings, cursor']]],
-  ['Adapt', [['mobile', 'something explicitly different on small or touch screens (layout, navigation, scene, interactions), not just responsive reflow']]],
-  ['Words', [['voice', 'how the copy talks (DESIGN.md only)']]],
+  ['Look', [['palette', 'colour roles, light/dark'], ['typography', 'families, scale, case, tracking'], ['icons', 'custom icon set and icon styling'], ['imagery', 'photo treatment, textures, patterns, illustration'], ['scene', '3D/WebGL/WebGPU/canvas hero scenes drawn by style.js']]],
+  ['Build', [['layout', 'grid, density, app shells, page structure'], ['components', 'buttons, forms, cards, navigation, feedback'], ['widgets', 'player, calendar, chat, notifications, clock'], ['data', 'charts, stats, tables'], ['reading', 'long-form type, TOC, progress, scrollbar, selection'], ['mobile', 'dedicated phone UI (different chrome, layout, or scene on mobile; not basic reflow)']]],
+  ['Move', [['motion', 'page and section entrances, ambient animations, transitions, timing and easing'], ['interaction', 'micro-interactions: hover/press feedback, toggles, menus, focus rings, cursor']]],
 ];
 const CATEGORIES = GROUPS.flatMap(([, cs]) => cs.map(([c]) => c));
 const label = (c) => (c === 'interaction' ? 'Micro-interactions' : c);
@@ -274,7 +272,7 @@ const paletteChip = (s) => (s.palettes.length ? ` <span class="chip">${s.palette
 const PAGES = [['index', '/template/', 'Home'], ['app', '/template/app.html', 'App'], ['specimen', '/template/specimen.html', 'Specimen']];
 const hash = (file) => createHash('sha256').update(readFileSync(join(UI, file))).digest('hex').slice(0, 10);
 const asset = Object.fromEntries(['app.css', 'app.js'].map((f) => [f, `/catalog-ui/${f}?v=${hash(f)}`]));
-const tagList = (s) => [...(s.tags?.mood ?? []), ...(s.tags?.movement ?? [])].slice(0, 3);
+const tagList = (s) => [...(s.tags?.aesthetic ?? []), ...(s.tags?.mood ?? [])].slice(0, 3);
 const sourced = (s) => CATEGORIES.filter((c) => s.coverage[c] === 'sourced');
 const strip = (palette = []) => `<span class="strip" aria-hidden="true">${palette.map((p) => `<span style="background:${esc(p.hex)}"></span>`).join('')}</span>`;
 // Square cover art: the style's cover file, else diagonal bands of its palette, else the neutral .art background (CSS).
@@ -341,7 +339,18 @@ const composer = (id, label, { title = false, button = 'Post' } = {}) => `<form 
   <div class="actions"><button type="submit">${button}</button><span role="status"></span></div>
 </form>`;
 
-// Media a source publishes: [{ img|video, href, width, height, label }] plus the file list to copy.
+// Clean human caption from a capture filename.
+function mediaCaption(path, kind) {
+  const stem = basename(path, extname(path));
+  if (stem === 'desktop' || stem === 'desktop-home') return 'Desktop';
+  if (stem === 'mobile') return 'Mobile';
+  if (stem === 'desktop-full') return 'Full page';
+  if (stem === 'mobile-full') return 'Mobile full';
+  const cleaned = stem.replace(/^(contact-|desktop-|mobile-|live-|page-)/, '').replace(/[-_]+/g, ' ').trim();
+  return cleaned || (kind === 'contact-sheet' ? 'Contact sheet' : stem);
+}
+
+// Media a source publishes: [{ kind, path, img|video, href, width, height, label }] plus the file list to copy.
 function media(src) {
   if (!src.publish_media) return { items: [], copy: [] };
   const dir = join(SOURCES, src.id);
@@ -355,11 +364,11 @@ function media(src) {
       const t = has(thumb) ? thumb : null;
       const big = statSync(join(dir, f.path)).size > BIG;
       if (big && !t) continue;
-      items.push({ img: t ?? f.path, href: big ? t : f.path, width: f.width, height: f.height, label: f.path });
+      items.push({ kind: 'screenshot', path: f.path, img: t ?? f.path, href: big ? t : f.path, width: f.width, height: f.height, label: mediaCaption(f.path, 'screenshot') });
     } else if (f.kind === 'video' && basename(f.path) !== 'scroll.webm') {
-      items.push({ video: f.path, label: f.path });
+      items.push({ kind: 'video', path: f.path, video: f.path, label: mediaCaption(f.path, 'video') });
     } else if (f.kind === 'contact-sheet') {
-      items.push({ img: f.path, href: f.path, label: 'Contact sheet' });
+      items.push({ kind: 'contact-sheet', path: f.path, img: f.path, href: f.path, label: mediaCaption(f.path, 'contact-sheet') });
     }
   }
   const copy = [...new Set(items.flatMap((i) => [i.img, i.href, i.video]).filter(Boolean))];
@@ -380,9 +389,39 @@ const gallery = (src) => {
   const { items } = media(src);
   if (!items.length) return '';
   const base = `/sources/${encodeURIComponent(src.id)}/`;
-  return `<ul class="gallery">${items.map((i) => i.video
-    ? `<li><video controls preload="metadata" src="${base}${esc(i.video)}"></video></li>`
-    : `<li><a href="${base}${esc(i.href)}"><img src="${base}${esc(i.img)}" alt="${esc(i.label)}" loading="lazy"${i.width ? ` width="${i.width}" height="${i.height}"` : ''}></a></li>`).join('')}</ul>`;
+  const tile = (i) => (i.video
+    ? `<li><figure><video controls preload="none" src="${base}${esc(i.video)}"></video><figcaption>${esc(i.label)}</figcaption></figure></li>`
+    : `<li><figure><a href="${base}${esc(i.href)}"><img src="${base}${esc(i.img)}" alt="${esc(i.label)}" loading="lazy"${i.width ? ` width="${i.width}" height="${i.height}"` : ''}></a><figcaption>${esc(i.label)}</figcaption></figure></li>`);
+
+  const shots = items.filter((i) => i.kind === 'screenshot');
+  const videos = items.filter((i) => i.kind === 'video');
+  const sheets = items.filter((i) => i.kind === 'contact-sheet');
+
+  // Pick up to 3 primary previews: desktop/home, mobile, full-page (or primary post media).
+  const featured = [];
+  const take = (pred) => {
+    const idx = shots.findIndex((i) => pred(i) && !featured.includes(i));
+    if (idx !== -1) featured.push(shots[idx]);
+  };
+  if (src.type === 'site') {
+    take((i) => /^(desktop|desktop-home)\./.test(i.path));
+    take((i) => /^mobile\./.test(i.path));
+    take((i) => /^desktop-full\./.test(i.path));
+    if (featured.length < 2) take(() => true);
+  } else {
+    for (const s of shots.slice(0, 3)) featured.push(s);
+    if (!featured.length) for (const v of videos.slice(0, 2)) featured.push(v);
+  }
+
+  const restShots = shots.filter((i) => !featured.includes(i));
+  const restVideos = videos.filter((i) => !featured.includes(i));
+  const drawers = [
+    restShots.length && `<details class="source-drawer"><summary>Screenshots <span class="count">${restShots.length}</span></summary><ul class="gallery gallery-compact">${restShots.map(tile).join('')}</ul></details>`,
+    restVideos.length && `<details class="source-drawer"><summary>Videos <span class="count">${restVideos.length}</span></summary><ul class="gallery gallery-compact">${restVideos.map(tile).join('')}</ul></details>`,
+    sheets.length && `<details class="source-drawer"><summary>Contact sheets <span class="count">${sheets.length}</span></summary><ul class="gallery gallery-compact">${sheets.map(tile).join('')}</ul></details>`,
+  ].filter(Boolean);
+
+  return `${featured.length ? `<ul class="gallery">${featured.map(tile).join('')}</ul>` : ''}${drawers.length ? `<div class="source-drawers">${drawers.join('')}</div>` : ''}`;
 };
 
 // ---------- catalog app ----------
@@ -579,11 +618,20 @@ function renderCoverage() {
 function renderSources() {
   const list = [...sources.values()].sort((a, b) => String(b.captured_at).localeCompare(String(a.captured_at))).map((src) => {
     const users = usedBy(src.id);
+    const kind = src.type === 'x' ? 'Post' : src.type === 'site' ? 'Site' : src.type;
+    const note = src.note
+      ? (src.note.length > 180
+        ? `<details class="source-drawer source-note"><summary>Capture notes</summary><p class="owner-note">${esc(src.note)}</p></details>`
+        : `<p class="owner-note">${esc(src.note)}</p>`)
+      : '';
     return `<li class="source" id="${esc(src.id)}">
-  <h2>${esc(firstLine(src.title) || src.id)}</h2>
-  <p class="credit">${credit(src)} · <span class="muted">${esc(src.type)}, saved ${esc(day(src.captured_at).slice(0, 10))}</span></p>
-  ${src.note ? `<p class="owner-note">${esc(src.note)}</p>` : ''}
-  ${users.length ? `<p>Used by ${users.map((s) => `<a href="/s/${esc(s.slug)}/">${esc(s.name)}</a>`).join(', ')}</p>` : ''}
+  <div class="source-head">
+    <h2>${esc(firstLine(src.title) || src.id)}</h2>
+    <span class="chip">${esc(kind)}</span>
+  </div>
+  <p class="credit">${credit(src)} · <span class="muted">${esc(day(src.captured_at).slice(0, 10))}</span></p>
+  ${users.length ? `<div class="source-used"><span class="muted">Used by</span> ${users.map((s) => `<a class="chip" href="/s/${esc(s.slug)}/">${esc(s.name)}</a>`).join(' ')}</div>` : ''}
+  ${note}
   ${gallery(src)}
 </li>`;
   }).join('\n');
@@ -593,7 +641,7 @@ function renderSources() {
     alternates: [['application/json', '/sources.json']],
     body: `${topbar('sources')}
 <main class="detail">
-  <h1>Sources</h1>
+  <h1>Sources <span class="muted" style="font-size:15px;font-weight:400">${sources.size}</span></h1>
   ${list ? `<ul class="sources">${list}</ul>` : ''}
 </main>`,
   });

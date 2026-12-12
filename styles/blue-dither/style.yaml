@@ -30,9 +30,9 @@ fonts:
   body: Inter Tight 400
   mono: Geist Mono 300/400 (labels, numbers, meta)
 tags:
+  aesthetic: [dither, swiss, editorial, data-poster]
   mood: [technical, crisp, cold, confident]
-  movement: [dither, halftone, swiss, data-poster]
-  palette: [monochrome blue, paper]
+  surface: [light, paper, halftone, flat]
 good_for:
   - benchmark and results pages
   - research labs and open-source projects
@@ -48,18 +48,17 @@ sources:
 coverage:
   palette: sourced
   typography: sourced
-  icons: derived
+  icons: default
+  imagery: sourced
+  scene: derived
+  layout: sourced
   components: derived
   widgets: derived
   data: sourced
-  layout: sourced
-  imagery: sourced
-  scene: derived
+  reading: derived
+  mobile: derived
   motion: sourced
   interaction: sourced
-  mobile: sourced
-  reading: derived
-  voice: sourced
 history:
   - version: 1
     date: 2026-12-11

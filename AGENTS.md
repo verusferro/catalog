@@ -31,7 +31,7 @@ catalog-ui/          the catalog's own pages (switcher, grid, detail, coverage, 
 - **No unnecessary subtext** on the site or in styles: labels and data only, no ledes, no helper sentences (`docs/llm-ui-smells.md`).
 - **The template is a real-feeling product**, not a debug page: common usage on the first page, then the app page; the exhaustive specimen comes last.
 - **Styles are judged on taste and behaviour**: type, components, motion, micro-interactions, scrollbars and reading aids, mobile differences, 3D scenes. Not just palettes. Animations on the source must move in the style.
-- **Coverage categories** (CONTRACT §5) tell what each style really offers, grouped Look / Build / Move / Adapt / Words, so styles can be mixed per category.
+- **Coverage categories** (CONTRACT §5) tell what each style really offers, grouped Look / Build / Move (all 13 mixable CSS/JS parts), so styles can be mixed per category. `mobile` is reserved for dedicated phone UIs, not basic responsive reflow.
 - **Style names** are simple, clean, unique and self-explanatory (style-extract §4). Each style has a cover art like a game box cover, built to the cover house rules in style-extract §4 (full bleed, the style's own font as paths, animated, sub-styles as a family).
 - **Taste work stays in the main session.** Covers, art direction and visual judgement are not delegated to sub-agents; sub-agents may capture, measure and build.
 - **Look at everything**: crawl every subpage, scroll every page to the end, view every frame of a video. Write down what you could not capture; never sample and assume.

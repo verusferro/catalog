@@ -36,9 +36,9 @@ fonts:
   body: Figtree 400-800
   mono: JetBrains Mono 400/600 (code chip)
 tags:
-  mood: [juicy, playful, tactile, sweet, loud]
-  movement: [press-down, squash, bounce, wobble]
-  palette: [raspberry, cream, highlighter yellow, wine]
+  aesthetic: [sticker, cartoon, tactile, hard-shadow]
+  mood: [juicy, playful, loud, sweet]
+  surface: [light, glossy, flat]
 good_for:
   - casual and party game landing pages
   - launchers, store fronts and kids-adjacent apps
@@ -52,17 +52,16 @@ coverage:
   palette: sourced
   typography: sourced
   icons: default
+  imagery: sourced
+  scene: default
+  layout: sourced
   components: sourced
   widgets: derived
   data: derived
-  layout: sourced
-  imagery: sourced
-  scene: default
-  motion: derived
-  interaction: derived
-  mobile: derived
   reading: derived
-  voice: derived
+  mobile: default
+  motion: derived
+  interaction: sourced
 history:
   - version: 1
     date: 2026-12-11

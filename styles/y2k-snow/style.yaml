@@ -19,9 +19,9 @@ fonts:
   body: TeX Gyre Adventor (self-hosted, GUST font license)
   mono: system monospace
 tags:
+  aesthetic: [y2k, web-1.0, low-poly-3d, crt]
   mood: [glossy, playful, wintry, nostalgic]
-  movement: [y2k, web 1.0 revival, three.js scene]
-  palette: [pale blue, white, yellow]
+  surface: [light, glossy, grid, crt]
 good_for:
   - designer and creator portfolios
   - game and music landing pages
@@ -37,15 +37,14 @@ coverage:
   icons: default
   imagery: derived
   scene: sourced
+  layout: derived
   components: derived
   widgets: derived
   data: derived
-  layout: derived
   reading: derived
-  motion: sourced
-  interaction: derived
   mobile: sourced
-  voice: default
+  motion: sourced
+  interaction: sourced
 history:
   - version: 1
     date: 2026-12-11

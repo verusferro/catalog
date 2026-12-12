@@ -78,9 +78,9 @@ fonts:
   body: JetBrains Mono 400-700 (self-hosted, OFL), stand-in for the video's small UI mono
   mono: JetBrains Mono
 tags:
+  aesthetic: [pixel-art, terminal, retro-game]
   mood: [technical, nocturnal, playful, crisp]
-  movement: [pixel-art, terminal, retro-game]
-  palette: [navy, green, amber]
+  surface: [dark, terminal, pixel]
 good_for:
   - developer tools and CLIs
   - games and demo-scene pages
@@ -93,18 +93,17 @@ sources:
 coverage:
   palette: sourced
   typography: sourced
-  icons: derived
+  icons: sourced
+  imagery: sourced
+  scene: sourced
+  layout: derived
   components: derived
   widgets: derived
   data: sourced
-  layout: derived
-  imagery: sourced
-  scene: sourced
+  reading: derived
+  mobile: sourced
   motion: sourced
   interaction: derived
-  mobile: derived
-  reading: derived
-  voice: derived
 history:
   - version: 1
     date: 2026-12-11

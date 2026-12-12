@@ -21,9 +21,9 @@ fonts:
   mono: BIZ UDGothic for meta, code, hints (the source's mono; Google Fonts)
   serif: BIZ UDMincho for long-form reading and room titles (the source's root font; Google Fonts)
 tags:
-  mood: [crisp, playful, techno, console]
-  movement: [grid, hard shadow, hexagon, flicker, 3D scenes]
-  palette: [mint, grey, violet, orange, black and white]
+  aesthetic: [console, low-poly-3d, grid, hard-shadow]
+  mood: [crisp, playful, techno]
+  surface: [dark, light, grid, flat]
 good_for:
   - game, music-label and studio sites with sections that each have a look
   - merch, release and file-download pages
@@ -38,15 +38,14 @@ coverage:
   icons: default
   imagery: derived
   scene: sourced
+  layout: derived
   components: derived
   widgets: derived
   data: derived
-  layout: derived
   reading: derived
+  mobile: default
   motion: sourced
   interaction: sourced
-  mobile: derived
-  voice: sourced
 history:
   - version: 1
     date: 2026-12-11

@@ -36,9 +36,9 @@ fonts:
   body: Geist 400
   mono: Ioskeley Mono (self-hosted, OFL; the source uses its Term build) for labels, numbers, code, TOC
 tags:
+  aesthetic: [dev-tool, dither, sci-fi, webgpu]
   mood: [technical, nocturnal, precise, quiet]
-  movement: [dither, dev-tool, sci-fi terminal]
-  palette: [near-black, cyan-violet, magenta]
+  surface: [dark, grain, hairline]
 good_for:
   - developer tools and terminal apps
   - research blogs and long technical posts
@@ -60,18 +60,17 @@ sources:
 coverage:
   palette: sourced
   typography: sourced
-  icons: derived
+  icons: default
+  imagery: sourced
+  scene: sourced
+  layout: sourced
   components: sourced
   widgets: derived
   data: sourced
-  layout: sourced
-  imagery: sourced
-  scene: sourced
-  motion: sourced
-  interaction: sourced
-  mobile: sourced
   reading: sourced
-  voice: sourced
+  mobile: default
+  motion: sourced
+  interaction: derived
 history:
   - version: 1
     date: 2026-12-11

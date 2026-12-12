@@ -12,9 +12,9 @@ fonts:
   body: BIZ UDGothic (mono)
   mono: BIZ UDGothic
 tags:
-  mood: [airy, editorial, coming-soon]
-  movement: [point cloud, tumble]
-  palette: [grey, orange]
+  aesthetic: [halftone, editorial, point-cloud]
+  mood: [airy, quiet, minimal]
+  surface: [light, grid, halftone]
 good_for:
   - directories and credits pages
   - announcement and teaser pages
@@ -31,7 +31,6 @@ coverage:
   components: derived
   motion: sourced
   interaction: sourced
-  mobile: derived
 history:
   - version: 1
     date: 2026-12-11
