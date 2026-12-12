@@ -1,0 +1,93 @@
+name: Phosphor Sun
+summary: Deep plum-black pixel windows with 3-ring sun-gold frames, Terminus bitmap type, CRT scanlines and a glowing suspended bulb scene.
+status: published
+version: 1
+created: 2026-12-12
+updated: 2026-12-12
+dark: true
+palette:
+  - { name: Deep Night, hex: "#0d0712", role: "page background" }
+  - { name: Dialogue Plum, hex: "#180c1e", role: "window and card surface" }
+  - { name: Selection Plum, hex: "#300d1a", role: "selected rows and secondary buttons" }
+  - { name: Filament White, hex: "#f6f0ff", role: "primary text" }
+  - { name: Muted Lilac, hex: "#c7b5dc", role: "secondary text, metadata" }
+  - { name: Sun Gold, hex: "#ffde29", role: "primary accent, inner frame, headings" }
+  - { name: Tangerine, hex: "#ff921e", role: "mid pixel frame, warnings" }
+  - { name: Burnt Amber, hex: "#b34f1a", role: "outer pixel frame, borders" }
+  - { name: Machine Violet, hex: "#9664ff", role: "secondary accent, CRT scanlines" }
+palettes:
+  - id: violet-crt
+    name: Violet CRT
+    dark: true
+    palette:
+      - { name: Void, hex: "#07050c", role: "page background" }
+      - { name: CRT Plum, hex: "#110c1c", role: "window surface" }
+      - { name: Lavender Text, hex: "#f2ecff", role: "primary text" }
+      - { name: Machine Violet, hex: "#9664ff", role: "primary accent, inner frame" }
+      - { name: Royal Violet, hex: "#6442a5", role: "mid frame, chrome border" }
+      - { name: Sun Gold, hex: "#ffde29", role: "secondary accent" }
+  - id: phosphor-cyan
+    name: Phosphor Cyan
+    dark: true
+    palette:
+      - { name: Barren Night, hex: "#060c10", role: "page background" }
+      - { name: Slate Well, hex: "#0c171f", role: "window surface" }
+      - { name: Ice Text, hex: "#e8f9fa", role: "primary text" }
+      - { name: Phosphor Cyan, hex: "#35cdd2", role: "primary accent, inner frame" }
+      - { name: Deep Teal, hex: "#196f71", role: "mid frame, chrome border" }
+      - { name: Warm Amber, hex: "#ffd26a", role: "secondary accent" }
+  - id: firefly-moss
+    name: Firefly Moss
+    dark: true
+    palette:
+      - { name: Forest Night, hex: "#060e09", role: "page background" }
+      - { name: Moss Surface, hex: "#0d1c13", role: "window surface" }
+      - { name: Pale Leaf, hex: "#e8faee", role: "primary text" }
+      - { name: Firefly Green, hex: "#3fd564", role: "primary accent, inner frame" }
+      - { name: Deep Emerald, hex: "#0a8a49", role: "mid frame, chrome border" }
+      - { name: Warm Amber, hex: "#ffd26a", role: "secondary accent" }
+  - id: neon-crimson
+    name: Neon Crimson
+    dark: true
+    palette:
+      - { name: Refuge Night, hex: "#0f060c", role: "page background" }
+      - { name: Wine Surface, hex: "#1b0b16", role: "window surface" }
+      - { name: Rose Text, hex: "#ffedf5", role: "primary text" }
+      - { name: Neon Rose, hex: "#ff5c9c", role: "primary accent, inner frame" }
+      - { name: Crimson, hex: "#d5216a", role: "mid frame, borders" }
+      - { name: Street Amber, hex: "#ff921e", role: "secondary accent" }
+fonts:
+  display: Terminus Pixel (TerminusTTF-Bold, self-hosted, SIL OFL)
+  body: Terminus Pixel (TerminusTTF-Bold, self-hosted, SIL OFL)
+  mono: Terminus Pixel (TerminusTTF-Bold, self-hosted, SIL OFL)
+tags:
+  aesthetic: [pixel-art, rpg, retro-os, crt]
+  mood: [nocturnal, incandescent, wistful, crisp]
+  surface: [dark, scanline, pixel, frame]
+good_for:
+  - indie game sites and launchers
+  - retro desktop web apps and utilities
+  - devlogs, patch notes and interactive fiction
+  - moody nocturnal dashboards
+sources:
+  - id: game-oneshot-20261212
+    role: primary
+    note: Measured 3-ring amber pixel windowskin (#b34f1a / #ff921e / #ffde29 on #180c1e plum), self-hosted TerminusTTF-Bold (OFL), World Machine OS window controls and lilac pixel cursor, CRT wallpaper mood, and five official theme palettes from themes_metadata.json.
+coverage:
+  palette: sourced
+  typography: sourced
+  icons: derived
+  imagery: sourced
+  scene: derived
+  layout: derived
+  components: sourced
+  widgets: derived
+  data: derived
+  reading: derived
+  mobile: derived
+  motion: derived
+  interaction: sourced
+history:
+  - version: 1
+    date: 2026-12-12
+    summary: Initial Phosphor Sun style with 3-ring amber pixel windowboxes, Terminus Bold font, live incandescent bulb hero scene, and four alternate phosphor OS palettes.
