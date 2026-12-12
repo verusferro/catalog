@@ -631,8 +631,25 @@ function renderCoverage() {
 
 // ---------- sources library ----------
 function renderSources() {
-  const list = [...sources.values()].sort((a, b) => String(b.captured_at).localeCompare(String(a.captured_at))).map((src) => {
+  const groups = new Map(styles.map((s) => [s, []]));
+  const unassigned = [];
+  const newest = [...sources.values()].sort((a, b) => String(b.captured_at).localeCompare(String(a.captured_at)));
+  for (const src of newest) {
     const users = usedBy(src.id);
+    const entry = { src, users };
+    if (!users.length) unassigned.push(entry);
+    for (const family of new Set(users.map((s) => s.parent ?? s))) groups.get(family).push(entry);
+  }
+  const sections = [...groups].filter(([, entries]) => entries.length).map(([s, entries]) => ({
+    id: `style-${s.slug}`, name: s.name, href: `/s/${s.slug}/`, entries,
+  }));
+  if (unassigned.length) sections.push({ id: 'unassigned', name: 'Unassigned', entries: unassigned });
+  const shown = new Set();
+  const card = ({ src, users }) => {
+    const title = esc(firstLine(src.title) || src.id);
+    // Link to the first full card instead of repeating its gallery in every family.
+    if (shown.has(src.id)) return `<li class="source"><h3><a href="#${esc(src.id)}">${title}</a></h3></li>`;
+    shown.add(src.id);
     const kind = src.type === 'x' ? 'Post' : src.type === 'site' ? 'Site' : src.type;
     const note = src.note
       ? (src.note.length > 180
@@ -641,7 +658,7 @@ function renderSources() {
       : '';
     return `<li class="source" id="${esc(src.id)}">
   <div class="source-head">
-    <h2>${esc(firstLine(src.title) || src.id)}</h2>
+    <h3>${title}</h3>
     <span class="chip">${esc(kind)}</span>
   </div>
   <p class="credit">${credit(src)} · <span class="muted">${esc(day(src.captured_at).slice(0, 10))}</span></p>
@@ -649,15 +666,20 @@ function renderSources() {
   ${note}
   ${gallery(src)}
 </li>`;
-  }).join('\n');
+  };
+  const list = sections.map(({ id, name, href, entries }) => `<section class="source-group" aria-labelledby="${esc(id)}">
+    <h2 id="${esc(id)}">${href ? `<a href="${esc(href)}">${esc(name)}</a>` : esc(name)}</h2>
+    <ul class="sources">${entries.map(card).join('\n')}</ul>
+  </section>`).join('\n');
   return page({
     title: 'Sources - Style catalog',
     bodyAttrs: 'id="sources-page"',
     alternates: [['application/json', '/sources.json']],
     body: `${topbar('sources')}
 <main class="detail">
-  <h1>Sources <span class="muted" style="font-size:15px;font-weight:400">${sources.size}</span></h1>
-  ${list ? `<ul class="sources">${list}</ul>` : ''}
+  <h1>Sources <span class="muted source-count">${sources.size}</span></h1>
+  ${sections.length ? `<nav class="source-index" aria-label="Jump to style"><ul>${sections.map(({ id, name }) => `<li><a class="chip" href="#${esc(id)}">${esc(name)}</a></li>`).join('')}</ul></nav>` : ''}
+  ${list}
 </main>`,
   });
 }

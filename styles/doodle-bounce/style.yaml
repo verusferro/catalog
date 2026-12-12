@@ -1,7 +1,7 @@
 name: Doodle Bounce
 summary: A white toy box of soft grey tiles, ink doodle lines and black pills, where everything pops in with squash and stretch.
 status: published
-version: 4
+version: 5
 created: 2026-12-11
 updated: 2026-12-12
 palette:
@@ -22,14 +22,14 @@ palettes:
     name: Dark
     dark: true
     palette:
-      - { name: Charcoal, hex: "#151517", role: "page" }
-      - { name: Card, hex: "#212124", role: "cards, bubbles, menus" }
-      - { name: Tile, hex: "#1b1b1e", role: "tiles, wells, skeletons" }
-      - { name: Lit, hex: "#2e2e33", role: "hover, selected and focused fields" }
+      - { name: Warm charcoal, hex: "#161514", role: "page" }
+      - { name: Card, hex: "#252321", role: "cards, bubbles, menus" }
+      - { name: Tile, hex: "#1e1b18", role: "tiles and wells" }
+      - { name: Lit, hex: "#34312e", role: "hover, selected and focused fields" }
       - { name: Ink, hex: "#ececec", role: "text, primary pill, selection" }
-      - { name: Muted, hex: "#a3a3a8", role: "secondary text" }
-      - { name: Cocoa, hex: "#c9a27c", role: "spaced section titles" }
-      - { name: Cream band, hex: "#1f1c18", role: "alternating section bands" }
+      - { name: Muted, hex: "#a6a09a", role: "secondary text" }
+      - { name: Taupe, hex: "#cdb6a0", role: "spaced section titles" }
+      - { name: Cream band, hex: "#1f1b17", role: "alternating section bands" }
       - { name: Marigold, hex: "#fdb94d", role: "the coloured stroke, accent, progress, focus" }
       - { name: Like pink, hex: "#fe587a", role: "hearts, danger" }
   - id: paper-amber
@@ -100,3 +100,6 @@ history:
   - version: 4
     date: 2026-12-12
     summary: Renamed the dotted-paper palette Paper Amber and added its plum-black companion, Plum Amber.
+  - version: 5
+    date: 2026-12-12
+    summary: Warmed the original Dark palette with Boş Derslik's charcoal, panel and title colors.

@@ -277,6 +277,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); overflow: hidden; overscroll-be
 /* ---------- detail + sources pages ---------- */
 .topbar {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   padding: 12px 24px;
   border-block-end: 1px solid var(--line);
@@ -364,6 +365,12 @@ td.lv-default a:hover, td.lv-derived a:hover { text-decoration: underline; }
 .matrix td { padding-inline-end: 14px; }
 .matrix-wrap { overflow-x: auto; margin-block-start: 16px; }
 .detail.wide { max-inline-size: none; }
+.source-count { font-size: 15px; font-weight: 400; }
+.source-index ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.source-index a { display: inline-flex; align-items: center; min-block-size: 32px; text-decoration: none; color: var(--fg); }
+.source-index a:hover { text-decoration: underline; }
+.source-group h2 { font-size: 19px; }
+.source-group h2 a { color: inherit; }
 .sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
 .source { padding-block-start: 18px; border-block-start: 1px solid var(--line); }
 .source-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }

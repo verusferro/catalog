@@ -143,7 +143,7 @@
 }
 
 /* @category palette */
-/* toy box after lights out: charcoal tiles, the ink pill turns paper white, marigold and pink stay as they are */
+/* Dark and Plum Amber share the paper-white pills and dark asset treatments. */
 :root:is([data-palette="dark"], [data-palette="plum-amber"]) {
   color-scheme: dark;
   --c-bg: #151517;
@@ -210,6 +210,26 @@
   --db-shadow-press: 0 1px 3px rgb(0 0 0 / 0.5);
   --db-shadow-bar: 0 -2px 6px rgb(0 0 0 / 0.3);
   --media-filter: brightness(0.92);
+}
+
+/* Boş Derslik's warm neutrals, with Doodle's marigold and pink accents. */
+:root[data-palette="dark"] {
+  --c-bg: #161514;
+  --c-surface: #252321;
+  --c-surface-2: #1e1b18;
+  --c-fg-muted: #a6a09a;
+  --c-on-accent: var(--c-bg);
+  --db-tile: var(--c-surface-2);
+  --db-cocoa: #cdb6a0;
+  --db-cream: #1f1b17;
+  --db-paper: var(--c-surface);
+  --db-lit: #34312e;
+  --db-hover: #2c2824;
+  --db-press: #38332e;
+  --db-track: #38312b;
+  --db-box: #79736c;
+  --db-dash: #746d66;
+  --db-thumb: #79736c;
 }
 
 /* Study Pages' warm dotted paper and single amber mark, with Doodle's ink controls. */
