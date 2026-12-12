@@ -5,14 +5,14 @@
 <style>
   .cf { opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
-    .f1 { animation: f1 3.6s steps(1, end) infinite; }
-    .f2 { animation: f2 3.6s steps(1, end) infinite; }
-    .f3 { animation: f3 3.6s steps(1, end) infinite; }
+    .f1 { animation: f1 6.4s linear infinite; }
+    .f2 { animation: f2 6.4s linear infinite; }
+    .f3 { animation: f3 6.4s linear infinite; }
     .p { animation: drift linear infinite; }
   }
-  @keyframes f1 { 0%, 24.9%, 50%, 100% { opacity: 0; } 25%, 49.9% { opacity: 1; } }
-  @keyframes f2 { 0%, 49.9%, 75%, 100% { opacity: 0; } 50%, 74.9% { opacity: 1; } }
-  @keyframes f3 { 0%, 74.9% { opacity: 0; } 75%, 100% { opacity: 1; } }
+  @keyframes f1 { 0% { opacity: 0; } 25%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+  @keyframes f2 { 0%, 25% { opacity: 0; } 50%, 75% { opacity: 1; } 75.01%, 100% { opacity: 0; } }
+  @keyframes f3 { 0%, 50% { opacity: 0; } 75% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes drift {
     0% { transform: translate(var(--ax), var(--ay)); opacity: 0; }
     14% { opacity: var(--op); }
