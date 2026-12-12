@@ -108,8 +108,6 @@ img.art { box-shadow: none; outline: 1px solid rgb(0 0 0 / .1); outline-offset: 
 .has-filter { order: 3; }
 .mixgroup { order: 4; display: flex; gap: 6px; margin-inline-start: auto; }
 #suggest { order: 5; }
-.toolrow #motion-toggle { order: 5; }
-#motion-toggle[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .tool-links { order: 6; display: flex; gap: 16px; padding-inline: 12px 4px; margin-inline-start: 8px; border-inline-start: 1px solid var(--line); font-size: 13px; }
 #bar-hide { order: 7; }
 #menu-btn { display: none; }
@@ -238,7 +236,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); overflow: hidden; overscroll-be
   .catbar { flex-direction: row; align-items: center; }
   .list { order: -1; flex: 1; block-size: 100%; padding-inline: 8px; scrollbar-width: none; mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
   .toolrow { block-size: 100%; gap: 6px; padding: 0 8px 0 4px; border-inline-start: 1px solid var(--line); }
-  .toolrow > :is(.mixgroup, #menu-btn, #motion-toggle) { min-block-size: 40px; }
+  .toolrow > :is(.mixgroup, #menu-btn) { min-block-size: 40px; }
   #menu-btn { display: inline-flex; align-items: center; gap: 6px; }
   .mixgroup { margin: 0; }
   .tools[popover] {

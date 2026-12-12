@@ -78,7 +78,7 @@ Motion demos (`data-section="motion"`, specimen) read only the motion tokens, so
 
 The `interaction` section (specimen) puts every micro-interaction side by side: icon buttons, dropdown (`.menu`), toggles, segmented control, toast trigger, press-and-hold, accordion. The default micro-interactions are all behind `prefers-reduced-motion: no-preference` and absent under `.is-static`; a style's own must be too.
 
-The template page switch includes the shared Pause motion button. It remembers the choice across pages and is hidden in static thumbnails. The system's reduced-motion preference always takes precedence. Leave form focus outlines intact in forced-colors mode.
+Leave form focus outlines intact in forced-colors mode.
 
 ## 3. Loading a style
 
@@ -107,7 +107,7 @@ The template finds a style's `style.js` through the `js` field of `/styles.json`
 
 During an animated style swap, `afterReveal` is a promise that settles after the native wipe and any superseding swaps; otherwise it is undefined. Defer expensive decorative scene setup until it settles and cancel pending setup in teardown. The returned teardown receives the outgoing wipe's promise as its first argument: stop animation and remove listeners immediately, but defer destructive GPU disposal until the old snapshot is no longer in use.
 
-Changing the system motion preference or Pause motion setting remounts the current style with the updated `reducedMotion` value. Teardown must leave content visible without running an exit animation.
+Changing the system motion preference remounts the current style with the updated `reducedMotion` value. Teardown must leave content visible without running an exit animation.
 
 ## 5. Coverage categories
 

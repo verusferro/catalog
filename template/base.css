@@ -535,11 +535,6 @@ svg.swatch-chip { background: var(--c-surface); }
 .icon-btn:is(:hover, .is-hover):not(:disabled, [aria-disabled="true"]) { color: var(--c-fg); background: var(--c-surface-2); }
 .icon-btn[aria-pressed="true"] { color: var(--c-accent); }
 .icon-btn:is(:disabled, [aria-disabled="true"]) { opacity: 0.4; cursor: not-allowed; }
-.motion-toggle { inline-size: 1.75rem; block-size: 1.75rem; }
-html.is-static .motion-toggle { display: none; }
-@media (pointer: coarse) {
-  .motion-toggle { inline-size: 2rem; block-size: 2rem; }
-}
 
 .btn-group { display: inline-flex; flex-wrap: wrap; max-inline-size: 100%; row-gap: var(--bw); }
 .btn-group > .btn { border-radius: 0; box-shadow: none; }
@@ -1772,16 +1767,16 @@ kbd {
 /* Default micro-interactions: a style replaces them by targeting the same hooks (.icon-btn[data-icon="…"] .icon, .menu, .menu-item). */
 @media (prefers-reduced-motion: no-preference) {
   .icon-btn .icon { transition: rotate var(--dur-2) var(--ease-emph), translate var(--dur-2) var(--ease-emph), scale var(--dur-1) var(--ease-emph); }
-  :root:not(.is-motion-muted) .btn:is(:active, .is-active):not(:disabled, [aria-disabled="true"]) { scale: 0.97; }
-  :root:not(.is-motion-muted) .icon-btn:active:not(:disabled, [aria-disabled="true"]) { scale: 0.92; }
-  :root:not(.is-motion-muted) .icon-btn[data-icon="settings"]:hover:not(:disabled, [aria-disabled="true"]) .icon { rotate: 60deg; }
-  :root:not(.is-motion-muted) .icon-btn[data-icon="play"]:hover:not(:disabled, [aria-disabled="true"]) .icon { translate: 2px 0; }
-  :root:not(.is-motion-muted) .icon-btn[data-icon="share"]:hover:not(:disabled, [aria-disabled="true"]) .icon { translate: 1px -2px; }
-  :root:not(.is-motion-muted) .icon-btn[data-icon="star"]:hover:not(:disabled, [aria-disabled="true"]) .icon { rotate: 18deg; scale: 1.12; }
-  :root:not(.is-motion-muted) .icon-btn[data-icon="heart"]:hover:not(:disabled, [aria-disabled="true"]) .icon { scale: 1.15; }
-  :root:not(.is-motion-muted) .icon-btn[data-icon="heart"]:active:not(:disabled, [aria-disabled="true"]) .icon { scale: 0.8; }
-  :root:not(.is-motion-muted) .icon-btn[data-icon="bell"]:hover:not(:disabled, [aria-disabled="true"]) .icon { animation: icon-ring var(--dur-3) var(--ease-in-out); }
-  :root:not(.is-motion-muted) .icon-btn[data-icon="more"]:hover:not(:disabled, [aria-disabled="true"]) .icon { translate: 0 -1px; }
+  .btn:is(:active, .is-active):not(:disabled, [aria-disabled="true"]) { scale: 0.97; }
+  .icon-btn:active:not(:disabled, [aria-disabled="true"]) { scale: 0.92; }
+  .icon-btn[data-icon="settings"]:hover:not(:disabled, [aria-disabled="true"]) .icon { rotate: 60deg; }
+  .icon-btn[data-icon="play"]:hover:not(:disabled, [aria-disabled="true"]) .icon { translate: 2px 0; }
+  .icon-btn[data-icon="share"]:hover:not(:disabled, [aria-disabled="true"]) .icon { translate: 1px -2px; }
+  .icon-btn[data-icon="star"]:hover:not(:disabled, [aria-disabled="true"]) .icon { rotate: 18deg; scale: 1.12; }
+  .icon-btn[data-icon="heart"]:hover:not(:disabled, [aria-disabled="true"]) .icon { scale: 1.15; }
+  .icon-btn[data-icon="heart"]:active:not(:disabled, [aria-disabled="true"]) .icon { scale: 0.8; }
+  .icon-btn[data-icon="bell"]:hover:not(:disabled, [aria-disabled="true"]) .icon { animation: icon-ring var(--dur-3) var(--ease-in-out); }
+  .icon-btn[data-icon="more"]:hover:not(:disabled, [aria-disabled="true"]) .icon { translate: 0 -1px; }
   @keyframes icon-ring { 20% { rotate: 14deg; } 40% { rotate: -12deg; } 60% { rotate: 8deg; } 80% { rotate: -4deg; } }
 
   .menu-trigger .icon[data-icon="chevron-down"] { transition: rotate var(--dur-2) var(--ease-out); }
@@ -1797,12 +1792,14 @@ kbd {
   .menu:popover-open { opacity: 0; translate: 0 calc(var(--sp) * -1.5); }
 }
 /* ------------------------------------------------------------------ motion preferences and static mode */
-html.is-motion-muted { scroll-behavior: auto !important; }
-html.is-motion-muted *, html.is-motion-muted ::before, html.is-motion-muted ::after {
-  animation: none !important;
-  transition-property: color, background-color, border-color, outline-color, box-shadow, opacity !important;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, ::before, ::after {
+    animation: none !important;
+    transition-property: color, background-color, border-color, outline-color, box-shadow, opacity !important;
+  }
+  .loading-bar > span { translate: none; }
 }
-html.is-motion-muted .loading-bar > span { translate: none; }
 
 html.is-static *, html.is-static ::before, html.is-static ::after {
   animation: none !important;

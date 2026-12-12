@@ -6,11 +6,6 @@ const params = new URLSearchParams(location.search);
 const SLUG = /^[a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)?$/; // a style, or <parent>/<variant>
 const isStatic = params.get('static') === '1';
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const motionKey = 'catalog-motion-paused';
-const storedPause = () => { try { return localStorage.getItem(motionKey) === '1'; } catch { return false; } };
-let motionPaused = storedPause();
-const motionMuted = () => motionPaused || reduceMotion.matches;
-root.classList.toggle('is-motion-muted', motionMuted());
 const inFrame = window.parent !== window;
 
 if (isStatic) root.classList.add('is-static');
@@ -77,7 +72,7 @@ function runBehaviour(mods, slug, afterReveal) {
   const stops = [];
   for (const mod of mods) {
     try {
-      const result = mod.default?.({ root, doc: document, reducedMotion: motionMuted(), isStatic, afterReveal });
+      const result = mod.default?.({ root, doc: document, reducedMotion: reduceMotion.matches, isStatic, afterReveal });
       if (typeof result === 'function') stops.push(result);
     } catch (err) {
       console.error(`style.js for ${slug} failed`, err);
@@ -164,14 +159,14 @@ async function setStyle({ slug, href, direction, palette }) {
   }
   if (seq !== swapSeq) { for (const l of next) l.remove(); return false; }
 
-  const animate = 'startViewTransition' in document && !motionMuted() && !isStatic && !document.hidden;
+  const animate = 'startViewTransition' in document && !reduceMotion.matches && !isStatic && !document.hidden;
   // browsers without transition types (older Safari/Firefox, some phone browsers) get the direction from an attribute
   const typed = typeof ViewTransition !== 'undefined' && 'types' in ViewTransition.prototype;
   const dir = direction === 'back' ? 'back' : 'forward';
   let line, transition, afterReveal;
   const swap = async () => {
     if (seq !== swapSeq) { for (const l of next) l.remove(); return; }
-    unmountBehaviour(motionMuted() ? undefined : afterReveal);
+    unmountBehaviour(reduceMotion.matches ? undefined : afterReveal);
     for (const id of ['skin', 'skin-variant']) document.getElementById(id)?.remove();
     if (palette) root.dataset.palette = palette;
     else delete root.dataset.palette;
@@ -181,8 +176,8 @@ async function setStyle({ slug, href, direction, palette }) {
     void document.body.offsetHeight; // lay out with the new sheet so its fonts start loading
     await document.fonts.ready;
     refreshTokens();
-    runBehaviour(mods, slug, motionMuted() ? undefined : afterReveal?.then(waitForStyleRequests));
-    if (animate && !motionMuted()) {
+    runBehaviour(mods, slug, reduceMotion.matches ? undefined : afterReveal?.then(waitForStyleRequests));
+    if (animate && !reduceMotion.matches) {
       line = Object.assign(document.createElement('div'), { id: 'vt-line' });
       line.setAttribute('aria-hidden', 'true');
       document.body.append(line);
@@ -240,33 +235,15 @@ addEventListener('message', (e) => {
 /* ---------------------------------------------------------------- page wiring */
 document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.page-nav');
-  const motion = nav.querySelector('.motion-toggle');
-  const updateMotion = () => {
-    const muted = motionMuted();
-    const changed = root.classList.contains('is-motion-muted') !== muted;
-    root.classList.toggle('is-motion-muted', muted);
-    motion.setAttribute('aria-pressed', String(muted));
-    motion.disabled = reduceMotion.matches;
-    if (changed && muted) activeSwap?.transition?.skipTransition();
-    if (changed && mounted && !isStatic) {
+  reduceMotion.addEventListener('change', () => {
+    if (reduceMotion.matches) activeSwap?.transition?.skipTransition();
+    if (mounted && !isStatic) {
       const { mods, slug } = mounted;
-      const afterReveal = muted ? undefined : activeSwap?.afterReveal;
+      const afterReveal = reduceMotion.matches ? undefined : activeSwap?.afterReveal;
       unmountBehaviour(afterReveal);
       runBehaviour(mods, slug, afterReveal?.then(waitForStyleRequests));
     }
-  };
-  motion.addEventListener('click', () => {
-    motionPaused = !motionPaused;
-    try { localStorage.setItem(motionKey, motionPaused ? '1' : '0'); } catch {}
-    updateMotion();
   });
-  reduceMotion.addEventListener('change', updateMotion);
-  addEventListener('storage', (event) => {
-    if (event.key !== motionKey && event.key !== null) return;
-    motionPaused = storedPause();
-    updateMotion();
-  });
-  updateMotion();
   syncPageLinks();
   // --nav-h is the space a pinned bar covers; on phones the bar scrolls away, so 0
   new ResizeObserver(() => root.style.setProperty('--nav-h', getComputedStyle(nav).position === 'sticky' ? `${nav.offsetHeight}px` : '0px')).observe(nav);
