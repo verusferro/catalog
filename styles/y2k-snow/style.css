@@ -293,7 +293,8 @@ body:not([data-page="app"]) .section-head::after { content: ""; display: block; 
 .price-list .icon { color: var(--c-accent); }
 
 /* navigation */
-.tabs [role="tablist"] { gap: calc(var(--sp) * 3); border-bottom: 0; padding-block: 4px; }
+/* the list scrolls sideways, which clips: leave room for the skew, the 3.5px rings and the hover lift */
+.tabs [role="tablist"] { gap: calc(var(--sp) * 3); border-bottom: 0; padding: 8px 12px 10px; margin-inline: -12px; margin-block-end: calc(var(--sp) * 2); }
 .tabs [role="tab"] { border-radius: 999px; padding-inline: calc(var(--sp) * 5); font-style: italic; text-transform: uppercase; letter-spacing: 0.04em; transform: skewX(-10deg); background: #fff; box-shadow: 0 0 0 2px var(--c-border); transition: background var(--dur-1), color var(--dur-1), scale var(--dur-2) var(--ease-emph), translate var(--dur-2) var(--ease-emph); }
 .tabs [role="tab"]:hover { background: #e4ecff; color: var(--y-ink); translate: 0 -2px; }
 .tabs [role="tab"][aria-selected="true"] { color: #fff; background: var(--y-pill); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--y-sky); -webkit-text-stroke: 0.2em var(--y-ink); paint-order: stroke fill; }
@@ -301,6 +302,7 @@ body:not([data-page="app"]) .section-head::after { content: ""; display: block; 
 .tabs [role="tab"]:active { scale: 1.06 0.86; }
 .breadcrumbs a { font-weight: 700; color: var(--c-accent); }
 .breadcrumbs li + li::before { content: "✦" / ""; color: var(--y-yellow); font-size: 0.8em; }
+.pagination { gap: calc(var(--sp) * 3); }
 .pagination a { min-width: 2.4rem; border-radius: 999px; font-weight: 700; font-style: italic; transition: background var(--dur-1), scale var(--dur-2) var(--ease-emph); }
 .pagination a:hover { background: #e4ecff; scale: 1.12; }
 .pagination a[aria-current="page"] { color: #fff; background: var(--y-pill); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--y-sky); -webkit-text-stroke: 0.18em var(--y-ink); paint-order: stroke fill; }
@@ -341,8 +343,6 @@ dialog.dialog::backdrop { background: rgb(214 227 252 / 0.7); backdrop-filter: b
 .stat-delta.is-good { color: var(--c-success); font-weight: 700; }
 .chart { background: rgb(255 255 255 / 0.9); border-radius: var(--r-md); }
 .chart .gridline { stroke: #d4def6; stroke-dasharray: 3 5; }
-.chart .series-1 { fill: var(--c-chart-1); stroke: var(--c-chart-1); }
-.chart .series-2 { fill: var(--c-chart-2); stroke: var(--c-chart-2); }
 .table-wrap { background: #fff; border: 3px solid #fff; border-radius: var(--r-md); box-shadow: 0 0 0 2px var(--y-sky-2), var(--shadow-1); }
 .table thead th { color: var(--y-ink); background: #e4ecff; }
 .table tbody tr:nth-child(even) { background: #f5f8ff; }

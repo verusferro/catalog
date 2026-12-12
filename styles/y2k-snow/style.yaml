@@ -1,7 +1,7 @@
 name: Snow Y2K
 summary: A bright snowy room of CRTs and blue cables, with skewed glossy pill buttons and chrome italic lettering.
 status: published
-version: 6
+version: 7
 created: 2026-12-11
 updated: 2026-12-12
 palette:
@@ -64,3 +64,6 @@ history:
   - version: 6
     date: 2026-12-13
     summary: The pile CRTs are clickable. Hovering one switches it on like its link, clicking it flies the camera to that section.
+  - version: 7
+    date: 2026-12-13
+    summary: Chart lines are no longer filled shapes, tabs keep room for their skew and rings, pager links no longer touch.
