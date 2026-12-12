@@ -82,7 +82,8 @@ img.art { box-shadow: none; outline: 1px solid rgb(0 0 0 / .1); outline-offset: 
 
 /* ---------- catalog app ---------- */
 #catalog {
-  --bar-h: 104px;
+  --cover-size: 112px;
+  --bar-h: calc(48px + var(--cover-size) + 28px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: var(--bar-h) minmax(0, 1fr);
@@ -132,13 +133,14 @@ img.art { box-shadow: none; outline: 1px solid rgb(0 0 0 / .1); outline-offset: 
   display: flex;
   align-items: center;
   gap: 8px;
-  block-size: 52px;
+  block-size: calc(var(--cover-size) + 16px);
   padding: 0 12px 0 8px;
   border: 1px solid transparent;
   border-radius: 8px;
   background: none;
   white-space: nowrap;
 }
+.pick .art { inline-size: var(--cover-size); block-size: var(--cover-size); }
 .pick:hover { background: var(--bg); border-color: var(--line); }
 /* covers identify the styles; only the selected one opens to show its name */
 .pick .name { display: inline-block; max-inline-size: 0; overflow: hidden; opacity: 0; font-weight: 500; white-space: nowrap; }
@@ -234,9 +236,9 @@ dialog::backdrop { background: rgb(0 0 0 / .35); overflow: hidden; overscroll-be
 
 @media (width < 600px) {
   /* Phones: one row of covers with Mix and Menu pinned at the end; everything else lives in the Menu panel. */
-  #catalog { --bar-h: 64px; }
+  #catalog { --cover-size: 88px; --bar-h: calc(var(--cover-size) + 44px); }
   .catbar { flex-direction: row; align-items: center; }
-  .list { order: -1; flex: 1; block-size: 100%; padding-inline: 8px; scrollbar-width: none; mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
+  .list { order: -1; flex: 1; block-size: 100%; padding-inline: 8px; scrollbar-width: none; }
   .toolrow { block-size: 100%; gap: 6px; padding: 0 8px 0 4px; border-inline-start: 1px solid var(--line); }
   .toolrow > :is(.mixgroup, #menu-btn) { min-block-size: 40px; }
   #menu-btn { display: inline-flex; align-items: center; gap: 6px; }
@@ -265,7 +267,8 @@ dialog::backdrop { background: rgb(0 0 0 / .35); overflow: hidden; overscroll-be
   .has-pop { position: static; box-shadow: none; max-inline-size: none; margin-block-start: 8px; }
   .tool-links { flex-direction: column; gap: 0; margin: 0; padding: 4px 0; border-inline-start: 0; border-block: 1px solid var(--line); font-size: 15px; }
   .tool-links a { display: flex; align-items: center; min-block-size: 44px; }
-  .pick { block-size: 56px; }
+  .pick, .pick[aria-current=true] { flex-direction: column; block-size: calc(var(--cover-size) + 36px); padding: 6px; gap: 3px; }
+  .pick .name, .pick[aria-current=true] .name { inline-size: 104px; max-inline-size: none; margin: 0; font-size: 12px; text-overflow: ellipsis; }
   .row .mixbox { inline-size: 24px; block-size: 24px; }
   #mobile { display: none; }
   #bar-show { min-block-size: 32px; }
