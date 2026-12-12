@@ -120,7 +120,9 @@ Night orchard: a wine-black page, plum paper, the same candy pink and highlighte
 
 ## Layout
 
-Wide, airy: 80 rem container, 5 vw gutters, 4.5-8.5 rem between sections. Bands are separated by scallops instead of rules. Hero copy sits left on a cream-to-blush wash, a tilted sticker card on the right over the scale field [src: site-lichii-org-20261107]. Feature rows alternate; images are tilted slightly with a white sticker border.
+Wide, airy: 80 rem container, 5 vw gutters, 4.5-8.5 rem between sections. Bands are separated by scallops instead of rules. Hero copy sits left on a cream-to-blush wash, a tilted sticker card on the right over the scale field [src: site-lichii-org-20261107].
+
+**Layered stickers.** The source's hero is a die-cut fruit stuck over the scale wall, with the page's flat shapes lying on top of it [src: site-lichii-org-20261107 thumb-mobile.webp]. The style stacks the same way, back to front: the cream wash and wall, a die-cut fruit with a leaf pair and a highlighter star (original drawing, white or plum edge and a hard drop made with filters), then the season card on top. On phones the fruit peeks out below the card, in extra hero padding, so it never covers copy. Feature photos sit on a second sheet tilted the opposite way (scales on odd rows, highlighter on even rows), and the wine "take things apart" card sits on a tilted sheet of scales. The companion-phone feature gets no sheet.
 
 ## Elevation & Depth
 
@@ -141,6 +143,7 @@ Measured: 150-200 ms `cubic-bezier(0.16, 1, 0.3, 1)` on hover and focus. Everyth
 - Accordion: the plus coin turns 135° and the answer drops in.
 - Toast: pops up in its pill. Hold-to-confirm jiggles while the bar fills.
 - Page: hero title and buttons drop in with squash; roadmap steps land on scroll; the hero card slaps in; the brand mark wobbles.
+- Stickers: the fruit slaps onto the wall after the card, then drifts up and turns as you scroll away from the hero (scroll-driven, CSS only). Feature photos rise and fade in as they enter and their sheets scale in. On hover (fine pointers, desktop) the photo straightens and its sheet swings further out. Extrapolated; the source has no scroll or hover motion for stickers.
 - All of it sits behind `prefers-reduced-motion: no-preference`.
 
 ## Voice & Content Strategy
