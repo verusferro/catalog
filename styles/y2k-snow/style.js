@@ -302,24 +302,14 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     m.position.set(ax, ay, az); m.userData.ph = rnd() * 6; return m;
   };
   const cableDesk = new THREE.Group(), cableTower = new THREE.Group();
-  // A cable whose run would pass through the rack plugs into the rack's top instead.
-  const throughRack = (ax, ay, az, tx, ty, tz) => {
-    for (let u = 0; u <= 1; u += 0.05) {
-      const x = ax + (tx - ax) * u * u, y = ay + (ty - ay) * u, z = az + (tz - az) * u * u;
-      if (x > 3.7 && x < 5.7 && z > -1.6 && z < 0 && y < 4.4) return true;
-    }
-    return false;
-  };
+  // Cables hang behind the hardware (everything sits at z > -1.9) so no run can pass through a CRT or the rack.
   for (let i = 0; i < 16; i++) {
     const a = anchorsDesk[i % anchorsDesk.length];
-    const ax = a[0] + (rnd() - 0.5) * 2.5, az = -2 - rnd() * 2;
-    let tx = a[0] + (rnd() - 0.5) * 1.2, ty = a[1] * rnd() * 0.9 + 0.7, tz = a[2] * 0.4 - 0.5;
-    if (throughRack(ax, 11, az, tx, ty, tz)) { tx = 4.1 + rnd() * 1.2; ty = 4.25; tz = -0.6 - rnd() * 0.5; }
-    cableDesk.add(mkCable(ax, 11, az, tx, ty, tz, i));
+    cableDesk.add(mkCable(a[0] + (rnd() - 0.5) * 2.5, 11, -2.6 - rnd() * 2, a[0] + (rnd() - 0.5) * 1.2, a[1] * rnd() * 0.9 + 0.2, -2.2 - rnd() * 0.8, i));
   }
   for (let i = 0; i < 12; i++) {
     const side = i % 2 ? 1 : -1;
-    cableTower.add(mkCable(side * (1 + rnd() * 3), 12, -2 - rnd() * 3, side * (0.8 + rnd() * 2.2), 0.2 + rnd() * 2.5, 0.8 + rnd(), i));
+    cableTower.add(mkCable(side * (1.4 + rnd() * 3), 12, -2.6 - rnd() * 3, side * (1.4 + rnd() * 2.2), 0.2 + rnd() * 2.5, -2.2 - rnd() * 0.8, i));
   }
   cables.add(cableDesk, cableTower);
   scene.add(cables);
@@ -344,9 +334,16 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     gridTex.repeat.set(30, 30);
     floorMat.map = null; floorMat.color.set(0xf1f4fc); floorMat.needsUpdate = true;
     if (portrait) {
-      camera.fov = 40; base.set(0, 2.4, 13); look.set(0, 0.9, 0);
+      // Fit the tower (about 4.9 x 2.1 units, centred at y 2.2) into the open band between the lede and the buttons.
+      const r = canvas.getBoundingClientRect();
+      const top = (document.querySelector('.hero-lede')?.getBoundingClientRect().bottom ?? r.top + H * 0.3) - r.top;
+      const bottom = (document.querySelector('.hero-actions')?.getBoundingClientRect().top ?? r.top + H * 0.7) - r.top;
+      const ppw = Math.min(Math.max(bottom - top, 200) * 0.9 / 4.9, (0.8 * W) / 2.1);
+      const d = H / (ppw * 2 * Math.tan(Math.PI / 9));
+      const y = 2.2 + ((top + bottom) / 2 - H / 2) / ppw;
+      camera.fov = 40; base.set(0, y, d); look.set(0, y, 0);
       floorMat.map = gridTex; floorMat.color.set(0xffffff); floorMat.needsUpdate = true;
-      scene.fog.near = 12; scene.fog.far = 36;
+      scene.fog.near = d - 3; scene.fog.far = d + 25;
     } else {
       // Look straight ahead with the pile's centre about 75% across, so it stays clear of the copy on the left.
       const k = Math.min(Math.max(1.8 / aspect, 1), 1.7), d = 15 * k;
@@ -372,9 +369,9 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
   for (const g of crts) if (g.parent === pile && g.userData.ch.id && !byHash.has(g.userData.ch.id)) byHash.set(g.userData.ch.id, g);
   const linkOf = (e) => { const a = e.target.closest?.('a[href^="#"]'); return a && byHash.has(a.hash.slice(1)) ? a : null; };
   let hover = null, lean = null, travel = null, timer = 0;
-  const setFocus = (g) => {
-    if (portrait) g = null;
-    if (g === hover) return;
+  const towerCrts = crts.filter((g) => g.parent === tower);
+  const apply = (g) => {
+    if (g === hover) return false;
     hover = g;
     if (g) lean = g; // the camera eases back from the last screen it leaned toward
     for (const c of crts) {
@@ -384,7 +381,20 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
       s.scale.y = 1;
     }
     if (g) g.userData.on = performance.now();
-    redraw();
+    return true;
+  };
+  const setFocus = (g) => { if (apply(g)) redraw(); };
+  // Phone: the tower CRT nearest the middle of the viewport is the lit one, as in the source's scroll focus.
+  const v = new THREE.Vector3();
+  const tuneTower = () => {
+    const r = canvas.getBoundingClientRect();
+    let best = null, gap = r.height * 0.1 + 60;
+    for (const g of towerCrts) {
+      g.userData.s.getWorldPosition(v).project(camera);
+      const d = Math.abs(r.top + ((1 - v.y) / 2) * r.height - innerHeight / 2);
+      if (d < gap) { gap = d; best = g; }
+    }
+    apply(best);
   };
   // Runs in the capture phase ahead of the template's in-page scrolling, then replays the click to it.
   const TRAVEL = 650;
@@ -403,7 +413,7 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     travel = { g: hover, t0: performance.now() };
     timer = setTimeout(go, TRAVEL + 100, a);
   };
-  const onOver = (e) => { if (!travel) setFocus(byHash.get(linkOf(e)?.hash.slice(1)) ?? null); };
+  const onOver = (e) => { if (!travel && !portrait) setFocus(byHash.get(linkOf(e)?.hash.slice(1)) ?? null); };
   const onOut = (e) => { if (!travel && !e.relatedTarget) setFocus(null); };
 
   // ---- loop
@@ -432,10 +442,10 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
         hover.userData.sm.color.setScalar(1 + 0.6 * (1 - k));
       }
     }
-    const sway = still ? 0 : 1;
-    camera.position.set(base.x + (mouse.sx * 0.7 + Math.sin(s * 0.17) * 0.18) * sway, base.y - mouse.sy * 0.3 * sway + Math.sin(s * 0.13) * 0.08 * sway, base.z);
+    const sway = still ? 0 : 1, follow = portrait ? 0 : sway; // a touch drag must not swing the tower
+    camera.position.set(base.x + (mouse.sx * 0.7 * follow + Math.sin(s * 0.17) * 0.18 * sway), base.y - mouse.sy * 0.3 * follow + Math.sin(s * 0.13) * 0.08 * sway, base.z);
     aim.copy(look);
-    const want = travel ? Math.min(1, (t - travel.t0) / TRAVEL) : hover && !still ? 0.22 : 0;
+    const want = travel ? Math.min(1, (t - travel.t0) / TRAVEL) : hover && !still && !portrait ? 0.22 : 0;
     pull = travel ? want : pull + (want - pull) * 0.08;
     const g = travel?.g ?? hover ?? lean;
     if (g && pull > 0.001) {
@@ -447,6 +457,7 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
       aim.lerp(glass, k);
     }
     camera.lookAt(aim);
+    if (portrait && !isStatic) { camera.updateMatrixWorld(); tuneTower(); }
     renderer.render(scene, camera);
   }
   const frame = (t) => { raf = requestAnimationFrame(frame); if (t - last > 20) { last = t; draw(t); } };
@@ -468,6 +479,7 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     document.addEventListener('pointerover', onOver);
     document.addEventListener('focusin', onOver);
     document.addEventListener('focusout', onOut);
+    addEventListener('scroll', redraw, { passive: true });
   }
   resize();
   draw(0);
@@ -483,6 +495,7 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     document.removeEventListener('pointerover', onOver);
     document.removeEventListener('focusin', onOver);
     document.removeEventListener('focusout', onOut);
+    removeEventListener('scroll', redraw);
     const dispose = () => {
       scene.traverse((o) => { o.geometry?.dispose?.(); });
       disposables.forEach((d) => d.dispose?.());

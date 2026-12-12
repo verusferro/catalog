@@ -60,4 +60,4 @@ history:
     summary: Place library action bubbles inside the artwork on both desktop and mobile.
   - version: 5
     date: 2026-12-12
-    summary: The CRT pile now tunes to the page. Idle screens carry each section's title; pointing at or focusing a section link switches its CRT on to that section's picture, and following one flies the camera into the screen first. The big panel plays the key art, the season notice docks under the pile, the featured game sits on a desktop CRT, every picture gets CRT glass, and the key art stands in when WebGL is unavailable.
+    summary: The CRT pile now tunes to the page. Idle screens carry each section's title; pointing at or focusing a section link switches its CRT on to that section's picture, and following one flies the camera into the screen first. On phones the hero opens around a tall CRT tower whose centred screen switches on as you scroll. Cables hang behind the hardware, the big panel plays the key art, the season notice docks under the pile, the featured game sits on a desktop CRT, every picture gets CRT glass, and the key art stands in when WebGL is unavailable.

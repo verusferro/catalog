@@ -113,8 +113,6 @@ a.link, .reading a { color: var(--c-accent); text-decoration-thickness: 2px; tex
 
 /* @category layout */
 html { background: var(--c-bg); }
-/* gradients start under transparent borders; otherwise the tile repeats into the border as a hard line at top and bottom */
-:where(*, ::before, ::after) { background-origin: border-box; }
 body { background: radial-gradient(120% 60% at 50% 0%, #fbfdff 0%, rgb(251 253 255 / 0) 70%), var(--y-grid), var(--c-bg); background-attachment: fixed; }
 .showcase { border-left: 0; }
 .section-head { border-top: 0; padding-top: 0; }
@@ -228,6 +226,8 @@ body:not([data-page="app"]) .section-head::after { content: ""; display: block; 
 .btn-group > .btn + .btn { margin: 0; }
 
 .icon-btn { width: 2.75rem; height: 2.75rem; color: var(--y-ink); background: var(--y-glass); border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--y-sky), var(--shadow-1); transition: translate var(--dur-2) var(--ease-emph), scale var(--dur-2) var(--ease-emph), background var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
+/* Base gives these a transparent border; a gradient fill would repeat into it as a hard line at top and bottom. The rings are box-shadows, so drop the border. */
+:is(.icon-btn, .pagination a) { border: 0; }
 .icon-btn:is(:hover, .is-hover):not(:disabled) { color: #fff; background: var(--y-pill); translate: 0 -3px; scale: 1.1; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--y-sky), var(--y-lift); }
 .icon-btn:active:not(:disabled) { translate: 0 1px; scale: 1.12 0.84; transition-duration: 70ms; }
 .icon-btn[aria-pressed="true"] { color: #6a3d00; background: var(--y-gold); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #f5b52a, var(--shadow-1); }
@@ -502,15 +502,17 @@ a.card:active, .card.game:active, .hero-season:active { translate: 0 0; scale: 1
   body { background: radial-gradient(100% 40% at 50% 0%, #fff, rgb(255 255 255 / 0)), var(--y-grid), var(--c-bg); background-size: auto, 2.2rem 2.2rem, auto; }
   .page-nav { padding-block: calc(var(--sp) * 2.5); gap: calc(var(--sp) * 2); }
   .page-nav-links a { padding-inline: calc(var(--sp) * 3); }
-  [data-section="hero"] { min-height: 62rem; padding-block: calc(var(--sp) * 8); align-items: end; }
+  /* the title and lede float over the grid; the CRT tower stands in the open band below them, then the CRT buttons [src: site-lula-gg-20261210 mobile-02-home] */
+  [data-section="hero"] { min-height: 0; padding-block: calc(var(--sp) * 6) calc(var(--sp) * 8); align-items: start; }
   .scene { mask-image: none; }
   .hero { gap: calc(var(--sp) * 5); }
-  .hero-copy { gap: calc(var(--sp) * 3); justify-items: center; text-align: center; padding: calc(var(--sp) * 3); background: rgb(255 255 255 / 0.78); backdrop-filter: blur(6px); border-radius: var(--r-lg); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--y-sky-2), var(--shadow-2); }
+  .hero-copy { gap: calc(var(--sp) * 3); justify-items: center; text-align: center; }
   .hero-copy::before { left: -0.4rem; top: -1.6rem; width: 2rem; height: 2rem; }
   .hero-copy::after { left: 1.4rem; top: -2rem; width: 1rem; height: 1rem; }
-  .hero-title { font-size: 2.6rem; margin-top: -2rem; white-space: normal; padding-inline: 0.3em; }
+  .hero-title { font-size: 2.6rem; white-space: normal; padding-inline: 0.3em; }
   .hero-lede { font-size: var(--fs-base); }
-  .hero-actions { width: 100%; flex-direction: column; align-items: stretch; gap: calc(var(--sp) * 4); }
+  .hero-actions { width: 100%; flex-direction: column; align-items: stretch; gap: calc(var(--sp) * 4); margin-top: 175vw; }
+  .y2k-no-scene .hero-actions { margin-top: 0; }
 
   /* CRT monitor buttons */
   .btn-lg, .hero-actions .btn, .pricing .btn-block {
