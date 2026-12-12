@@ -294,6 +294,7 @@ const page = ({ title, body, bodyAttrs = '', alternates = [] }) => `<!doctype ht
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="darkreader-lock">
 <title>${esc(title)}</title>
 ${alternates.map(([type, href]) => `<link rel="alternate" type="${type}" href="${esc(href)}">`).join('\n')}
 <link rel="stylesheet" href="${asset['app.css']}">
