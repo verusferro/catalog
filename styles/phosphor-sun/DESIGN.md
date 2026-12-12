@@ -96,7 +96,10 @@ All four alternate palettes trace directly to `gamedata/twm/themes_metadata.json
 ## Motion & Micro-interaction
 
 - **Cadence**: All transitions use stepped timing (`steps(4, end)`, `steps(6, end)`) at 120ms to 420ms; the hero canvas runs at a retro ~15 fps cadence.
-- **Hero scene (`style.js`)**: Procedural 2D pixel canvas showing a suspended glowing sun bulb with Bayer-dithered light rings, stacked scanlined CRT silhouettes, and rising firefly motes with subtle pointer parallax. Respects `isStatic`, `reducedMotion`, tab visibility, and offscreen pausing.
+- **Hero scene (`style.js`)**: Procedural 2D pixel canvas. The sun bulb hangs from a stepped cord and swings as a damped pendulum toward the pointer (idle sway otherwise), with a Bayer-dithered halo that scales with the hero. The CRT stack sits on top of the real `.hero-season` card and its glass brightens as the bulb swings near; fireflies brighten near the sun. On phones the bulb is small, hangs top-right above the title and never overlaps copy or buttons; the CRTs are dropped. Respects `isStatic` (one still frame), `reducedMotion`, tab visibility and offscreen pausing [src: game-oneshot-20261212 Titles/normal.png].
+- **Carried lamp (all pages, fine pointers only)**: the sun follows the cursor with a short lag and lights the page as three hard rings dithered through a 2px checker mask (`html[data-ps-lamp]`, `--ps-lx/--ps-ly`). It is off over the hero (which has its own bulb), on touch, under `html.is-static`, and is removed on teardown.
+- **Phosphor refresh band**: a 160px faint gold band rolls down the viewport in 48 steps every 11s (off under reduced motion and static).
+- **Dialogue and windows**: `.hero-season` and player quotes carry a bobbing `▼` next marker like the RPG text box; `.pricing`, `.player`, `.calendar`, `.notifications` and `.chat` carry the same `_ □ ×` OS title bar as the featured launcher panel; the current page in the switcher gets the `▸` menu cursor.
 - **Micro-interactions**: Primary buttons pulse with a stepped filament glow; button hovers lift `(-1px, -1px)` and presses collapse `(2px, 2px)`; menu and sidebar links display a bobbing `▸` pixel cursor; icon buttons have stepped per-icon reactions (gear rotation, heart/star hop, bell shake, arrow nudge); interactive elements use a custom lilac pixel pointer cursor matching `cursor.xnb` [src: game-oneshot-20261212].
 
 ## Voice & Content Strategy
@@ -125,4 +128,5 @@ Quiet, direct, slightly wistful machine-room tone: short system prompts, plain d
   - `OneShot/Fonts/TerminusTTF-Bold.ttf` & `OneShot/CREDITS.txt`: verified SIL OFL license and converted to `TerminusTTF-Bold.woff2`.
   - `OneShot World Machine Edition/gamedata/twm/themes_metadata.json`: measured all official OS theme primaries (`purple #9664ff`, `teal #35cdd2`, `green #3fd564`, `red #d5216a`, `yellow #ffd26a`).
   - Decoded and visually inspected WME XNB textures: `ui/window_frame.xnb`, `the_world_machine/window_buttons.xnb`, `the_world_machine/cursor.xnb`, `the_world_machine/wallpaper/default.xnb`.
+- Phase 5 (2026-12-12) is an interpretation, not a capture: the pendulum bulb, carried lamp and roll band are my reading of the game's single-light-source darkness and the CRT wallpaper `[inference]`.
 - Not captured: live gameplay video from the Windows `.exe` binaries (not executable in the Linux container); motion cadence and bulb pulse were reconstructed from the inspected sprites and tile/cursor assets.

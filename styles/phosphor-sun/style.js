@@ -1,4 +1,4 @@
-// Phosphor Sun — procedural pixel-art hero scene (suspended phosphor bulb, CRT silhouettes, drifting firefly motes)
+// Phosphor Sun: a pendulum sun-bulb hero scene lit onto the real hero boxes, plus a pointer-carried lamp over every page.
 // Follows template/CONTRACT.md §4.
 
 const PALETTES = {
@@ -86,24 +86,80 @@ function seeded(seed) {
 }
 
 export default function mount({ doc, reducedMotion, isStatic, afterReveal }) {
+  const root = doc.documentElement;
+  const cleanups = [];
+  let disposed = false;
+
+  // --- The lamp: the sun hangs on the pointer and lights the windows (CSS overlay reads --ps-lx/--ps-ly).
+  // Fine pointers only; touch and static thumbnails never get it.
+  const fine = typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !isStatic) {
+    let tx = 0;
+    let ty = 0;
+    let lx = 0;
+    let ly = 0;
+    let raf = 0;
+    let seen = false;
+    const hero = doc.querySelector('[data-section="hero"]');
+    const apply = () => {
+      root.style.setProperty('--ps-lx', `${Math.round(lx)}px`);
+      root.style.setProperty('--ps-ly', `${Math.round(ly)}px`);
+    };
+    const step = () => {
+      raf = 0;
+      lx += (tx - lx) * 0.2;
+      ly += (ty - ly) * 0.2;
+      apply();
+      if (Math.abs(tx - lx) + Math.abs(ty - ly) > 0.8) raf = requestAnimationFrame(step);
+    };
+    const onLamp = (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      // the hero has its own bulb: the lamp only lights the rest of the page
+      const hb = hero?.getBoundingClientRect();
+      if (hb && tx >= hb.left && tx <= hb.right && ty >= hb.top && ty <= hb.bottom) {
+        delete root.dataset.psLamp;
+        seen = false;
+        return;
+      }
+      if (!seen) {
+        seen = true;
+        lx = tx;
+        ly = ty;
+        root.dataset.psLamp = '';
+      }
+      if (reducedMotion) {
+        lx = tx;
+        ly = ty;
+        apply();
+      } else if (!raf) raf = requestAnimationFrame(step);
+    };
+    const onLeave = () => { delete root.dataset.psLamp; seen = false; };
+    doc.addEventListener('pointermove', onLamp, { passive: true });
+    doc.documentElement.addEventListener('pointerleave', onLeave);
+    cleanups.push(() => {
+      doc.removeEventListener('pointermove', onLamp);
+      doc.documentElement.removeEventListener('pointerleave', onLeave);
+      if (raf) cancelAnimationFrame(raf);
+      delete root.dataset.psLamp;
+      root.style.removeProperty('--ps-lx');
+      root.style.removeProperty('--ps-ly');
+    });
+  }
+
+  // --- Hero scene (index only)
   const canvas = doc.querySelector('canvas.scene');
-  if (!canvas) return () => {};
+  const ctx = canvas?.getContext('2d');
+  if (!canvas || !ctx) return () => cleanups.forEach((fn) => fn());
 
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return () => {};
-
-  const palKey = doc.documentElement.dataset.palette || 'base';
-  const pal = PALETTES[palKey] || PALETTES.base;
-
-  // Low-res virtual pixel grid (crisp 3px-4px pixels)
+  const pal = PALETTES[root.dataset.palette || 'base'] || PALETTES.base;
   const PIXEL = 4;
   let vw = 320;
   let vh = 180;
-  let disposed = false;
   let rafId = 0;
   let visible = true;
-  let pointerX = 0;
-  let pointerY = 0;
+  let pointer = null; // virtual-pixel pointer position inside the hero, else null
+  let layout = { ax: 160, len: 60, r: 11, crt: [], title: 0 };
 
   const rng = seeded(20161208);
   const motes = Array.from({ length: 42 }, (_, i) => ({
@@ -116,21 +172,67 @@ export default function mount({ doc, reducedMotion, isStatic, afterReveal }) {
     alt: i % 3 === 0,
   }));
 
-  function resize() {
+  // Pendulum state: angle from the cord anchor
+  let theta = 0.06;
+  let omega = 0;
+
+  // Place the bulb and the CRT stack from the real hero boxes so nothing sits on copy.
+  function measure() {
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(160, Math.round(rect.width || 1280));
     const h = Math.max(100, Math.round(rect.height || 640));
-    vw = Math.max(120, Math.round(w / PIXEL));
-    vh = Math.max(80, Math.round(h / PIXEL));
+    vw = Math.max(80, Math.round(w / PIXEL));
+    vh = Math.max(60, Math.round(h / PIXEL));
     if (canvas.width !== vw || canvas.height !== vh) {
       canvas.width = vw;
       canvas.height = vh;
     }
     ctx.imageSmoothingEnabled = false;
+
+    const v = (el) => {
+      const b = el?.getBoundingClientRect();
+      return b ? { x: (b.left - rect.left) / PIXEL, y: (b.top - rect.top) / PIXEL, w: b.width / PIXEL, h: b.height / PIXEL } : null;
+    };
+    const title = v(doc.querySelector('.hero-title'));
+    const season = v(doc.querySelector('.hero-season'));
+    const narrow = w < 720;
+    const titleTop = title ? title.y : vh * 0.4;
+    let r = Math.max(6, Math.min(14, Math.round(Math.min(vw, vh) * 0.085)));
+    let ax;
+    let len;
+    if (narrow) {
+      // phone: hang from the top-right, above the title, small and still
+      r = Math.max(5, Math.min(7, Math.floor((titleTop - 14) / 2.4)));
+      ax = Math.round(vw * 0.82);
+      len = Math.max(2, Math.floor(titleTop - r * 2 - 10));
+    } else {
+      ax = Math.round(season ? season.x - 34 : vw * 0.58);
+      len = Math.round(Math.min(vh * 0.5, Math.max(30, (season ? season.y : vh * 0.55) * 0.6)));
+    }
+    // CRT stack sits on top of the season card (desktop only), clipped by the card if too tall
+    const crt = [];
+    if (!narrow && season) {
+      const floor = season.y - 3;
+      const room = floor - 8;
+      const defs = [
+        [season.w * 0.62, 0.78, 0.04],
+        [season.w * 0.5, 0.62, 0.54],
+        [season.w * 0.44, 0.5, 0.14],
+      ];
+      let y = floor;
+      for (const [w2, ratio, dx] of defs) {
+        const cw = Math.round(Math.min(w2, 56));
+        const ch = Math.round(cw * ratio);
+        if (y - ch < 6 || room < ch) break;
+        crt.push({ x: Math.round(season.x + season.w * dx), y: y - ch, w: cw, h: ch });
+        y -= ch + 2;
+      }
+    }
+    layout = { ax, len, r, crt, narrow };
   }
 
-  function drawCrt(x, y, w, h, t) {
-    // CRT outer housing
+  function drawCrt(c, t, lit) {
+    const { x, y, w, h } = c;
     ctx.fillStyle = pal.crtBody;
     ctx.fillRect(x, y, w, h);
     ctx.fillStyle = pal.crtEdge;
@@ -138,87 +240,82 @@ export default function mount({ doc, reducedMotion, isStatic, afterReveal }) {
     ctx.fillRect(x, y + h - 1, w, 1);
     ctx.fillRect(x, y, 1, h);
     ctx.fillRect(x + w - 1, y, 1, h);
-
-    // Inner scanlined screen
-    const pad = 4;
-    const sx = x + pad;
-    const sy = y + pad;
-    const sw = Math.max(4, w - pad * 2);
-    const sh = Math.max(4, h - pad * 2 - 2);
+    const sx = x + 3;
+    const sy = y + 3;
+    const sw = w - 6;
+    const sh = h - 7;
     ctx.fillStyle = pal.crtScreen;
     ctx.fillRect(sx, sy, sw, sh);
-
+    // the bulb lights the glass: phosphor glow rises as it swings near
+    ctx.fillStyle = pal.glowOuter;
+    ctx.globalAlpha = 0.03 + 0.3 * lit;
+    ctx.fillRect(sx, sy, sw, sh);
     ctx.fillStyle = pal.crtScan;
-    ctx.globalAlpha = 0.28;
-    for (let row = 0; row < sh; row += 2) {
-      ctx.fillRect(sx, sy + row, sw, 1);
-    }
-    // Moving scan bar
-    const scanY = Math.floor(((t * 14 + x) % sh + sh) % sh);
-    ctx.globalAlpha = 0.45;
-    ctx.fillRect(sx, sy + scanY, sw, 1);
+    ctx.globalAlpha = 0.35;
+    for (let row = 0; row < sh; row += 2) ctx.fillRect(sx, sy + row, sw, 1);
+    ctx.globalAlpha = 0.5;
+    ctx.fillRect(sx, sy + Math.floor((((t * 12 + x) % sh) + sh) % sh), sw, 1);
     ctx.globalAlpha = 1;
-
-    // Power LED
     ctx.fillStyle = pal.glowMid;
-    ctx.fillRect(x + w - 6, y + h - 3, 2, 1);
+    ctx.fillRect(x + w - 5, y + h - 3, 2, 1);
   }
 
-  function drawBulb(cx, cy, r, t) {
-    const pulse = 1 + 0.06 * Math.sin(t * 2.2);
-    const maxR = Math.round(r * 3.8 * pulse);
+  function line(x0, y0, x1, y1, w) {
+    // stepped cord with a light sag
+    const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)));
+    for (let i = 0; i <= n; i++) {
+      const u = i / n;
+      ctx.fillRect(Math.round(x0 + (x1 - x0) * u), Math.round(y0 + (y1 - y0) * u), w, 1);
+    }
+  }
 
-    // Dithered concentric phosphor halo
+  function drawHalo(cx, cy, r, t) {
+    const pulse = 1 + 0.05 * Math.sin(t * 2.2);
+    const maxR = Math.round((layout.narrow ? r * 4.2 : Math.max(r * 5, vw * 0.2)) * pulse);
     const step = 2;
     const x0 = Math.max(0, Math.floor((cx - maxR) / step) * step);
     const x1 = Math.min(vw, Math.ceil((cx + maxR) / step) * step);
     const y0 = Math.max(0, Math.floor((cy - maxR) / step) * step);
     const y1 = Math.min(vh, Math.ceil((cy + maxR) / step) * step);
-
     for (let py = y0; py < y1; py += step) {
-      const dy = py - cy;
       for (let px = x0; px < x1; px += step) {
-        const dx = px - cx;
-        const d = Math.hypot(dx, dy);
+        const d = Math.hypot(px - cx, (py - cy) * 1.1);
         if (d > maxR) continue;
         const norm = 1 - d / maxR;
         const thresh = (BAYER[(py >> 1) & 3][(px >> 1) & 3] + 0.5) / 16;
-        if (norm * 1.15 > thresh) {
-          if (norm > 0.72) ctx.fillStyle = pal.glowMid;
-          else if (norm > 0.45) ctx.fillStyle = pal.glowOuter;
-          else ctx.fillStyle = pal.glowDeep;
-          ctx.globalAlpha = norm > 0.72 ? 0.45 : norm > 0.45 ? 0.34 : 0.24;
+        if (norm * 1.25 > thresh) {
+          if (norm > 0.7) {
+            ctx.fillStyle = pal.glowMid;
+            ctx.globalAlpha = 0.22;
+          } else if (norm > 0.38) {
+            ctx.fillStyle = pal.glowOuter;
+            ctx.globalAlpha = 0.28;
+          } else {
+            ctx.fillStyle = pal.glowDeep;
+            ctx.globalAlpha = 0.2;
+          }
           ctx.fillRect(px, py, step, step);
         }
       }
     }
     ctx.globalAlpha = 1;
+  }
 
-    // Cord from top edge
-    ctx.fillStyle = pal.crtEdge;
-    ctx.fillRect(cx - 1, 0, 2, Math.max(0, cy - r - 5));
-
-    // Brass screw socket
+  function drawBulb(cx, cy, r) {
+    // brass socket, glass, filament
     ctx.fillStyle = pal.glowDeep;
     ctx.fillRect(cx - 4, cy - r - 6, 8, 6);
     ctx.fillStyle = pal.glowOuter;
     ctx.fillRect(cx - 3, cy - r - 5, 6, 1);
     ctx.fillRect(cx - 3, cy - r - 3, 6, 1);
-
-    // Pixel circle glass bulb
     for (let dy = -r; dy <= r; dy++) {
       for (let dx = -r; dx <= r; dx++) {
         const d = Math.hypot(dx, dy);
-        if (d <= r) {
-          if (d >= r - 1.3) ctx.fillStyle = pal.glowOuter;
-          else if (d >= r - 2.6) ctx.fillStyle = pal.glowMid;
-          else ctx.fillStyle = pal.glowInner;
-          ctx.fillRect(cx + dx, cy + dy, 1, 1);
-        }
+        if (d > r) continue;
+        ctx.fillStyle = d >= r - 1.3 ? pal.glowOuter : d >= r - 2.6 ? pal.glowMid : pal.glowInner;
+        ctx.fillRect(cx + dx, cy + dy, 1, 1);
       }
     }
-
-    // Glowing filament loop inside bulb
     ctx.fillStyle = pal.glowOuter;
     ctx.fillRect(cx - 2, cy - r + 2, 1, 5);
     ctx.fillRect(cx + 1, cy - r + 2, 1, 5);
@@ -228,70 +325,67 @@ export default function mount({ doc, reducedMotion, isStatic, afterReveal }) {
     ctx.fillRect(cx - 2, cy + 1, 4, 1);
   }
 
+  let lastT = 0;
   function render(t) {
+    const dt = Math.min(0.1, Math.max(0, t - lastT));
+    lastT = t;
+    const { ax, len, r } = layout;
+
+    // pendulum: pointer pulls the bulb sideways, otherwise it idles
+    const reach = len + r + 4;
+    const aim = layout.narrow || !pointer ? 0.05 * Math.sin(t * 0.9) : Math.max(-0.95, Math.min(0.95, (pointer.x - ax) / reach));
+    if (!isStatic && !reducedMotion) {
+      omega += (-26 * (theta - aim) - 3.2 * omega) * dt;
+      theta += omega * dt;
+    } else theta = 0.05;
+    const cx = Math.round(ax + Math.sin(theta) * len);
+    const cy = Math.round(Math.cos(theta) * len) + r + 6;
+
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, vw, vh);
-
-    // Subtle background CRT scanlines
     ctx.fillStyle = pal.crtScan;
     ctx.globalAlpha = 0.05;
-    for (let y = 0; y < vh; y += 3) {
-      ctx.fillRect(0, y, vw, 1);
+    for (let y = 0; y < vh; y += 3) ctx.fillRect(0, y, vw, 1);
+    ctx.globalAlpha = 1;
+
+    // the light goes down first, so hardware and motes sit in it
+    drawHalo(cx, cy, r, t);
+
+    for (const c of layout.crt) {
+      const d = Math.hypot(c.x + c.w / 2 - cx, c.y + c.h / 2 - cy);
+      drawCrt(c, t, Math.max(0, 1 - d / (vw * 0.45)));
     }
-    ctx.globalAlpha = 1;
 
-    // Stacked World Machine CRT silhouettes on right edge
-    const baseRight = Math.round(vw * 0.72);
-    const pxOff = Math.round(pointerX * 3);
-    const pyOff = Math.round(pointerY * 2);
-
-    // Cables between monitors
+    // cord from the anchor with a small stepped sag
     ctx.fillStyle = pal.crtEdge;
-    ctx.globalAlpha = 0.5;
-    ctx.fillRect(baseRight + 18 + pxOff, Math.round(vh * 0.12), 2, Math.round(vh * 0.85));
-    ctx.fillRect(baseRight + 46 + pxOff, Math.round(vh * 0.25), 2, Math.round(vh * 0.75));
-    ctx.globalAlpha = 1;
+    line(ax, 0, cx, cy - r - 6, 2);
 
-    drawCrt(baseRight + 8 + pxOff, Math.round(vh * 0.08) + pyOff, 46, 34, t);
-    drawCrt(baseRight + 32 + pxOff, Math.round(vh * 0.44) + pyOff, 54, 38, t + 1.4);
-    drawCrt(baseRight - 4 + pxOff, Math.round(vh * 0.66) + pyOff, 38, 28, t + 2.7);
+    drawBulb(cx, cy, r);
 
-    // Suspended glowing phosphor sun bulb
-    const bulbX = Math.round(vw * 0.64) + Math.round(pointerX * 5);
-    const bulbY = Math.round(vh * 0.36) + Math.round(Math.sin(t * 1.4) * 2) + Math.round(pointerY * 3);
-    const bulbR = Math.max(9, Math.min(15, Math.round(Math.min(vw, vh) * 0.085)));
-    drawBulb(bulbX, bulbY, bulbR, t);
-
-    // Rising firefly / phosphor motes
     for (const m of motes) {
-      const my = ((m.y - t * m.speed) % 1 + 1) % 1;
+      const my = (((m.y - t * m.speed) % 1) + 1) % 1;
       const mx = (m.x + Math.sin(t * 1.2 + m.phase) * m.amp + 1) % 1;
       const x = Math.floor(mx * vw);
       const y = Math.floor(my * vh);
-      const twinkle = 0.45 + 0.55 * Math.abs(Math.sin(t * 2.4 + m.phase));
-      ctx.globalAlpha = twinkle * 0.85;
+      // fireflies drift toward the sun
+      const near = Math.max(0, 1 - Math.hypot(x - cx, y - cy) / (vw * 0.3));
+      ctx.globalAlpha = Math.min(1, (0.35 + 0.5 * Math.abs(Math.sin(t * 2.4 + m.phase))) * (0.6 + near));
       ctx.fillStyle = m.alt ? pal.mote2 : pal.mote1;
       ctx.fillRect(x, y, m.size, m.size);
     }
     ctx.globalAlpha = 1;
   }
-
-  resize();
-  // Paint frame 0 immediately so initial render and wipe transitions are never blank
+  measure();
   render(0);
-
-  if (isStatic || reducedMotion) {
-    return () => {};
-  }
+  if (isStatic || reducedMotion) return () => cleanups.forEach((fn) => fn());
 
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => {
     if (!disposed) {
-      resize();
-      render(performance.now() * 0.001);
+      measure();
+      render(lastT);
     }
   }) : null;
   ro?.observe(canvas);
-
   const io = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver((entries) => {
     visible = entries.some((e) => e.isIntersecting);
   }) : null;
@@ -300,8 +394,8 @@ export default function mount({ doc, reducedMotion, isStatic, afterReveal }) {
   const onMove = (e) => {
     const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    const inside = e.clientY >= rect.top && e.clientY <= rect.bottom && e.clientX >= rect.left && e.clientX <= rect.right;
+    pointer = inside && e.pointerType !== 'touch' ? { x: (e.clientX - rect.left) / PIXEL, y: (e.clientY - rect.top) / PIXEL } : null;
   };
   doc.addEventListener('pointermove', onMove, { passive: true });
 
@@ -311,21 +405,16 @@ export default function mount({ doc, reducedMotion, isStatic, afterReveal }) {
     if (disposed) return;
     rafId = requestAnimationFrame(tick);
     if (!visible || doc.hidden) return;
-    // Stepped ~15 fps retro animation cadence
-    if (now - lastDraw < 66) return;
+    if (now - lastDraw < 50) return; // ~20 fps retro cadence, sub-stepped physics
     lastDraw = now;
     if (!start) start = now;
     render((now - start) * 0.001);
   }
-
   const startLoop = () => {
     if (!disposed) rafId = requestAnimationFrame(tick);
   };
-  if (afterReveal && typeof afterReveal.then === 'function') {
-    afterReveal.then(startLoop);
-  } else {
-    startLoop();
-  }
+  if (afterReveal && typeof afterReveal.then === 'function') afterReveal.then(startLoop);
+  else startLoop();
 
   return () => {
     disposed = true;
@@ -333,5 +422,6 @@ export default function mount({ doc, reducedMotion, isStatic, afterReveal }) {
     ro?.disconnect();
     io?.disconnect();
     doc.removeEventListener('pointermove', onMove);
+    cleanups.forEach((fn) => fn());
   };
 }

@@ -428,6 +428,27 @@ canvas.scene {
   padding: 1.25rem;
 }
 
+/* The sun on the pointer lights the windows: hard dither-like rings over the page (style.js sets the vars). */
+:root { --ps-lx: 50%; --ps-ly: 30%; }
+html[data-ps-lamp] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at var(--ps-lx) var(--ps-ly),
+      color-mix(in srgb, var(--c-accent) 34%, transparent) 0 70px,
+      color-mix(in srgb, var(--ps-frame-mid) 22%, transparent) 70px 170px,
+      color-mix(in srgb, var(--ps-frame-outer) 18%, transparent) 170px 300px,
+      transparent 300px);
+  /* 2px checker dither, so the light reads as pixels rather than a soft gradient */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='2' height='2' x='0' y='0'/%3E%3Crect width='2' height='2' x='2' y='2'/%3E%3C/svg%3E") 0 0 / 4px 4px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='2' height='2' x='0' y='0'/%3E%3Crect width='2' height='2' x='2' y='2'/%3E%3C/svg%3E") 0 0 / 4px 4px;
+}
+html.is-static body::before { display: none; }
+
 /* @category layout */
 body > header.page-nav {
   background: var(--ps-chrome-bg);
@@ -943,6 +964,66 @@ nav.toc a[aria-current="true"]::before {
   color: var(--selection-fg);
 }
 
+/* RPG dialogue "next" marker, and OS window chrome on launcher widgets */
+.hero-season::after,
+.quotes blockquote::after {
+  content: "▼";
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--c-accent);
+  text-shadow: 1px 1px 0 var(--ps-drop);
+}
+
+.quotes blockquote { position: relative; }
+
+.pricing,
+.player,
+.calendar,
+.notifications,
+.chat {
+  background-image: linear-gradient(
+    to bottom,
+    var(--ps-chrome-bg) 0,
+    var(--ps-chrome-bg) 24px,
+    var(--ps-chrome-border) 24px,
+    var(--ps-chrome-border) 26px,
+    transparent 26px
+  );
+  padding-top: 2rem;
+  position: relative;
+}
+
+.pricing::before,
+.player::before,
+.calendar::before,
+.notifications::before,
+.chat::before {
+  content: "_  □  ×";
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: var(--c-accent);
+  pointer-events: none;
+}
+
+/* Page switch as an RPG menu: the pointer marks the current page */
+.page-switch a[aria-current="page"]::before {
+  content: "▸ ";
+  color: var(--c-accent);
+}
+
+/* Phosphor bloom on headings and numerals */
+.section-title,
+.page-nav .brand {
+  text-shadow: 2px 2px 0 var(--ps-drop), 0 0 14px var(--ps-glow);
+}
+
 /* @category mobile */
 @media (max-width: 480px) {
   body > header.page-nav {
@@ -1003,7 +1084,36 @@ nav.toc a[aria-current="true"]::before {
   75% { transform: rotate(14deg); }
 }
 
+@keyframes ps-next {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+@keyframes ps-roll {
+  from { transform: translateY(-160px); }
+  to { transform: translateY(100vh); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* the dialogue marker bobs; a faint phosphor refresh band rolls down the screen */
+  body:not(.is-static) .hero-season::after,
+  body:not(.is-static) .quotes blockquote::after {
+    animation: ps-next 0.8s steps(2, end) infinite;
+  }
+
+  body:not(.is-static)::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 160px;
+    z-index: 61;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--c-accent) 5%, transparent) 60%, transparent);
+    animation: ps-roll 11s steps(48, end) infinite;
+  }
+
   body:not(.is-static) .btn-primary:not(:disabled) {
     animation: ps-bulb-pulse 2.8s steps(6, end) infinite;
   }
