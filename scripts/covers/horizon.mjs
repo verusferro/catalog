@@ -68,31 +68,32 @@ function vignette(x, y) {
   return Math.max(0.28, 1 - n * n * n);
 }
 
-// Render 4 staggered frames of the living 2px dithered corona + rim glimmer.
+// Render 4 staggered frames of the living 4px dithered corona + rim glimmer.
 // Frame 0 includes the dark grainy eclipse void; frames 1-3 are transparent outside the corona.
+const CELL = 4;
 const FRAMES = 4;
 const framePngs = [];
 for (let f = 0; f < FRAMES; f++) {
   const px = Buffer.alloc(W * W * 4);
   const simFrame = f * 30;
   const glimmerPhase = (f / FRAMES) * TAU;
-  const cols = Math.ceil(W * 0.5);
+  const cols = Math.ceil(W / CELL);
 
-  for (let y = 0; y < W; y += 2) {
-    for (let x = 0; x < W; x += 2) {
-      const dx = x - CX, dy = y - CY;
+  for (let y = 0; y < W; y += CELL) {
+    for (let x = 0; x < W; x += CELL) {
+      const dx = x + CELL * 0.5 - CX, dy = y + CELL * 0.5 - CY;
       const radial = Math.hypot(dx, dy);
       const rimDist = radial - R;
-      const cellIndex = (y >> 1) * cols + (x >> 1);
+      const cellIndex = (y / CELL) * cols + (x / CELL);
 
       if (rimDist < 0) {
         if (f === 0) {
           // Dark eclipse void with subtle sparse grain matching grade_fragment
           const gv = random01((cellIndex ^ 0xc2b2ae35) >>> 0);
           let c = BLACK;
-          if (gv < 0.045) c = gv < 0.022 ? [2, 2, 3] : [13, 13, 16];
-          for (let dj = 0; dj < 2; dj++) {
-            for (let di = 0; di < 2; di++) {
+          if (gv < 0.05) c = gv < 0.025 ? [2, 2, 3] : [14, 15, 20];
+          for (let dj = 0; dj < CELL; dj++) {
+            for (let di = 0; di < CELL; di++) {
               const o = ((y + dj) * W + (x + di)) * 4;
               px[o] = c[0];
               px[o + 1] = c[1];
@@ -104,17 +105,17 @@ for (let f = 0; f < FRAMES; f++) {
         continue;
       }
 
-      const shade = vignette(x + 1, y + 1);
+      const shade = vignette(x + CELL * 0.5, y + CELL * 0.5);
       const theta = Math.atan2(dy, dx);
-      const glim = 1 + 0.18 * Math.sin(theta * 18 - glimmerPhase);
+      const glim = 1 + 0.2 * Math.sin(theta * 14 - glimmerPhase);
 
       let ink = null;
-      if (rimDist < 5.0 * SCALE) {
+      if (rimDist < 4.5) {
         ink = SKY.map((c) => clamp(c * shade * glim));
       } else {
-        const skyP = Math.exp(-rimDist / (14.0 * SCALE));
-        const violetP = Math.exp(-rimDist / (120.0 * SCALE)) * Math.min(1, rimDist / (10.0 * SCALE)) * 0.85;
-        const plumP = Math.exp(-rimDist / (600.0 * SCALE)) * Math.min(1, rimDist / (30.0 * SCALE)) * 0.7;
+        const skyP = Math.exp(-rimDist / (16.0 * SCALE));
+        const violetP = Math.exp(-rimDist / (125.0 * SCALE)) * Math.min(1, rimDist / (10.0 * SCALE)) * 0.88;
+        const plumP = Math.exp(-rimDist / (600.0 * SCALE)) * Math.min(1, rimDist / (30.0 * SCALE)) * 0.72;
         const total = Math.min(1, skyP + violetP + plumP);
 
         if (total > 0.003) {
@@ -128,8 +129,8 @@ for (let f = 0; f < FRAMES; f++) {
       }
 
       const outC = ink ?? BLACK;
-      for (let dj = 0; dj < 2; dj++) {
-        for (let di = 0; di < 2; di++) {
+      for (let dj = 0; dj < CELL; dj++) {
+        for (let di = 0; di < CELL; di++) {
           const o = ((y + dj) * W + (x + di)) * 4;
           px[o] = outC[0];
           px[o + 1] = outC[1];
@@ -148,14 +149,14 @@ for (let f = 0; f < FRAMES; f++) {
 
 // Migrating silver dust particles (matching particle_vertex in poster_bg.wasm):
 // spawn along the concave rim and drift radially into the dark eclipse interior
-// with subtle tangential wave wander, fading in off the rim and fading out into the void.
+// as crisp 3-4px low-res pixel blocks so they remain clearly visible even at 44-112px.
 let dust = '';
-for (let i = 0; i < 82; i++) {
+for (let i = 0; i < 48; i++) {
   const seed = hashU32((i ^ 0xa511e9b3) >>> 0);
   const thetaBase = A0 + (A1 - A0) * random01(seed);
-  const maxDepth = Math.max(14 * SCALE, 108 * (1 - Math.cbrt(random01(seed ^ 0x63d83595))));
+  const maxDepth = Math.max(18 * SCALE, 118 * (1 - Math.cbrt(random01(seed ^ 0x63d83595))));
   const staticFrac = 0.14 + random01(seed ^ 0xc2b2ae35) * 0.72;
-  const wanderAmp = (random01(seed ^ 0x27d4eb2f) - 0.5) * 7.5;
+  const wanderAmp = (random01(seed ^ 0x27d4eb2f) - 0.5) * 8.5;
 
   const ptAt = (frac) => {
     const depth = maxDepth * frac;
@@ -165,20 +166,21 @@ for (let i = 0; i < 82; i++) {
   };
 
   const [x0, y0] = ptAt(staticFrac);
-  if (x0 < 2 || x0 > W - 2 || y0 < 2 || y0 > W - 2) continue;
   const [xStart, yStart] = ptAt(0);
   const [xMid, yMid] = ptAt(0.5);
   const [xEnd, yEnd] = ptAt(1);
+  if (x0 < 4 || x0 > W - 6 || y0 < 4 || y0 > W - 6) continue;
+  if (yEnd < 114 && xEnd < 192) continue;
 
-  const s = random01(seed ^ 0x165667b1) < 0.28 ? 2 : 1.5;
-  const op = (0.45 + 0.55 * vignette(x0, y0)).toFixed(2);
+  const s = random01(seed ^ 0x165667b1) < 0.45 ? 4 : 3;
+  const op = (0.68 + 0.32 * vignette(x0, y0)).toFixed(2);
   const staticOp = (
     Number(op) * Math.min(1, staticFrac / 0.16, (1 - staticFrac) / 0.25)
   ).toFixed(2);
-  const dur = (3.8 + random01(seed ^ 0x9e3779b9) * 3.4).toFixed(1);
+  const dur = (4.2 + random01(seed ^ 0x9e3779b9) * 3.4).toFixed(1);
   const del = (-staticFrac * Number(dur)).toFixed(2);
 
-  dust += `<rect class="p" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${s}" height="${s}" opacity="${staticOp}" style="--ax:${(xStart - x0).toFixed(1)}px;--ay:${(yStart - y0).toFixed(1)}px;--mx:${(xMid - x0).toFixed(1)}px;--my:${(yMid - y0).toFixed(1)}px;--bx:${(xEnd - x0).toFixed(1)}px;--by:${(yEnd - y0).toFixed(1)}px;--op:${op};animation-duration:${dur}s;animation-delay:${del}s"/>`;
+  dust += `<rect class="p" x="${Math.round(x0)}" y="${Math.round(y0)}" width="${s}" height="${s}" opacity="${staticOp}" style="--ax:${(xStart - x0).toFixed(1)}px;--ay:${(yStart - y0).toFixed(1)}px;--mx:${(xMid - x0).toFixed(1)}px;--my:${(yMid - y0).toFixed(1)}px;--bx:${(xEnd - x0).toFixed(1)}px;--by:${(yEnd - y0).toFixed(1)}px;--op:${op};animation-duration:${dur}s;animation-delay:${del}s"/>`;
 }
 
 const [pixelPath, horizonPath] = lettering();
@@ -212,7 +214,7 @@ ${imgTag(framePngs[0])}
 ${imgTag(framePngs[1], 'cf f1')}
 ${imgTag(framePngs[2], 'cf f2')}
 ${imgTag(framePngs[3], 'cf f3')}
-<g fill="#e4e6ee">${dust}</g>
+<g fill="#f0f2f8" shape-rendering="crispEdges">${dust}</g>
 <path d="${pixelPath}" fill="url(#tt)"/>
 <path d="${horizonPath}" fill="#ededed"/>
 </svg>
