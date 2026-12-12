@@ -83,7 +83,7 @@ img.art { box-shadow: none; outline: 1px solid rgb(0 0 0 / .1); outline-offset: 
 /* ---------- catalog app ---------- */
 #catalog {
   --cover-size: 112px;
-  --bar-h: calc(48px + var(--cover-size) + 28px);
+  --bar-h: calc(48px + var(--cover-size) + 48px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: var(--bar-h) minmax(0, 1fr);
@@ -132,9 +132,10 @@ img.art { box-shadow: none; outline: 1px solid rgb(0 0 0 / .1); outline-offset: 
 .pick {
   display: flex;
   align-items: center;
-  gap: 8px;
-  block-size: calc(var(--cover-size) + 16px);
-  padding: 0 12px 0 8px;
+  flex-direction: column;
+  gap: 3px;
+  block-size: calc(var(--cover-size) + 36px);
+  padding: 6px;
   border: 1px solid transparent;
   border-radius: 8px;
   background: none;
@@ -142,17 +143,14 @@ img.art { box-shadow: none; outline: 1px solid rgb(0 0 0 / .1); outline-offset: 
 }
 .pick .art { inline-size: var(--cover-size); block-size: var(--cover-size); }
 .pick:hover { background: var(--bg); border-color: var(--line); }
-/* covers identify the styles; only the selected one opens to show its name */
-.pick .name { display: inline-block; max-inline-size: 0; overflow: hidden; opacity: 0; font-weight: 500; white-space: nowrap; }
-.pick[aria-current=true] .name { max-inline-size: 16em; opacity: 1; margin-inline-start: 8px; }
-.pick { gap: 0; padding-inline: 6px; }
-.pick[aria-current=true] { padding-inline-end: 14px; }
+/* Reserve the caption row so changing selection never moves adjacent covers. */
+.pick .name { min-inline-size: max(var(--cover-size), 104px); max-inline-size: 14em; overflow: hidden; text-overflow: ellipsis; opacity: 0; font-size: 12px; font-weight: 600; color: var(--accent); }
+.pick[aria-current=true] .name { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  [data-ready] .pick { transition: padding .35s cubic-bezier(.2, .8, .2, 1), background-color .2s, border-color .2s; }
-  [data-ready] .pick .name { transition: max-inline-size .35s cubic-bezier(.2, .8, .2, 1), margin .35s cubic-bezier(.2, .8, .2, 1), opacity .25s .08s; }
+  [data-ready] .pick { transition: background-color .2s, border-color .2s; }
+  [data-ready] .pick .name { transition: opacity .2s; }
 }
 .pick[aria-current=true] { background: var(--bg); border-color: var(--line); box-shadow: inset 0 -3px var(--accent); }
-.pick[aria-current=true] .name { color: var(--accent); font-weight: 600; }
 .empty { color: var(--muted); margin: 0; }
 #list-empty { position: absolute; inset: auto auto 18px 12px; }
 
@@ -267,8 +265,6 @@ dialog::backdrop { background: rgb(0 0 0 / .35); overflow: hidden; overscroll-be
   .has-pop { position: static; box-shadow: none; max-inline-size: none; margin-block-start: 8px; }
   .tool-links { flex-direction: column; gap: 0; margin: 0; padding: 4px 0; border-inline-start: 0; border-block: 1px solid var(--line); font-size: 15px; }
   .tool-links a { display: flex; align-items: center; min-block-size: 44px; }
-  .pick, .pick[aria-current=true] { flex-direction: column; block-size: calc(var(--cover-size) + 36px); padding: 6px; gap: 3px; }
-  .pick .name, .pick[aria-current=true] .name { inline-size: 104px; max-inline-size: none; margin: 0; font-size: 12px; text-overflow: ellipsis; }
   .row .mixbox { inline-size: 24px; block-size: 24px; }
   #mobile { display: none; }
   #bar-show { min-block-size: 32px; }

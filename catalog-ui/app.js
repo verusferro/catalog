@@ -316,14 +316,7 @@ function catalog() {
     document.title = `${name} - Style catalog`;
     const list = $('#list');
     const li = rowOf(current);
-    const centre = () => list.scrollTo({ left: li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2, behavior: ready ? 'smooth' : 'instant' });
-    centre();
-    // the selected cover opens to show its name; centre again once it has its final width
-    if (ready) {
-      const name = $('.name', li);
-      const done = (e) => { if (e.propertyName !== 'max-inline-size') return; name.removeEventListener('transitionend', done); centre(); };
-      name.addEventListener('transitionend', done);
-    }
+    list.scrollTo({ left: li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2, behavior: ready ? 'smooth' : 'instant' });
   }
 
   function select(slug) {
