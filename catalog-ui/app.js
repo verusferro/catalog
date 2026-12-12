@@ -317,7 +317,10 @@ function catalog() {
   });
   // The template reports its page on every load, including navigation inside the frame.
   addEventListener('message', (e) => {
-    if (e.source !== frame.contentWindow || e.data?.type !== 'catalog:ready' || !pages.includes(e.data.page) || e.data.page === page) return;
+    if (e.source !== frame.contentWindow || e.data?.type !== 'catalog:ready') return;
+    loaded = true;
+    if (shown !== current) post(current, 'forward');
+    if (!pages.includes(e.data.page) || e.data.page === page) return;
     page = e.data.page;
     sync();
   });

@@ -43,7 +43,7 @@ const GROUPS = [
   ['Move', [['motion', 'page and section entrances, ambient animations, transitions, timing and easing'], ['interaction', 'micro-interactions: hover/press feedback, toggles, menus, focus rings, cursor']]],
 ];
 const CATEGORIES = GROUPS.flatMap(([, cs]) => cs.map(([c]) => c));
-const label = (c) => (c === 'interaction' ? 'Micro-interactions' : c);
+const label = (c) => (c === 'interaction' ? 'micro-interactions' : c);
 const COVERS = ['cover.svg']; // the style's square cover art (raster art goes inside it as a data-URI <image>)
 const LEVELS = ['sourced', 'derived', 'default'];
 const PART_NAMES = ['tokens', ...CATEGORIES];

@@ -131,65 +131,129 @@ async function waitForStyleRequests() {
   } while (pending !== requestedSwap);
 }
 
-function loadSheets(hrefs) {
-  // media="not all" downloads and parses a sheet without applying it. Inserted in order right after base.css.
-  let prev = document.getElementById('base');
-  const links = [];
-  const ready = hrefs.map((href) => {
-    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href, media: 'not all' });
-    links.push(link);
-    prev.after(link);
-    prev = link;
-    return new Promise((ok, fail) => { link.onload = () => ok(link); link.onerror = () => fail(new Error(`Could not load ${href}`)); });
-  });
-  return Promise.all(ready).catch((err) => {
-    for (const link of links) link.remove();
-    throw err;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const sheetCache = new Map();
+const fontLinks = new Set();
+
+function ensureFontSheet(url) {
+  if (fontLinks.has(url)) return;
+  fontLinks.add(url);
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: url });
+  document.head.append(link);
+}
+
+// Rebase relative url(...) inside a fetched stylesheet so it works inside an inline <style>.
+function rebaseCss(css, baseUrl) {
+  return css.replace(/url\(\s*(['"]?)([^)'"]+)\1\s*\)/gi, (full, q, raw) => {
+    const trimmed = raw.trim();
+    if (!trimmed || /^(?:data:|https?:|\/\/|#|\/)/i.test(trimmed)) return full;
+    try { return `url("${new URL(trimmed, baseUrl).pathname}")`; } catch { return full; }
   });
 }
 
+// Fetch same-origin style CSS and hoist external @import (e.g. Google Fonts) into non-blocking <link>s
+// so slow or cold font downloads can never freeze or abort a View Transition.
+async function fetchSheet(href) {
+  if (sheetCache.has(href)) return sheetCache.get(href);
+  const promise = (async () => {
+    const res = await fetch(href);
+    if (!res.ok) throw new Error(`Could not load ${href}`);
+    let css = await res.text();
+    const imports = [];
+    css = css.replace(/@import\s+(?:url\(\s*)?['"]([^'"]+)['"]\s*\)?[^;]*;/gi, (full, url) => {
+      if (/^https?:\/\//i.test(url)) { imports.push(url); return ''; }
+      return full;
+    });
+    const baseUrl = new URL(href, location.href);
+    return { css: rebaseCss(css, baseUrl), imports };
+  })().catch((err) => {
+    sheetCache.delete(href);
+    throw err;
+  });
+  sheetCache.set(href, promise);
+  return promise;
+}
+
+function loadSheets(hrefs) {
+  return Promise.all(hrefs.map(fetchSheet)).then((entries) => {
+    for (const entry of entries) for (const url of entry.imports) ensureFontSheet(url);
+    return entries.map((entry) => {
+      const style = document.createElement('style');
+      style.textContent = entry.css;
+      return style;
+    });
+  });
+}
+
+function updateSlant() {
+  const slant = Math.round(Math.min(innerHeight * 0.36, innerWidth * 0.42));
+  const angle = (Math.atan2(slant, Math.max(1, innerHeight)) * 180) / Math.PI;
+  root.style.setProperty('--vt-slant', `${slant}px`);
+  root.style.setProperty('--vt-angle', `${angle.toFixed(2)}deg`);
+}
+
+let activeLine = null;
+
 async function setStyle({ slug, href, direction, palette }) {
   const seq = ++swapSeq;
-  // Import behaviour up front; styles can defer heavy scene work until after the wipe.
+  // Fetch CSS and behaviour up front; external fonts load asynchronously in <head>.
   const [next, mods] = await Promise.all([href || slug ? loadSheets(href ? [href] : layers(slug).map(styleHref)) : [], loadBehaviour(slug)]);
-  // Finish the previous callback and remove its named edge before capturing another view.
-  if (seq === swapSeq && activeSwap) {
-    activeSwap.transition?.skipTransition();
-    await activeSwap.done.catch(() => {});
-  }
-  if (seq !== swapSeq) { for (const l of next) l.remove(); return false; }
+  if (seq !== swapSeq) return false;
 
+  // Cancel any in-flight transition cleanly without letting a stuck promise deadlock the new swap.
+  if (activeSwap) {
+    activeSwap.transition?.skipTransition();
+    activeLine?.remove();
+    activeLine = null;
+    await Promise.race([activeSwap.done.catch(() => {}), sleep(80)]);
+  }
+  if (seq !== swapSeq) return false;
+
+  updateSlant();
   const animate = 'startViewTransition' in document && !reduceMotion.matches && !isStatic && !document.hidden;
-  // browsers without transition types (older Safari/Firefox, some phone browsers) get the direction from an attribute
   const typed = typeof ViewTransition !== 'undefined' && 'types' in ViewTransition.prototype;
   const dir = direction === 'back' ? 'back' : 'forward';
   let line, transition, afterReveal;
+
   const swap = async () => {
-    if (seq !== swapSeq) { for (const l of next) l.remove(); return; }
+    if (seq !== swapSeq) return;
     unmountBehaviour(reduceMotion.matches ? undefined : afterReveal);
     for (const id of ['skin', 'skin-variant']) document.getElementById(id)?.remove();
     if (palette) root.dataset.palette = palette;
     else delete root.dataset.palette;
-    next.forEach((l, i) => { l.id = i ? 'skin-variant' : 'skin'; l.media = 'all'; });
+    let prev = document.getElementById('base');
+    next.forEach((el, i) => {
+      el.id = i ? 'skin-variant' : 'skin';
+      prev.after(el);
+      prev = el;
+    });
     currentSlug = slug;
     syncPageLinks();
-    void document.body.offsetHeight; // lay out with the new sheet so its fonts start loading
-    await document.fonts.ready;
+    void document.body.offsetHeight;
+    // Give already-cached or fast fonts a brief window, but never freeze or time out the transition.
+    await Promise.race([document.fonts.ready, sleep(90)]);
+    if (seq !== swapSeq) return;
     refreshTokens();
     runBehaviour(mods, slug, reduceMotion.matches ? undefined : afterReveal?.then(waitForStyleRequests));
     if (animate && !reduceMotion.matches) {
+      activeLine?.remove();
       line = Object.assign(document.createElement('div'), { id: 'vt-line' });
       line.setAttribute('aria-hidden', 'true');
       document.body.append(line);
+      activeLine = line;
     }
   };
 
   if (animate) {
     if (!typed) root.dataset.vtDir = dir;
-    transition = typed ? document.startViewTransition({ update: swap, types: [dir] }) : document.startViewTransition(swap);
-    // Skips reject ready, but finished waits for even a skipped update to settle.
-    transition.ready.catch(() => {});
-    afterReveal = transition.finished.catch(() => {});
+    try {
+      transition = typed ? document.startViewTransition({ update: swap, types: [dir] }) : document.startViewTransition(swap);
+      transition.ready.catch(() => { line?.remove(); if (activeLine === line) activeLine = null; });
+      afterReveal = transition.finished.catch(() => {});
+    } catch {
+      transition = null;
+      if (!typed) delete root.dataset.vtDir;
+    }
   }
   const done = (async () => {
     try {
@@ -199,12 +263,13 @@ async function setStyle({ slug, href, direction, palette }) {
       if (transition) {
         await afterReveal;
         line?.remove();
-        if (!typed) delete root.dataset.vtDir;
+        if (activeLine === line) activeLine = null;
+        if (!typed && seq === swapSeq) delete root.dataset.vtDir;
       }
-      activeSwap = null;
+      if (activeSwap?.seq === seq) activeSwap = null;
     }
   })();
-  activeSwap = { transition, afterReveal, done };
+  activeSwap = { seq, transition, afterReveal, done };
   await done;
   return seq === swapSeq;
 }

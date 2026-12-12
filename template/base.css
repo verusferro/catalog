@@ -138,6 +138,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   scrollbar-width: var(--scrollbar-width);
   caret-color: var(--caret);
@@ -1813,33 +1815,40 @@ html.is-static body { pointer-events: none; }
    forward sweeps right to left, back left to right (fixed chrome timing, not a style token). The line (#vt-line, added by
    template.js for the swap only) has its own transition name and is drawn in the new style's accent. */
 @keyframes vt-reveal-forward {
-  from { clip-path: polygon(calc(100% + 36vh) 0, 100% 0, 100% 100%, 100% 100%); }
-  to { clip-path: polygon(0 0, 100% 0, 100% 100%, -36vh 100%); }
+  from { clip-path: polygon(calc(100% + var(--vt-slant, 36vh)) 0, calc(100% + var(--vt-slant, 36vh)) 0, 100% 100%, 100% 100%); }
+  to { clip-path: polygon(0 0, calc(100% + var(--vt-slant, 36vh)) 0, 100% 100%, calc(var(--vt-slant, 36vh) * -1) 100%); }
 }
 @keyframes vt-reveal-back {
-  from { clip-path: polygon(0 0, 0 0, -36vh 100%, 0 100%); }
-  to { clip-path: polygon(0 0, calc(100% + 36vh) 0, 100% 100%, 0 100%); }
+  from { clip-path: polygon(0 0, 0 0, calc(var(--vt-slant, 36vh) * -1) 100%, calc(var(--vt-slant, 36vh) * -1) 100%); }
+  to { clip-path: polygon(0 0, calc(100% + var(--vt-slant, 36vh)) 0, 100% 100%, calc(var(--vt-slant, 36vh) * -1) 100%); }
 }
-@keyframes vt-line-forward { from { translate: calc(100vw + 18vh) 0; } to { translate: -18vh 0; } }
-@keyframes vt-line-back { from { translate: -18vh 0; } to { translate: calc(100vw + 18vh) 0; } }
+@keyframes vt-line-forward { from { translate: calc(100vw + var(--vt-slant, 36vh) / 2) 0; } to { translate: calc(var(--vt-slant, 36vh) / -2) 0; } }
+@keyframes vt-line-back { from { translate: calc(var(--vt-slant, 36vh) / -2) 0; } to { translate: calc(100vw + var(--vt-slant, 36vh) / 2) 0; } }
 #vt-line {
   position: fixed;
-  inset: -10vh auto auto 0;
+  inset: 50% auto auto 0;
   inline-size: 3px;
-  block-size: 120vh;
-  rotate: 19.8deg; /* atan(36vh / 100vh): the same slant as the clip edge */
+  block-size: 130vh;
+  margin-block-start: -65vh;
+  rotate: var(--vt-angle, 19.8deg);
+  transform-origin: center;
   background: var(--c-accent, #fff);
   box-shadow: 0 0 0 2px var(--c-bg, #000), 0 0 0 3px var(--c-fg, #fff); /* readable on any page: accent core, bg and fg rings */
   pointer-events: none;
   view-transition-name: vt-line;
 }
-::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(root) { animation: none; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  object-fit: none;
+  object-position: top left;
+}
 ::view-transition-new(root), ::view-transition-group(vt-line) {
   animation-duration: 650ms;
   animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   animation-fill-mode: both;
 }
-::view-transition-new(root) { mix-blend-mode: normal; }
 ::view-transition-new(vt-line) { animation: none; }
 html:active-view-transition-type(forward)::view-transition-new(root) { animation-name: vt-reveal-forward; }
 html[data-vt-dir=forward]::view-transition-new(root) { animation-name: vt-reveal-forward; }
