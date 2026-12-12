@@ -115,6 +115,14 @@ for (const [host, p] of Object.entries(pick.use.behavior.presentations)) {
 }
 const origin = pick.use.sources.map((id) => byId.get(id)).filter(Boolean);
 ok(origin.length && origin.every((s) => /^https?:/.test(s.url)), `${pick.slug}: no resolvable source with an original link`);
+// components: every declared one must resolve to fetchable markup, CSS, dependencies, module, mount helper and demo
+const comps = [...docs.values()].flatMap((d) => Object.entries(d.use.components ?? {}).map(([h, c]) => [d.slug, h, c]));
+for (const [slug, h, c] of comps) {
+  await all([c.markup, ...c.css, ...c.needs, c.js.module, c.runtime, c.demo]);
+  ok((await get(c.markup)).body.includes(`data-component="${h}"`), `${slug}: ${c.markup} is not the ${h} host`);
+  ok((await get(c.runtime)).body.includes('export function present'), `${c.runtime}: no present export`);
+}
+ok(comps.length, 'no style declares a reusable component');
 
 console.log(`Cold start: ${base}/ -> ${flat.length} style layer(s), ${srcs.length} source(s), ${seen.size} URLs fetched`);
 console.log(`Reuse: ${pick.slug} ${cat}: ${pick.use.parts[cat].css.join(' + ')} (+ tokens, ${needs.length} dependency file(s), ${pick.use.assets.length} asset(s)) -> ${dir}`);

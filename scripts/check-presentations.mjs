@@ -162,6 +162,20 @@ try {
   await noScene.close();
   console.log('Snow camera trip, swap cleanup and no-WebGL fallback');
 
+  // A pilot control on its own, mixed with another style's tokens: the frame mounts, the product links survive.
+  const demo = await browser.newPage({ baseURL: origin });
+  const demoErrors = [];
+  demo.on('pageerror', (e) => demoErrors.push(String(e)));
+  await demo.goto('/styles/hex-rooms/blog/components/page-switch.html?tokens=y2k-snow');
+  await demo.locator('html[data-presentation-ready]').waitFor();
+  assert.equal(await demo.locator('[data-component="page-switch"][data-presented] .hx-rail a').count(), 3, 'Mixed component: the rail must carry all three links');
+  assert.deepEqual(await demo.locator('.hx-rail a').evaluateAll((a) => a.map((x) => x.getAttribute('href'))), ['/template/index.html', '/template/app.html', '/template/specimen.html']);
+  assert.equal(await demo.locator('link[href*="/y2k-snow/parts/tokens.css"]').count(), 1, 'Mixed component: tokens not swapped');
+  assert.equal(await demo.locator('canvas').count(), 0);
+  assert.deepEqual(demoErrors, []);
+  await demo.close();
+  console.log('Pilot component reused on its own and mixed with other tokens');
+
   // Pilots and palettes share one document: a chosen palette survives a trip through both pilots,
   // and each swap leaves exactly one scene canvas and no foreign presentation behind.
   await page.goto('/?style=blue-dither&palette=dark');

@@ -97,6 +97,10 @@ Each function receives one placeholder per direct child element in document orde
 
 The frame is installed before behavior runs, including static and reduced-motion modes. Teardown stops behavior first, restores the original controls in order, then removes the frame and marker. Prefer `moveBefore` for state; the fallback moves the same nodes and restores focus. Do not put live browsing contexts in movable hosts. Missing or invalid frames leave the shared default usable. Keep behavior and any extra listeners in the lifecycle below.
 
+**Reuse outside the template.** The build publishes each host's markup at `/template/components/<host>.html`, the runtime's mount helper as `/template/present.js`, and per style a working demo at `/styles/<slug>/components/<host>.html` (`?tokens=<slug>` swaps in another style's tokens). `use.components.<host>` in the style's JSON lists the markup, CSS in load order, files the CSS loads, the module and its export key. Importing `presentations` alone never runs the style's default `mount`, so a scene stays out. Keep a presentation free of scene state so it works on its own.
+
+**Implementation, separate from evidence.** Each part in `use.parts` also says how it is built: `themed` (CSS over the shared markup), `structural` (a presentation rearranges the component's own nodes; components only) or `standalone` (`style.js` draws its own, scene only). Coverage levels (`sourced`, `derived`, `default`) still say where the design came from.
+
 ### Behavior
 
 Some styles are defined by how things behave, not only how they look (a tick-rail TOC that expands on hover, a cursor trail, a custom scroll indicator). CSS first: scroll-driven animations, `:has()`, `@starting-style`, `--read-progress` cover most of it. When CSS cannot, a style may ship `styles/<slug>/style.js`:

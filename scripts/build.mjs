@@ -600,7 +600,8 @@ function renderCoverage() {
       const part = s.partOf(c);
       const inherited = s.parent && !s.overrides.includes(c);
       const available = part.css || part.md || s.parent?.partOf(c).css || s.parent?.partOf(c).md || part.level !== 'default';
-      const tip = `${s.name} ${label(c)}: ${part.level}${inherited ? `, from ${s.parent.name}` : ''}`;
+      const impl = useOf(s).parts[c]?.implementation;
+      const tip = `${s.name} ${label(c)}: ${part.level}${impl && part.level !== 'default' ? `, ${impl}` : ''}${inherited ? `, from ${s.parent.name}` : ''}`;
       const mark = `<span class="lv" aria-hidden="true"></span><span class="visually-hidden">${part.level}${inherited ? ' (inherited)' : ''}</span>`;
       return `<td class="lv-${part.level}${groupStart.has(c) ? ' group-start' : ''}"${inherited ? ' data-inherited' : ''}>${available ? `<a href="${s.urls.page}#coverage-${c}" title="${esc(tip)}">${mark}</a>` : `<span title="${esc(tip)}">${mark}</span>`}</td>`;
     }).join('');
