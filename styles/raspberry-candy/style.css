@@ -227,6 +227,8 @@ h3, h4 { font-family: var(--font-body); font-weight: 800; letter-spacing: -0.01e
 .page-nav-links { font-size: var(--fs-base); font-weight: 600; gap: calc(var(--sp) * 2); }
 .page-nav-links a { color: var(--c-fg); padding: 0.45rem 0.85rem; border-radius: var(--r-pill); transition: background-color var(--dur-1); }
 .page-nav-links a:hover { color: var(--c-fg); background: var(--rc-tint); }
+[data-page="specimen"] .page-nav-links { gap: calc(var(--sp) * 1); font-size: var(--fs-xs); }
+[data-page="specimen"] .page-nav-links a { padding: 0.35rem 0.5rem; }
 .page-switch { background: var(--c-surface-2); border-radius: var(--r-pill); border: 0; padding: 4px; }
 .page-switch a { border-radius: var(--r-pill); font-weight: 700; color: var(--c-fg); }
 .page-switch a[aria-current="page"] { color: var(--rc-on-ink); background: var(--rc-ink); box-shadow: 0 0 0 3px var(--rc-paper); }

@@ -358,6 +358,7 @@ figcaption, .hero-note, .tooltip, .kbd-hint, .reading-figure figcaption, .patter
 .brand-mark { fill: var(--c-fg); }
 .brand-ring { stroke: var(--c-accent-2); stroke-width: 2.2; }
 .page-nav-links { justify-content: center; gap: calc(var(--sp) * 9); font-size: var(--fs-sm); }
+[data-page="specimen"] .page-nav-links { justify-content: flex-start; gap: calc(var(--sp) * 3); font-size: var(--fs-xs); }
 .page-nav-links a { position: relative; color: var(--c-fg); font-family: var(--font-label); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; }
 /* the 10 px ink dash that grows from the centre of a nav word, measured */
 .page-nav-links a::after, .breadcrumbs a::after, .footer-links a::after {
@@ -993,8 +994,8 @@ kbd { background: var(--db-lit); border: 0; border-radius: 6px; box-shadow: 0 1p
 .avatar:hover { rotate: -6deg; translate: 0 -3px; }
 .brand .icon, .brand img, .brand svg { transition: rotate var(--dur-2) var(--ease-emph), scale var(--dur-2) var(--ease-emph); }
 .brand:hover :is(.icon, img, svg) { rotate: -14deg; scale: 1.12; }
-.friend-list li, .achievement-list li, .notifications li, .downloads li { transition: translate var(--dur-2) var(--ease-emph), background-color var(--dur-1) var(--ease-out); }
-:is(.friend-list, .achievement-list, .notifications, .downloads) li:hover { translate: 4px 0; background-color: var(--db-tile); border-radius: var(--r-sm); }
+.friend-list li, .achievement-list li, .notifications li { transition: translate var(--dur-2) var(--ease-emph), background-color var(--dur-1) var(--ease-out); }
+:is(.friend-list, .achievement-list, .notifications) li:hover { translate: 4px 0; background-color: var(--db-tile); border-radius: var(--r-sm); }
 .achievement-list li:hover .achievement-mark { animation: db-pop 500ms linear 1; }
 .stat { transition: scale var(--dur-2) var(--ease-emph); }
 .stat:hover { scale: 1.02 0.98; }

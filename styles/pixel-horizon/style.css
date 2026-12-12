@@ -205,6 +205,7 @@ main .showcase:not([data-section="hero"]) { counter-increment: ph-section; }
   color: var(--ph-dim);
 }
 :is(.page-nav-links, .page-switch) a:is(:hover, [aria-current]) { color: var(--c-fg); }
+[data-page="specimen"] .page-nav-links { gap: calc(var(--sp) * 2.5); }
 .page-switch a[aria-current] {
   background: none;
   box-shadow: none;

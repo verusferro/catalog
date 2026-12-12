@@ -123,6 +123,8 @@ body:not([data-page="app"]) .section-head::after { content: ""; display: block; 
 .page-nav-links { gap: calc(var(--sp) * 2); }
 .page-nav-links a { padding: calc(var(--sp) * 1.5) calc(var(--sp) * 4); border-radius: 999px; color: var(--c-fg); font-style: italic; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; transform: skewX(-10deg); }
 .page-nav-links a:hover { color: #fff; background: var(--y-pill); box-shadow: var(--y-ring); }
+[data-page="specimen"] .page-nav-links { gap: calc(var(--sp) * 0.75); }
+[data-page="specimen"] .page-nav-links a { padding: calc(var(--sp) * 1) calc(var(--sp) * 1.5); font-size: var(--fs-xs); letter-spacing: 0.01em; }
 .page-switch { padding: 3px; gap: 3px; background: #fff; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--c-border); }
 .page-switch a { padding: calc(var(--sp) * 1) calc(var(--sp) * 3.5); border-radius: 999px; font-style: italic; transform: skewX(-10deg); }
 .page-switch a:hover { color: var(--y-ink); background: #e4ecff; }
@@ -341,7 +343,7 @@ dialog.dialog::backdrop { background: rgb(214 227 252 / 0.7); backdrop-filter: b
 .code { color: #dfe8ff; background: #1c2a63; border-radius: var(--r-md); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--y-sky-2); }
 kbd { color: var(--y-ink); background: var(--y-glass); border: 2px solid var(--y-sky); border-bottom-width: 4px; border-radius: 8px; font-weight: 700; }
 .phone { border-radius: 2.4rem; border: 4px solid #fff; box-shadow: 0 0 0 3px var(--y-sky), var(--shadow-3); }
-.notifications li, .downloads li, .friend-list li, .achievement-list li { border-radius: var(--r-sm); }
+.notifications li, .friend-list li, .achievement-list li { border-radius: var(--r-sm); }
 .achievement-list li.is-unlocked .achievement-mark { color: #6a3d00; background: var(--y-gold); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #f5b52a; }
 .friend-list li.is-online::before, .is-online .avatar::after { background: var(--c-success); }
 .clock { font-style: italic; color: var(--y-ink); }
@@ -446,10 +448,10 @@ a.card:active, .card.game:active, .hero-season:active { translate: 0 0; scale: 1
 .badge, .tag, .avatar { transition: scale var(--dur-2) var(--ease-emph), rotate var(--dur-2) var(--ease-emph); }
 .badge:hover, .tag:hover { scale: 1.12 0.92; }
 .avatar:hover { rotate: -8deg; scale: 1.1; }
-.stat, .quotes blockquote, .friend-list li, .achievement-list li, .downloads li, .notifications li { transition: translate var(--dur-2) var(--ease-emph), scale var(--dur-2) var(--ease-emph), background-color var(--dur-1); }
+.stat, .quotes blockquote, .friend-list li, .achievement-list li, .notifications li { transition: translate var(--dur-2) var(--ease-emph), scale var(--dur-2) var(--ease-emph), background-color var(--dur-1); }
 .stat:hover { scale: 1.03 0.98; }
 .quotes blockquote:hover { translate: 0 -4px; rotate: -0.5deg; }
-:is(.friend-list, .achievement-list, .downloads, .notifications) li:hover { translate: 5px 0; background-color: #e9f0ff; }
+:is(.friend-list, .achievement-list, .notifications) li:hover { translate: 5px 0; background-color: #e9f0ff; }
 .brand-mark { transition: rotate var(--dur-3) var(--ease-emph), scale var(--dur-2) var(--ease-emph); }
 .brand:hover .brand-mark { rotate: 180deg; scale: 1.2; }
 .page-switch a, .page-nav-links a { transition: background var(--dur-1), color var(--dur-1), scale var(--dur-2) var(--ease-emph); }
