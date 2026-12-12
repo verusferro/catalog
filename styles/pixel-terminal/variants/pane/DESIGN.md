@@ -63,6 +63,7 @@ Radius 0, 2px solid ink borders. Table heads are blue bars.
 ## Motion & Micro-interaction
 
 - Scene: the pen draws a blue stroke over seven seconds then clears; chart bars breathe; the globe turns; the clock shows the real time with a ticking second hand. Every nine seconds the cursor walks to the clock's title bar, drags the pane up and across the others, drops it and walks back.
+- The home page's season card is a pane: a blue title bar with the yellow square, draggable by it with a mouse or pen, moved with shift+arrows while focused, Escape resets. Touch scrolls as usual. [src: x-2129033440440017207 pane app, cursor drags the clock pane]
 - Hover turns buttons, tabs, rows and pagination yellow; press drops the button into its shadow.
 - Below 480px the scene is a square window above the copy (parent rule); the scene redraws at 2 to 3 css px per pixel. The panes centre in the square.
 

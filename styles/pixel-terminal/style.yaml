@@ -1,7 +1,7 @@
 name: Pixel Terminal
 summary: Terminal apps in a macOS window with pixel display type, block-cell bars and dotted charts, on deep navy, plus five palettes and a beige-pane variant.
 status: published
-version: 4
+version: 5
 created: 2026-12-11
 updated: 2026-12-12
 dark: true
@@ -117,3 +117,6 @@ history:
   - version: 4
     date: 2026-12-12
     summary: "Improved contrast in controls, charts, alerts and scrollbars; scenes pause offscreen, and loaders and the frame counter respect reduced motion."
+  - version: 5
+    date: 2026-12-12
+    summary: "A terminal status line along the bottom edge: key hints for the real page links, search and scrolling (1 2 3, /, j, k, g) that work from the keyboard, with the fps readout on its right. Phones keep only the fps readout."

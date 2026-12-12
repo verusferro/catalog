@@ -185,3 +185,10 @@ kbd { background: var(--c-surface); border: 2px solid var(--c-fg); box-shadow: 0
 .game:hover,
 .hero-season:hover { box-shadow: 5px 5px 0 var(--pt-shadow); }
 
+/* the season card is a pane: blue title bar with the yellow square, draggable (style.js) */
+.hero-season { position: relative; transform: translate(var(--pane-x, 0), var(--pane-y, 0)); padding-top: 18px; }
+.hero-season::before { content: ""; position: absolute; inset: 0 0 auto; height: 16px; background: linear-gradient(var(--c-accent-2), var(--c-accent-2)) 4px 4px / 8px 8px no-repeat, var(--c-accent); border-bottom: 2px solid var(--c-border); cursor: grab; }
+@media (pointer: fine) { .hero-season:hover::before { background-color: var(--pt-accent-hi); } }
+.hero-season.is-dragging { z-index: 5; translate: 0 0; box-shadow: 8px 8px 0 var(--pt-shadow); }
+.hero-season.is-dragging::before { cursor: grabbing; }
+

@@ -40,13 +40,13 @@ What every palette shares [src: x-2129033440440017207]:
 3. **Cells, not curves.** Bars, ranges and meters are block cells with a 2px gap; charts are dotted lines and dithered bars; spinners and switches move in `steps()`.
 4. **Zero radius, hard shadows.** Sharp corners, a flat offset shadow that buttons press into.
 5. **Pixelated imagery.** Photos are pixelated to 5px cells, posterized to eight levels and overlaid with a cell grid; scenes are drawn at 3 to 6 css px per pixel.
-6. **A 60 fps readout** bottom right, measured from `requestAnimationFrame`, in every palette.
+6. **A status line** along the bottom edge, like the apps' key-hint footers (`enter send  ctrl+c quit ... 60 fps`): key hints on the left, a measured 60 fps readout on the right, in every palette [src: x-2129033440440017207 chat and logs apps]. The hints are live: `1 2 3` click the page-switch links, `/` focuses search, `j` `k` scroll, `g` goes to the top (`shift+g` bottom). The pressed key flashes. Keys are ignored inside fields and dialogs. Phones and touch screens show only the fps readout.
 7. **Step motion.** 5-step wipe on section enter, 4-step switches, 6-step accordions, block-cursor blink.
 
 ## Structure
 
 - `style.css`: everything is written against colour roles and helper tokens. The navy values sit in `:root`; each palette is a `:root[data-palette="<id>"]` block in `@category palette`, and its extra rules are scoped the same way inside the category they belong to.
-- `style.js`: pixelate filter for photos, fps readout, scene helpers (`runScene`, `tiny`, `mulberry`, `PX`), and a dynamic import of the active palette's scene from `assets/scenes/<id>.js` (navy when none is set). `assets/corridor.js` is the corridor renderer for vault and runner.
+- `style.js`: pixelate filter for photos, the status line (key hints, shortcuts and fps readout), scene helpers (`runScene`, `tiny`, `mulberry`, `PX`), and a dynamic import of the active palette's scene from `assets/scenes/<id>.js` (navy when none is set). `assets/corridor.js` is the corridor renderer for vault and runner.
 - Helper tokens a palette may set: `--pt-bright`, `--pt-dim`, `--pt-hero-bright`, `--pt-hero-dim`, `--pt-line-hi`, `--pt-select`, `--pt-chip`, `--pt-chip-ink`, `--pt-on-2`, `--pt-well`, `--pt-well-hi`, `--pt-track`, `--pt-track-2`, `--pt-faint`, `--pt-deep`, `--pt-me`, `--pt-shadow`, `--pt-accent-deep`, `--pt-accent-hi`, `--pt-danger-deep`, `--pt-danger-hi`, `--pt-cell-line`, `--pt-hero-bg`. A palette sets all of them; unset ones would fall back to navy.
 
 ## Colors

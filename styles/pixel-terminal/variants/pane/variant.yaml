@@ -1,7 +1,7 @@
 name: Pane
 summary: Beige retro desktop with blue title-bar panes, bevelled buttons and a dotted backdrop.
 status: published
-version: 2
+version: 3
 updated: 2026-12-12
 dark: false
 palette:
@@ -36,3 +36,6 @@ history:
   - version: 2
     date: 2026-12-12
     summary: "Marked the beige desktop as light and improved contrast on fields, controls, and charts across its palettes."
+  - version: 3
+    date: 2026-12-12
+    summary: "The season card on the home page is now a pane too: blue title bar with the yellow square, drag it with a mouse or pen, or move it with shift and the arrow keys; Escape puts it back."

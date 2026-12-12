@@ -1,4 +1,4 @@
-// Pixel Terminal: the pixelate filter for photos, a measured fps counter and the active palette's scene (assets/scenes/<palette>.js,
+// Pixel Terminal: the pixelate filter for photos, a terminal status line (key hints and a measured fps counter) and the active palette's scene (assets/scenes/<palette>.js,
 // navy when no palette is set). Also exports what the scenes build on (mulberry, PX, runScene, tiny).
 const CELL = 5; // css px per photo pixel (matches --pt-cell in style.css)
 
@@ -114,27 +114,72 @@ function pixelFilter(doc) {
   return () => holder.remove();
 }
 
-function fpsCounter(doc, still) {
-  const el = doc.createElement('div');
-  el.setAttribute('aria-hidden', 'true');
-  el.textContent = '60 fps';
-  el.style.cssText = 'position:fixed;right:12px;bottom:10px;z-index:40;padding:1px 6px;pointer-events:none;color:var(--pt-dim);background:color-mix(in srgb,var(--c-bg) 94%,transparent);font:13px "Departure Mono",monospace';
-  doc.body.append(el);
+// Terminal status line: key hints on the left (they drive the page's real links and fields), the fps readout on the right.
+function statusLine(doc, still) {
+  const bar = doc.createElement('div');
+  bar.className = 'pt-status';
+  bar.setAttribute('role', 'note');
+  const hints = doc.createElement('span');
+  hints.className = 'pt-keys';
+  hints.setAttribute('aria-label', 'Keyboard shortcuts');
+  const fps = doc.createElement('span');
+  fps.className = 'pt-fps';
+  fps.setAttribute('aria-hidden', 'true');
+  fps.textContent = '60 fps';
+  const links = [...doc.querySelectorAll('[data-component="page-switch"] a')];
+  const keys = new Map();
+  const hint = (key, label) => {
+    const k = doc.createElement('kbd');
+    k.textContent = key;
+    keys.set(key, k);
+    hints.append(k, doc.createTextNode(label + ' '));
+  };
+  links.forEach((a, i) => hint(String(i + 1), a.textContent.trim().toLowerCase()));
+  hint('/', 'search'); hint('j', 'down'); hint('k', 'up'); hint('g', 'top');
+  bar.append(hints, fps);
+  doc.body.append(bar);
+
+  let flashing = 0;
+  const flash = (key) => {
+    const k = keys.get(key);
+    if (!k) return;
+    k.classList.add('on');
+    clearTimeout(flashing);
+    flashing = setTimeout(() => k.classList.remove('on'), 160);
+  };
+  const win = doc.defaultView;
+  const onKey = (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    const t = e.target;
+    if (t.closest?.('input, textarea, select, [contenteditable], [role="dialog"], dialog[open]')) return;
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    const smooth = still ? 'auto' : 'smooth', step = Math.round(win.innerHeight * 0.3);
+    if (key >= '1' && key <= '9' && links[key - 1]) links[key - 1].click();
+    else if (key === '/') { const q = doc.querySelector('input[type="search"]'); if (!q) return; q.focus(); }
+    else if (key === 'j') win.scrollBy({ top: step, behavior: smooth });
+    else if (key === 'k') win.scrollBy({ top: -step, behavior: smooth });
+    else if (key === 'g') win.scrollTo({ top: e.shiftKey ? doc.documentElement.scrollHeight : 0, behavior: smooth });
+    else return;
+    e.preventDefault();
+    flash(e.shiftKey && key === 'g' ? 'g' : key);
+  };
+  doc.addEventListener('keydown', onKey);
+
   let raf = 0;
   if (!still) {
     let n = 0, t0 = performance.now();
     const tick = (t) => {
       n++;
-      if (t - t0 >= 500) { el.textContent = `${Math.min(60, Math.round((n * 1000) / (t - t0)))} fps`; n = 0; t0 = t; }
+      if (t - t0 >= 500) { fps.textContent = `${Math.min(60, Math.round((n * 1000) / (t - t0)))} fps`; n = 0; t0 = t; }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
   }
-  return () => { cancelAnimationFrame(raf); el.remove(); };
+  return () => { doc.removeEventListener('keydown', onKey); clearTimeout(flashing); cancelAnimationFrame(raf); bar.remove(); };
 }
 
 export default function mount({ doc, reducedMotion, isStatic }) {
-  const undo = [pixelFilter(doc), fpsCounter(doc, isStatic || reducedMotion)];
+  const undo = [pixelFilter(doc), statusLine(doc, isStatic || reducedMotion)];
   let gone = false;
   // a variant (e.g. pane) draws its own scene
   if (!doc.getElementById('skin-variant')) import(`./assets/scenes/${doc.documentElement.dataset.palette ?? 'navy'}.js`).then((m) => {

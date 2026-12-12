@@ -1,4 +1,5 @@
-// Pixel Terminal / pane: a beige desktop with four panes (paint, chart, globe, clock). A pointer drags the clock pane across the others.
+// Pixel Terminal / pane: a beige desktop with four panes (paint, chart, globe, clock). A pointer drags the clock pane across the others;
+// the real season card is a pane too: drag its title bar (mouse or pen), or move it with the arrow keys while focused, Escape puts it back.
 import { runScene, tiny } from '../style.js';
 
 const INK = '#1c1b22', BLUE = '#1f4fd0', YEL = '#f2b705', FACE = '#fbf9f2', GREY = '#7f869c';
@@ -74,5 +75,35 @@ export default function mount({ doc, reducedMotion, isStatic }) {
   }
   const lerp = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 
-  return runScene(canvas, { px: 3, isStatic, reducedMotion, frame });
+  const stopScene = runScene(canvas, { px: 3, isStatic, reducedMotion, frame });
+  const stopPane = dragPane(doc.querySelector('.hero-season'));
+  return () => { stopScene(); stopPane(); };
+}
+
+function dragPane(pane) {
+  if (!pane) return () => {};
+  const at = { x: 0, y: 0 }, set = () => { pane.style.setProperty('--pane-x', at.x + 'px'); pane.style.setProperty('--pane-y', at.y + 'px'); };
+  let from = null, moved = 0;
+  const down = (e) => {
+    if (e.pointerType === 'touch' || e.button !== 0 || e.offsetY > 16 * (pane.getBoundingClientRect().width / pane.offsetWidth)) return;
+    from = { x: e.clientX - at.x, y: e.clientY - at.y }; moved = 0;
+    pane.setPointerCapture(e.pointerId); pane.classList.add('is-dragging');
+  };
+  const move = (e) => { if (!from) return; moved = Math.max(moved, Math.hypot(e.clientX - from.x - at.x, e.clientY - from.y - at.y)); at.x = e.clientX - from.x; at.y = e.clientY - from.y; set(); };
+  const up = () => { from = null; pane.classList.remove('is-dragging'); };
+  const click = (e) => { if (moved > 4) { e.preventDefault(); e.stopPropagation(); } moved = 0; };
+  const key = (e) => {
+    const d = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key];
+    if (e.key === 'Escape') at.x = at.y = 0;
+    else if (d && e.shiftKey) { at.x += d[0]; at.y += d[1]; }
+    else return;
+    e.preventDefault(); set();
+  };
+  pane.addEventListener('pointerdown', down); pane.addEventListener('pointermove', move); pane.addEventListener('pointerup', up);
+  pane.addEventListener('pointercancel', up); pane.addEventListener('click', click, true); pane.addEventListener('keydown', key);
+  return () => {
+    pane.removeEventListener('pointerdown', down); pane.removeEventListener('pointermove', move); pane.removeEventListener('pointerup', up);
+    pane.removeEventListener('pointercancel', up); pane.removeEventListener('click', click, true); pane.removeEventListener('keydown', key);
+    pane.classList.remove('is-dragging'); pane.style.removeProperty('--pane-x'); pane.style.removeProperty('--pane-y');
+  };
 }
