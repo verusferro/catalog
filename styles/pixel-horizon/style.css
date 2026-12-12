@@ -40,7 +40,6 @@
   --ph-hero-poster: url(/styles/pixel-horizon/assets/horizon-cyan.png?v=2);
   --ph-hero-pose: rotate(180deg);
   --ph-poster-pose: scaleX(-1);
-  --ph-copy-shade: radial-gradient(ellipse at center, rgb(5 5 7 / 0.96) 0 48%, rgb(5 5 7 / 0.86) 62%, transparent 79%);
   --ph-field-border: #66666b;
   --ph-focus-halo: color-mix(in srgb, var(--c-focus) 20%, transparent);
   --ph-dither-ink: color-mix(in srgb, var(--c-accent) 25%, transparent);
@@ -136,7 +135,6 @@
   --ph-hero-poster: url(/styles/pixel-horizon/assets/horizon-magenta.png?v=2);
   --ph-hero-pose: scaleY(-1);
   --ph-poster-pose: none;
-  --ph-copy-shade: none;
   --ph-terminal: #09090b;
 }
 
@@ -295,15 +293,6 @@ main > .showcase:not([data-section="hero"], .band) .section-head,
 .band:has(.ph-planet.ph-live)::before { visibility: hidden; }
 /* the horizon replaces the key art, as on the source landing pages */
 [data-section="hero"] .hero-art { display: none; }
-.hero-copy { position: relative; isolation: isolate; }
-.hero-copy::before {
-  content: "";
-  position: absolute;
-  inset: -3rem -4rem;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--ph-copy-shade);
-}
 [data-section="hero"] :is(.hero, .hero-copy, .hero-season) { image-rendering: auto; }
 .hero-season { background: color-mix(in oklab, var(--ph-terminal) 88%, transparent); backdrop-filter: blur(18px) saturate(170%); box-shadow: var(--shadow-3); }
 .band {
@@ -681,16 +670,19 @@ canvas.scene { transform: var(--ph-hero-pose); }
 @keyframes ph-flap { 25% { transform: scaleY(0.45) translateY(8%); } 55% { transform: scaleY(1.18); } 80% { transform: scaleY(0.92); } }
 @keyframes ph-ping { 0% { box-shadow: 0 0 rgb(52 228 201 / 0.55); } 70%, to { box-shadow: 0 0 0 0.6em rgb(52 228 201 / 0); } }
 @keyframes ph-sweep { 0% { text-shadow: none; background-position: 100% 0; } 8% { text-shadow: 0 0 16px rgb(143 155 255 / 0.65); } 18%, to { text-shadow: none; background-position: 0 0; } }
+.hero-note {
+  width: fit-content;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--r-sm);
+  background: rgb(5 5 7 / 0.78);
+  border: 1px solid var(--ph-line-subtle);
+  backdrop-filter: blur(8px);
+  color: #d8dae0;
+}
 @media (prefers-reduced-motion: no-preference) {
   .brand:hover .brand-ring { animation: ph-flap 900ms var(--ease-out); transform-box: fill-box; transform-origin: 50% 80%; }
   .badge-success::before { animation: ph-ping 2600ms var(--ease-out) infinite; }
-  .hero-note {
-    background: linear-gradient(100deg, var(--ph-dim) 30%, var(--c-fg) 50%, var(--ph-dim) 70%) 100% 0 / 320% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: ph-rise 600ms var(--ease-out) calc(var(--i, 0) * 45ms + 40ms) both, ph-sweep 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  }
+  .hero-note { animation: ph-rise 600ms var(--ease-out) calc(var(--i, 0) * 45ms + 40ms) both; }
 }
 
 /* @category interaction */
