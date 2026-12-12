@@ -393,6 +393,9 @@ body:not([data-page="index"])::before {
   opacity: 0.16;
   transform: var(--ph-poster-pose);
 }
+/* the live horizon (style.js) replaces the still once it has presented a frame */
+body:has(> .ph-backdrop.ph-live)::before { visibility: hidden; }
+.ph-backdrop { position: fixed; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; opacity: 0.2; transform: var(--ph-hero-pose); }
 
 /* @category components */
 .btn {
@@ -749,8 +752,8 @@ kbd {
 /* WebGPU and the poster share the source site's orientation. */
 .ph-planet { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; transform: scaleY(-1); }
 canvas.scene { transform: var(--ph-hero-pose); }
-:is(canvas.scene, .ph-planet) { visibility: hidden; image-rendering: pixelated; }
-:is(canvas.scene, .ph-planet).ph-live { visibility: visible; }
+:is(canvas.scene, .ph-planet, .ph-backdrop) { visibility: hidden; image-rendering: pixelated; }
+:is(canvas.scene, .ph-planet, .ph-backdrop).ph-live { visibility: visible; }
 @keyframes ph-planet-in { from { opacity: 0; } }
 @keyframes ph-flap { 25% { transform: scaleY(0.45) translateY(8%); } 55% { transform: scaleY(1.18); } 80% { transform: scaleY(0.92); } }
 @keyframes ph-ping { 0% { box-shadow: 0 0 rgb(52 228 201 / 0.55); } 70%, to { box-shadow: 0 0 0 0.6em rgb(52 228 201 / 0); } }

@@ -17,6 +17,14 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
   const visible = new Set();
   const hero = doc.querySelector('canvas.scene');
   if (hero) targets.set(hero.parentElement, { canvas: hero, hue: root.dataset.palette === 'omp' ? 41 : 329 });
+  else if (doc.body.dataset.page !== 'index') {
+    // App and specimen have no scene canvas: draw the same horizon as a dim fixed backdrop of our own.
+    const canvas = doc.createElement('canvas');
+    canvas.className = 'ph-backdrop';
+    canvas.setAttribute('aria-hidden', 'true');
+    doc.body.append(canvas);
+    targets.set(canvas, { canvas, hue: root.dataset.palette === 'omp' ? 41 : 329, own: true });
+  }
   const band = doc.querySelector('.band');
   if (band) {
     const canvas = doc.createElement('canvas');

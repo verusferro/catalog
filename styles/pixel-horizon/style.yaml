@@ -1,9 +1,9 @@
 name: Pixel Horizon
 summary: Near-black dev-tool pages with a dithered planet horizon, three-tone grotesk headlines and a tick-mark reading rail.
 status: published
-version: 4
+version: 5
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 dark: true
 palette:
   - { name: Void, hex: "#050507", role: "page background (with grain)" }
@@ -84,3 +84,6 @@ history:
   - version: 4
     date: 2026-12-12
     summary: Paced the landing page like the reference, with a full-height hero and large section titles. The horizon now stays fixed and recedes as you scroll while sections rise in. The index rail is a boxed column that opens into labels and marks the section in view. App and specimen carry the horizon as a dim backdrop, and the renderer no longer starts without a WebGPU adapter.
+  - version: 5
+    date: 2026-12-13
+    summary: The animated horizon now also runs as the dim fixed backdrop on app and specimen; the still poster remains the fallback.
