@@ -428,26 +428,6 @@ canvas.scene {
   padding: 1.25rem;
 }
 
-/* The sun on the pointer lights the windows: hard dither-like rings over the page (style.js sets the vars). */
-:root { --ps-lx: 50%; --ps-ly: 30%; }
-html[data-ps-lamp] body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  background:
-    radial-gradient(circle at var(--ps-lx) var(--ps-ly),
-      color-mix(in srgb, var(--c-accent) 34%, transparent) 0 70px,
-      color-mix(in srgb, var(--ps-frame-mid) 22%, transparent) 70px 170px,
-      color-mix(in srgb, var(--ps-frame-outer) 18%, transparent) 170px 300px,
-      transparent 300px);
-  /* 2px checker dither, so the light reads as pixels rather than a soft gradient */
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='2' height='2' x='0' y='0'/%3E%3Crect width='2' height='2' x='2' y='2'/%3E%3C/svg%3E") 0 0 / 4px 4px;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='2' height='2' x='0' y='0'/%3E%3Crect width='2' height='2' x='2' y='2'/%3E%3C/svg%3E") 0 0 / 4px 4px;
-}
-html.is-static body::before { display: none; }
 
 /* @category layout */
 body > header.page-nav {

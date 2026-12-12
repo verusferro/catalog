@@ -114,8 +114,15 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     // beam: fit the width on phones, sit right of the copy on wide screens
     const s = Math.min(1, (w / h) * 0.62);
     beam.scale.setScalar(s * 0.92);
-    beam.position.x = w / h > 1.15 ? 2.4 * s : 0;
-    beam.position.y = w / h > 1.15 ? 0.9 : 3.3;
+    if (w / h > 1.15) beam.position.set(2.4 * s, 0.9, 0);
+    else {
+      // phones: centre it in the open band between the pinned bar and the title, never under the bar
+      const top = canvas.getBoundingClientRect().top;
+      const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
+      const title = document.querySelector('.hero-title')?.getBoundingClientRect().top ?? top + h * 0.3;
+      const mid = (Math.max(nav, top) + title) / 2 - top; // px from the canvas top
+      beam.position.set(0, (0.5 - mid / h) * 2 * 14 * Math.tan(Math.PI / 12), 0);
+    }
     rings.position.copy(beam.position);
     rings.scale.setScalar(s * 0.66);
   };

@@ -335,9 +335,11 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     floorMat.map = null; floorMat.color.set(0xf1f4fc); floorMat.needsUpdate = true;
     if (portrait) {
       // Fit the tower (about 6 x 2.1 units, centred at y 3) into the open band between the lede and the buttons.
-      const r = canvas.getBoundingClientRect();
-      const top = (document.querySelector('.hero-lede')?.getBoundingClientRect().bottom ?? r.top + H * 0.3) - r.top;
-      const bottom = (document.querySelector('.hero-actions')?.getBoundingClientRect().top ?? r.top + H * 0.7) - r.top;
+      // layout offsets, not client rects: the copy pops in with a transform, and a mid-animation rect puts the tower on the text
+      const yOf = (el) => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
+      const lede = document.querySelector('.hero-lede'), actions = document.querySelector('.hero-actions'), c0 = yOf(canvas);
+      const top = lede ? yOf(lede) + lede.offsetHeight - c0 : H * 0.3;
+      const bottom = actions ? yOf(actions) - c0 : H * 0.7;
       const ppw = Math.min(Math.max(bottom - top, 200) * 0.9 / 6, (0.8 * W) / 2.1);
       const d = H / (ppw * 2 * Math.tan(Math.PI / 9));
       const y = 3 + ((top + bottom) / 2 - H / 2) / ppw;
@@ -440,6 +442,7 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     timer = setTimeout(go, TRAVEL + 100, a);
   };
   const onOver = (e) => { if (!travel && !portrait && !tv) setFocus(byHash.get(linkOf(e)?.hash.slice(1)) ?? null); };
+  const onOut = (e) => { if (!travel && !tv && !e.relatedTarget) setFocus(null); };
 
   // ---- loop
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
@@ -495,6 +498,8 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
   io.observe(canvas);
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
+  const copy = document.querySelector('.hero-copy');
+  if (copy) ro.observe(copy); // web fonts and wrapping move the band the phone tower fits into
   document.addEventListener('visibilitychange', sync);
   if (!still) addEventListener('pointermove', onMove, { passive: true });
   if (!isStatic) {

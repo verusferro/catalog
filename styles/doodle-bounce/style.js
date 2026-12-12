@@ -5,7 +5,7 @@ const TARGETS = '.section-title, .card, .stat, .chart, .feature-media, .quotes b
 // Toys: a few loose blocks dropped on the hero's loader tiles. Throw them, poke them; they squash on every landing.
 // Desktop with a mouse only, and only in the two margins beside the 46rem column, so they never cover product content.
 const KINDS = [['ink', 1], ['sun', 1], ['paper', 1], ['pink', -1], ['sand', -1], ['paper', -1]];
-const G = 2600, BOUNCE = 0.5;
+const G = 1500, BOUNCE = 0.45;
 
 function mountToys(doc, hero) {
   const layer = doc.createElement('div');
@@ -54,13 +54,13 @@ function mountToys(doc, hero) {
           t.y = floor - t.r;
           t.vy = hit > 160 ? -hit * BOUNCE : 0;
           t.vx *= 0.9;
-          if (hit > 160) t.qv += Math.min(hit / 7000, 0.28) * 60; // landing squash
+          if (hit > 160) t.qv += Math.min(hit / 9000, 0.16) * 60; // landing squash
         } else if (t.y < t.r - 400) { t.y = t.r - 400; t.vy = 0; }
         if (t.round) t.a += (t.vx / t.r) * dt;
         else t.a += ((Math.max(-0.4, Math.min(0.4, t.vx / 1500))) - t.a) * Math.min(1, dt * 12);
       }
       // squash spring around rest
-      t.qv += (-260 * t.q - 18 * t.qv) * dt;
+      t.qv += (-260 * t.q - 30 * t.qv) * dt;
       t.q += t.qv * dt;
       const alive = t.held || Math.abs(t.vx) + Math.abs(t.vy) > 6 || t.y < floor - t.r - 0.5 || Math.abs(t.q) > 0.002 || Math.abs(t.qv) > 0.02;
       if (!alive) t.vx = t.vy = 0;
@@ -81,7 +81,7 @@ function mountToys(doc, hero) {
     }
     for (const t of toys) {
       t.y = Math.min(t.y, floor - t.r);
-      t.el.style.transform = `translate(${t.x.toFixed(1)}px, ${t.y.toFixed(1)}px) rotate(${t.a.toFixed(3)}rad) scale(${(1 + t.q).toFixed(3)}, ${(1 - t.q).toFixed(3)})`;
+      t.el.style.transform = `translate(${t.x.toFixed(1)}px, ${t.y.toFixed(1)}px) scale(${(1 + t.q).toFixed(3)}, ${(1 - t.q).toFixed(3)}) rotate(${t.a.toFixed(3)}rad)`;
     }
     if (busy) raf = requestAnimationFrame(step);
   };
@@ -115,8 +115,8 @@ function mountToys(doc, hero) {
     const { t } = drag;
     // a still hand leaves no throw; a tap pokes it into the air
     if (e.timeStamp - drag.pt > 80) t.vx = t.vy = 0;
-    if (drag.moved < 6) { t.vy = -900; t.vx = (Math.random() - 0.5) * 200; t.qv -= 5; }
-    t.vx = Math.max(-2200, Math.min(2200, t.vx)); t.vy = Math.max(-2200, Math.min(2200, t.vy));
+    if (drag.moved < 6) { t.vy = -650; t.vx = (Math.random() - 0.5) * 160; t.qv -= 5; }
+    t.vx = Math.max(-1300, Math.min(1300, t.vx)); t.vy = Math.max(-1300, Math.min(1300, t.vy));
     t.held = false;
     t.el.classList.remove('is-held');
     drag = null;

@@ -29,7 +29,7 @@ body::before {
 .library .game { border-radius: 0; border-inline-start: 4px solid var(--hx-line); }
 .library .game .card-media { aspect-ratio: 1.35; }
 @media (width < 60rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); padding-block-start: clamp(8rem, 28vw, 16rem); }
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block-start: clamp(11rem, 46vw, 16rem); }
   .hero-season { max-inline-size: 27rem; }
 }
 

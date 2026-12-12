@@ -1,4 +1,4 @@
-// Phosphor Sun: a pendulum sun-bulb hero scene lit onto the real hero boxes, plus a pointer-carried lamp over every page.
+// Phosphor Sun: a pendulum sun-bulb hero scene lit onto the real hero boxes.
 // Follows template/CONTRACT.md §4.
 
 const PALETTES = {
@@ -90,62 +90,6 @@ export default function mount({ doc, reducedMotion, isStatic, afterReveal }) {
   const cleanups = [];
   let disposed = false;
 
-  // --- The lamp: the sun hangs on the pointer and lights the windows (CSS overlay reads --ps-lx/--ps-ly).
-  // Fine pointers only; touch and static thumbnails never get it.
-  const fine = typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (fine && !isStatic) {
-    let tx = 0;
-    let ty = 0;
-    let lx = 0;
-    let ly = 0;
-    let raf = 0;
-    let seen = false;
-    const hero = doc.querySelector('[data-section="hero"]');
-    const apply = () => {
-      root.style.setProperty('--ps-lx', `${Math.round(lx)}px`);
-      root.style.setProperty('--ps-ly', `${Math.round(ly)}px`);
-    };
-    const step = () => {
-      raf = 0;
-      lx += (tx - lx) * 0.2;
-      ly += (ty - ly) * 0.2;
-      apply();
-      if (Math.abs(tx - lx) + Math.abs(ty - ly) > 0.8) raf = requestAnimationFrame(step);
-    };
-    const onLamp = (e) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      // the hero has its own bulb: the lamp only lights the rest of the page
-      const hb = hero?.getBoundingClientRect();
-      if (hb && tx >= hb.left && tx <= hb.right && ty >= hb.top && ty <= hb.bottom) {
-        delete root.dataset.psLamp;
-        seen = false;
-        return;
-      }
-      if (!seen) {
-        seen = true;
-        lx = tx;
-        ly = ty;
-        root.dataset.psLamp = '';
-      }
-      if (reducedMotion) {
-        lx = tx;
-        ly = ty;
-        apply();
-      } else if (!raf) raf = requestAnimationFrame(step);
-    };
-    const onLeave = () => { delete root.dataset.psLamp; seen = false; };
-    doc.addEventListener('pointermove', onLamp, { passive: true });
-    doc.documentElement.addEventListener('pointerleave', onLeave);
-    cleanups.push(() => {
-      doc.removeEventListener('pointermove', onLamp);
-      doc.documentElement.removeEventListener('pointerleave', onLeave);
-      if (raf) cancelAnimationFrame(raf);
-      delete root.dataset.psLamp;
-      root.style.removeProperty('--ps-lx');
-      root.style.removeProperty('--ps-ly');
-    });
-  }
 
   // --- Hero scene (index only)
   const canvas = doc.querySelector('canvas.scene');
@@ -348,19 +292,21 @@ export default function mount({ doc, reducedMotion, isStatic, afterReveal }) {
     for (let y = 0; y < vh; y += 3) ctx.fillRect(0, y, vw, 1);
     ctx.globalAlpha = 1;
 
-    // the light goes down first, so hardware and motes sit in it
-    drawHalo(cx, cy, r, t);
+    // the light goes down first, so hardware and motes sit in it. Phones get the fireflies only:
+    // at phone size the 4px bulb and its stepped halo read as a blocky smudge.
+    if (!layout.narrow) drawHalo(cx, cy, r, t);
 
     for (const c of layout.crt) {
       const d = Math.hypot(c.x + c.w / 2 - cx, c.y + c.h / 2 - cy);
       drawCrt(c, t, Math.max(0, 1 - d / (vw * 0.45)));
     }
 
-    // cord from the anchor with a small stepped sag
-    ctx.fillStyle = pal.crtEdge;
-    line(ax, 0, cx, cy - r - 6, 2);
-
-    drawBulb(cx, cy, r);
+    if (!layout.narrow) {
+      // cord from the anchor with a small stepped sag
+      ctx.fillStyle = pal.crtEdge;
+      line(ax, 0, cx, cy - r - 6, 2);
+      drawBulb(cx, cy, r);
+    }
 
     for (const m of motes) {
       const my = (((m.y - t * m.speed) % 1) + 1) % 1;

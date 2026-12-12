@@ -1,7 +1,7 @@
 name: Doodle Bounce
 summary: A white toy box of soft grey tiles, ink doodle lines and black pills, where everything pops in with squash and stretch.
 status: published
-version: 6
+version: 7
 created: 2026-12-11
 updated: 2026-12-12
 palette:
@@ -106,3 +106,6 @@ history:
   - version: 6
     date: 2026-12-12
     summary: Made the toys physical. Loose blocks drop onto the hero's loader tiles and can be thrown, poked and stacked with gravity and squash on every landing (desktop with a mouse). Pressed pills, round buttons, cards and tabs now spring back past rest on release, and the black pill sinks onto its edge when pressed.
+  - version: 7
+    date: 2026-12-13
+    summary: "Calmer toys: lower gravity and throw speed, softer squash, and squash now stays upright instead of turning with a rolling ball."

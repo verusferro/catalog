@@ -1,7 +1,7 @@
 name: Phosphor Sun
 summary: Deep plum-black pixel windows with 3-ring sun-gold frames, Terminus bitmap type, CRT scanlines and a glowing suspended bulb scene.
 status: published
-version: 2
+version: 3
 created: 2026-12-12
 updated: 2026-12-12
 dark: true
@@ -94,3 +94,6 @@ history:
   - version: 2
     date: 2026-12-12
     summary: The sun is now a light source. The hero bulb swings on its cord toward the pointer, lights the CRT stack placed on the real hero card and drifts fireflies toward it. On fine pointers the sun follows the cursor over the rest of the page as a dithered pool of light, a faint phosphor refresh band rolls down the screen, dialogue boxes gain a bobbing next marker, and pricing and launcher widgets become OS windows with title bars.
+  - version: 3
+    date: 2026-12-13
+    summary: "Removed the pointer-carried lamp over the page. Phones show the fireflies without the bulb, which read as a blocky smudge at that size."

@@ -1,7 +1,7 @@
 name: Snow Y2K
 summary: A bright snowy room of CRTs and blue cables, with skewed glossy pill buttons and chrome italic lettering.
 status: published
-version: 7
+version: 8
 created: 2026-12-11
 updated: 2026-12-12
 palette:
@@ -67,3 +67,6 @@ history:
   - version: 7
     date: 2026-12-13
     summary: Chart lines are no longer filled shapes, tabs keep room for their skew and rings, pager links no longer touch.
+  - version: 8
+    date: 2026-12-13
+    summary: "The CRT scene starts again (a missing handler stopped it, leaving the key art behind the TVs), and the phone tower measures its band from layout so it never sits on the intro text."

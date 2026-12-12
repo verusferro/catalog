@@ -110,6 +110,7 @@ try {
   const snow = page.frameLocator('#frame');
   await snow.locator('html[data-presentation-ready]').waitFor();
   await page.waitForTimeout(1500); // the scene mounts after the reveal settles
+  assert.equal(await snow.locator('html.y2k-no-scene').count(), 0, 'Snow: the scene threw while starting and fell back to the key art');
   const top = id => snow.locator(`#${id}`).evaluate(el => Math.round(el.getBoundingClientRect().top));
   const arrives = async id => { for (let i = 0; i < 40; i++, await page.waitForTimeout(100)) if (Math.abs(await top(id)) < 120) return true; return false; };
   const toTop = () => snow.locator('html').evaluate(el => el.ownerDocument.defaultView.scrollTo({ top: 0, behavior: 'instant' }));

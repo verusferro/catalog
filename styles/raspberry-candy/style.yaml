@@ -1,7 +1,7 @@
 name: Raspberry Candy
 summary: Fat rounded type, glossy raspberry pills on a hard wine shadow, scalloped edges and bouncy presses on a cream page.
 status: published
-version: 4
+version: 5
 created: 2026-12-11
 updated: 2026-12-12
 palette:
@@ -75,3 +75,6 @@ history:
   - version: 4
     date: 2026-12-12
     summary: "Layered stickers: a die-cut fruit and star slap onto the hero's scale wall under the season card and drift away on scroll, feature photos sit on a second tilted sheet and land as they scroll in, and the wine card sits on a tilted sheet of scales."
+  - version: 5
+    date: 2026-12-13
+    summary: "The hero headline's gradient now reaches the descenders, so the y is no longer cut off."
