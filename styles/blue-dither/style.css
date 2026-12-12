@@ -152,6 +152,15 @@ h1, h2, h3, h4, .card-title, .brand { color: var(--ink); }
 }
 .feature-title { font-size: clamp(2.5rem, 1.6rem + 2.4vw, 3.5rem); color: var(--ink); }
 .quotes blockquote { font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.25rem); color: var(--ink); }
+/* Home sections open with a poster title, as wide and thin as Nous's HERMES AGENT / ANNOUNCEMENTS [src: site-nousresearch-com-20261006] */
+:is([data-section="features"], [data-section="community"], [data-section="news"], [data-section="roadmap"], [data-section="editions"], [data-section="faq"], [data-section="band"]) .section-title {
+  font-family: var(--font-poster);
+  font-size: clamp(4rem, 1rem + 9vw, 10rem);
+  font-weight: 200;
+  letter-spacing: -0.01em;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
 /* Mono for everything that is context, not message [src: x-2131010681457803342] */
 .card-meta, .hero-note, .field-hint, .stat-delta, .legend, .step-meta, .price-period,
 .swatch-token, .swatch-value, .type-row code, .player-time, .bubble-author, .kbd-hint, .chart-title + *, .footer-credits {
@@ -211,12 +220,34 @@ body::after {
 .app-download { background: transparent; border: var(--rule); }
 .game-featured { border-top: 0; }
 
+/* The game: a full-bleed signal block continuing the hero, paper type and paper dots on blue [src: site-nousresearch-com-20261006 rows on the blue block] */
+[data-section="features"] { background: var(--signal); color: var(--paper); }
+[data-section="features"] :is(.section-head, .feature-copy) {
+  --ink: var(--paper);
+  --rule: 2px dotted var(--paper);
+  --c-fg: var(--paper);
+  --c-fg-muted: color-mix(in oklab, var(--paper) 85%, var(--signal));
+  --c-accent: var(--paper);
+  --c-border: var(--paper);
+}
+[data-section="features"] .feature + .feature { border-top: 2px dotted var(--paper); }
+/* Home stats: two columns so the numbers can run poster size [src: x-2131010681457803342 big numbers] */
+@media (min-width: 481px) {
+  [data-section="community"] .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-section="community"] .stat { padding-block: calc(var(--sp) * 8); }
+  [data-section="community"] .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+  [data-section="community"] .stat:nth-child(n+3) { border-top: var(--rule); }
+  [data-section="community"] .stat-value { font-size: clamp(3rem, 1rem + 6.4vw, 7rem); letter-spacing: -0.06em; line-height: 0.95; }
+  .app-stats .stat-value { font-size: clamp(2.25rem, 1rem + 2.4vw, 3.5rem); letter-spacing: -0.05em; }
+  [data-section="community"] .stat-label { font-size: var(--fs-sm); }
+  [data-section="community"] .stat-delta { font-size: var(--fs-sm); }
+}
+
 /* @category imagery */
 .media { background: var(--signal); }
 .feature-media, .reading-figure .media, .photo-row .media { border-radius: var(--r-lg); }
 .avatar img { filter: var(--media-filter); }
 .band { background-color: var(--c-bg); padding-bottom: calc(220px + var(--sp) * 10); }
-.band .section-title { font-size: var(--fs-3xl); }
 /* url() sits here, not in --texture: custom-property urls resolve against base.css */
 .band::before { background: url(assets/landscape.png) repeat-x left bottom / auto 220px; }
 .texture-sample { background: url(assets/landscape.png) repeat-x left bottom / auto 100% var(--c-bg); }
@@ -486,6 +517,9 @@ kbd { color: var(--ink); background: var(--c-surface); border: 1px solid var(--i
     .section-head { animation: bd-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
     @keyframes bd-reveal { from { opacity: 0; } }
     .hero-art { inset: -5rem 0 0; animation: bd-drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    /* Photos resolve out of the screen in four pixel steps as they enter */
+    :is(.feature-media, .card-media) { animation: bd-pixel steps(4, end) both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
+    @keyframes bd-pixel { from { opacity: 0; } }
     @keyframes bd-drift { to { translate: 0 5rem; } }
   }
 }

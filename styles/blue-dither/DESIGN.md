@@ -69,6 +69,10 @@ Why it feels this way:
 5. **Poster moments in pure RGB blue.** At hero scale the blue goes electric (`#0000f2`) and the type switches to ultra-condensed thin capitals that fill the width; whole sections flip to a blue field with paper-white type, and photos become blue halftone [src: site-nousresearch-com-20261006].
 6. **Dither as texture.** The bottom band is a pixel landscape built from dots that thin out toward the sky [src: x-2131010681457803342]; photos get the same screen [src: site-nousresearch-com-20261006].
 
+## Editorial rhythm (home page)
+
+The home page now alternates paper and blue the way the Nous page does [src: site-nousresearch-com-20261006 desktop-full]. The hero and the game section form one signal-blue block (paper type, paper dots, dotted paper rules, dithered photos sitting directly on the blue). The other sections stay on paper and open with a poster title in the ultra-condensed thin face, up to 10 rem tall, like HERMES AGENT and ANNOUNCEMENTS on the reference. Player stats become a two-column grid with numbers up to 7 rem, the Calcite card's "huge number" idea at page scale [src: x-2131010681457803342]. The companion phone mockup keeps its own paper screen inside the blue block. Below 481 px the stats return to the compact two-column row and the poster titles drop to 4 rem.
+
 # Colors
 
 | Role | Hex | Evidence |
@@ -136,6 +140,8 @@ Signature moves [src: site-nousresearch-com-20261006]:
 - The viewport frame breathes: opacity 0.8 to 1 on an 8 s loop (hw-frame-bloom).
 - Hero copy slides up 16 px and fades in on load, staggered 100 ms (mo-slide-up).
 - Section heads fade in on scroll; the hero key art drifts at a slower rate than the page (scroll reveal and parallax recipes). Both use scroll-driven animations and are skipped where unsupported.
+
+Photos on the home page resolve into view in four hard opacity steps as they scroll in (scroll-driven, skipped where unsupported and under reduced motion) [inferred, in the spirit of the dither].
 
 Dither logic for state changes [inferred]: switches, checkboxes, radios, accordion chevrons, toasts and menus move in four hard steps (`steps(4)`) instead of a tween, like pixels snapping. Card covers gain a dotted outline on hover. Dialog backdrops are a 50% blue checker, not a veil. Reduced motion removes all of it.
 

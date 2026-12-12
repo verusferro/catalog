@@ -1,7 +1,7 @@
 name: Blue Dither
 summary: One ink blue on off-white paper, with dithered fills for charts, photos and texture.
 status: published
-version: 3
+version: 4
 created: 2026-12-11
 updated: 2026-12-12
 palette:
@@ -69,3 +69,6 @@ history:
   - version: 3
     date: 2026-12-12
     summary: "Community stats fit narrow screens; scrollbars use the default width and disabled buttons no longer show hover feedback."
+  - version: 4
+    date: 2026-12-12
+    summary: "Home page follows the Nous editorial rhythm: the game section continues the hero as a full-bleed signal-blue block with paper type, every home section opens with a poster-size thin condensed title, player stats run at poster size in two columns, and photos resolve into view in four pixel steps."
