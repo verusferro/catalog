@@ -333,7 +333,7 @@ function catalog() {
   // phones: the tools are a Menu popover; close it once an action is picked
   const tools = $('#tools');
   tools.addEventListener('click', (e) => {
-    if (e.target.closest('.views button, #suggest, #bar-hide') && tools.matches(':popover-open')) tools.hidePopover();
+    if (e.target.closest('.views button, .mixgroup button, #suggest, #bar-hide') && tools.matches(':popover-open')) tools.hidePopover();
   });
   for (const r of rows) {
     $('.pick', r).addEventListener('click', () => {

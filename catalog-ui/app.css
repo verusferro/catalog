@@ -235,14 +235,14 @@ dialog::backdrop { background: rgb(0 0 0 / .35); overflow: hidden; overscroll-be
 .actions [role=status] { color: var(--muted); font-size: 13px; }
 
 @media (width < 600px) {
-  /* Phones: one row of covers with Mix and Menu pinned at the end; everything else lives in the Menu panel. */
+  /* Phones: only Menu stays pinned beside the covers. */
   #catalog { --cover-size: 88px; --bar-h: calc(var(--cover-size) + 44px); }
   .catbar { flex-direction: row; align-items: center; }
   .list { order: -1; flex: 1; block-size: 100%; padding-inline: 8px; scrollbar-width: none; }
   .toolrow { block-size: 100%; gap: 6px; padding: 0 8px 0 4px; border-inline-start: 1px solid var(--line); }
-  .toolrow > :is(.mixgroup, #menu-btn) { min-block-size: 40px; }
-  #menu-btn { display: inline-flex; align-items: center; gap: 6px; }
+  #menu-btn { display: inline-flex; align-items: center; gap: 6px; min-block-size: 40px; }
   .mixgroup { margin: 0; }
+  .mixgroup button { flex: 1; }
   .tools[popover] {
     display: none;
     position: fixed;

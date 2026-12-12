@@ -480,13 +480,13 @@ function renderCatalog() {
         <summary>${ic('target')}Sourced <span id="has-count"></span></summary>
         <div class="has-pop">${GROUPS.map(([g, cs]) => `<fieldset><legend>${g}</legend>${cs.map(([c]) => `<label><input type="checkbox" value="${c}">${catIcon(c)}<span>${label(c)}</span></label>`).join('')}</fieldset>`).join('\n          ')}</div>
       </details>
+      <div class="mixgroup">
+        <button type="button" id="mix" aria-pressed="false">${ic('mix')}<span id="mix-label">Mix</span></button>
+        <button type="button" id="mix-cancel" hidden>${ic('close')}Cancel</button>
+      </div>
       <button type="button" id="suggest">${ic('sparkle')}Suggest</button>
       <nav class="tool-links" aria-label="Pages"><a href="/board/">${ic('pin')}Board</a><a href="/coverage/">${ic('matrix')}Coverage</a><a href="/sources/">${ic('picture')}Sources</a></nav>
       <button type="button" id="bar-hide" aria-controls="catbar">${ic('up')}Hide bar</button>
-    </div>
-    <div class="mixgroup">
-      <button type="button" id="mix" aria-pressed="false">${ic('mix')}<span id="mix-label">Mix</span></button>
-      <button type="button" id="mix-cancel" hidden>${ic('close')}Cancel</button>
     </div>
     <button type="button" id="menu-btn" popovertarget="tools">${ic('dots')}Menu</button>
   </div>
