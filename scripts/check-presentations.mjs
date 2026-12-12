@@ -102,6 +102,40 @@ try {
   await phone.close();
   console.log('Native phone scrolling across all rooms');
 
+  // Snow's camera trip holds an in-page link for ~0.75s, then hands it to the page; after a swap away
+  // nothing of it may linger, and without three.js the hero falls back to the key art.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/?style=y2k-snow');
+  const snow = page.frameLocator('#frame');
+  await snow.locator('html[data-presentation-ready]').waitFor();
+  await page.waitForTimeout(1500); // the scene mounts after the reveal settles
+  const top = id => snow.locator(`#${id}`).evaluate(el => Math.round(el.getBoundingClientRect().top));
+  const arrives = async id => { for (let i = 0; i < 40; i++, await page.waitForTimeout(100)) if (Math.abs(await top(id)) < 120) return true; return false; };
+  const toTop = () => snow.locator('html').evaluate(el => el.ownerDocument.defaultView.scrollTo({ top: 0, behavior: 'instant' }));
+  await snow.locator('.page-nav-links a[href="#news"]').click();
+  assert(await top('news') > 200, 'Snow: the link should wait for the camera trip');
+  assert(await arrives('news'), 'Snow: the link must reach its section after the trip');
+  await pick('default');
+  await pick('y2k-snow');
+  await pick('hex-rooms');
+  await snow.locator('.page-switch[data-presented]').waitFor();
+  await page.waitForTimeout(800);
+  await toTop();
+  await snow.locator('.page-nav-links a[href="#faq"]').click();
+  await page.waitForTimeout(300);
+  assert(await snow.locator('html').evaluate(el => el.ownerDocument.defaultView.scrollY) > 0, 'Snow left a click handler behind after the swap');
+  assert(await arrives('faq'), 'After the swap the FAQ link must reach its section');
+  assert.equal(await snow.locator('html.y2k-no-scene').count(), 0);
+  const noScene = await browser.newPage({ baseURL: origin, viewport: { width: 1440, height: 900 } });
+  await noScene.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  await noScene.route('**/three.module.min.js', route => route.abort());
+  await noScene.goto('/template/index.html?style=y2k-snow');
+  await noScene.locator('html.y2k-no-scene').waitFor();
+  assert(await noScene.locator('[data-section="hero"] .hero-art').isVisible(), 'Snow: no key-art fallback');
+  await noScene.close();
+  console.log('Snow camera trip, swap cleanup and no-WebGL fallback');
+
   // A failed optional import must not strand people in this room.
   await page.route('**/styles/hex-rooms/style.js*', route => route.abort());
   await page.goto('/template/app.html?style=hex-rooms');
