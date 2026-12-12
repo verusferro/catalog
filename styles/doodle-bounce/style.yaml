@@ -1,7 +1,7 @@
 name: Doodle Bounce
 summary: A white toy box of soft grey tiles, ink doodle lines and black pills, where everything pops in with squash and stretch.
 status: published
-version: 7
+version: 8
 created: 2026-12-11
 updated: 2026-12-12
 palette:
@@ -109,3 +109,6 @@ history:
   - version: 7
     date: 2026-12-13
     summary: "Calmer toys: lower gravity and throw speed, softer squash, and squash now stays upright instead of turning with a rolling ball."
+  - version: 8
+    date: 2026-12-13
+    summary: "Toys spin about their own centre; before, they turned around their bottom edge, so a rolling ball wobbled in a loop."

@@ -1082,7 +1082,7 @@ a.card:active, .card.game:active, .hero-season:active { translate: 0 0; scale: 1
   pointer-events: auto;
   touch-action: none;
   cursor: grab;
-  transform-origin: 50% 100%;
+  transform-origin: 50% 50%; /* spin about the centre; style.js keeps the squash planted on the floor */
   will-change: transform;
   user-select: none;
   -webkit-user-select: none;

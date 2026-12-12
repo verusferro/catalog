@@ -81,7 +81,7 @@ function mountToys(doc, hero) {
     }
     for (const t of toys) {
       t.y = Math.min(t.y, floor - t.r);
-      t.el.style.transform = `translate(${t.x.toFixed(1)}px, ${t.y.toFixed(1)}px) scale(${(1 + t.q).toFixed(3)}, ${(1 - t.q).toFixed(3)}) rotate(${t.a.toFixed(3)}rad)`;
+      t.el.style.transform = `translate(${t.x.toFixed(1)}px, ${(t.y + t.r * t.q).toFixed(1)}px) scale(${(1 + t.q).toFixed(3)}, ${(1 - t.q).toFixed(3)}) rotate(${t.a.toFixed(3)}rad)`;
     }
     if (busy) raf = requestAnimationFrame(step);
   };
