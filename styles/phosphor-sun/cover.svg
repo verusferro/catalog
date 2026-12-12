@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
 <defs>
-  <radialGradient id="skyGlow" cx="50%" cy="42%" r="68%">
-    <stop offset="0%" stop-color="#5a193f"/>
-    <stop offset="38%" stop-color="#2c0d29"/>
-    <stop offset="76%" stop-color="#15081b"/>
-    <stop offset="100%" stop-color="#0b0510"/>
+  <radialGradient id="skyGlow" cx="66%" cy="65%" r="78%">
+    <stop offset="0%" stop-color="#611b3b"/>
+    <stop offset="34%" stop-color="#2c0d29"/>
+    <stop offset="70%" stop-color="#14071a"/>
+    <stop offset="100%" stop-color="#09040e"/>
   </radialGradient>
   <radialGradient id="bulbAura" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#ffde29" stop-opacity="0.72"/>
-    <stop offset="38%" stop-color="#ff921e" stop-opacity="0.38"/>
-    <stop offset="70%" stop-color="#b34f1a" stop-opacity="0.16"/>
+    <stop offset="0%" stop-color="#ffde29" stop-opacity="0.78"/>
+    <stop offset="36%" stop-color="#ff921e" stop-opacity="0.4"/>
+    <stop offset="68%" stop-color="#b34f1a" stop-opacity="0.16"/>
     <stop offset="100%" stop-color="#b34f1a" stop-opacity="0"/>
   </radialGradient>
 </defs>
@@ -20,14 +20,15 @@
     .sparkB { animation: twinkle 3.2s steps(2, end) infinite; animation-delay: -1.6s; }
     .mote { animation: floatUp 4.8s steps(10, end) infinite; animation-delay: calc(var(--d) - 4.8s); }
     .bulb-bob { animation: bob 4.8s ease-in-out infinite; }
+    .scanbar { animation: scan 3.6s steps(8, end) infinite; }
   }
   @keyframes breathe {
-    0%, 100% { opacity: 0.86; transform: scale(0.96); }
+    0%, 100% { opacity: 0.86; transform: scale(0.95); }
     50% { opacity: 1; transform: scale(1.06); }
   }
   @keyframes twinkle {
     0%, 100% { opacity: 0.95; }
-    50% { opacity: 0.3; }
+    50% { opacity: 0.25; }
   }
   @keyframes floatUp {
     0% { transform: translateY(8px); opacity: 0.2; }
@@ -39,86 +40,94 @@
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-3px); }
   }
+  @keyframes scan {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(24px); }
+  }
 </style>
 
-<!-- Full-bleed nocturnal plum sky -->
+<!-- Full-bleed nocturnal plum-violet sky -->
 <rect width="256" height="256" fill="url(#skyGlow)"/>
 
-<!-- Warm incandescent aura behind the bulb -->
-<circle class="aura" cx="128" cy="108" r="110" fill="url(#bulbAura)"/>
+<!-- Warm diagonal phosphor aura centered on the lower-right bulb -->
+<circle class="aura" cx="170" cy="166" r="132" fill="url(#bulbAura)"/>
 
-<!-- Subtle CRT scanlines -->
-<path d="M0 2h256v1H0zM0 8h256v1H0zM0 14h256v1H0zM0 20h256v1H0zM0 26h256v1H0zM0 32h256v1H0zM0 38h256v1H0zM0 44h256v1H0zM0 50h256v1H0zM0 56h256v1H0zM0 62h256v1H0zM0 68h256v1H0zM0 74h256v1H0zM0 80h256v1H0zM0 86h256v1H0zM0 92h256v1H0zM0 98h256v1H0zM0 104h256v1H0zM0 110h256v1H0zM0 116h256v1H0zM0 122h256v1H0zM0 128h256v1H0zM0 134h256v1H0zM0 140h256v1H0zM0 146h256v1H0zM0 152h256v1H0zM0 158h256v1H0zM0 164h256v1H0zM0 170h256v1H0zM0 176h256v1H0zM0 182h256v1H0zM0 188h256v1H0z" fill="#9664ff" opacity="0.08" shape-rendering="crispEdges"/>
+<!-- Subtle full-bleed CRT scanlines -->
+<path d="M0 2h256v1H0zM0 8h256v1H0zM0 14h256v1H0zM0 20h256v1H0zM0 26h256v1H0zM0 32h256v1H0zM0 38h256v1H0zM0 44h256v1H0zM0 50h256v1H0zM0 56h256v1H0zM0 62h256v1H0zM0 68h256v1H0zM0 74h256v1H0zM0 80h256v1H0zM0 86h256v1H0zM0 92h256v1H0zM0 98h256v1H0zM0 104h256v1H0zM0 110h256v1H0zM0 116h256v1H0zM0 122h256v1H0zM0 128h256v1H0zM0 134h256v1H0zM0 140h256v1H0zM0 146h256v1H0zM0 152h256v1H0zM0 158h256v1H0zM0 164h256v1H0zM0 170h256v1H0zM0 176h256v1H0zM0 182h256v1H0zM0 188h256v1H0zM0 194h256v1H0zM0 200h256v1H0zM0 206h256v1H0zM0 212h256v1H0zM0 218h256v1H0zM0 224h256v1H0zM0 230h256v1H0zM0 236h256v1H0zM0 242h256v1H0zM0 248h256v1H0zM0 254h256v1H0z" fill="#9664ff" opacity="0.075" shape-rendering="crispEdges"/>
 
-<!-- Side CRT skyline silhouettes with violet rim lights -->
+<!-- Bottom-left stacked CRT monitor silhouette catching rim light -->
 <g shape-rendering="crispEdges">
-  <path d="M0 156h28v36H0zM28 168h18v24H28zM224 148h32v44h-32zM204 166h20v26h-20z" fill="#0d0614"/>
-  <rect x="0" y="156" width="28" height="2" fill="#6442a5"/>
-  <rect x="26" y="156" width="2" height="36" fill="#6442a5"/>
-  <rect x="6" y="164" width="14" height="10" fill="#241136"/>
-  <rect x="8" y="166" width="10" height="2" fill="#9664ff" opacity="0.7"/>
-  <rect x="8" y="170" width="10" height="2" fill="#9664ff" opacity="0.45"/>
-
-  <rect x="224" y="148" width="32" height="2" fill="#6442a5"/>
-  <rect x="224" y="148" width="2" height="44" fill="#6442a5"/>
-  <rect x="232" y="156" width="18" height="12" fill="#241136"/>
-  <rect x="234" y="158" width="14" height="2" fill="#9664ff" opacity="0.75"/>
-  <rect x="234" y="162" width="14" height="2" fill="#9664ff" opacity="0.45"/>
-  <rect x="246" y="172" width="4" height="2" fill="#ffde29"/>
+  <!-- Back monitor -->
+  <rect x="-4" y="156" width="56" height="44" fill="#100718"/>
+  <rect x="-4" y="156" width="56" height="2" fill="#6442a5"/>
+  <rect x="50" y="156" width="2" height="44" fill="#6442a5"/>
+  <!-- Front CRT monitor -->
+  <rect x="14" y="184" width="76" height="62" fill="#14091e"/>
+  <rect x="14" y="184" width="76" height="2" fill="#9664ff"/>
+  <rect x="88" y="184" width="2" height="62" fill="#ff921e" opacity="0.8"/>
+  <rect x="14" y="184" width="2" height="62" fill="#6442a5"/>
+  <rect x="14" y="244" width="76" height="2" fill="#6442a5"/>
+  <!-- CRT recessed screen -->
+  <rect x="22" y="192" width="58" height="36" fill="#200e30"/>
+  <rect x="24" y="196" width="54" height="2" fill="#9664ff" opacity="0.55"/>
+  <rect x="24" y="202" width="54" height="2" fill="#9664ff" opacity="0.35"/>
+  <rect x="24" y="208" width="54" height="2" fill="#9664ff" opacity="0.55"/>
+  <rect x="24" y="214" width="54" height="2" fill="#9664ff" opacity="0.35"/>
+  <rect x="24" y="220" width="54" height="2" fill="#9664ff" opacity="0.45"/>
+  <rect class="scanbar" x="22" y="194" width="58" height="3" fill="#ffde29" opacity="0.28"/>
+  <!-- Power LED + cable -->
+  <rect x="74" y="234" width="6" height="4" fill="#ffde29"/>
+  <rect x="46" y="246" width="4" height="14" fill="#6442a5"/>
 </g>
 
 <!-- Pixel sparkles & rising phosphor motes -->
 <g shape-rendering="crispEdges">
-  <path class="sparkA" d="M57 85h2v14h-2zM51 91h14v2h-14zM199 91h2v10h-2zM195 95h10v2h-10z" fill="#ffffce"/>
-  <path class="sparkB" d="M195 42h2v12h-2zM190 47h12v2h-12zM63 147h2v10h-2zM59 151h10v2h-10z" fill="#ffde29"/>
-  <rect class="mote m0" style="--d:0s" x="34" y="72" width="4" height="4" fill="#ffde29"/>
-  <rect class="mote m1" style="--d:1.4s" x="54" y="134" width="4" height="4" fill="#9664ff"/>
-  <rect class="mote m2" style="--d:0.8s" x="206" y="64" width="4" height="4" fill="#ffde29"/>
-  <rect class="mote m3" style="--d:2.3s" x="222" y="122" width="4" height="4" fill="#ff921e"/>
-  <rect class="mote m4" style="--d:3.1s" x="72" y="46" width="2" height="2" fill="#ffffce"/>
-  <rect class="mote m5" style="--d:3.9s" x="186" y="146" width="4" height="4" fill="#9664ff"/>
-  <rect class="mote m6" style="--d:2s" x="42" y="162" width="2" height="2" fill="#ff921e"/>
-  <rect class="mote m7" style="--d:0.4s" x="214" y="162" width="2" height="2" fill="#ffffce"/>
+  <path class="sparkA" d="M107 141h2v14h-2zM101 147h14v2h-14zM223 113h2v10h-2zM219 117h10v2h-10z" fill="#ffffce"/>
+  <path class="sparkB" d="M209 56h2v12h-2zM204 61h12v2h-12zM123 207h2v10h-2zM119 211h10v2h-10z" fill="#ffde29"/>
+  <rect class="mote m0" style="--d:0s" x="118" y="126" width="4" height="4" fill="#ffde29"/>
+  <rect class="mote m1" style="--d:1.4s" x="94" y="170" width="4" height="4" fill="#9664ff"/>
+  <rect class="mote m2" style="--d:0.8s" x="226" y="98" width="4" height="4" fill="#ffde29"/>
+  <rect class="mote m3" style="--d:2.2s" x="234" y="152" width="4" height="4" fill="#ff921e"/>
+  <rect class="mote m4" style="--d:3s" x="136" y="96" width="2" height="2" fill="#ffffce"/>
+  <rect class="mote m5" style="--d:3.8s" x="112" y="224" width="4" height="4" fill="#ff921e"/>
+  <rect class="mote m6" style="--d:1.9s" x="214" y="228" width="2" height="2" fill="#ffffce"/>
 </g>
 
-<!-- Suspended incandescent Sun Bulb (focal motif) -->
+<!-- Suspended incandescent Sun Bulb on the lower-right -->
 <g class="bulb-bob" shape-rendering="crispEdges">
-  <!-- Cord from top edge -->
-  <rect x="126" y="-6" width="4" height="48" fill="#6442a5"/>
-  <rect x="126" y="-6" width="2" height="48" fill="#9664ff" opacity="0.6"/>
+  <!-- Long cord dropping from top edge -->
+  <rect x="168" y="-8" width="4" height="104" fill="#6442a5"/>
+  <rect x="168" y="-8" width="2" height="104" fill="#9664ff" opacity="0.65"/>
   <!-- Brass screw socket -->
-  <rect x="116" y="40" width="24" height="18" fill="#6e2c11"/>
-  <rect x="118" y="42" width="20" height="3" fill="#b34f1a"/>
-  <rect x="118" y="47" width="20" height="3" fill="#ff921e"/>
-  <rect x="118" y="52" width="20" height="3" fill="#b34f1a"/>
-  <rect x="114" y="56" width="28" height="5" fill="#b34f1a"/>
-  <rect x="116" y="57" width="24" height="3" fill="#ff921e"/>
-  <!-- Glass bulb body (stepped pixel concentric luminance) -->
-  <path d="M124 60h12v4h-12zM108 64h44v4h-44zM104 68h52v4h-52zM96 72h68v4h-68zM92 76h76v4h-76zM92 80h76v4h-76zM88 84h84v4h-84zM84 88h92v4h-92zM84 92h92v4h-92zM84 96h92v4h-92zM84 100h92v4h-92zM80 104h100v4h-100zM80 108h100v4h-100zM80 112h100v4h-100zM84 116h92v4h-92zM84 120h92v4h-92zM84 124h92v4h-92zM84 128h92v4h-92zM88 132h84v4h-84zM92 136h76v4h-76zM92 140h76v4h-76zM96 144h68v4h-68zM104 148h52v4h-52zM108 152h44v4h-44zM124 156h12v4h-12z" fill="#b34f1a"/>
-  <path d="M124 64h12v4h-12zM112 68h36v4h-36zM104 72h52v4h-52zM100 76h60v4h-60zM96 80h68v4h-68zM92 84h76v4h-76zM92 88h76v4h-76zM88 92h84v4h-84zM88 96h84v4h-84zM88 100h84v4h-84zM84 104h92v4h-92zM84 108h92v4h-92zM84 112h92v4h-92zM88 116h84v4h-84zM88 120h84v4h-84zM88 124h84v4h-84zM92 128h76v4h-76zM92 132h76v4h-76zM96 136h68v4h-68zM100 140h60v4h-60zM104 144h52v4h-52zM112 148h36v4h-36zM124 152h12v4h-12z" fill="#ff921e"/>
-  <path d="M124 72h12v4h-12zM112 76h36v4h-36zM108 80h44v4h-44zM104 84h52v4h-52zM100 88h60v4h-60zM96 92h68v4h-68zM96 96h68v4h-68zM96 100h68v4h-68zM92 104h76v4h-76zM92 108h76v4h-76zM92 112h76v4h-76zM96 116h68v4h-68zM96 120h68v4h-68zM96 124h68v4h-68zM100 128h60v4h-60zM104 132h52v4h-52zM108 136h44v4h-44zM112 140h36v4h-36zM124 144h12v4h-12z" fill="#ffde29"/>
-  <path d="M124 84h12v4h-12zM116 88h28v4h-28zM112 92h36v4h-36zM108 96h44v4h-44zM108 100h44v4h-44zM104 104h52v4h-52zM104 108h52v4h-52zM104 112h52v4h-52zM108 116h44v4h-44zM108 120h44v4h-44zM112 124h36v4h-36zM116 128h28v4h-28zM124 132h12v4h-12z" fill="#ffffce"/>
-  <!-- Specular glass glint (top-left) -->
-  <rect x="104" y="84" width="8" height="4" fill="#ffffff"/>
-  <rect x="100" y="88" width="4" height="8" fill="#ffffff"/>
-  <!-- Glowing tungsten filament coil inside -->
-  <rect x="118" y="64" width="2" height="34" fill="#ff921e" opacity="0.8"/>
-  <rect x="136" y="64" width="2" height="34" fill="#ff921e" opacity="0.8"/>
-  <path d="M118 98h4v-6h4v6h4v-6h4v6h4v3h-20z" fill="#ff921e"/>
-  <path d="M120 96h4v-4h8v4h4v3h-16z" fill="#ffffff"/>
+  <rect x="158" y="94" width="24" height="18" fill="#6e2c11"/>
+  <rect x="160" y="96" width="20" height="3" fill="#b34f1a"/>
+  <rect x="160" y="101" width="20" height="3" fill="#ff921e"/>
+  <rect x="160" y="106" width="20" height="3" fill="#b34f1a"/>
+  <rect x="156" y="110" width="28" height="5" fill="#b34f1a"/>
+  <rect x="158" y="111" width="24" height="3" fill="#ff921e"/>
+  <!-- Stepped pixel glass bulb -->
+  <path d="M166 114h12v4h-12zM150 118h44v4h-44zM142 122h60v4h-60zM138 126h68v4h-68zM134 130h76v4h-76zM130 134h84v4h-84zM126 138h92v4h-92zM126 142h92v4h-92zM122 146h100v4h-100zM122 150h100v4h-100zM122 154h100v4h-100zM122 158h100v4h-100zM118 162h108v4h-108zM118 166h108v4h-108zM118 170h108v4h-108zM122 174h100v4h-100zM122 178h100v4h-100zM122 182h100v4h-100zM122 186h100v4h-100zM126 190h92v4h-92zM126 194h92v4h-92zM130 198h84v4h-84zM134 202h76v4h-76zM138 206h68v4h-68zM142 210h60v4h-60zM150 214h44v4h-44zM166 218h12v4h-12z" fill="#b34f1a"/>
+  <path d="M166 118h12v4h-12zM150 122h44v4h-44zM146 126h52v4h-52zM138 130h68v4h-68zM134 134h76v4h-76zM134 138h76v4h-76zM130 142h84v4h-84zM126 146h92v4h-92zM126 150h92v4h-92zM126 154h92v4h-92zM126 158h92v4h-92zM122 162h100v4h-100zM122 166h100v4h-100zM122 170h100v4h-100zM126 174h92v4h-92zM126 178h92v4h-92zM126 182h92v4h-92zM126 186h92v4h-92zM130 190h84v4h-84zM134 194h76v4h-76zM134 198h76v4h-76zM138 202h68v4h-68zM146 206h52v4h-52zM150 210h44v4h-44zM166 214h12v4h-12z" fill="#ff921e"/>
+  <path d="M166 126h12v4h-12zM154 130h36v4h-36zM146 134h52v4h-52zM142 138h60v4h-60zM138 142h68v4h-68zM138 146h68v4h-68zM134 150h76v4h-76zM134 154h76v4h-76zM134 158h76v4h-76zM130 162h84v4h-84zM130 166h84v4h-84zM130 170h84v4h-84zM134 174h76v4h-76zM134 178h76v4h-76zM134 182h76v4h-76zM138 186h68v4h-68zM138 190h68v4h-68zM142 194h60v4h-60zM146 198h52v4h-52zM154 202h36v4h-36zM166 206h12v4h-12z" fill="#ffde29"/>
+  <path d="M166 138h12v4h-12zM158 142h28v4h-28zM150 146h44v4h-44zM150 150h44v4h-44zM146 154h52v4h-52zM146 158h52v4h-52zM142 162h60v4h-60zM142 166h60v4h-60zM142 170h60v4h-60zM146 174h52v4h-52zM146 178h52v4h-52zM150 182h44v4h-44zM150 186h44v4h-44zM158 190h28v4h-28zM166 194h12v4h-12z" fill="#ffffce"/>
+  <!-- Specular glass glint -->
+  <rect x="142" y="142" width="8" height="4" fill="#ffffff"/>
+  <rect x="138" y="146" width="4" height="8" fill="#ffffff"/>
+  <!-- Coiled filament -->
+  <rect x="160" y="120" width="2" height="36" fill="#ff921e" opacity="0.8"/>
+  <rect x="178" y="120" width="2" height="36" fill="#ff921e" opacity="0.8"/>
+  <path d="M160 156h4v-6h4v6h4v-6h4v6h4v3h-20z" fill="#ff921e"/>
+  <path d="M162 154h4v-4h8v4h4v3h-16z" fill="#ffffff"/>
 </g>
 
-<!-- Clean dark name band at bottom with 3-ring OneShot horizon rule -->
+<!-- Top-left title with crisp 3-ring accent bar underneath -->
+<path d="M20.93 47.4V28.62H30.86L33.14 30.9V37.62L30.86 39.9H23.75V47.4ZM29.84 37.53V30.99L23.75 30.42V38.1ZM35.93 47.4V28.62H38.75V37.08H45.32V28.62H48.14V47.4H45.32V38.94H38.75V47.4ZM50.93 30.9 53.18 28.62H60.86L63.14 30.9V45.12L60.86 47.4H53.18L50.93 45.12ZM59.84 45.03V30.99L54.68 30.42L53.66 33.03L54.23 45.03ZM65.93 30.9 68.18 28.62H75.86L78.14 30.9V33.33H75.5L74.36 30.42L69.23 30.99V36.6L75.77 37.26L78.14 39.12V45.12L75.86 47.4H68.18L65.93 45.12V42.69H68.57L69.68 45.6L74.84 45.03V39.42L68.27 38.76L65.93 36.9ZM80.93 47.4V28.62H90.86L93.14 30.9V37.62L90.86 39.9H83.75V47.4ZM89.84 37.53V30.99L83.75 30.42V38.1ZM95.93 47.4V28.62H98.75V37.08H105.32V28.62H108.14V47.4H105.32V38.94H98.75V47.4ZM110.93 30.9 113.18 28.62H120.86L123.14 30.9V45.12L120.86 47.4H113.18L110.93 45.12ZM119.84 45.03V30.99L114.68 30.42L113.66 33.03L114.23 45.03ZM125.93 47.4V28.62H135.86L138.14 30.9V37.62L135.86 39.9H131.18L138.5 47.4H135.86L128.75 40.44V47.4ZM134.84 37.53V30.99L128.75 30.42V38.1Z" transform="translate(2 2)" fill="#050208"/>
+<path d="M20.93 47.4V28.62H30.86L33.14 30.9V37.62L30.86 39.9H23.75V47.4ZM29.84 37.53V30.99L23.75 30.42V38.1ZM35.93 47.4V28.62H38.75V37.08H45.32V28.62H48.14V47.4H45.32V38.94H38.75V47.4ZM50.93 30.9 53.18 28.62H60.86L63.14 30.9V45.12L60.86 47.4H53.18L50.93 45.12ZM59.84 45.03V30.99L54.68 30.42L53.66 33.03L54.23 45.03ZM65.93 30.9 68.18 28.62H75.86L78.14 30.9V33.33H75.5L74.36 30.42L69.23 30.99V36.6L75.77 37.26L78.14 39.12V45.12L75.86 47.4H68.18L65.93 45.12V42.69H68.57L69.68 45.6L74.84 45.03V39.42L68.27 38.76L65.93 36.9ZM80.93 47.4V28.62H90.86L93.14 30.9V37.62L90.86 39.9H83.75V47.4ZM89.84 37.53V30.99L83.75 30.42V38.1ZM95.93 47.4V28.62H98.75V37.08H105.32V28.62H108.14V47.4H105.32V38.94H98.75V47.4ZM110.93 30.9 113.18 28.62H120.86L123.14 30.9V45.12L120.86 47.4H113.18L110.93 45.12ZM119.84 45.03V30.99L114.68 30.42L113.66 33.03L114.23 45.03ZM125.93 47.4V28.62H135.86L138.14 30.9V37.62L135.86 39.9H131.18L138.5 47.4H135.86L128.75 40.44V47.4ZM134.84 37.53V30.99L128.75 30.42V38.1Z" fill="#ffde29"/>
+<path d="M21.3 66.06 24.45 62.87H35.2L38.4 66.06V69.46H34.7L33.1 65.39L25.92 66.19V74.04L35.08 74.96L38.4 77.57V85.97L35.2 89.16H24.45L21.3 85.97V82.57H25L26.55 86.64L33.78 85.84V77.99L24.58 77.06L21.3 74.46ZM42.3 85.97V62.87H46.12L46.92 85.84H54.78L55.57 62.87H59.4V85.97L56.2 89.16H45.45ZM63.3 89.16V62.87H67.25V68.92L76.45 77.86V62.87H80.4V89.16H76.45V81.77L67.25 72.86V89.16Z" transform="translate(2 2)" fill="#050208"/>
+<path d="M21.3 66.06 24.45 62.87H35.2L38.4 66.06V69.46H34.7L33.1 65.39L25.92 66.19V74.04L35.08 74.96L38.4 77.57V85.97L35.2 89.16H24.45L21.3 85.97V82.57H25L26.55 86.64L33.78 85.84V77.99L24.58 77.06L21.3 74.46ZM42.3 85.97V62.87H46.12L46.92 85.84H54.78L55.57 62.87H59.4V85.97L56.2 89.16H45.45ZM63.3 89.16V62.87H67.25V68.92L76.45 77.86V62.87H80.4V89.16H76.45V81.77L67.25 72.86V89.16Z" fill="#f6f0ff"/>
 <g shape-rendering="crispEdges">
-  <rect x="0" y="182" width="256" height="74" fill="#0d0712"/>
-  <rect x="0" y="182" width="256" height="2" fill="#b34f1a"/>
-  <rect x="0" y="184" width="256" height="2" fill="#ff921e"/>
-  <rect x="0" y="186" width="256" height="2" fill="#ffde29"/>
+  <rect x="20" y="100" width="76" height="2" fill="#ffde29"/>
+  <rect x="20" y="102" width="56" height="2" fill="#ff921e"/>
+  <rect x="20" y="104" width="36" height="2" fill="#b34f1a"/>
 </g>
-
-<!-- Lettering -->
-<path d="M61.05 217.32V196.04H72.31L74.89 198.62V206.24L72.31 208.82H64.25V217.32ZM71.15 206.13V198.72L64.25 198.08V206.78ZM78.05 217.32V196.04H81.25V205.62H88.7V196.04H91.89V217.32H88.7V207.73H81.25V217.32ZM95.05 198.62 97.6 196.04H106.31L108.89 198.62V214.74L106.31 217.32H97.6L95.05 214.74ZM105.15 214.63V198.72L99.3 198.08L98.15 201.03L98.79 214.63ZM112.05 198.62 114.6 196.04H123.31L125.89 198.62V201.37H122.9L121.61 198.08L115.79 198.72V205.08L123.21 205.83L125.89 207.94V214.74L123.31 217.32H114.6L112.05 214.74V211.98H115.05L116.3 215.28L122.15 214.63V208.28L114.71 207.53L112.05 205.42ZM129.05 217.32V196.04H140.31L142.89 198.62V206.24L140.31 208.82H132.25V217.32ZM139.15 206.13V198.72L132.25 198.08V206.78ZM146.05 217.32V196.04H149.25V205.62H156.7V196.04H159.89V217.32H156.7V207.73H149.25V217.32ZM163.05 198.62 165.6 196.04H174.31L176.89 198.62V214.74L174.31 217.32H165.6L163.05 214.74ZM173.15 214.63V198.72L167.3 198.08L166.15 201.03L166.79 214.63ZM180.05 217.32V196.04H191.31L193.89 198.62V206.24L191.31 208.82H186L194.3 217.32H191.31L183.25 209.43V217.32ZM190.15 206.13V198.72L183.25 198.08V206.78Z" transform="translate(2 2)" fill="#040106"/>
-<path d="M61.05 217.32V196.04H72.31L74.89 198.62V206.24L72.31 208.82H64.25V217.32ZM71.15 206.13V198.72L64.25 198.08V206.78ZM78.05 217.32V196.04H81.25V205.62H88.7V196.04H91.89V217.32H88.7V207.73H81.25V217.32ZM95.05 198.62 97.6 196.04H106.31L108.89 198.62V214.74L106.31 217.32H97.6L95.05 214.74ZM105.15 214.63V198.72L99.3 198.08L98.15 201.03L98.79 214.63ZM112.05 198.62 114.6 196.04H123.31L125.89 198.62V201.37H122.9L121.61 198.08L115.79 198.72V205.08L123.21 205.83L125.89 207.94V214.74L123.31 217.32H114.6L112.05 214.74V211.98H115.05L116.3 215.28L122.15 214.63V208.28L114.71 207.53L112.05 205.42ZM129.05 217.32V196.04H140.31L142.89 198.62V206.24L140.31 208.82H132.25V217.32ZM139.15 206.13V198.72L132.25 198.08V206.78ZM146.05 217.32V196.04H149.25V205.62H156.7V196.04H159.89V217.32H156.7V207.73H149.25V217.32ZM163.05 198.62 165.6 196.04H174.31L176.89 198.62V214.74L174.31 217.32H165.6L163.05 214.74ZM173.15 214.63V198.72L167.3 198.08L166.15 201.03L166.79 214.63ZM180.05 217.32V196.04H191.31L193.89 198.62V206.24L191.31 208.82H186L194.3 217.32H191.31L183.25 209.43V217.32ZM190.15 206.13V198.72L183.25 198.08V206.78Z" fill="#ffde29"/>
-<path d="M107.87 228.04 109.97 225.91H117.14L119.26 228.04V230.31H116.8L115.74 227.59L110.95 228.12V233.36L117.05 233.98L119.26 235.71V241.31L117.14 243.44H109.97L107.87 241.31V239.04H110.33L111.37 241.76L116.18 241.23V235.99L110.05 235.38L107.87 233.64ZM121.87 241.31V225.91H124.42L124.95 241.23H130.18L130.72 225.91H133.26V241.31L131.14 243.44H123.97ZM135.87 243.44V225.91H138.5V229.94L144.63 235.91V225.91H147.26V243.44H144.63V238.51L138.5 232.58V243.44Z" transform="translate(2 2)" fill="#040106"/>
-<path d="M107.87 228.04 109.97 225.91H117.14L119.26 228.04V230.31H116.8L115.74 227.59L110.95 228.12V233.36L117.05 233.98L119.26 235.71V241.31L117.14 243.44H109.97L107.87 241.31V239.04H110.33L111.37 241.76L116.18 241.23V235.99L110.05 235.38L107.87 233.64ZM121.87 241.31V225.91H124.42L124.95 241.23H130.18L130.72 225.91H133.26V241.31L131.14 243.44H123.97ZM135.87 243.44V225.91H138.5V229.94L144.63 235.91V225.91H147.26V243.44H144.63V238.51L138.5 232.58V243.44Z" fill="#f6f0ff"/>
 </svg>
