@@ -15,9 +15,18 @@ const ok = (cond, msg) => { if (!cond) failures.push(msg); };
 const seen = new Map();
 // URLs in the files carry the build's --base; fetch them from the server under test
 const local = (u) => { const x = new URL(u, base); return `${base}${x.pathname}${x.search}`; };
+// At most 8 requests in flight: simple static servers (python -m http.server in CI) reset connections under bursts
+let active = 0;
+const queue = [];
+async function limited(url) {
+  if (active >= 8) await new Promise((go) => queue.push(go));
+  active++;
+  try { const r = await fetch(url); const buf = Buffer.from(await r.arrayBuffer()); return { ok: r.ok, status: r.status, buf, body: buf.toString('utf8') }; }
+  finally { active--; queue.shift()?.(); }
+}
 async function get(u) {
   const url = local(u);
-  if (!seen.has(url)) seen.set(url, fetch(url).then(async (r) => { const buf = Buffer.from(await r.arrayBuffer()); return { ok: r.ok, status: r.status, buf, body: buf.toString('utf8') }; }));
+  if (!seen.has(url)) seen.set(url, limited(url));
   const r = await seen.get(url);
   ok(r.ok, `GET ${u} -> ${r.status}`);
   return r;
