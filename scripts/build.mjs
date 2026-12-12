@@ -322,8 +322,20 @@ const ICONS = {
   dots: '<circle class="f" cx="5" cy="12" r="1.8"/><circle class="ac f" cx="12" cy="12" r="1.8"/><circle class="f" cx="19" cy="12" r="1.8"/>',
   phone: '<g class="ph"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path class="ac" d="M10.5 18.5h3"/></g>',
   close: '<path class="x" d="M6 6l12 12M18 6 6 18"/>',
+  palette: '<path d="M12 3a9 9 0 0 0 0 18h1.2a2.3 2.3 0 0 0 1.6-3.9 2.3 2.3 0 0 1 1.6-3.9H18a3 3 0 0 0 3-3A7 7 0 0 0 12 3z"/><circle class="f" cx="8" cy="11" r="1.2"/><circle class="f" cx="11" cy="7.5" r="1.2"/><circle class="ac f sw" cx="15.5" cy="9" r="1.6"/>',
+  typography: '<path d="M5 19 11 5h2l6 14"/><path class="ac tbar" d="M7.8 14h8.4"/>',
+  icons: '<circle cx="7.5" cy="7.5" r="2.8"/><rect x="13.7" y="4.7" width="5.6" height="5.6" rx="1.2"/><path d="M7.5 14 4.5 19.5h6z"/><path class="ac f big" d="M16.5 13.5 19.5 16.5 16.5 19.5 13.5 16.5z"/>',
+  scene: '<g class="cube"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8z"/><path d="M12 12v8.5M4 8l8 4 8-4"/><path class="ac f" d="M12 3.5 20 8l-8 4-8-4z" fill-opacity=".35"/></g>',
+  layout: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15M9.5 11.5h11"/><rect class="ac f lay" x="5.5" y="6.5" width="2" height="11" rx="1"/>',
+  components: '<rect x="3" y="7" width="18" height="10" rx="5"/><circle class="ac f knob" cx="9" cy="12" r="3"/>',
+  widgets: '<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="12" cy="12" r="5"/><path class="ac hand" d="M12 9.5V12l2 1.2"/>',
+  data: '<path d="M4 19.5h16"/><rect x="5.5" y="12.5" width="3" height="7" rx="1"/><rect x="10.5" y="8.5" width="3" height="11" rx="1"/><rect class="ac f bar" x="15.5" y="4.5" width="3" height="15" rx="1"/>',
+  reading: '<path d="M8.5 6.5h11M8.5 11.5h11M8.5 16.5h7"/><path class="ac rail" d="M4.5 6.5v10"/>',
+  motion: '<path d="M4 17c3.5-5.5 7-8.5 12-9.5"/><path d="M4 12.5c2-2.5 4.5-4.5 8-5.5" opacity=".5"/><circle class="ac f orb" cx="17.5" cy="7.5" r="2.8"/>',
+  interaction: '<path class="ptr" d="M6 4.5 17.5 11l-5 1.3-2.3 5z"/><path class="ac ring" d="M16.5 4.5a4 4 0 0 1 3 3"/>',
 };
 const ic = (name) => `<svg class="i i-${name}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+const catIcon = (c) => ic(c === 'imagery' ? 'picture' : c === 'mobile' ? 'phone' : c);
 
 const topbar = (here) => `<header class="topbar">
   ${[['catalog', '/', 'Style catalog', 'switch'], ['coverage', '/coverage/', 'Coverage', 'matrix'], ['sources', '/sources/', 'Sources', 'picture'], ['board', '/board/', 'Board', 'pin']]
@@ -466,7 +478,7 @@ function renderCatalog() {
       <label class="filter">${ic('search')}<span class="visually-hidden">Filter styles</span><input type="search" id="filter" placeholder="Filter" autocomplete="off"></label>
       <details class="has-filter" id="has-filter">
         <summary>${ic('target')}Sourced <span id="has-count"></span></summary>
-        <div class="has-pop">${GROUPS.map(([g, cs]) => `<fieldset><legend>${g}</legend>${cs.map(([c]) => `<label><input type="checkbox" value="${c}">${label(c)}</label>`).join('')}</fieldset>`).join('\n          ')}</div>
+        <div class="has-pop">${GROUPS.map(([g, cs]) => `<fieldset><legend>${g}</legend>${cs.map(([c]) => `<label><input type="checkbox" value="${c}">${catIcon(c)}<span>${label(c)}</span></label>`).join('')}</fieldset>`).join('\n          ')}</div>
       </details>
       <button type="button" id="suggest">${ic('sparkle')}Suggest</button>
       <nav class="tool-links" aria-label="Pages"><a href="/board/">${ic('pin')}Board</a><a href="/coverage/">${ic('matrix')}Coverage</a><a href="/sources/">${ic('picture')}Sources</a></nav>
@@ -515,7 +527,7 @@ function renderDetail(s) {
   const coverage = GROUPS.map(([g, cs]) => `<tr class="group"><th scope="colgroup" colspan="4">${g}</th></tr>\n${cs.map(([c]) => {
     const part = s.partOf(c);
     const sec = s.design?.sections.find((x) => x.category === c);
-    return `<tr id="coverage-${c}" class="lv-${part.level}"><th scope="row">${label(c)}</th><td>${part.level}</td>
+    return `<tr id="coverage-${c}" class="lv-${part.level}"><th scope="row"><span class="cat-lbl">${catIcon(c)}${label(c)}</span></th><td>${part.level}</td>
   <td>${part.css ? `<a href="${part.css}">${c}.css</a>` : ''}</td><td>${part.md ? `<a href="${part.md}">${esc(sec.title)}</a>` : ''}</td></tr>`;
   }).join('\n')}`).join('\n');
   const d = s.design;
@@ -608,7 +620,7 @@ function renderCoverage() {
   <h1>Coverage</h1>
   <div class="matrix-wrap"><table class="matrix">
     <thead><tr><th scope="col" rowspan="2">Style</th>${GROUPS.map(([g, cs]) => `<th scope="colgroup" colspan="${cs.length}" class="group">${g}</th>`).join('')}</tr>
-    <tr>${CATEGORIES.map((c) => `<th scope="col">${label(c)}</th>`).join('')}</tr></thead>
+    <tr>${CATEGORIES.map((c) => `<th scope="col"><span class="cat-lbl">${catIcon(c)}${label(c)}</span></th>`).join('')}</tr></thead>
     <tbody>${rows}</tbody>
   </table></div>
 </main>`,
