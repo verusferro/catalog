@@ -134,6 +134,18 @@ try {
   for (let i = 0; i < 40 && !landed; i++, await page.waitForTimeout(100))
     for (const id of ['game', 'news', 'roadmap', 'editions', 'faq']) if (Math.abs(await top(id)) < 120) landed = id;
   assert(landed, 'Snow: clicking a CRT must reach its section');
+  // On phones the tower stands between the intro and the buttons; tapping a set follows its section link too.
+  const towerPage = await browser.newPage({ baseURL: origin, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await towerPage.goto('/template/index.html?style=y2k-snow');
+  await towerPage.waitForTimeout(2500);
+  assert.equal(await towerPage.locator('html.y2k-no-scene').count(), 0, 'Snow phone: the scene threw while starting');
+  const band = await towerPage.evaluate(() => ({ top: document.querySelector('.hero-lede').getBoundingClientRect().bottom, bottom: document.querySelector('.hero-actions').getBoundingClientRect().top }));
+  await towerPage.touchscreen.tap(195, Math.round(band.top + (band.bottom - band.top) * 0.3));
+  let tapped = false;
+  for (let i = 0; i < 30 && !tapped; i++, await towerPage.waitForTimeout(100))
+    tapped = await towerPage.evaluate(() => ['game', 'news', 'roadmap', 'editions', 'faq'].some((id) => Math.abs(document.getElementById(id).getBoundingClientRect().top) < 200));
+  assert(tapped, 'Snow phone: tapping a tower CRT must reach its section');
+  await towerPage.close();
   // Snow's capture handler stops a section click before it reaches the link; after teardown it must reach it.
   const reaches = () => snow.locator('.page-nav-links a[href="#faq"]').evaluate(a => {
     let hit = false;

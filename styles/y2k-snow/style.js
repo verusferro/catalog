@@ -405,24 +405,28 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     travel = null; setFocus(null);
     replaying = true; a.click(); replaying = false;
   };
-  // The pile's CRTs are targets too: pointing at one lights it like its link, clicking it follows that link.
+  // The CRTs are targets too: pointing at a pile CRT lights it like its link, and clicking or tapping any CRT
+  // (the phone tower included) follows its section link.
   const hero = canvas.closest('[data-section="hero"]');
   const pileCrts = crts.filter((g) => g.parent === pile && g.userData.ch.id);
+  const tapCrts = crts.filter((g) => g.parent === tower && g.userData.ch.id);
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   let tv = null;
   const crtAt = (e) => {
-    if (portrait || !onscreen || !e.target.closest?.('[data-section="hero"]') || e.target.closest('a, button, input, select, textarea, label, .hero-copy, .hero-season')) return null;
+    // the phone tower stands in the copy's open band, so only real text and controls block it
+    if (!onscreen || !e.target.closest?.('[data-section="hero"]') || e.target.closest('a, button, input, select, textarea, label, .hero-title, .hero-lede, .hero-note, .hero-season')) return null;
+    const list = portrait ? tapCrts : pileCrts;
     const r = canvas.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
     ray.setFromCamera(ndc, camera);
-    let o = ray.intersectObjects(pileCrts, true)[0]?.object;
-    while (o && !pileCrts.includes(o)) o = o.parent;
+    let o = ray.intersectObjects(list, true)[0]?.object;
+    while (o && !list.includes(o)) o = o.parent;
     return o ?? null;
   };
   const linkTo = (g) => document.querySelector(`a[href="#${g.userData.ch.id}"]`);
   const onTv = (e) => {
     if (travel) return;
-    const g = crtAt(e);
+    const g = portrait ? null : crtAt(e); // the tower lights by scroll position; touch has no hover
     if (g === tv) return;
     if (tv && !g) setFocus(byHash.get(linkOf(e)?.hash.slice(1)) ?? null);
     tv = g;
@@ -434,6 +438,7 @@ function buildScene(THREE, canvas, { reducedMotion, isStatic }) {
     const g = linkOf(e) ? null : crtAt(e);
     const a = g ? linkTo(g) : linkOf(e);
     if (!a) return;
+    if (portrait && g && !still) { e.preventDefault(); setFocus(g); timer = setTimeout(go, 300, a); return; } // the tapped set switches on, then the page scrolls
     if (still || portrait || !onscreen) { if (g) { e.preventDefault(); go(a); } return; }
     e.preventDefault();
     e.stopImmediatePropagation();
