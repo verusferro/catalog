@@ -103,7 +103,7 @@ Don't:
 - Vendored GLSL ES 3.00 modules: `00_common.glsl`, `06_thinfilm.glsl`, `10_opal.glsl`, `05_hammered.glsl`.
 - Verified live compilation and rendering in Chromium WebGL2 (SwiftShader) at 1440×900 and 390×844 across Base, Copper, and Porcelain palettes.
 
-## Revision 2: lit objects and a pointer lamp
+## Revision 2: lit objects and a pointer lamp (hero superseded by revision 3)
 
 The reference is three renders of one idea: a single material object under a single light [src: gh-gokayfem-glsl-studies-20261212 10_opal.jpg, 06_thinfilm.jpg, 05_hammered.jpg]. The hero now stages exactly that, one object per palette, drawn by one WebGL2 fragment shader.
 
@@ -113,3 +113,14 @@ The reference is three renders of one idea: a single material object under a sin
 - **Lamp:** the pointer moves the light (touch drags it too). Idle, the light orbits slowly. Reduced motion draws one still frame and still re-lights on pointer move. The closing band shows a close-up of the same material under the same lamp (desktop).
 - **UI lighting:** the surface under the pointer (cards, buttons, badges, accordion, menus) gets a radial specular glint, the primary button's iridescence slides with the pointer, and shadows on the whole page point away from the lamp.
 - **Phone:** the object sits in its own stage above the copy plate, so nothing overlaps. Phone posters (`hero-*-m.webp`) are baked from the shader and used when WebGL2 is missing or in static mode.
+
+## Revision 3: full-bleed fields
+
+The single-object hero (cabochon, vase, bubbles) is replaced by the earlier full-bleed idea, richer. One fragment shader fills the whole hero with the palette's material; the pointer is a lamp close to the surface, idle it orbits slowly. Revision 2's UI glint, lamp shadows and posters stay.
+
+- **Base:** two-to-three Voronoi layers of colour-play cells. Each cell is a tilted facet whose flash depends on the half vector to the lamp. Fire comes in drifting patches over a dark body, with fine glints and a pool of light under the lamp.
+- **Copper:** concave hammered dents in two scales. The normal tilts toward each cell's own feature point (`rn`), not `fract(q) - 0.5`, so there are no square seams. Creases darken, a warm environment reflection and a lamp falloff shape the facets, and verdigris sits in the creases.
+- **Porcelain:** thin-film interference over a crackled glaze. Film thickness flows (domain-warped noise) and ripples outward from the lamp.
+- **Legibility:** scrim and vignette under the copy; on phones the copy sits on a translucent glass plate so the field stays visible.
+- **Buttons:** primary and hold buttons drift the film bands slowly while idle (`--fo-drift`); off under reduced motion and `&static=1`. Hover still steers the bands with the pointer.
+- **Posters:** `hero-*.webp` and `-m` variants are captured from the shader's reduced-motion frame (idle lamp, no scrim).

@@ -1,9 +1,9 @@
 name: Ferro Opal
-summary: Procedural GLSL material studies — a black opal cabochon, a hammered copper vase and thin-film bubbles — lit by the pointer, with the same lamp casting glints and shadows across the UI.
+summary: Full-bleed procedural material fields — black opal colour-play cells, hammered copper facets, white-opal thin film on porcelain — lit by the pointer as a moving lamp, with the same lamp casting glints and shadows across the UI.
 status: published
-version: 2
+version: 3
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 dark: true
 palette:
   - { name: Obsidian, hex: "#0b0e12", role: "page background" }
@@ -44,7 +44,7 @@ good_for:
 sources:
   - id: gh-gokayfem-glsl-studies-20261212
     role: primary
-    note: Vendored MIT GLSL ES 3.00 modules (10_opal, 06_thinfilm, 05_hammered, 00_common) rendered via WebGL2 for hero scenes and stylesheet UI material maps. The hero objects follow the three study renders (10_opal.jpg, 06_thinfilm.jpg, 05_hammered.jpg).
+    note: Vendored MIT GLSL ES 3.00 modules (10_opal, 06_thinfilm, 05_hammered, 00_common) rendered via WebGL2 for hero scenes and stylesheet UI material maps. The hero fields follow the materials of the three study renders (10_opal.jpg, 06_thinfilm.jpg, 05_hammered.jpg).
 coverage:
   palette: sourced
   typography: derived
@@ -62,3 +62,4 @@ coverage:
 history:
   - { version: 1, date: 2026-12-12, summary: "Initial Ferro Opal style with live WebGL2 opal, thin-film, and hammered copper shader surfaces and three material palettes." }
   - { version: 2, date: 2026-12-12, summary: "Hero is now one lit object per palette, staged as in the reference: a black opal cabochon, a hammered copper vase on dunes and thin-film bubbles on a pale tiled floor. The pointer is the lamp and idle light orbits slowly. The same lamp puts a specular glint on the surface under the pointer, steers primary button iridescence and points UI shadows away from it. Phone shows the object in its own stage above the copy. Posters re-baked from the shader." }
+  - { version: 3, date: 2026-12-13, summary: "Hero is a full-bleed material field again (no single object): opal colour-play cells in patches, hammered copper facets shaded from each cell's own feature point (no square seams) and white-opal thin film on crackled porcelain, all reacting to the pointer lamp. Phone shows the field behind a glass copy plate. Primary buttons drift their thin-film bands while idle. Posters re-baked from the new shader." }

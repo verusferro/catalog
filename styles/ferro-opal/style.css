@@ -257,7 +257,11 @@ h1, h2, h3, .section-title, .hero-title, .card-title, .feature-title { font-fami
 }
 [data-section="hero"]:has(canvas.scene.fo-live)::before { visibility: hidden; }
 @media (max-width: 959px) {
-  [data-section="hero"]::before { background: var(--fo-hero-poster-m) center top / auto var(--fo-stage) no-repeat; }
+  [data-section="hero"]::before { background: var(--fo-hero-poster-m) center / cover no-repeat; }
+  /* copy sits low on phones and tablets: ground the field under it */
+  [data-section="hero"]::after {
+    background: linear-gradient(to top, color-mix(in oklab, var(--c-bg) 90%, transparent) 0%, color-mix(in oklab, var(--c-bg) 62%, transparent) 48%, color-mix(in oklab, var(--c-bg) 8%, transparent) 100%);
+  }
 }
 [data-section="hero"] .hero-art { display: none; }
 canvas.scene, .fo-band-canvas { visibility: hidden; }
@@ -333,7 +337,7 @@ canvas.scene.fo-live, .fo-band-canvas.fo-live { visibility: visible; }
   background-color: var(--c-accent);
   background-image: var(--fo-glint), var(--fo-mat-accent);
   background-size: auto, 220% 220%;
-  background-position: 0 0, var(--pxp, 15%) 50%;
+  background-position: 0 0, calc(var(--pxp, 15%) + var(--fo-drift)) 50%;
   color: var(--fo-on-shader);
   border-color: rgb(255 255 255 / 0.3);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 10px 26px -10px color-mix(in oklab, var(--c-accent) 70%, transparent);
@@ -488,6 +492,9 @@ canvas.scene.fo-live, .fo-band-canvas.fo-live { visibility: visible; }
 .toc a[aria-current="true"] { color: var(--c-accent); border-left-color: var(--c-accent); }
 
 /* @category motion */
+/* Idle drift of the primary button's thin-film bands; the pointer glint (--pxp) still steers them. */
+@property --fo-drift { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@keyframes fo-film-drift { from { --fo-drift: -22%; } to { --fo-drift: 22%; } }
 @keyframes fo-irid {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -499,6 +506,9 @@ canvas.scene.fo-live, .fo-band-canvas.fo-live { visibility: visible; }
   100% { background-position: 0 0, 0 0, 0% 50%; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  :root:not(.is-static) :is(.btn-primary, .hold-btn) {
+    animation: fo-film-drift 7s ease-in-out infinite alternate;
+  }
   .progress > span, .meter > span, .reading-progress > span, .section-title::after, .stat::before, .tabs [role="tab"][aria-selected="true"]::after {
     animation: fo-irid 8s ease-in-out infinite;
   }
@@ -512,7 +522,7 @@ canvas.scene.fo-live, .fo-band-canvas.fo-live { visibility: visible; }
   outline: 2px solid var(--c-focus);
   outline-offset: 2px;
 }
-.btn-primary { transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out), background-position var(--dur-2) var(--ease-out); }
+.btn-primary { transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
 @media (prefers-reduced-motion: reduce) { .btn-primary { transition-property: box-shadow; } }
 .btn-primary:hover:not(:disabled) {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.58), 0 14px 34px -10px color-mix(in oklab, var(--c-accent) 90%, transparent);
@@ -526,16 +536,14 @@ a.card:hover, .card.game:hover, .stat:hover {
 /* @category mobile */
 @media (max-width: 480px) {
   [data-section="hero"] { min-height: 78svh; padding-block: calc(var(--sp) * 10) calc(var(--sp) * 10); }
+  /* glass plate: the field stays visible through it */
   .hero-copy {
     padding: calc(var(--sp) * 5);
     border-radius: var(--r-lg);
-    border: 1px solid transparent;
-    background:
-      var(--fo-glint) padding-box,
-    linear-gradient(var(--fo-card-tint), var(--fo-card-tint)) padding-box,
-      var(--fo-mat-surface) 0 0 / 220px 220px padding-box,
-      var(--fo-mat-accent) 0 0 / 220% 220% border-box;
-    backdrop-filter: blur(12px);
+    border: 1px solid var(--c-border);
+    background: color-mix(in oklab, var(--c-surface) 58%, transparent);
+    box-shadow: var(--shadow-2);
+    backdrop-filter: blur(7px) saturate(130%);
   }
   .hero-actions { flex-direction: column; width: 100%; }
   .hero-actions .btn { width: 100%; justify-content: center; }
@@ -543,13 +551,6 @@ a.card:hover, .card.game:hover, .stat:hover {
 }
 
 /* @category scene */
-[data-section="hero"] { --fo-stage: 0px; }
-@media (max-width: 959px) {
-  [data-section="hero"] { --fo-stage: 272px; padding-top: calc(var(--fo-stage) + 1.5rem); }
-}
-@media (max-width: 480px) {
-  [data-section="hero"] { --fo-stage: 240px; padding-top: calc(var(--fo-stage) + 1rem); }
-}
 @media (max-width: 360px) {
   .hero-title { font-size: clamp(2rem, 12.5vw, 2.6rem); }
   .hero-copy { min-width: 0; padding: calc(var(--sp) * 4); }

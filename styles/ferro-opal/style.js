@@ -1,6 +1,6 @@
 // Ferro Opal: material studies under a moving light, after gokayfem/glsl-studies (MIT).
-// The hero is one lit object per palette (black opal cabochon, hammered copper vase,
-// thin-film bubbles) in the reference's staging; the pointer is the lamp. UI surfaces get
+// The hero is a full-bleed material field per palette (black opal colour-play cells, hammered
+// copper facets, white-opal thin film on porcelain); the pointer is the lamp. UI surfaces get
 // a specular glint and a cast-shadow direction from the same lamp. Pre-baked posters in
 // assets/mats cover static mode and a missing WebGL2.
 
@@ -12,17 +12,29 @@ void main() {
 const FRAG = `#version 300 es
 precision highp float;
 uniform vec2 uRes;
-uniform vec2 uCtr;    // object centre, canvas px (GL origin)
-uniform float uRad;   // object unit, canvas px
+uniform vec2 uCtr;    // field centre, canvas px (GL origin)
+uniform float uRad;   // field unit (half the short side), canvas px
 uniform float uTime;
-uniform vec2 uLight;  // lamp, object units
-uniform int uMode;    // 0 black opal, 1 hammered copper, 2 thin-film bubbles
+uniform vec2 uLight;  // lamp, field units
+uniform int uMode;    // 0 black opal, 1 hammered copper, 2 white opal film
+uniform float uAlt;   // 1 = close-up of the same material (closing band)
 out vec4 fragColor;
 
 vec2 hash2(vec2 p) {
   p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
   return fract(sin(p) * 43758.5453);
 }
+float vnoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash2(i).x, hash2(i + vec2(1, 0)).x, f.x), mix(hash2(i + vec2(0, 1)).x, hash2(i + 1.0).x, f.x), f.y);
+}
+float fbm(vec2 p) {
+  float s = 0.0, a = 0.5;
+  for (int i = 0; i < 4; i++) { s += a * vnoise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; }
+  return s;
+}
+// nearest and second-nearest feature distance, cell id, and rn = offset from the pixel to its own feature point
 vec4 voronoi(vec2 x, out vec2 rn) {
   vec2 n = floor(x), f = fract(x);
   float d1 = 8.0, d2 = 8.0;
@@ -39,155 +51,98 @@ vec4 voronoi(vec2 x, out vec2 rn) {
 }
 vec3 spectrum(float t) { return 0.5 + 0.5 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67))); }
 
-// ---------------------------------------------------------------- black opal cabochon
-vec3 opal(vec2 p) {
-  float t = uTime;
-  vec3 bg = vec3(0.030, 0.036, 0.048) + vec3(0.075, 0.09, 0.115) * exp(-0.30 * dot(p - uLight * 0.7, p - uLight * 0.7));
-  vec2 sc = vec2(0.0, -0.10) - normalize(uLight + 1e-3) * 0.14;
-  bg *= 1.0 - 0.75 * smoothstep(1.35, 0.55, length((p - sc) / vec2(1.32, 0.95)));
-  bg *= 0.72 + 0.28 * smoothstep(3.2, 0.4, length(p));
-
-  float a = -0.52, c = cos(a), s = sin(a);
-  vec2 q = vec2(c * p.x - s * p.y, s * p.x + c * p.y);
-  vec2 ab = vec2(1.18, 0.80);
-  float r2 = dot(q / ab, q / ab);
-  if (r2 >= 1.0) return bg;
-  float hh = 0.62, z = sqrt(1.0 - r2), zc = max(z, 0.16);
-  vec3 nq = normalize(vec3(hh * q / (ab * ab) / zc, 1.0));
-  vec3 N = vec3(c * nq.x + s * nq.y, -s * nq.x + c * nq.y, nq.z);
-  N = normalize(N + vec3(sin(t * 0.33), cos(t * 0.27), 0.0) * 0.07);
-  vec3 P = vec3(p, hh * z);
-  vec3 L = normalize(vec3(uLight, 1.7) - P), H = normalize(L + vec3(0.0, 0.0, 1.0));
-  float NH = dot(N, H), NL = max(dot(N, L), 0.0);
-
-  vec2 rn; vec4 v = voronoi(q * 4.4, rn);
+// ---------------------------------------------------------------- black opal: colour-play cells
+// Each Voronoi cell is a tiny tilted facet; its flash depends on the half vector to the lamp.
+vec3 play(vec2 q, float scale, vec2 seed, vec2 p, vec2 Lp, float gain, float zone) {
+  vec2 rn; vec4 v = voronoi(q * scale + seed, rn);
   vec2 h = hash2(v.zw);
-  float edge = smoothstep(0.012, 0.075, v.y - v.x);
-  float ph = h.x * 6.283 + NH * 11.0 + dot(N.xy, vec2(h.y - 0.5, 0.5 - h.x)) * 7.0;
-  float lit = smoothstep(0.15, 0.5, fract(h.x * 13.7 + h.y * 5.3));
-  float flash = pow(0.5 + 0.5 * cos(ph), 3.2) * lit;
-  vec3 hue = spectrum(0.52 + 0.55 * h.y - (1.0 - NH) * 2.4);
-  float stri = 0.82 + 0.18 * sin(dot(q, vec2(cos(h.x * 6.28), sin(h.x * 6.28))) * 130.0);
-  vec3 fire = hue * hue * flash * edge * stri * 2.0 * (0.30 + 0.9 * NL) + hue * 0.035 * edge * (0.4 + 0.6 * NL);
-
-  float fres = pow(1.0 - N.z, 2.5);
-  vec3 col = vec3(0.010, 0.014, 0.028) + fire + vec3(0.07, 0.09, 0.12) * fres
-           + vec3(1.0) * (pow(max(NH, 0.0), 260.0) * 3.2 + pow(max(NH, 0.0), 24.0) * 0.10);
-  return mix(bg, col, smoothstep(1.0, 0.985, r2));
+  vec3 N = normalize(vec3((h - 0.5) * 1.0 + rn * 0.45, 1.0));
+  vec3 L = normalize(vec3(Lp - p, 0.9));
+  vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
+  float NH = dot(N, H), NL = max(dot(N, L), 0.0);
+  float edge = smoothstep(0.015, 0.10, v.y - v.x);
+  float lit = smoothstep(0.30, 0.62, fract(h.x * 13.7 + h.y * 5.3)) * zone;
+  float flash = pow(0.5 + 0.5 * cos(h.x * 6.283 + NH * 15.0 + uTime * 0.35 * (h.y - 0.5)), 3.0) * lit;
+  vec3 hue = spectrum(0.40 + 0.30 * h.y + 0.45 * zone - (1.0 - NH) * 2.0 + uTime * 0.02);
+  float stri = 0.84 + 0.16 * sin(dot(q, vec2(cos(h.x * 6.28), sin(h.x * 6.28))) * scale * 38.0);
+  vec3 fire = hue * hue * flash * stri * 2.1 * (0.30 + 1.0 * NL) + hue * 0.03 * (0.4 + 0.6 * NL);
+  return (fire * gain + vec3(0.85, 0.95, 1.0) * pow(max(NH, 0.0), 220.0) * (scale > 5.0 ? 1.8 : 0.3)) * edge;
 }
-
-// ---------------------------------------------------------------- hammered copper vase
-float smin(float a, float b, float k) {
-  float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
-  return mix(b, a, h) - k * h * (1.0 - h);
-}
-float vase(vec3 p) {
-  float ca = cos(0.24), sa = sin(0.24);
-  p = vec3(p.x, ca * p.y - sa * p.z, sa * p.y + ca * p.z);
-  float body = length(p - vec3(0.0, -0.12, 0.0)) - 0.92;
-  float nr = 0.27 + 0.20 * smoothstep(1.0, 1.5, p.y);
-  float neck = max(length(p.xz) - nr, max(p.y - 1.5, 0.3 - p.y));
-  return smin(body, neck, 0.30);
-}
-vec3 vaseN(vec3 p) {
-  vec2 e = vec2(0.003, -0.003);
-  return normalize(e.xyy * vase(p + e.xyy) + e.yyx * vase(p + e.yyx) + e.yxy * vase(p + e.yxy) + e.xxx * vase(p + e.xxx));
-}
-vec3 copper(vec2 p) {
+vec3 opal(vec2 p, vec2 Lp) {
   float t = uTime;
-  vec2 sp = vec2(p.x, p.y);
-  // wall above a dune floor, as in the reference
-  float hz = -0.62;
-  vec3 bg = mix(vec3(0.062, 0.074, 0.084), vec3(0.020, 0.026, 0.032), smoothstep(-0.6, 1.4, sp.y)) + vec3(0.08, 0.05, 0.04) * exp(-0.28 * dot(p - uLight * 0.7, p - uLight * 0.7));
-  if (sp.y < hz) {
-    float d = hz - sp.y;
-    float rip = 0.5 + 0.5 * sin((d * 7.0 + 0.35 * sin(p.x * 1.6 + 0.7) + 0.2 * sin(p.x * 3.7)) * 6.2832 * 1.2);
-    bg = vec3(0.17, 0.095, 0.075) * (0.62 + 0.38 * rip) * (0.35 + 0.65 * exp(-d * 0.9));
-    bg += vec3(0.20, 0.10, 0.06) * exp(-0.45 * dot(p - vec2(uLight.x * 0.7, -0.8), p - vec2(uLight.x * 0.7, -0.8)));
-  }
-  vec2 sc = vec2(-uLight.x * 0.08, hz - 0.12);
-  bg *= 1.0 - 0.8 * smoothstep(1.05, 0.15, length((p - sc) / vec2(0.95, 0.20)));
-
-  vec3 ro = vec3(p * 1.32 + vec2(0.0, 0.18), 2.4), rd = vec3(0.0, 0.0, -1.0);
-  float d = 0.0; bool hit = false; vec3 P = ro;
-  for (int i = 0; i < 44; i++) {
-    P = ro + rd * d;
-    float m = vase(P);
-    if (m < 0.002) { hit = true; break; }
-    d += m;
-    if (d > 4.2) break;
-  }
-  if (!hit) return bg;
-  vec3 N = vaseN(P);
-  float ca = cos(0.24), sa = sin(0.24);
-  vec3 Pl = vec3(P.x, ca * P.y - sa * P.z, sa * P.y + ca * P.z);
-  vec2 uv = vec2(atan(Pl.x, Pl.z) * 3.3 + t * 0.12, Pl.y * 3.4);
-  vec2 rn; vec4 v = voronoi(uv, rn);
-  float ridge = smoothstep(0.0, 0.15, v.y - v.x);
-  vec2 hv = hash2(v.zw) - 0.5;
-  vec3 T = normalize(cross(vec3(0.0, 1.0, 0.0), N) + 1e-4), B = cross(N, T);
-  vec3 Nf = normalize(N - (T * rn.x + B * rn.y) * 0.95 + (T * hv.x + B * hv.y) * 0.10 + N * (ridge - 1.0) * 0.10);
-  vec3 L = normalize(vec3(uLight * 1.32, 2.3) - P), V = vec3(0.0, 0.0, 1.0), H = normalize(L + V);
-  float NL = max(dot(Nf, L), 0.0), NH = max(dot(Nf, H), 0.0);
-  vec3 R = reflect(-V, Nf);
-  vec3 env = mix(vec3(0.05, 0.06, 0.07), vec3(0.95, 0.55, 0.38), smoothstep(-0.3, 0.9, R.y)) * 0.55;
-  vec3 cu = vec3(0.84, 0.40, 0.22);
-  vec3 col = cu * (0.10 + 0.95 * NL) * (0.80 + 0.20 * ridge) + cu * env * 0.9
-           + vec3(1.0, 0.78, 0.58) * (pow(NH, 40.0) * 1.3 + pow(NH, 8.0) * 0.18)
-           + vec3(0.04, 0.24, 0.20) * (1.0 - ridge) * 0.22;
-  col *= 0.55 + 0.45 * smoothstep(-1.2, 0.9, Pl.y);
+  vec2 w = vec2(fbm(p * 0.8 + t * 0.03), fbm(p * 0.8 + 5.2 - t * 0.025)) - 0.5;
+  vec2 q = p + w * 0.45;
+  float pool = exp(-0.55 * dot(p - Lp, p - Lp));
+  float body = fbm(p * 1.4 + w * 2.0);
+  vec3 col = mix(vec3(0.010, 0.014, 0.030), vec3(0.030, 0.050, 0.085), smoothstep(0.35, 0.75, body)) + vec3(0.02, 0.05, 0.06) * pool;
+  // colour-play comes in patches, as in real stone: dark body, bright seams of fire
+  float zone = 0.12 + 0.88 * smoothstep(0.40, 0.66, fbm(p * 1.0 + w * 1.6 + vec2(t * 0.015, 0.0)));
+  float zone2 = 0.10 + 0.90 * smoothstep(0.42, 0.70, fbm(p * 1.7 + 7.0 - w * 1.2));
+  col += play(q, 2.7, vec2(0.0), p, Lp, 0.85, zone) * (0.38 + 1.2 * pool);
+  col += play(q - Lp * 0.05, 6.3, vec2(3.1, -1.7), p, Lp, 0.8, zone2) * (0.34 + 1.3 * pool);
+  col += play(q + Lp * 0.04, 14.0, vec2(-4.4, 8.3), p, Lp, 0.55, zone) * (0.20 + 1.5 * pool);
   return col;
 }
 
-// ---------------------------------------------------------------- thin-film bubbles
-vec3 floorBg(vec2 p) {
-  vec3 c = mix(vec3(0.82, 0.85, 0.89), vec3(0.95, 0.965, 0.98), smoothstep(-1.4, 1.2, p.y));
-  vec2 g = vec2(p.x + p.y * 0.5, p.y) * 1.8;
-  vec2 f = abs(fract(g) - 0.5);
-  c -= 0.05 * smoothstep(0.47, 0.5, max(f.x, f.y)) * smoothstep(-1.2, 0.2, -p.y);
-  c += 0.08 * exp(-0.35 * dot(p - uLight * 0.7, p - uLight * 0.7));
-  return c;
-}
-vec3 bubble(vec3 col, vec2 p, vec2 c, float r, float seed) {
-  vec2 d = (p - c) / r;
-  float r2 = dot(d, d);
-  if (r2 >= 1.0) return col;
-  float t = uTime, z = sqrt(1.0 - r2);
-  vec3 N = vec3(d, z);
-  float th = 0.52 - 0.34 * N.y + 0.13 * sin(3.0 * N.x + 2.0 * N.y + t * 0.55 + seed * 7.0) + 0.08 * sin(7.0 * N.y - t * 0.8 + seed);
-  vec3 film = 0.5 + 0.5 * cos(6.28318 * (th * (0.55 + 0.45 * z) * vec3(1.0, 1.17, 1.38) * 2.1 + 0.08));
-  float refl = 0.16 + 0.74 * pow(1.0 - z, 1.3);
-  vec3 Ld = normalize(vec3(uLight, 1.5));
-  vec3 Rv = vec3(2.0 * z * N.x, 2.0 * z * N.y, 2.0 * z * z - 1.0);
-  float hl = smoothstep(0.972, 0.995, dot(Rv, Ld)) * 1.3 + pow(max(dot(Rv, Ld), 0.0), 16.0) * 0.30;
-  float hl2 = smoothstep(0.985, 0.998, dot(Rv, normalize(vec3(-Ld.xy * 0.8, Ld.z)))) * 0.55;
-  vec3 behind = floorBg(p + N.xy * 0.07 * r);
-  vec3 o = mix(behind * 0.90, film * film * 1.15, clamp(refl, 0.0, 0.9)) + vec3(hl + hl2);
-  return mix(col, o, smoothstep(1.0, 0.985, r2));
-}
-vec3 bubbles(vec2 p) {
+// ---------------------------------------------------------------- hammered copper
+// Concave dents: the normal tilts toward each cell's own feature point (rn), so facets are
+// smooth bowls with creases between them and never follow the integer lattice.
+vec3 copper(vec2 p, vec2 Lp) {
   float t = uTime;
-  vec3 c = floorBg(p);
-  vec2 ls = normalize(uLight + 1e-3);
-  vec2 b0 = vec2(0.30, 0.10 + 0.02 * sin(t * 0.4)), b1 = vec2(-0.55, -0.74 + 0.03 * sin(t * 0.5 + 1.0));
-  vec2 b2 = vec2(1.05, -0.62 + 0.03 * sin(t * 0.45 + 2.0)), b3 = vec2(-0.55, 0.82 + 0.04 * sin(t * 0.6 + 3.0));
-  float sh = 0.0;
-  sh = max(sh, smoothstep(1.0, 0.2, length((p - (b0 - vec2(0.0, 0.92) - ls * 0.12)) / vec2(1.0, 0.16))));
-  sh = max(sh, smoothstep(1.0, 0.2, length((p - (b1 - vec2(0.0, 0.5) - ls * 0.08)) / vec2(0.5, 0.09))));
-  sh = max(sh, smoothstep(1.0, 0.2, length((p - (b2 - vec2(0.0, 0.56) - ls * 0.09)) / vec2(0.56, 0.1))));
-  c *= 1.0 - 0.22 * sh;
-  c = bubble(c, p, b0, 0.84, 0.0);
-  c = bubble(c, p, b1, 0.44, 1.0);
-  c = bubble(c, p, b2, 0.50, 2.0);
-  c = bubble(c, p, b3, 0.28, 3.0);
-  return c;
+  vec2 q = p * 3.3 + (vec2(fbm(p * 0.9 + 2.0), fbm(p * 0.9 - 4.0)) - 0.5) * 0.35;
+  vec2 rn; vec4 v = voronoi(q, rn);
+  vec2 h = hash2(v.zw);
+  float crease = 1.0 - smoothstep(0.0, 0.16, v.y - v.x);
+  vec2 rn2; vec4 v2 = voronoi(q * 2.7 + vec2(5.0, 2.0), rn2);
+  vec2 g = vec2(vnoise(p * 160.0), vnoise(p * 160.0 + 9.1)) - 0.5;
+  vec3 N = normalize(vec3(rn * 0.95 + (h - 0.5) * 0.30 + rn2 * 0.32 + g * 0.05, 1.0));
+  vec3 Pp = vec3(p, 0.0);
+  vec3 Lv = vec3(Lp, 0.75) - Pp;
+  float dist2 = dot(Lv, Lv);
+  vec3 L = normalize(Lv), V = vec3(0.0, 0.0, 1.0), H = normalize(L + V);
+  float att = 1.6 / (1.0 + 0.55 * dist2);
+  float NL = max(dot(N, L), 0.0), NH = max(dot(N, H), 0.0);
+  vec3 R = reflect(-V, N);
+  vec3 env = mix(vec3(0.05, 0.05, 0.06), vec3(1.0, 0.58, 0.38), smoothstep(-0.5, 0.9, R.y + 0.35 * R.x + 0.2 * sin(t * 0.3)));
+  vec3 cu = mix(vec3(0.62, 0.26, 0.15), vec3(0.95, 0.50, 0.28), h.x) * (0.9 + 0.2 * h.y);
+  vec3 col = cu * (0.06 + 0.95 * NL * att) + cu * env * 0.55
+           + vec3(1.0, 0.66, 0.42) * (pow(NH, 36.0) * 1.7 + pow(NH, 7.0) * 0.14) * att;
+  col *= 1.0 - 0.45 * crease * (1.0 - NL * 0.5);
+  col += vec3(1.0, 0.72, 0.5) * crease * pow(NH, 14.0) * 0.22 * att;
+  float patina = smoothstep(0.58, 0.78, fbm(p * 2.4 + 3.0 + h * 0.4)) * (0.35 + 0.65 * crease);
+  col = mix(col, vec3(0.07, 0.30, 0.25) * (0.3 + 0.5 * NL * att), patina * 0.55);
+  return col;
+}
+
+// ---------------------------------------------------------------- white opal: thin film on porcelain
+vec3 porcelain(vec2 p, vec2 Lp) {
+  float t = uTime;
+  vec2 rn; vec4 v = voronoi(p * 2.6 + 3.0, rn);
+  vec2 h = hash2(v.zw);
+  float crack = 1.0 - smoothstep(0.0, 0.03, v.y - v.x);
+  vec3 N = normalize(vec3(rn * 0.22 + (h - 0.5) * 0.10, 1.0));
+  vec3 L = normalize(vec3(Lp - p, 1.1)), H = normalize(L + vec3(0.0, 0.0, 1.0));
+  float NH = max(dot(N, H), 0.0), NL = max(dot(N, L), 0.0);
+  vec2 w = vec2(fbm(p * 1.2 + t * 0.05), fbm(p * 1.2 + 4.0 - t * 0.04));
+  float d = length(p - Lp);
+  float th = fbm(p * 1.5 + w * 1.8 + vec2(0.0, t * 0.04)) + 0.12 * sin(d * 7.0 - t * 1.1) * exp(-0.30 * d * d) + 0.30 * exp(-0.5 * d * d);
+  vec3 film = 0.5 + 0.5 * cos(6.28318 * (th * vec3(1.0, 1.17, 1.38) * 2.5 + 0.08 + (N.x + N.y) * 0.5));
+  vec3 base = vec3(0.945, 0.955, 0.972) - 0.05 * (1.0 - NL);
+  vec3 col = mix(base, film * 0.97 + 0.03, 0.46 + 0.18 * smoothstep(0.3, 0.75, th));
+  col = mix(col, vec3(0.40, 0.45, 0.52), crack * 0.22);
+  col += vec3(1.0) * pow(NH, 70.0) * 0.45;
+  return clamp(col, 0.0, 1.0);
 }
 
 void main() {
   vec2 p = (gl_FragCoord.xy - uCtr) / uRad;
-  vec3 col = uMode == 1 ? copper(p) : uMode == 2 ? bubbles(p) : opal(p);
+  float z = 1.0 + 0.9 * uAlt;
+  vec2 off = vec2(7.3, 3.1) * uAlt;
+  vec2 Lp = uLight * z + off;
+  p = p * z + off;
+  vec3 col = uMode == 1 ? copper(p, Lp) : uMode == 2 ? porcelain(p, Lp) : opal(p, Lp);
   vec2 s = gl_FragCoord.xy / uRes - 0.5;
-  col *= 1.0 - (uMode == 2 ? 0.10 : 0.35) * dot(s, s) * 2.2;
+  col *= 1.0 - (uMode == 2 ? 0.08 : 0.38) * dot(s, s) * 2.2;
   fragColor = vec4(col, 1.0);
 }`;
 
@@ -211,15 +166,12 @@ function compile(gl) {
   return p;
 }
 
-// Where the object sits, in CSS px of the canvas. macro = fill the band with a close-up of the material.
-function stage(canvas, w, h, macro) {
-  if (macro) return { cx: w * 0.5, cy: h * 0.5, rad: Math.max(w, h) * 0.5 };
-  const lift = parseFloat(getComputedStyle(canvas).getPropertyValue('--fo-stage'));
-  if (lift > 0) return { cx: w / 2, cy: lift / 2, rad: Math.min(w * 0.3, lift * 0.4) };
-  return { cx: w * 0.65, cy: h * 0.40, rad: Math.min(h * 0.32, w * 0.22) };
+// The field fills the canvas; its unit is half the short side. The band canvas draws a close-up.
+function stage(w, h) {
+  return { cx: w / 2, cy: h / 2, rad: Math.min(w, h) / 2 };
 }
 
-function attachShader(canvas, mode, { macro, reducedMotion, isPhone, afterReveal, lamp }) {
+function attachShader(canvas, mode, { alt, reducedMotion, isPhone, afterReveal, lamp }) {
   const gl = canvas.getContext('webgl2', {
     alpha: false, antialias: false, depth: false, stencil: false,
     powerPreference: isPhone ? 'low-power' : 'default',
@@ -228,7 +180,7 @@ function attachShader(canvas, mode, { macro, reducedMotion, isPhone, afterReveal
   let prog;
   try { prog = compile(gl); } catch { return () => {}; }
   const u = (n) => gl.getUniformLocation(prog, n);
-  const uRes = u('uRes'), uCtr = u('uCtr'), uRad = u('uRad'), uTime = u('uTime'), uLight = u('uLight'), uMode = u('uMode');
+  const uRes = u('uRes'), uCtr = u('uCtr'), uRad = u('uRad'), uTime = u('uTime'), uLight = u('uLight'), uMode = u('uMode'), uAlt = u('uAlt');
 
   let disposed = false, visible = true, raf = 0, elapsed = 2, last = 0, scale = 1, lay = { cx: 0, cy: 0, rad: 1 }, w = 1, h = 1;
 
@@ -248,7 +200,7 @@ function attachShader(canvas, mode, { macro, reducedMotion, isPhone, afterReveal
       gl.viewport(0, 0, pw, phh);
     }
     w = cw; h = ch;
-    lay = stage(canvas, cw, ch, macro);
+    lay = stage(cw, ch);
   };
 
   const draw = () => {
@@ -261,6 +213,7 @@ function attachShader(canvas, mode, { macro, reducedMotion, isPhone, afterReveal
     gl.uniform1f(uTime, elapsed);
     gl.uniform2f(uLight, l[0], l[1]);
     gl.uniform1i(uMode, mode);
+    gl.uniform1f(uAlt, alt ? 1 : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
@@ -298,6 +251,7 @@ function attachShader(canvas, mode, { macro, reducedMotion, isPhone, afterReveal
     disposed = true;
     cancelAnimationFrame(raf);
     cancelAnimationFrame(pending);
+    canvas.classList.remove('fo-live');
     if (reducedMotion) lamp.off(redraw);
     ro.disconnect();
     io.disconnect();
@@ -399,9 +353,9 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
   const stops = [lightSurfaces(root)];
 
   const hero = doc.querySelector('canvas.scene');
-  if (hero) stops.push(attachShader(hero, mode, { macro: false, reducedMotion, isPhone, afterReveal, lamp }));
+  if (hero) stops.push(attachShader(hero, mode, { alt: false, reducedMotion, isPhone, afterReveal, lamp }));
 
-  // A close-up of the same material under the same lamp behind the closing band.
+  // A close-up of the same field under the same lamp behind the closing band.
   const band = doc.querySelector('.band');
   let bandCanvas = null;
   if (band && !isPhone) {
@@ -409,7 +363,7 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
     bandCanvas.className = 'fo-band-canvas';
     bandCanvas.setAttribute('aria-hidden', 'true');
     band.prepend(bandCanvas);
-    stops.push(attachShader(bandCanvas, mode, { macro: true, reducedMotion, isPhone, afterReveal, lamp }));
+    stops.push(attachShader(bandCanvas, mode, { alt: true, reducedMotion, isPhone, afterReveal, lamp }));
   }
 
   return (after) => {
