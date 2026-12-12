@@ -4,3 +4,4 @@ inbox/
 site/
 /.env
 /.env.*
+releases/
