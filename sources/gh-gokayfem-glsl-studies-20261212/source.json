@@ -1,0 +1,27 @@
+{
+  "id": "gh-gokayfem-glsl-studies-20261212",
+  "type": "site",
+  "url": "https://github.com/gokayfem/glsl-studies",
+  "title": "gokayfem/glsl-studies — 547 procedural GLSL ES 3.00 studies",
+  "author": {
+    "name": "Gökay Aydoğan",
+    "handle": "gokayfem",
+    "url": "https://github.com/gokayfem"
+  },
+  "captured_at": "2026-12-12T04:30:00+03:00",
+  "publish_media": true,
+  "files": [
+    {
+      "kind": "original",
+      "path": "10_opal.jpg"
+    },
+    {
+      "kind": "original",
+      "path": "06_thinfilm.jpg"
+    },
+    {
+      "kind": "original",
+      "path": "05_hammered.jpg"
+    }
+  ]
+}

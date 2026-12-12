@@ -1,0 +1,63 @@
+name: Ferro Opal
+summary: Procedural GLSL ES 3.00 materials — black opal, Airy thin-film iridescence, and hammered copper — driving both live WebGL2 scenes and UI surfaces.
+status: published
+version: 1
+created: 2026-12-12
+updated: 2026-12-12
+dark: true
+palette:
+  - { name: Obsidian, hex: "#0b0e12", role: "page background" }
+  - { name: Slate Slab, hex: "#12171e", role: "card surface" }
+  - { name: Alabaster, hex: "#eef2f6", role: "primary text" }
+  - { name: Opal Mint, hex: "#45e3c2", role: "primary accent" }
+  - { name: Sapphire, hex: "#6ea8ff", role: "secondary accent" }
+palettes:
+  - id: copper
+    name: Hammered Copper
+    dark: true
+    palette:
+      - { name: Forge, hex: "#120b08", role: "page background" }
+      - { name: Burnished, hex: "#1b110d", role: "card surface" }
+      - { name: Cream, hex: "#f4e8df", role: "primary text" }
+      - { name: Copper, hex: "#e68a5c", role: "primary accent" }
+      - { name: Verdigris, hex: "#4cc4b0", role: "secondary accent" }
+  - id: porcelain
+    name: White Opal
+    palette:
+      - { name: Pearl, hex: "#f3f5f8", role: "page background" }
+      - { name: Glaze, hex: "#ffffff", role: "card surface" }
+      - { name: Deep Slate, hex: "#141922", role: "primary text" }
+      - { name: Opal Teal, hex: "#0f766e", role: "primary accent" }
+      - { name: Cobalt, hex: "#3b5bdb", role: "secondary accent" }
+fonts:
+  display: Syne
+  body: Inter
+  mono: JetBrains Mono
+tags:
+  aesthetic: [shader, iridescent, mineral, metallic]
+  mood: [tactile, luminous, nocturnal, sculptural]
+  surface: [dark, light, glossy, hammered]
+good_for:
+  - creative-tech and graphics-tool sites
+  - hardware, audio, and game launches
+  - portfolios with tactile material themes
+sources:
+  - id: gh-gokayfem-glsl-studies-20261212
+    role: primary
+    note: Vendored MIT GLSL ES 3.00 modules (10_opal, 06_thinfilm, 05_hammered, 00_common) rendered via WebGL2 for hero scenes and stylesheet UI material maps.
+coverage:
+  palette: sourced
+  typography: derived
+  icons: default
+  imagery: sourced
+  scene: sourced
+  layout: derived
+  components: sourced
+  widgets: derived
+  data: derived
+  reading: derived
+  mobile: derived
+  motion: sourced
+  interaction: derived
+history:
+  - { version: 1, date: 2026-12-12, summary: "Initial Ferro Opal style with live WebGL2 opal, thin-film, and hammered copper shader surfaces and three material palettes." }

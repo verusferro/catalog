@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+  <radialGradient id="bg" cx="55%" cy="62%" r="72%">
+    <stop offset="0%" stop-color="#17222c"/>
+    <stop offset="55%" stop-color="#0e1319"/>
+    <stop offset="100%" stop-color="#07090c"/>
+  </radialGradient>
+  <linearGradient id="irid" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#45e3c2"/>
+    <stop offset="35%" stop-color="#6ea8ff"/>
+    <stop offset="70%" stop-color="#c084fc"/>
+    <stop offset="100%" stop-color="#f5b942"/>
+  </linearGradient>
+  <linearGradient id="emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#6ef5c8"/>
+    <stop offset="100%" stop-color="#149e8a"/>
+  </linearGradient>
+  <linearGradient id="amber" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#ffe066"/>
+    <stop offset="100%" stop-color="#e68a5c"/>
+  </linearGradient>
+  <linearGradient id="sapphire" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#7cc4ff"/>
+    <stop offset="100%" stop-color="#4361ee"/>
+  </linearGradient>
+  <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#45e3c2" stop-opacity="0"/>
+    <stop offset="45%" stop-color="#6ea8ff" stop-opacity="0.32"/>
+    <stop offset="55%" stop-color="#c084fc" stop-opacity="0.36"/>
+    <stop offset="100%" stop-color="#f5b942" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="gem">
+    <ellipse cx="128" cy="176" rx="92" ry="52"/>
+  </clipPath>
+</defs>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .f1 { animation: flash 4.8s ease-in-out infinite; }
+    .f2 { animation: flash 4.8s ease-in-out -1.6s infinite; }
+    .f3 { animation: flash 4.8s ease-in-out -3.2s infinite; }
+    .sweep { animation: sweep 5.2s ease-in-out infinite; }
+  }
+  @keyframes flash { 0%, 100% { opacity: 0.48; } 50% { opacity: 1; } }
+  @keyframes sweep { 0%, 100% { transform: translateX(-80px); } 50% { transform: translateX(80px); } }
+</style>
+<rect width="256" height="256" fill="url(#bg)"/>
+<!-- Dark opal cabochon -->
+<ellipse cx="128" cy="176" rx="92" ry="52" fill="#0c1118" stroke="url(#irid)" stroke-width="2" stroke-opacity="0.75"/>
+<g clip-path="url(#gem)">
+  <!-- Bragg-diffracted cellular opal domains -->
+  <polygon class="f1" points="62,158 98,136 122,156 102,186 68,184" fill="url(#emerald)" opacity="0.88"/>
+  <polygon class="f2" points="118,142 162,130 176,158 144,174 120,162" fill="url(#sapphire)" opacity="0.85"/>
+  <polygon class="f3" points="148,172 194,154 208,184 176,204 146,192" fill="url(#amber)" opacity="0.9"/>
+  <polygon class="f2" points="92,188 134,174 150,204 114,222 86,208" fill="url(#emerald)" opacity="0.78"/>
+  <polygon class="f1" points="48,184 82,182 90,210 62,216" fill="url(#sapphire)" opacity="0.72"/>
+  <polygon class="f3" points="178,136 212,146 206,170 176,160" fill="#c084fc" opacity="0.82"/>
+  <!-- Thin-film interference sweep -->
+  <rect class="sweep" x="40" y="118" width="176" height="120" fill="url(#sheen)"/>
+  <!-- Specular dome highlight -->
+  <ellipse cx="96" cy="148" rx="22" ry="9" fill="#ffffff" opacity="0.24" transform="rotate(-14 96 148)"/>
+</g>
+<!-- Geometric display lettering: FERRO OPAL -->
+<g fill="none" stroke="url(#irid)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- F -->
+  <path d="M26 58V28H46M26 43H42"/>
+  <!-- E -->
+  <path d="M58 58V28H78M58 43H74M58 58H78"/>
+  <!-- R -->
+  <path d="M90 58V28H105A8.5 8.5 0 0 1 105 45H90M102 45L113 58"/>
+  <!-- R -->
+  <path d="M126 58V28H141A8.5 8.5 0 0 1 141 45H126M138 45L149 58"/>
+  <!-- O -->
+  <rect x="162" y="28" width="24" height="30" rx="12"/>
+</g>
+<g fill="none" stroke="#eef2f6" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- O -->
+  <rect x="26" y="74" width="24" height="30" rx="12"/>
+  <!-- P -->
+  <path d="M64 104V74H79A8.5 8.5 0 0 1 79 91H64"/>
+  <!-- A -->
+  <path d="M97 104L109 74L121 104M101 94H117"/>
+  <!-- L -->
+  <path d="M134 74V104H154"/>
+</g>
+</svg>
