@@ -408,9 +408,9 @@ td.lv-default a:hover, td.lv-derived a:hover { text-decoration: underline; }
 .dock:not(:has(.variants:not([hidden]), .palettes:not([hidden]), #mobile:not([hidden]))), [data-view=grid] .dock { display: none; }
 .dock :is(button, a) { border-radius: 999px; }
 .dock #mobile[hidden] { display: none; }
-.dock > :not([hidden]) ~ :is(.palettes:not([hidden]), #mobile:not([hidden])) { border-inline-start: 1px solid var(--line); padding-inline-start: 4px; }
-.dock > .vbar:not(:has(.variants:not([hidden]))) ~ .palettes { border-inline-start: 0; padding-inline-start: 0; }
-.dock > .vbar:not(:has(.variants:not([hidden]))) ~ .palettes[hidden] ~ #mobile { border-inline-start: 0; padding-inline-start: 0; }
+.dock-sep { display: none; inline-size: 1.5px; block-size: 20px; margin-inline: 4px; border-radius: 1px; background: color-mix(in oklab, var(--fg) 34%, transparent); }
+.dock:has(.vbar .variants:not([hidden])):has(.palettes:not([hidden])) .sep-vp { display: block; }
+.dock:has(#mobile:not([hidden])):has(.vbar .variants:not([hidden]), .palettes:not([hidden])) .sep-m { display: block; }
 .variants { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .variants[hidden], .variant[hidden] { display: none; }
 .variant { position: relative; flex: none; }

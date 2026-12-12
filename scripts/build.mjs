@@ -497,7 +497,9 @@ function renderCatalog() {
 <main class="stage">
   <div class="dock" id="dock" aria-label="Current style" role="group">
     <nav class="vbar" id="vbar" aria-label="Variants">${styles.map(variantRow).join('')}</nav>
+    <span class="dock-sep sep-vp" aria-hidden="true"></span>
     <div class="palettes" id="palettes" role="group" aria-label="Palette" hidden></div>
+    <span class="dock-sep sep-m" aria-hidden="true"></span>
     <button type="button" id="mobile" aria-pressed="false">${ic('phone')}Mobile</button>
   </div>
   <iframe id="frame" title="Style preview" data-pages="${esc(JSON.stringify(PAGES.map(([key, path]) => [key, path])))}"></iframe>
