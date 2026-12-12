@@ -116,15 +116,24 @@ try {
   await snow.locator('.page-nav-links a[href="#news"]').click();
   assert(await top('news') > 200, 'Snow: the link should wait for the camera trip');
   assert(await arrives('news'), 'Snow: the link must reach its section after the trip');
+  // Snow's capture handler stops a section click before it reaches the link; after teardown it must reach it.
+  const reaches = () => snow.locator('.page-nav-links a[href="#faq"]').evaluate(a => {
+    let hit = false;
+    a.addEventListener('click', () => { hit = true; }, { once: true });
+    a.click();
+    return hit;
+  });
   await pick('default');
   await pick('y2k-snow');
+  await page.waitForTimeout(2000);
+  await toTop();
+  await page.waitForTimeout(300);
+  assert.equal(await reaches(), false, 'Snow: the camera trip should hold the click');
+  await page.waitForTimeout(1000);
   await pick('hex-rooms');
   await snow.locator('.page-switch[data-presented]').waitFor();
-  await page.waitForTimeout(800);
   await toTop();
-  await snow.locator('.page-nav-links a[href="#faq"]').click();
-  await page.waitForTimeout(300);
-  assert(await snow.locator('html').evaluate(el => el.ownerDocument.defaultView.scrollY) > 0, 'Snow left a click handler behind after the swap');
+  assert(await reaches(), 'Snow left a click handler behind after the swap');
   assert(await arrives('faq'), 'After the swap the FAQ link must reach its section');
   assert.equal(await snow.locator('html.y2k-no-scene').count(), 0);
   const noScene = await browser.newPage({ baseURL: origin, viewport: { width: 1440, height: 900 } });
