@@ -27,10 +27,10 @@
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><ellipse class="brand-ring" cx="12" cy="12" rx="11" ry="3.4" transform="rotate(-18 12 12)"/></svg>
     <span>Halcyon</span>
   </a>
-  <div class="search search-sm page-nav-search">
+  <search class="search search-sm page-nav-search">
     <span class="icon" data-icon="search" aria-hidden="true"></span>
     <input class="input" type="search" aria-label="Search games and friends" placeholder="Search">
-  </div>
+  </search>
   <nav class="page-switch" aria-label="Template pages">
     <a href="index.html">Home</a>
     <a href="app.html" aria-current="page">App</a>
@@ -131,36 +131,12 @@
       </div>
     </li>
     <li class="card game">
-      <div class="card-media media"><img class="photo" src="media/moonwalk.webp" width="1400" height="1409" alt="" loading="lazy"></div>
-      <div class="card-body"><h3 class="card-title">The Long Walk</h3><p class="card-meta">9 h played</p></div>
-      <button class="icon-btn card-menu" data-icon="more" type="button" popovertarget="menu-g4" aria-haspopup="menu" aria-label="The Long Walk actions"><span class="icon" data-icon="more" aria-hidden="true"></span></button>
-      <div class="menu" id="menu-g4" popover role="menu" aria-label="The Long Walk">
-        <button class="menu-item" type="button" role="menuitem" data-toast="The Long Walk added to favourites."><span class="icon" data-icon="heart" aria-hidden="true"></span>Favourite</button>
-        <button class="menu-item" type="button" role="menuitem" data-toast="Link to The Long Walk copied."><span class="icon" data-icon="share" aria-hidden="true"></span>Share</button>
-        <button class="menu-item" type="button" role="menuitem"><span class="icon" data-icon="settings" aria-hidden="true"></span>Properties</button>
-        <hr class="menu-sep" role="separator">
-        <button class="menu-item is-danger" type="button" role="menuitem"><span class="icon" data-icon="trash" aria-hidden="true"></span>Uninstall</button>
-      </div>
-    </li>
-    <li class="card game">
       <div class="card-media media"><img class="photo" src="media/pillars.webp" width="960" height="1200" alt="" loading="lazy"></div>
       <div class="card-body"><h3 class="card-title">Pillars</h3><p class="card-meta">131 h played</p></div>
-      <button class="icon-btn card-menu" data-icon="more" type="button" popovertarget="menu-g5" aria-haspopup="menu" aria-label="Pillars actions"><span class="icon" data-icon="more" aria-hidden="true"></span></button>
-      <div class="menu" id="menu-g5" popover role="menu" aria-label="Pillars">
+      <button class="icon-btn card-menu" data-icon="more" type="button" popovertarget="menu-g4" aria-haspopup="menu" aria-label="Pillars actions"><span class="icon" data-icon="more" aria-hidden="true"></span></button>
+      <div class="menu" id="menu-g4" popover role="menu" aria-label="Pillars">
         <button class="menu-item" type="button" role="menuitem" data-toast="Pillars added to favourites."><span class="icon" data-icon="heart" aria-hidden="true"></span>Favourite</button>
         <button class="menu-item" type="button" role="menuitem" data-toast="Link to Pillars copied."><span class="icon" data-icon="share" aria-hidden="true"></span>Share</button>
-        <button class="menu-item" type="button" role="menuitem"><span class="icon" data-icon="settings" aria-hidden="true"></span>Properties</button>
-        <hr class="menu-sep" role="separator">
-        <button class="menu-item is-danger" type="button" role="menuitem"><span class="icon" data-icon="trash" aria-hidden="true"></span>Uninstall</button>
-      </div>
-    </li>
-    <li class="card game">
-      <div class="card-media media"><img class="photo" src="media/earth.webp" width="1200" height="1201" alt="" loading="lazy"></div>
-      <div class="card-body"><h3 class="card-title">Tidewater</h3><p class="card-meta">2 h played</p></div>
-      <button class="icon-btn card-menu" data-icon="more" type="button" popovertarget="menu-g6" aria-haspopup="menu" aria-label="Tidewater actions"><span class="icon" data-icon="more" aria-hidden="true"></span></button>
-      <div class="menu" id="menu-g6" popover role="menu" aria-label="Tidewater">
-        <button class="menu-item" type="button" role="menuitem" data-toast="Tidewater added to favourites."><span class="icon" data-icon="heart" aria-hidden="true"></span>Favourite</button>
-        <button class="menu-item" type="button" role="menuitem" data-toast="Link to Tidewater copied."><span class="icon" data-icon="share" aria-hidden="true"></span>Share</button>
         <button class="menu-item" type="button" role="menuitem"><span class="icon" data-icon="settings" aria-hidden="true"></span>Properties</button>
         <hr class="menu-sep" role="separator">
         <button class="menu-item is-danger" type="button" role="menuitem"><span class="icon" data-icon="trash" aria-hidden="true"></span>Uninstall</button>
@@ -182,22 +158,6 @@
   </div>
 
   <div class="widgets">
-    <div class="card downloads">
-      <div class="card-body">
-        <div class="widget-head"><h3 class="card-title">Downloads</h3><button class="icon-btn" data-icon="pause" type="button" aria-label="Pause all"><span class="icon" data-icon="pause" aria-hidden="true"></span></button></div>
-        <div class="field">
-          <label class="field-label" for="dl-1">Halcyon Drift, update 1.8.2</label>
-          <progress class="progress" id="dl-1" max="6.1" value="2.4">39%</progress>
-          <p class="field-hint">2.4 of 6.1 GB · 18 MB/s · 3 min left</p>
-        </div>
-        <div class="field">
-          <label class="field-label" for="dl-2">Ninth Moon</label>
-          <progress class="progress" id="dl-2" max="38" value="0">Queued</progress>
-          <p class="field-hint">Queued · 38 GB</p>
-        </div>
-      </div>
-    </div>
-
     <div class="card friends">
       <div class="card-body">
         <div class="widget-head"><h3 class="card-title">Friends</h3><span class="card-meta">3 of 18 online</span></div>
@@ -205,8 +165,7 @@
           <li class="is-playing"><span class="avatar" aria-hidden="true"><img src="media/av-pluto.webp" width="96" height="96" alt=""></span><span>Kai Mendes<span class="card-meta">Halcyon Drift · Ring B</span></span><button class="btn btn-secondary btn-sm" type="button" data-toast="Asked Kai to join your crew.">Join</button></li>
           <li class="is-online"><span class="avatar" aria-hidden="true"><img src="media/av-neptune.webp" width="96" height="96" alt=""></span><span>Sofia Lind<span class="card-meta">Online</span></span><button class="btn btn-ghost btn-sm" type="button" data-toast="Invite sent to Sofia.">Invite</button></li>
           <li class="is-online"><span class="avatar" aria-hidden="true"><img src="media/av-jupiter.webp" width="96" height="96" alt=""></span><span>Tom Brandt<span class="card-meta">Online</span></span><button class="btn btn-ghost btn-sm" type="button" data-toast="Invite sent to Tom.">Invite</button></li>
-          <li><span class="avatar" aria-hidden="true"><img src="media/av-charon.webp" width="96" height="96" alt=""></span><span>Ruth Adeyemi<span class="card-meta">Last online 2 h ago</span></span></li>
-          <li><span class="avatar" aria-hidden="true">DP</span><span>Dev Patel<span class="card-meta">Last online 3 days ago</span></span></li>
+          <li><span class="avatar" aria-hidden="true">DP</span><span>Dev Patel<span class="card-meta">Last online 2 h ago</span></span></li>
         </ul>
       </div>
     </div>
@@ -240,7 +199,6 @@
           <li class="is-unread"><span class="icon" data-icon="user" aria-hidden="true"></span><div><p>Kai opened a contract: Tanker Iver Hale</p><p class="card-meta">12 min ago</p></div></li>
           <li class="is-unread"><span class="icon" data-icon="star" aria-hidden="true"></span><div><p>Achievement unlocked: Ring Runner</p><p class="card-meta">Yesterday</p></div></li>
           <li><span class="icon" data-icon="download" aria-hidden="true"></span><div><p>Patch 1.8 installed</p><p class="card-meta">8 December</p></div></li>
-          <li><span class="icon" data-icon="calendar" aria-hidden="true"></span><div><p>Pluto Run starts 18 December</p><p class="card-meta">3 December</p></div></li>
         </ul>
       </div>
     </div>
@@ -261,27 +219,6 @@
           <button class="icon-btn player-play" data-icon="play" type="button" aria-label="Play"><span class="icon" data-icon="play" aria-hidden="true"></span></button>
           <button class="icon-btn" data-icon="skip-next" type="button" aria-label="Next track"><span class="icon" data-icon="skip-next" aria-hidden="true"></span></button>
         </div>
-      </div>
-    </div>
-
-    <div class="card calendar">
-      <div class="card-body">
-        <div class="calendar-head">
-          <button class="icon-btn" data-icon="arrow-left" type="button" aria-label="Previous month"><span class="icon" data-icon="arrow-left" aria-hidden="true"></span></button>
-          <h3 class="card-title">December 2026</h3>
-          <button class="icon-btn" data-icon="arrow-right" type="button" aria-label="Next month"><span class="icon" data-icon="arrow-right" aria-hidden="true"></span></button>
-        </div>
-        <table class="calendar-grid">
-          <thead><tr><th abbr="Monday">M</th><th abbr="Tuesday">T</th><th abbr="Wednesday">W</th><th abbr="Thursday">T</th><th abbr="Friday">F</th><th abbr="Saturday">S</th><th abbr="Sunday">S</th></tr></thead>
-          <tbody>
-            <tr><td class="is-outside">30</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
-            <tr><td>7</td><td class="has-event">8</td><td>9</td><td>10</td><td aria-current="date">11</td><td>12</td><td>13</td></tr>
-            <tr><td>14</td><td>15</td><td>16</td><td>17</td><td class="has-event is-selected">18</td><td class="has-event">19</td><td class="has-event">20</td></tr>
-            <tr><td class="has-event">21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
-            <tr><td>28</td><td>29</td><td>30</td><td>31</td><td class="is-outside">1</td><td class="is-outside">2</td><td class="is-outside">3</td></tr>
-          </tbody>
-        </table>
-        <p class="calendar-event"><strong>18 Dec</strong> Pluto Run, 18:00 UTC</p>
       </div>
     </div>
   </div>
@@ -335,10 +272,9 @@
       <div class="card-body">
         <div class="widget-head"><h3 class="card-title">Achievements</h3><span class="card-meta">38 of 52</span></div>
         <ul class="achievement-list">
-          <li class="is-unlocked"><span class="achievement-mark"><span class="icon" data-icon="star" aria-hidden="true"></span></span><div><p class="achievement-title">Ring Runner</p><p class="card-meta">Finish a contract inside Saturn's B ring · Unlocked 10 December</p></div></li>
+          <li class="is-unlocked"><span class="achievement-mark"><span class="icon" data-icon="star" aria-hidden="true"></span></span><div><p class="achievement-title">Ring Runner</p><p class="card-meta">Finish a contract inside Saturn's B ring · 10 Dec</p></div></li>
           <li><span class="achievement-mark"><span class="icon" data-icon="star" aria-hidden="true"></span></span><div><p class="achievement-title">Heavy Lifter</p><p class="card-meta">Bring home 5,000 t of cargo</p><progress class="progress" max="5000" value="3912" aria-label="Heavy Lifter progress">3,912 of 5,000 t</progress><p class="card-meta">3,912 of 5,000 t</p></div></li>
           <li><span class="achievement-mark"><span class="icon" data-icon="star" aria-hidden="true"></span></span><div><p class="achievement-title">Clean Cut</p><p class="card-meta">Strip 25 wrecks without venting a tank</p><progress class="progress" max="25" value="9" aria-label="Clean Cut progress">9 of 25</progress><p class="card-meta">9 of 25</p></div></li>
-          <li class="is-unlocked"><span class="achievement-mark"><span class="icon" data-icon="star" aria-hidden="true"></span></span><div><p class="achievement-title">Full Crew</p><p class="card-meta">Finish a contract with four players · Unlocked 14 March</p></div></li>
         </ul>
       </div>
     </div>
@@ -359,7 +295,6 @@
               <tr><td>10 Dec, 20:05</td><th scope="row">Survey drone K-11</th><td>3</td><td class="num">2.1</td><td class="num">1,050</td><td><span class="badge badge-success">Complete</span></td></tr>
               <tr><td>9 Dec, 22:40</td><th scope="row">Tanker Iver Hale</th><td>4</td><td class="num">40.5</td><td class="num">9,720</td><td><span class="badge badge-warning">Partial</span></td></tr>
               <tr><td>9 Dec, 21:18</td><th scope="row">Ring station Abel</th><td>2</td><td class="num">0.0</td><td class="num">0</td><td><span class="badge badge-danger">Tug lost</span></td></tr>
-              <tr><td>8 Dec, 19:55</td><th scope="row">Ore barge Ostrava</th><td>1</td><td class="num">18.7</td><td class="num">7,480</td><td><span class="badge badge-success">Complete</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -555,7 +490,7 @@
       <h3 id="r-known">Known issues</h3>
       <h4 id="r-workaround">Stutter on older GPUs</h4>
       <p>Some GPUs with 4 GB of memory stutter inside the rings. Until 1.8.3, lower the ring particle count in <code>settings.ini</code>:</p>
-<pre class="code"><code><span class="tok-com"># Documents/Halcyon Drift/settings.ini</span>
+<pre class="code" role="region" aria-label="settings.ini configuration" tabindex="0"><code><span class="tok-com"># Documents/Halcyon Drift/settings.ini</span>
 <span class="tok-kw">[Graphics]</span>
 <span class="tok-key">RingParticleDensity</span>=<span class="tok-num">0.5</span>   <span class="tok-com"># default 1.0</span>
 <span class="tok-key">RingShadows</span>=<span class="tok-str">false</span></code></pre>

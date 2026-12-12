@@ -56,7 +56,7 @@
   </header>
 
   <div class="panel">
-    <h3 class="demo-title">Base</h3>
+    <h3 class="demo-title">Base &amp; accent</h3>
     <div class="swatches">
       <div class="swatch" data-token="--c-bg"><span class="swatch-chip" style="background: var(--c-bg)"></span><span class="swatch-name">Page</span><code class="swatch-token">--c-bg</code><span class="swatch-value"></span></div>
       <div class="swatch" data-token="--c-surface"><span class="swatch-chip" style="background: var(--c-surface)"></span><span class="swatch-name">Surface</span><code class="swatch-token">--c-surface</code><span class="swatch-value"></span></div>
@@ -65,12 +65,6 @@
       <div class="swatch" data-token="--c-fg-muted"><span class="swatch-chip" style="background: var(--c-fg-muted)"></span><span class="swatch-name">Muted text</span><code class="swatch-token">--c-fg-muted</code><span class="swatch-value"></span></div>
       <div class="swatch" data-token="--c-border"><span class="swatch-chip" style="background: var(--c-border)"></span><span class="swatch-name">Border</span><code class="swatch-token">--c-border</code><span class="swatch-value"></span></div>
       <div class="swatch" data-token="--c-on-media"><span class="swatch-chip" style="background: var(--c-on-media)"></span><span class="swatch-name">On media</span><code class="swatch-token">--c-on-media</code><span class="swatch-value"></span></div>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h3 class="demo-title">Accent and status</h3>
-    <div class="swatches">
       <div class="swatch" data-token="--c-accent"><span class="swatch-chip" style="background: var(--c-accent)"></span><span class="swatch-name">Accent</span><code class="swatch-token">--c-accent</code><span class="swatch-value"></span></div>
       <div class="swatch" data-token="--c-on-accent"><span class="swatch-chip" style="background: var(--c-on-accent)"></span><span class="swatch-name">On accent</span><code class="swatch-token">--c-on-accent</code><span class="swatch-value"></span></div>
       <div class="swatch" data-token="--c-accent-2"><span class="swatch-chip" style="background: var(--c-accent-2)"></span><span class="swatch-name">Second accent</span><code class="swatch-token">--c-accent-2</code><span class="swatch-value"></span></div>
@@ -235,24 +229,19 @@
   </header>
 
   <div class="panel">
-    <h3 class="demo-title">Variants</h3>
+    <h3 class="demo-title">Variants &amp; sizes</h3>
     <div class="demo-row">
       <button class="btn btn-primary" type="button">Play</button>
       <button class="btn btn-secondary" type="button">Invite crew</button>
       <button class="btn btn-ghost" type="button">Cancel</button>
-      <button class="btn btn-danger" type="button"><span class="icon" data-icon="trash" aria-hidden="true"></span>Abandon contract</button>
+      <button class="btn btn-danger" type="button"><span class="icon" data-icon="trash" aria-hidden="true"></span>Abandon</button>
       <a class="link" href="#">View contract</a>
     </div>
-  </div>
-
-  <div class="panel">
-    <h3 class="demo-title">Sizes</h3>
     <div class="demo-row">
       <button class="btn btn-primary btn-sm" type="button">Small</button>
       <button class="btn btn-primary" type="button">Default</button>
       <button class="btn btn-primary btn-lg" type="button">Large</button>
       <button class="btn btn-secondary btn-sm" type="button">Small</button>
-      <button class="btn btn-secondary" type="button">Default</button>
       <button class="btn btn-secondary btn-lg" type="button">Large</button>
     </div>
   </div>
@@ -289,35 +278,20 @@
   </div>
 
   <div class="panel">
-    <h3 class="demo-title">With icons</h3>
+    <h3 class="demo-title">Icons &amp; groups</h3>
     <div class="demo-row">
       <button class="btn btn-primary" type="button"><span class="icon" data-icon="play" aria-hidden="true"></span>Play</button>
       <button class="btn btn-secondary" type="button"><span class="icon" data-icon="download" aria-hidden="true"></span>Install</button>
-      <button class="icon-btn" data-icon="play" type="button" aria-label="Play"><span class="icon" data-icon="play" aria-hidden="true"></span></button>
-      <button class="icon-btn" data-icon="bell" type="button" aria-label="Notifications"><span class="icon" data-icon="bell" aria-hidden="true"></span></button>
-      <button class="icon-btn" data-icon="settings" type="button" aria-label="Settings"><span class="icon" data-icon="settings" aria-hidden="true"></span></button>
-      <button class="icon-btn is-hover" data-icon="menu" type="button" aria-label="More actions"><span class="icon" data-icon="menu" aria-hidden="true"></span></button>
-      <button class="icon-btn" data-icon="edit" type="button" aria-label="Rename tug"><span class="icon" data-icon="edit" aria-hidden="true"></span></button>
       <button class="icon-btn" data-icon="heart" type="button" aria-label="Favourite" aria-pressed="true"><span class="icon" data-icon="heart" aria-hidden="true"></span></button>
+      <button class="icon-btn is-hover" data-icon="menu" type="button" aria-label="More actions"><span class="icon" data-icon="menu" aria-hidden="true"></span></button>
       <button class="icon-btn" data-icon="copy" type="button" aria-label="Copy invite link" disabled><span class="icon" data-icon="copy" aria-hidden="true"></span></button>
     </div>
-  </div>
-
-  <div class="panel">
-    <h3 class="demo-title">Groups</h3>
     <div class="demo-row">
       <div class="btn-group" role="group" aria-label="Leaderboard range">
         <button class="btn btn-secondary" type="button">Day</button>
         <button class="btn btn-secondary" type="button" aria-pressed="true">Week</button>
         <button class="btn btn-secondary" type="button">Season</button>
-        <button class="btn btn-secondary" type="button">All time</button>
       </div>
-      <fieldset class="segmented">
-        <legend class="visually-hidden">Crew size</legend>
-        <label><input type="radio" name="crew-seg" value="1"><span>Solo</span></label>
-        <label><input type="radio" name="crew-seg" value="2" checked><span>Duo</span></label>
-        <label><input type="radio" name="crew-seg" value="4"><span>Full crew</span></label>
-      </fieldset>
       <fieldset class="segmented">
         <legend class="visually-hidden">Platform</legend>
         <label><input type="radio" name="plat-seg" value="pc" checked><span>PC</span></label>
@@ -429,10 +403,10 @@
       <div class="panel form-stack">
         <div class="field">
           <label class="field-label" for="f-search">Find a player</label>
-          <div class="search">
+          <search class="search">
             <span class="icon" data-icon="search" aria-hidden="true"></span>
             <input class="input" id="f-search" type="search" placeholder="Name or friend code">
-          </div>
+          </search>
         </div>
         <div class="field">
           <span class="field-label" id="f-drop-label">Tug paint</span>
@@ -483,49 +457,16 @@
       </div>
     </article>
 
-    <article class="card card-article">
-      <div class="card-media media"><img class="photo" src="media/neptune.webp" width="1200" height="1198" alt="Neptune, a deep blue planet with white clouds" loading="lazy"></div>
-      <div class="card-body">
-        <p class="card-meta">Dev diary · 26 November 2026 · 6 min read</p>
-        <h3 class="card-title">Building Neptune's storms</h3>
-        <p>How the Season 4 map pushes your tug around, and why we slowed the winds down after the first playtest.</p>
-        <a class="link" href="#">Read the diary</a>
-      </div>
-    </article>
-  </div>
-
-  <div class="pricing-row">
-    <article class="card pricing">
-      <div class="card-body">
-        <h3 class="card-title">Standard</h3>
-        <p class="price"><span class="price-amount">$29.99</span></p>
-        <ul class="price-list">
-          <li><span class="icon" data-icon="check" aria-hidden="true"></span>The full game</li>
-          <li><span class="icon" data-icon="check" aria-hidden="true"></span>All seasons, free</li>
-        </ul>
-        <a class="btn btn-secondary btn-block" href="#">Buy Standard</a>
-      </div>
-    </article>
     <article class="card pricing is-featured">
       <div class="card-body">
-        <h3 class="card-title">Deluxe</h3>
+        <h3 class="card-title">Deluxe <span class="badge badge-success">Save 20%</span></h3>
         <p class="price"><span class="price-amount">$39.99</span><span class="price-period"><s>$49.99</s></span></p>
         <ul class="price-list">
-          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Everything in Standard</li>
-          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Soundtrack and art book</li>
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Full game &amp; all seasons</li>
+          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Soundtrack &amp; art book</li>
           <li><span class="icon" data-icon="check" aria-hidden="true"></span>Six tug paints</li>
         </ul>
         <a class="btn btn-primary btn-block" href="#">Buy Deluxe</a>
-      </div>
-    </article>
-    <article class="card pricing">
-      <div class="card-body">
-        <h3 class="card-title">Crew Pack</h3>
-        <p class="price"><span class="price-amount">$99.99</span><span class="price-period">4 copies</span></p>
-        <ul class="price-list">
-          <li><span class="icon" data-icon="check" aria-hidden="true"></span>Four gift links</li>
-        </ul>
-        <a class="btn btn-secondary btn-block" href="#">Buy Crew Pack</a>
       </div>
     </article>
   </div>
@@ -626,9 +567,8 @@
       </thead>
       <tbody>
         <tr><td class="num">1</td><th scope="row">Low Tide</th><td class="num">41</td><td class="num">402.6</td><td><meter class="meter" min="0" max="100" low="25" high="60" optimum="100" value="92">92%</meter> 92%</td><td></td></tr>
-        <tr><td class="num">2</td><th scope="row">Night Shift</th><td class="num">38</td><td class="num">371.0</td><td><meter class="meter" min="0" max="100" low="25" high="60" optimum="100" value="71">71%</meter> 71%</td><td></td></tr>
-        <tr><td class="num">3</td><th scope="row">Ostrava Salvage</th><td class="num">35</td><td class="num">344.8</td><td><meter class="meter" min="0" max="100" low="25" high="60" optimum="100" value="48">48%</meter> 48%</td><td><span class="badge badge-warning">Under review</span></td></tr>
-        <tr><td class="num">4</td><th scope="row">Kessler</th><td class="num">33</td><td class="num">310.2</td><td><meter class="meter" min="0" max="100" low="25" high="60" optimum="100" value="18">18%</meter> 18%</td><td></td></tr>
+        <tr><td class="num">2</td><th scope="row">Ostrava Salvage</th><td class="num">35</td><td class="num">344.8</td><td><meter class="meter" min="0" max="100" low="25" high="60" optimum="100" value="48">48%</meter> 48%</td><td><span class="badge badge-warning">Under review</span></td></tr>
+        <tr><td class="num">3</td><th scope="row">Kessler</th><td class="num">33</td><td class="num">310.2</td><td><meter class="meter" min="0" max="100" low="25" high="60" optimum="100" value="18">18%</meter> 18%</td><td></td></tr>
         <tr><td class="num">–</td><th scope="row">Fast Hands</th><td class="num">–</td><td class="num">–</td><td><meter class="meter" min="0" max="100" low="25" high="60" optimum="100" value="0">0%</meter> 0%</td><td><span class="badge badge-danger">Banned</span></td></tr>
       </tbody>
     </table>
@@ -749,22 +689,17 @@
         <li class="is-done"><span class="step-mark" aria-hidden="true"></span><span class="step-label">Contract accepted</span><span class="step-meta">21:02</span></li>
         <li class="is-done"><span class="step-mark" aria-hidden="true"></span><span class="step-label">Wreck reached</span><span class="step-meta">21:06</span></li>
         <li class="is-current" aria-current="step"><span class="step-mark" aria-hidden="true"></span><span class="step-label">Cargo cut free</span><span class="step-meta">14.2 of 20 t</span></li>
-        <li><span class="step-mark" aria-hidden="true"></span><span class="step-label">Towed to dock</span></li>
-        <li><span class="step-mark" aria-hidden="true"></span><span class="step-label">Paid</span></li>
+        <li><span class="step-mark" aria-hidden="true"></span><span class="step-label">Towed &amp; paid</span></li>
       </ol>
 
       <div class="accordion">
-        <details open>
-          <summary>Can I play alone?</summary>
-          <div class="accordion-body"><p>Yes. Every contract can be finished solo with the autopilot tow.</p></div>
-        </details>
-        <details>
+        <details name="nav-acc" open>
           <summary>What happens if my tug is lost?</summary>
-          <div class="accordion-body"><p>You respawn at the last dock. Cargo on board is lost, cargo already delivered is paid.</p></div>
+          <div class="accordion-body"><p>You respawn at the last dock. Cargo on board is lost; delivered cargo is paid.</p></div>
         </details>
-        <details>
+        <details name="nav-acc">
           <summary>Can I change crews mid-contract?</summary>
-          <div class="accordion-body"><p>Yes. Players can drop in and out. The payout is split by time on board.</p></div>
+          <div class="accordion-body"><p>Yes. Players can drop in and out; payout is split by time on board.</p></div>
         </details>
       </div>
     </div>
@@ -908,7 +843,6 @@
           <li class="is-unread"><span class="icon" data-icon="user" aria-hidden="true"></span><div><p>Kai opened a contract: Tanker Iver Hale</p><p class="card-meta">12 min ago</p></div></li>
           <li class="is-unread"><span class="icon" data-icon="star" aria-hidden="true"></span><div><p>Achievement unlocked: Ring Runner</p><p class="card-meta">Yesterday</p></div></li>
           <li><span class="icon" data-icon="download" aria-hidden="true"></span><div><p>Patch 1.8 installed</p><p class="card-meta">8 December</p></div></li>
-          <li><span class="icon" data-icon="check" aria-hidden="true"></span><div><p>Sofia accepted your invite</p><p class="card-meta">2 days ago</p></div></li>
         </ul>
       </div>
     </div>
@@ -928,7 +862,6 @@
           <li class="bubble"><span class="bubble-author">Kai</span>Tessaly still has two tanks on the aft frame.</li>
           <li class="bubble bubble-me">Hull is at 38%. Dock first.</li>
           <li class="bubble"><span class="bubble-author">Sofia</span>On in 20 minutes. Save me the winch.</li>
-          <li class="bubble bubble-me">Winch is yours.</li>
         </ol>
         <form class="chat-input" action="#">
           <input class="input" type="text" aria-label="Message" placeholder="Message your crew">
@@ -940,7 +873,7 @@
     <div class="card code-card">
       <div class="card-body">
         <div class="widget-head"><h3 class="card-title">settings.ini</h3><button class="icon-btn" data-icon="copy" type="button" aria-label="Copy code"><span class="icon" data-icon="copy" aria-hidden="true"></span></button></div>
-<pre class="code"><code><span class="tok-com"># Documents/Halcyon Drift/settings.ini</span>
+<pre class="code" role="region" aria-label="settings.ini configuration" tabindex="0"><code><span class="tok-com"># Documents/Halcyon Drift/settings.ini</span>
 <span class="tok-kw">[Graphics]</span>
 <span class="tok-key">Preset</span>=<span class="tok-str">"High"</span>
 <span class="tok-key">FieldOfView</span>=<span class="tok-num">90</span>
@@ -1080,7 +1013,7 @@
 
     <div class="panel">
       <h3 class="demo-title">Toast</h3>
-      <button class="btn btn-secondary" type="button" data-toast="Invite sent to Sofia.">Invite Sofia</button>
+      <button class="btn btn-secondary" type="button" data-toast="Contract accepted: Ore barge Tessaly.">Accept contract</button>
     </div>
 
     <div class="panel">
@@ -1091,13 +1024,13 @@
     <div class="panel">
       <h3 class="demo-title">Accordion</h3>
       <div class="accordion">
-        <details>
-          <summary>Can I play alone?</summary>
-          <div class="accordion-body"><p>Yes. Every contract can be finished solo with the autopilot tow.</p></div>
+        <details name="int-acc">
+          <summary>How are payouts split?</summary>
+          <div class="accordion-body"><p>Payouts split evenly by time on board, rounded to the nearest 10 credits.</p></div>
         </details>
-        <details>
-          <summary>Can I change crews mid-contract?</summary>
-          <div class="accordion-body"><p>Yes. Players can drop in and out. The payout is split by time on board.</p></div>
+        <details name="int-acc">
+          <summary>Does solo mode pause?</summary>
+          <div class="accordion-body"><p>Yes. Offline and solo contracts pause immediately when you open the menu.</p></div>
         </details>
       </div>
     </div>
