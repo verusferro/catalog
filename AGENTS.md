@@ -45,7 +45,7 @@
    ( set -e; tag=release-YYYY-MM-DD; git fetch --tags origin; src=$(mktemp -d)
    git archive "$tag" | tar -x -C "$src"; ln -s "$PWD/node_modules" "$src/node_modules"
    (cd "$src" && npm run check -- --out "$src/web"); echo "$tag" > "$src/web/release.txt"
-   mkdir -p releases && cp -a site "releases/$(cat site/release.txt 2>/dev/null || date +%F-unknown)"
+   mkdir -p releases && cp -al site "releases/$(cat site/release.txt 2>/dev/null || date +%F-unknown)"
    rsync -rct --delete --delay-updates "$src/web/" site/ )
    ```
-   **Rollback** to the last approved release: `rsync -rct --delete --delay-updates releases/<previous-tag>/ site/`, then verify the live URL and `/release.txt`. `releases/` is outside the document root and ignored by Git; keep the last three.
+   **Rollback** to the last approved release: `rsync -rct --delete --delay-updates releases/<previous-tag>/ site/`, then verify the live URL and `/release.txt`. `releases/` is outside the document root and ignored by Git; keep the last three. The copy is hard-linked (`cp -al`), so it costs almost no disk: sora's disk is nearly full and a full copy of `site/` does not fit. rsync replaces changed files by rename, so the linked copy keeps the old versions. The container has no GitHub credentials; if `git fetch` fails, the operator ships the tag in a `git bundle` and you fetch from that file instead.
