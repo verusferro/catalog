@@ -8,154 +8,199 @@ const tp = (t, size, x, y, anchor = 'middle') =>
     .toString()
     .match(/d="([^"]+)"/)[1];
 
-// 4px pixel grid inside the 256x256 cover
-const P = 4;
-const px = (x, y, w = 1, h = 1) => `M${x * P} ${y * P}h${w * P}v${h * P}h${-w * P}z`;
+// 2px crisp pixel helper for fine pixel-art details
+const px = (x, y, w = 2, h = 2) => `M${x} ${y}h${w}v${h}h${-w}z`;
 
-const BAYER = [
-  [0, 8, 2, 10],
-  [12, 4, 14, 6],
-  [3, 11, 1, 9],
-  [15, 7, 13, 5],
-];
-
-function buildCover() {
-  // Window box inside full-bleed dark plum field (16px safe margin)
-  // Window spans x: 5..59 (20..236), y: 4..41 (16..164)
-  // Titlebar is y = 22..38, so inner screen starts at gy = 10 (y = 40)
-  const wx = 5, wy = 4, ww = 54, wh = 37;
-  const ix = wx + 2, iy = wy + 6, iw = ww - 4, ih = wh - 8;
-
-  // Bulb center in grid coordinates (strictly inside inner screen)
-  const cx = 32, cy = 26, r = 7;
-
-  // Dithered phosphor halo rings (strictly below titlebar, warmer incandescent falloff)
-  let haloDeep = '', haloMid = '', haloBright = '';
-  for (let gy = iy; gy < iy + ih; gy++) {
-    for (let gx = ix; gx < ix + iw; gx++) {
-      const d = Math.hypot(gx - cx, gy - cy);
-      if (d <= r + 0.3 || d > 20) continue;
-      const norm = 1 - (d - r) / (20 - r);
-      const t = (BAYER[gy & 3][gx & 3] + 0.5) / 16;
-      if (norm * 0.92 > t) {
-        if (norm > 0.68) haloBright += px(gx, gy);
-        else if (norm > 0.35) haloMid += px(gx, gy);
-        else haloDeep += px(gx, gy);
+// Stepped pixel circle path on a `s`-px grid
+function pixelCircle(cx, cy, r, s = 4) {
+  let d = '';
+  for (let gy = -r; gy <= r; gy++) {
+    let runStart = null;
+    for (let gx = -r; gx <= r + 1; gx++) {
+      const inside = gx <= r && Math.hypot(gx, gy) <= r + 0.15;
+      if (inside && runStart === null) runStart = gx;
+      else if (!inside && runStart !== null) {
+        d += `M${cx + runStart * s} ${cy + gy * s}h${(gx - runStart) * s}v${s}h${-(gx - runStart) * s}z`;
+        runStart = null;
       }
     }
   }
+  return d;
+}
 
-  // Pixel glass bulb circle
-  let bulbOuter = '', bulbMid = '', bulbCore = '';
-  for (let dy = -r; dy <= r; dy++) {
-    for (let dx = -r; dx <= r; dx++) {
-      const d = Math.hypot(dx, dy);
-      if (d > r + 0.25) continue;
-      if (d >= r - 0.9) bulbOuter += px(cx + dx, cy + dy);
-      else if (d >= r - 2.3) bulbMid += px(cx + dx, cy + dy);
-      else bulbCore += px(cx + dx, cy + dy);
-    }
-  }
+// Crisp 4-point pixel star
+function star(cx, cy, arm = 6, t = 2) {
+  return `M${cx - t / 2} ${cy - arm}h${t}v${arm * 2}h${-t}zM${cx - arm} ${cy - t / 2}h${arm * 2}v${t}h${-arm * 2}z`;
+}
 
-  // Subtle CRT scanlines inside window
+function buildCover() {
+  // Subtle CRT scanlines full-bleed across the sky
   let scans = '';
-  for (let sy = iy * P + 2; sy < (iy + ih) * P; sy += 6) {
-    scans += `M${ix * P} ${sy}h${iw * P}v1h${-iw * P}z`;
+  for (let y = 2; y < 192; y += 6) {
+    scans += `M0 ${y}h256v1H0z`;
   }
 
-  // Floating phosphor motes (each animated in a seamless 4s loop)
+  // Pixel-crisp bulb geometry centered at (128, 108)
+  const cx = 128;
+  const cy = 108;
+  const bulbRim = pixelCircle(cx, cy, 12, 4);      // radius 48px
+  const bulbOuter = pixelCircle(cx, cy, 11, 4);    // radius 44px
+  const bulbInner = pixelCircle(cx, cy, 9, 4);     // radius 36px
+  const bulbCore = pixelCircle(cx, cy, 6, 4);      // radius 24px
+
+  // Floating firefly / phosphor motes (seamless 5s loop)
   const motes = [
-    [12, 34, '#ffde29', 0],
-    [17, 22, '#9664ff', 1.2],
-    [47, 32, '#ffde29', 0.6],
-    [52, 20, '#ff921e', 2.0],
-    [22, 36, '#ffffce', 2.7],
-    [43, 15, '#9664ff', 3.3],
+    [34, 72, 4, '#ffde29', 0.0],
+    [54, 134, 4, '#9664ff', 1.4],
+    [206, 64, 4, '#ffde29', 0.8],
+    [222, 122, 4, '#ff921e', 2.3],
+    [72, 46, 2, '#ffffce', 3.1],
+    [186, 146, 4, '#9664ff', 3.9],
+    [42, 162, 2, '#ff921e', 2.0],
+    [214, 162, 2, '#ffffce', 0.4],
   ];
   const moteSvg = motes
     .map(
-      ([mx, my, col, delay], i) =>
-        `<rect class="mote m${i}" style="--d:${delay}s" x="${mx * P}" y="${my * P}" width="${P}" height="${P}" fill="${col}"/>`
+      ([x, y, sz, col, d], i) =>
+        `<rect class="mote m${i}" style="--d:${d}s" x="${x}" y="${y}" width="${sz}" height="${sz}" fill="${col}"/>`
     )
     .join('\n  ');
 
-  // Lettering in Terminus Pixel (paths, never <text>)
-  const pTitle = tp('PHOSPHOR', 36, 128, 204);
-  const pSub = tp('SUN', 34, 128, 238);
+  // Crisp pixel sparkles around the bulb
+  const sparkA = star(58, 92, 7, 2) + star(200, 96, 5, 2);
+  const sparkB = star(196, 48, 6, 2) + star(64, 152, 5, 2);
+
+  // Dark foreground silhouettes of distant World Machine CRT towers on left & right edges
+  // (framed low and to the sides so the bulb has full breathing room)
+  const skyline = [
+    // Left tower + CRT box
+    'M0 156h28v36H0z',
+    'M28 168h18v24H28z',
+    // Right tower + CRT box
+    'M224 148h32v44h-32z',
+    'M204 166h20v26h-20z',
+  ].join('');
+
+  // Lettering in Terminus Pixel (paths)
+  const pPhosphor = tp('PHOSPHOR', 34, 128, 218);
+  const pSun = tp('SUN', 28, 128, 244);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+  <radialGradient id="skyGlow" cx="50%" cy="42%" r="68%">
+    <stop offset="0%" stop-color="#5a193f"/>
+    <stop offset="38%" stop-color="#2c0d29"/>
+    <stop offset="76%" stop-color="#15081b"/>
+    <stop offset="100%" stop-color="#0b0510"/>
+  </radialGradient>
+  <radialGradient id="bulbAura" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffde29" stop-opacity="0.72"/>
+    <stop offset="38%" stop-color="#ff921e" stop-opacity="0.38"/>
+    <stop offset="70%" stop-color="#b34f1a" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#b34f1a" stop-opacity="0"/>
+  </radialGradient>
+</defs>
 <style>
   @media (prefers-reduced-motion: no-preference) {
-    .halo-pulse { animation: pulse 4s steps(6, end) infinite; }
-    .filament { animation: glint 4s steps(4, end) infinite; }
-    .mote { animation: drift 4s steps(8, end) infinite; animation-delay: calc(var(--d) - 4s); }
+    .aura { animation: breathe 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+    .sparkA { animation: twinkle 3.2s steps(2, end) infinite; }
+    .sparkB { animation: twinkle 3.2s steps(2, end) infinite; animation-delay: -1.6s; }
+    .mote { animation: floatUp 4.8s steps(10, end) infinite; animation-delay: calc(var(--d) - 4.8s); }
+    .bulb-bob { animation: bob 4.8s ease-in-out infinite; }
   }
-  @keyframes pulse {
-    0%, 100% { opacity: 0.78; }
-    50% { opacity: 1; }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.86; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.06); }
   }
-  @keyframes glint {
-    0%, 100% { opacity: 0.9; }
-    50% { opacity: 1; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.95; }
+    50% { opacity: 0.3; }
   }
-  @keyframes drift {
-    0% { transform: translateY(6px); opacity: 0.25; }
-    35% { opacity: 1; }
+  @keyframes floatUp {
+    0% { transform: translateY(8px); opacity: 0.2; }
+    30% { opacity: 1; }
     80% { opacity: 0.85; }
-    100% { transform: translateY(-10px); opacity: 0.25; }
+    100% { transform: translateY(-14px); opacity: 0.2; }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
   }
 </style>
-<rect width="256" height="256" fill="#0d0712"/>
+
+<!-- Full-bleed nocturnal plum sky -->
+<rect width="256" height="256" fill="url(#skyGlow)"/>
+
+<!-- Warm incandescent aura behind the bulb -->
+<circle class="aura" cx="${cx}" cy="${cy}" r="110" fill="url(#bulbAura)"/>
+
+<!-- Subtle CRT scanlines -->
+<path d="${scans}" fill="#9664ff" opacity="0.08" shape-rendering="crispEdges"/>
+
+<!-- Side CRT skyline silhouettes with violet rim lights -->
 <g shape-rendering="crispEdges">
-  <!-- Background pixel grid -->
-  <path d="M0 176h256v80H0z" fill="#120819"/>
-  <!-- Hard pixel drop shadow behind window -->
-  <rect x="${wx * P + 6}" y="${wy * P + 6}" width="${ww * P}" height="${wh * P}" fill="#040106"/>
-  <!-- 3-ring OneShot RPG window frame -->
-  <rect x="${wx * P}" y="${wy * P}" width="${ww * P}" height="${wh * P}" fill="#b34f1a"/>
-  <rect x="${wx * P + 2}" y="${wy * P + 2}" width="${ww * P - 4}" height="${wh * P - 4}" fill="#ff921e"/>
-  <rect x="${wx * P + 4}" y="${wy * P + 4}" width="${ww * P - 8}" height="${wh * P - 8}" fill="#ffde29"/>
-  <rect x="${wx * P + 6}" y="${wy * P + 6}" width="${ww * P - 12}" height="${wh * P - 12}" fill="#180c1e"/>
-  <!-- World Machine OS titlebar -->
-  <rect x="${wx * P + 6}" y="${wy * P + 6}" width="${ww * P - 12}" height="14" fill="#261233"/>
-  <rect x="${wx * P + 6}" y="${wy * P + 20}" width="${ww * P - 12}" height="2" fill="#6442a5"/>
-  <!-- Titlebar pixel controls: _ □ × -->
-  <rect x="200" y="30" width="6" height="2" fill="#9664ff"/>
-  <path d="M210 25h6v6h-6zM212 27h2v2h-2z" fill="#9664ff" fill-rule="evenodd"/>
-  <path d="M220 25h2v2h2v-2h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2v-2h-2z" fill="#ffde29"/>
-  <!-- Titlebar status pip -->
-  <rect x="30" y="27" width="4" height="4" fill="#ffde29"/>
-  <rect x="38" y="28" width="24" height="2" fill="#9664ff"/>
-  <!-- Subtle CRT scanlines -->
-  <path d="${scans}" fill="#9664ff" opacity="0.1"/>
-  <!-- Dithered phosphor glow -->
-  <g class="halo-pulse">
-    <path d="${haloDeep}" fill="#b34f1a" opacity="0.65"/>
-    <path d="${haloMid}" fill="#ff921e" opacity="0.82"/>
-    <path d="${haloBright}" fill="#ffde29" opacity="0.92"/>
-  </g>
-  <!-- Hanging cord & brass socket (starts cleanly below titlebar at y=38) -->
-  <rect x="${cx * P - 2}" y="38" width="4" height="${(cy - r - 2) * P - 38}" fill="#6442a5"/>
-  <rect x="${(cx - 2) * P}" y="${(cy - r - 2) * P}" width="${4 * P}" height="${2 * P}" fill="#b34f1a"/>
-  <rect x="${(cx - 2) * P + 2}" y="${(cy - r - 2) * P + 2}" width="${4 * P - 4}" height="2" fill="#ff921e"/>
-  <!-- Glowing sun bulb -->
-  <path d="${bulbOuter}" fill="#ff921e"/>
-  <path d="${bulbMid}" fill="#ffde29"/>
-  <path d="${bulbCore}" fill="#ffffce"/>
-  <!-- Filament loop -->
-  <g class="filament">
-    <rect x="${(cx - 1) * P}" y="${(cy - 3) * P}" width="2" height="${3 * P}" fill="#ff921e"/>
-    <rect x="${(cx + 1) * P - 2}" y="${(cy - 3) * P}" width="2" height="${3 * P}" fill="#ff921e"/>
-    <rect x="${(cx - 2) * P + 2}" y="${(cy) * P}" width="${4 * P - 4}" height="${P}" fill="#ffffff"/>
-  </g>
-  <!-- Drifting phosphor motes -->
+  <path d="${skyline}" fill="#0d0614"/>
+  <rect x="0" y="156" width="28" height="2" fill="#6442a5"/>
+  <rect x="26" y="156" width="2" height="36" fill="#6442a5"/>
+  <rect x="6" y="164" width="14" height="10" fill="#241136"/>
+  <rect x="8" y="166" width="10" height="2" fill="#9664ff" opacity="0.7"/>
+  <rect x="8" y="170" width="10" height="2" fill="#9664ff" opacity="0.45"/>
+
+  <rect x="224" y="148" width="32" height="2" fill="#6442a5"/>
+  <rect x="224" y="148" width="2" height="44" fill="#6442a5"/>
+  <rect x="232" y="156" width="18" height="12" fill="#241136"/>
+  <rect x="234" y="158" width="14" height="2" fill="#9664ff" opacity="0.75"/>
+  <rect x="234" y="162" width="14" height="2" fill="#9664ff" opacity="0.45"/>
+  <rect x="246" y="172" width="4" height="2" fill="#ffde29"/>
+</g>
+
+<!-- Pixel sparkles & rising phosphor motes -->
+<g shape-rendering="crispEdges">
+  <path class="sparkA" d="${sparkA}" fill="#ffffce"/>
+  <path class="sparkB" d="${sparkB}" fill="#ffde29"/>
   ${moteSvg}
 </g>
-<!-- Name band -->
-<path d="${pTitle}" transform="translate(2 2)" fill="#040106"/>
-<path d="${pTitle}" fill="#ffde29"/>
-<path d="${pSub}" transform="translate(2 2)" fill="#040106"/>
-<path d="${pSub}" fill="#f6f0ff"/>
+
+<!-- Suspended incandescent Sun Bulb (focal motif) -->
+<g class="bulb-bob" shape-rendering="crispEdges">
+  <!-- Cord from top edge -->
+  <rect x="${cx - 2}" y="-6" width="4" height="48" fill="#6442a5"/>
+  <rect x="${cx - 2}" y="-6" width="2" height="48" fill="#9664ff" opacity="0.6"/>
+  <!-- Brass screw socket -->
+  <rect x="${cx - 12}" y="40" width="24" height="18" fill="#6e2c11"/>
+  <rect x="${cx - 10}" y="42" width="20" height="3" fill="#b34f1a"/>
+  <rect x="${cx - 10}" y="47" width="20" height="3" fill="#ff921e"/>
+  <rect x="${cx - 10}" y="52" width="20" height="3" fill="#b34f1a"/>
+  <rect x="${cx - 14}" y="56" width="28" height="5" fill="#b34f1a"/>
+  <rect x="${cx - 12}" y="57" width="24" height="3" fill="#ff921e"/>
+  <!-- Glass bulb body (stepped pixel concentric luminance) -->
+  <path d="${bulbRim}" fill="#b34f1a"/>
+  <path d="${bulbOuter}" fill="#ff921e"/>
+  <path d="${bulbInner}" fill="#ffde29"/>
+  <path d="${bulbCore}" fill="#ffffce"/>
+  <!-- Specular glass glint (top-left) -->
+  <rect x="${cx - 24}" y="${cy - 24}" width="8" height="4" fill="#ffffff"/>
+  <rect x="${cx - 28}" y="${cy - 20}" width="4" height="8" fill="#ffffff"/>
+  <!-- Glowing tungsten filament coil inside -->
+  <rect x="${cx - 10}" y="${cy - 44}" width="2" height="34" fill="#ff921e" opacity="0.8"/>
+  <rect x="${cx + 8}" y="${cy - 44}" width="2" height="34" fill="#ff921e" opacity="0.8"/>
+  <path d="M${cx - 10} ${cy - 10}h4v-6h4v6h4v-6h4v6h4v3h-20z" fill="#ff921e"/>
+  <path d="M${cx - 8} ${cy - 12}h4v-4h8v4h4v3h-16z" fill="#ffffff"/>
+</g>
+
+<!-- Clean dark name band at bottom with 3-ring OneShot horizon rule -->
+<g shape-rendering="crispEdges">
+  <rect x="0" y="182" width="256" height="74" fill="#0d0712"/>
+  <rect x="0" y="182" width="256" height="2" fill="#b34f1a"/>
+  <rect x="0" y="184" width="256" height="2" fill="#ff921e"/>
+  <rect x="0" y="186" width="256" height="2" fill="#ffde29"/>
+</g>
+
+<!-- Lettering -->
+<path d="${pPhosphor}" transform="translate(2 2)" fill="#040106"/>
+<path d="${pPhosphor}" fill="#ffde29"/>
+<path d="${pSun}" transform="translate(2 2)" fill="#040106"/>
+<path d="${pSun}" fill="#f6f0ff"/>
 </svg>
 `;
 }
