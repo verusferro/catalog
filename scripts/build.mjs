@@ -315,6 +315,7 @@ const ICONS = {
   target: '<circle class="ring" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle class="ac f" cx="12" cy="12" r="1.8"/>',
   sparkle: '<path class="ac f big" d="M10 3c.7 4.3 2.2 5.8 6.5 6.5-4.3.7-5.8 2.2-6.5 6.5-.7-4.3-2.2-5.8-6.5-6.5C7.8 8.8 9.3 7.3 10 3z"/><path class="tw" d="M18.5 14.5v5M16 17h5"/><path class="tw tw2" d="M19 3.5v3M17.5 5h3"/>',
   mix: '<circle class="l" cx="9" cy="12" r="5.5"/><circle class="ac f r" cx="15" cy="12" r="5.5" fill-opacity=".6"/>',
+  feedback: '<path d="M5 4.5h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-7.5L7 20.5v-3.5H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><g class="dots"><circle class="f" cx="8" cy="10.75" r="1.5"/><circle class="ac f" cx="12" cy="10.75" r="1.5"/><circle class="f" cx="16" cy="10.75" r="1.5"/></g>',
   pin: '<g class="pin"><path class="ac f" d="M8.5 3h7l-1.2 5.2L17.5 11h-11l3.2-2.8z"/><path d="M12 11v9.5"/></g>',
   matrix: '<g class="dots"><circle class="f" cx="6" cy="6" r="1.7"/><circle class="f" cx="12" cy="6" r="1.7"/><circle class="ac f" cx="18" cy="6" r="1.7"/><circle class="f" cx="6" cy="12" r="1.7"/><circle class="ac f" cx="12" cy="12" r="1.7"/><circle class="f" cx="18" cy="12" r="1.7"/><circle class="ac f" cx="6" cy="18" r="1.7"/><circle class="f" cx="12" cy="18" r="1.7"/><circle class="f" cx="18" cy="18" r="1.7"/></g>',
   picture: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 16.5 5-5 4 4 2.5-2.5 5.5 5"/><circle class="ac f sun" cx="16" cy="9.5" r="1.8"/>',
@@ -465,7 +466,7 @@ function renderCatalog() {
         <button type="button" id="mix-cancel" hidden>${ic('close')}Cancel</button>
       </div>
       <button type="button" id="suggest">${ic('sparkle')}Suggest</button>
-      <nav class="tool-links" aria-label="Pages"><a href="/board/">${ic('pin')}Board</a><a id="style-feedback" href="/board/" hidden>Feedback</a></nav>
+      <nav class="tool-links" aria-label="Pages"><a href="/board/">${ic('pin')}Board</a><a id="style-feedback" href="/board/" hidden>${ic('feedback')}Feedback</a></nav>
       <button type="button" id="bar-hide" aria-controls="catbar">${ic('up')}Hide bar</button>
     </div>
     <button type="button" id="menu-btn" popovertarget="tools">${ic('dots')}Menu</button>
