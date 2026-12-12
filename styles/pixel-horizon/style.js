@@ -68,13 +68,11 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
     try {
       const create = await loadRenderer();
       if (disposed) return;
-      await afterReveal;
-      if (disposed) return;
       scene.renderer = await create(scene.canvas, scene.hue);
       if (disposed) { release(scene); return; }
       scene.dirty = true;
       scene.time = 0;
-      // Render and present the first live frame immediately so there is no blank/static flash.
+      // Render and present frame 0 immediately so the real WebGPU planet is visible right away.
       const { width, height } = scene.canvas.getBoundingClientRect();
       const w = Math.max(320, width);
       const h = Math.max(240, height);
@@ -83,7 +81,8 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
       scene.dirty = false;
       scene.renderer.render(0);
       scene.presented = scene.canvas.classList.toggle('ph-live', true);
-      schedule();
+      if (afterReveal) await afterReveal;
+      if (!disposed) schedule();
     } catch (error) {
       if (!disposed) console.warn('Pixel Horizon WebGPU unavailable; showing the still poster.', error);
     }

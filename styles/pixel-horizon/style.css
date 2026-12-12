@@ -37,7 +37,7 @@
   --ph-gradient: linear-gradient(100deg, var(--ph-teal), var(--ph-violet));
   --ph-title-first: var(--ph-gradient);
   --ph-title-last: var(--c-fg);
-  --ph-hero-poster: url(/styles/pixel-horizon/assets/horizon-cyan.png);
+  --ph-hero-poster: url(/styles/pixel-horizon/assets/horizon-cyan.png?v=2);
   --ph-hero-pose: rotate(180deg);
   --ph-poster-pose: scaleX(-1);
   --ph-copy-shade: radial-gradient(ellipse at center, rgb(5 5 7 / 0.96) 0 48%, rgb(5 5 7 / 0.86) 62%, transparent 79%);
@@ -133,7 +133,7 @@
   --ph-violet: #f84fcc;
   --ph-title-first: linear-gradient(var(--c-fg), var(--c-fg));
   --ph-title-last: var(--c-accent);
-  --ph-hero-poster: url(/styles/pixel-horizon/assets/horizon-magenta.png);
+  --ph-hero-poster: url(/styles/pixel-horizon/assets/horizon-magenta.png?v=2);
   --ph-hero-pose: scaleY(-1);
   --ph-poster-pose: none;
   --ph-copy-shade: none;
@@ -311,7 +311,7 @@ main > .showcase:not([data-section="hero"], .band) .section-head,
   image-rendering: pixelated;
   border-block: 1px solid var(--ph-line-subtle);
 }
-.band::before { background: url(assets/horizon-magenta.png) center / cover no-repeat, var(--ph-grain), var(--c-bg); }
+.band::before { background: url(assets/horizon-magenta.png?v=2) center / cover no-repeat, var(--ph-grain), var(--c-bg); }
 .band-inner { image-rendering: auto; }
 .band .section-title { font-size: var(--fs-3xl); }
 .band .section-title::first-line { color: var(--c-fg); }
