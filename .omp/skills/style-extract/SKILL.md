@@ -88,7 +88,7 @@ Folder `styles/<slug>/`. Write `style.yaml` **last**: the build skips folders wi
 **Naming** (you name it; don't ask): simple, clean, unique and self-explanatory, so a stranger gets a sense of the look from the name alone (`Blue Dither`, `Pixel Terminal`, `Raspberry Candy`). Short is better, but there's no word limit, and wordplay is fine if it still reads clearly. No brand or source names. Slug = name in kebab-case. `summary` is one short plain sentence.
 
 Rules:
-- **Re-skin only**: no new markup or content. Missing a component the style needs? Say so in your report, so a site-builder session can add it to the template.
+- **Same product, different implementations.** Use the template's real content and actions. For structural changes use the optional presentations in [contract §4](../../../template/CONTRACT.md#4-behaviour-optional-stylejs). If a host is missing, coordinate a shared contract change instead of copying the page.
 - **Capture the logic, not the content**: no logos, illustrations or brand names in the skin. Image treatment (duotone, dither, grain, pixelate) goes on the template's own photos via the `--media-*` tokens, filters, or `style.js`.
 - **Accessibility holds**: body text ≥ 4.5:1 contrast, a visible focus ring, motion reduced under `prefers-reduced-motion` (base.css handles most of it; don't undo it).
 

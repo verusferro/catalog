@@ -53,7 +53,7 @@ components:
 
 ## Overview
 
-The home room: a black stage with a white grid drawing itself in, then a mint page where every panel throws a hard white shadow. The shared chrome (wordmark, pill nav, sprite pointer, vignette and noise) is in the parent; this variant adds the grid, the beam scene, the black hero and the nav backdrop slide. The type is Archivo pulled to its widest and thinnest, all caps. The one object in the scene is a beam of grey blocks that twists like a screw while its white outline splits into jagged shards. [src: site-tsubi-club-20261211]
+The home room: a black stage with a white grid drawing itself in, then a mint page where every panel throws a hard white shadow. The parent supplies the wordmark, page rail, sprite pointer, vignette and noise. This variant adds the grid, beam scene and black hero. The type is Archivo pulled to its widest and thinnest, all caps. The beam of grey blocks twists like a screw while its white outline splits into jagged shards. [src: site-tsubi-club-20261211]
 
 Why it feels this way:
 
@@ -61,7 +61,7 @@ Why it feels this way:
 2. **Archivo at its extremes.** Width 125%, weight 100-300, all caps, no tracking. Nav items are 2.5em, labels and headings stay thin and extended; weight rises toward 500 on hover. [src: site-tsubi-club-20261211]
 3. **Hard shadows, never blurs.** White at 50%, 2px right and down; hover pushes it to 12px at 25%. Panels keep one square corner (radius 0 4px 4px 4px). [src: site-tsubi-club-20261211]
 4. **A bar on the left edge says "pointer is here".** Nav buttons carry a 2px inset bar that grows to 12px on hover and press, and their bottom-right corner is cut diagonally. [src: site-tsubi-club-20261211]
-5. **The whole page changes colour with the pointer.** Hovering a nav item slides the backdrop to that page's colour: mint home, leaf blog, violet shop, orange files, ash network, over 0.5s. [src: site-tsubi-club-20261211]
+5. **Room identity stays put.** The source previews destination colours on hover. Its destinations are different rooms, while Home, App and Specimen here are three views of the same room. Only the room picker changes that identity. [src: site-tsubi-club-20261211]
 6. **Hatch and hex.** Fills use 45-degree hatching at 4px, and avatars and item frames are hexagons. [src: site-tsubi-club-20261211]
 7. **One object in 3D.** Flat grey blocks, a white back-face outline and a vertex twist; heavy twist breaks the outline into thin white shards. [src: site-tsubi-club-20261211]
 
@@ -70,7 +70,7 @@ Why it feels this way:
 - **Mint `#a1c8bc`** page ground and the colour of text on black buttons. Measured as 92% of painted area on the home page. [src: site-tsubi-club-20261211]
 - **Ink `#000`** text, primary buttons, focus ring, chart line. Measured 11.5:1 on mint. The source sets its text white on the mint panels (1.9:1); this style keeps white for lines, bars and shadows and uses black for reading.
 - **White `#fff`** grid lines, hard shadows (at 50% and 25%), left bars, panel rims, hatch, icon buttons.
-- **Backdrops** `--color-2` violet `#402484`, `--color-3` leaf `#68bc64`, `--color-4` ash `#bdc3c9`, `--color-5` orange `#ff8000`, read from the site's CSS and shown on nav hover. On violet the ink flips to white. [src: site-tsubi-club-20261211]
+- **Reference backdrops** `--color-2` violet `#402484`, `--color-3` leaf `#68bc64`, `--color-4` ash `#bdc3c9`, `--color-5` orange `#ff8000` are evidence of the original room selector, not hover states for product pages. [src: site-tsubi-club-20261211]
 - **Beam grey `#999`-`#aeaeae`** the scene's blocks (mobile capture palette). [src: site-tsubi-club-20261211]
 - **Deep teal `#24413a`, forest `#1d6b2a`, rust `#8a4a00`, brick `#a5192b`** secondary text and status colours: inferred, darkened from the source hues to hold 4.5:1 on mint.
 
@@ -98,7 +98,7 @@ No blur, no glow except a 4px white halo on hovered icon buttons and links. Dept
 ## Motion & Micro-interaction
 
 - Signature motion, all running: the grid drifts and its lines draw in; the beam winds and unwinds on a 15-second cycle while the shards grow with the twist; two white rings turn on their vertical axis; the brand ring flips every nine seconds. [src: site-tsubi-club-20261211]
-- Hover on nav: backdrop slides to the page colour in 0.5s (expo-out). Bars grow 2px to 12px. Link weight rises 300 to 500 with a soft white text glow.
+- Hover and focus: the page tile's leading bar widens. Section links underline without moving neighboring labels.
 - Press: nav and buttons brighten their white fill; icon buttons grow to 1.25.
 - Entrance: nav items and hero lines slide in from the side (40px or 6vw) with a 50-300ms stagger, 1-1.6s expo-out. [src: site-tsubi-club-20261211]
 - Cards link with an arrow that fades in at the top right and moves 4px.
@@ -125,11 +125,11 @@ Do
 - Keep text black on mint and white on black; use white for decoration only.
 - Cut one corner, not all four.
 - Keep shadows hard and offset to the bottom right.
-- Let the page colour change on nav hover.
+- Keep the mint background steady while using page and section links.
 
 Don't
 - Don't add blur or soft glows to controls.
-- Don't round buttons into pills (icon buttons and the nav pill are the only round shapes).
+- Don't put the angular navigation inside a pill. Icon buttons stay round.
 - Don't put white text on mint.
 - Don't tint the beam: it stays grey on black.
 

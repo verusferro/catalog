@@ -1,3 +1,17 @@
+// Each room shares one rail. The product supplies the actual links and current page.
+export const presentations = {
+  'page-switch'(slots) {
+    const rail = document.createElement('ul');
+    rail.className = 'hx-rail';
+    for (const slot of slots) {
+      const item = document.createElement('li');
+      item.append(slot);
+      rail.append(item);
+    }
+    return rail;
+  },
+};
+
 // Shared chrome behaviour: the yellow sprite pointer. It trails the real position, squashes on press and swells over controls.
 // Fine pointers only; the native cursor is hidden while it runs (see @category interaction).
 const LINKS = 'a, button, summary, label, [role="tab"], [role="menuitem"], [role="menuitemradio"], input, select, textarea, [tabindex]';

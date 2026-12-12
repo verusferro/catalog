@@ -95,10 +95,9 @@ a.card::after { background: #000; filter: none; }
 .btn[aria-pressed="true"] { --btn-bg: #4b5064; --btn-fg: #fff; }
 .tabs [role="tab"], .dropzone { background: var(--c-surface); }
 .tabs [role="tab"]:hover, .dropzone:is(:hover, .is-dragover), .pagination a:hover,
-.page-switch a:is(:hover, [aria-current="page"]), .app-nav a:is(:hover, [aria-current="page"]),
+.app-nav a:is(:hover, [aria-current="page"]),
 .menu-item:is(:hover, :focus-visible) { background: #55596d; }
 .tabs [role="tab"][aria-selected="true"] { background: #4b5064; box-shadow: inset 12px 0 #ff8000; }
-.page-switch a:active { background: #393d50; }
 .badge, .tag { background: var(--c-surface); }
 .pagination a[aria-current="page"], .calendar-grid td[aria-current="date"], .bubble-me { color: #000; background: #ff8000; }
 :is(.input, .textarea, .select) { border-color: rgb(255 255 255 / 0.6); background-color: rgb(0 0 0 / 0.2); }

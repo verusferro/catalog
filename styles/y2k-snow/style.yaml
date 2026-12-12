@@ -1,7 +1,7 @@
 name: Snow Y2K
 summary: A bright snowy room of CRTs and blue cables, with skewed glossy pill buttons and chrome italic lettering.
 status: published
-version: 3
+version: 4
 created: 2026-12-11
 updated: 2026-12-12
 palette:
@@ -55,3 +55,6 @@ history:
   - version: 3
     date: 2026-12-12
     summary: Improved success badge and scrollbar contrast, exposed the phone carousel scrollbar, and tied the CRT effect to button activation.
+  - version: 4
+    date: 2026-12-12
+    summary: Place library action bubbles inside the artwork on both desktop and mobile.

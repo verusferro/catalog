@@ -6,9 +6,7 @@ The template is three pages for one fictional sci-fi co-op game, Halcyon Drift, 
 - `app.html`: the signed-in launcher (library, downloads, friends and chat, achievements, stats, match history, settings, patch notes).
 - `specimen.html`: every component in every variant and state, palette swatches read live from the tokens, type scale, icon grid.
 
-Every style is a single stylesheet, `styles/<slug>/style.css`, that re-skins all three pages. The template never changes per style; styles only add CSS (and their own fonts/images/libraries in `styles/<slug>/assets/`, plus an optional `style.js`).
-
-A style may override **anything**, but it should start with the tokens below; most styles need only tokens plus a few targeted rules.
+The three pages share product content, actions and state. A style can use `styles/<slug>/style.css` alone, add assets or behavior, or supply a component presentation (§4). Start with tokens when they suffice. Use a presentation when the default markup gets in the way, not a second copy of the product.
 
 ## 1. Tokens (custom properties on `:root`)
 
@@ -91,6 +89,16 @@ Leave form focus outlines intact in forced-colors mode.
 
 ## 4. Behaviour (optional `style.js`)
 
+### Component presentations
+
+The template marks stable hosts with `data-component`. Currently `page-switch` on all three pages owns the Home / App / Specimen links, their destinations and `aria-current`. A style module may export `presentations`, an object keyed by host name. A variant replaces only the keys it supplies. The default links work before loading and without JavaScript.
+
+Each function receives one placeholder per direct child element in document order. Return a detached element containing each placeholder once, not nested inside another placeholder. These are temporary insertion points, not Shadow DOM. Do not clone actions, replace the host, hard-code the number of links, or add product copy. The runtime moves the original controls into the frame and sets `data-presented` on the host. Default component appearance applies only without that attribute; shared positioning still applies. Scope new visuals to the frame's own class. See `styles/hex-rooms/style.js` and `.hx-rail`.
+
+The frame is installed before behavior runs, including static and reduced-motion modes. Teardown stops behavior first, restores the original controls in order, then removes the frame and marker. Prefer `moveBefore` for state; the fallback moves the same nodes and restores focus. Do not put live browsing contexts in movable hosts. Missing or invalid frames leave the shared default usable. Keep behavior and any extra listeners in the lifecycle below.
+
+### Behavior
+
 Some styles are defined by how things behave, not only how they look (a tick-rail TOC that expands on hover, a cursor trail, a custom scroll indicator). CSS first: scroll-driven animations, `:has()`, `@starting-style`, `--read-progress` cover most of it. When CSS cannot, a style may ship `styles/<slug>/style.js`:
 
 ```js
@@ -101,7 +109,7 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
 }
 ```
 
-Rules: no third-party network requests (a style may bundle libraries such as three.js in its own `assets/` and import them relatively), no new content (only decoration and behaviour on existing elements), do nothing heavy when `isStatic` (grid thumbnails; render at most one still frame), respect `reducedMotion`. The same module runs on all three pages, so check for the elements it needs (`canvas.scene` exists only on `index.html`).
+Rules: no third-party network requests (bundle libraries under `assets/` and import them relatively). Use the product's real content and controls, not parallel mockups. Do nothing heavy when `isStatic` (grid thumbnails; render at most one still frame), respect `reducedMotion`. The same module runs on all three pages, so check for the elements it needs (`canvas.scene` exists only on `index.html`).
 
 The template finds a style's `style.js` through the `js` field of `/styles.json` (built from the presence of the file) and imports it on the initial load and after every swap, calling the previous style's teardown first. After teardown it replaces `canvas.scene` with a fresh, empty canvas, so a style may take any context type (`webgl2`, `2d`) and need not clear it. Size the canvas from its CSS box and `devicePixelRatio`, and stop animation frames and observers in the teardown.
 
@@ -133,7 +141,7 @@ Level per category: `sourced` (seen in the references), `derived` (extrapolated 
 
 ## 6. Rules for style authors
 
-- Re-skin, don't rewrite: no new markup. If the template lacks something a style needs to show, change the template (and this contract) for everyone.
+- Keep the product contract. For a structural override use a declared presentation host (§4); if one is missing, add it in the shared template with a working default and document its obligations. Generic control styling must not override placement owned by a surrounding layout.
 - Phones: a different phone UI is encouraged (another layout, nav pattern, component form, gestures), but every template element stays reachable. It may move, change form, or collapse into a menu, drawer, tab or carousel; it may not just disappear (`display: none` on content, nav buttons, cards, sections or links). Decoration (textures, ornaments, scene extras) may drop.
 - Every token you set should trace to evidence in the style's sources (see the `style-extract` skill).
 - Keep the template's copy; it is deliberately plain (see `docs/llm-ui-smells.md`).

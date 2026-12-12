@@ -1,0 +1,99 @@
+// Run against the local review build, not production. No screenshot baselines required.
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+
+const origin = process.argv[2] ?? 'http://127.0.0.1:8000';
+assert(['localhost', '127.0.0.1'].includes(new URL(origin).hostname));
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--enable-unsafe-swiftshader'] });
+try {
+  const page = await browser.newPage({ baseURL: origin, reducedMotion: 'reduce' });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.setDefaultTimeout(6000);
+  await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  const widths = [320, 390, 768, 1024, 1440, 1920];
+  const pages = ['index', 'app', 'specimen'];
+  const rooms = (await (await page.request.get('/styles.json')).json()).find(s => s.slug === 'hex-rooms').variants;
+  for (const room of rooms) {
+    for (const key of pages) {
+      await page.goto(`/template/${key}.html?style=${room.slug}`);
+      const links = page.locator('.page-switch a');
+      await page.locator('.page-switch[data-presented]').waitFor();
+      assert.deepEqual(await links.allTextContents(), ['Home', 'App', 'Specimen']);
+      assert.equal(await links.nth(pages.indexOf(key)).getAttribute('aria-current'), 'page');
+      const ground = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      const color = await ground();
+      for (const width of widths) {
+        await page.setViewportSize({ width, height: 900 });
+        const usable = await links.evaluateAll(items => items.every(a => {
+          const b = a.getBoundingClientRect();
+          return b.right <= innerWidth && b.left >= 0 && b.height >= 24 &&
+            a.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2));
+        }));
+        assert(usable, `${room.slug} ${key} at ${width}px: clipped or covered navigation`);
+      }
+      for (const a of await links.all()) {
+        await a.hover();
+        assert.equal(await ground(), color, 'page hover changed the room');
+        await a.focus();
+        assert.equal(await ground(), color, 'page focus changed the room');
+        assert.equal(new URL(await a.getAttribute('href'), origin).searchParams.get('style'), room.slug);
+      }
+    }
+  }
+  console.log(`${rooms.length} rooms × ${pages.length} pages × ${widths.length} widths: links reachable; room identity preserved`);
+
+  await page.goto('/template/app.html?style=y2k-snow');
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const button of await page.locator('.library .card-menu').all()) {
+      await button.evaluate(e => e.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
+      await button.hover();
+      assert(await button.evaluate(e => {
+        const b = e.getBoundingClientRect();
+        const image = e.closest('.game').querySelector('.card-media').getBoundingClientRect();
+        return b.top >= image.top && b.right <= image.right && b.bottom <= image.bottom && b.left >= image.left;
+      }), `${width}px: ${await button.getAttribute('aria-label')} outside artwork`);
+      await button.click();
+      assert(await page.locator(`#${await button.getAttribute('popovertarget')}`).isVisible());
+      await page.keyboard.press('Escape');
+    }
+  }
+  console.log('Snow library: every card menu fits and opens at all widths');
+
+  await page.goto('/?page=app&style=hex-rooms');
+  const frame = page.frameLocator('#frame');
+  const rail = frame.locator('.page-switch[data-presented]');
+  await rail.waitFor();
+  const search = frame.getByRole('searchbox');
+  await search.fill('Ninth Moon');
+  const pick = slug => page.locator(`.row[data-slug="${slug}"] .pick`).click();
+  await pick('default');
+  await frame.locator('.page-switch > a[aria-current="page"]').waitFor();
+  assert.equal(await search.inputValue(), 'Ninth Moon');
+  await pick('hex-rooms');
+  await rail.waitFor();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await pick('blue-dither');
+  await pick('hex-rooms');
+  await page.locator('.variant[data-slug="hex-rooms/blog"] .vpick').click();
+  await frame.locator('.page-switch[data-presented] a[href*="hex-rooms%2Fblog"]').first().waitFor();
+  await frame.locator('#vt-line').waitFor({ state: 'detached' });
+  assert.equal(await frame.locator('.page-switch a').count(), 3);
+  assert.equal(await search.inputValue(), 'Ninth Moon');
+  await frame.getByRole('link', { name: 'Specimen', exact: true }).first().click();
+  await frame.locator('body[data-page="specimen"] .page-switch[data-presented]').waitFor();
+
+  // A failed optional import must not strand people in this room.
+  await page.route('**/styles/hex-rooms/style.js*', route => route.abort());
+  await page.goto('/template/app.html?style=hex-rooms');
+  await page.locator('html[data-presentation-ready]').waitFor();
+  assert.equal(await page.locator('.page-switch > a').count(), 3);
+  await page.locator('.page-switch').getByText('Specimen').click();
+  await page.locator('body[data-page=\"specimen\"]').waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('style'), 'hex-rooms/home');
+  assert.deepEqual(errors, []);
+  console.log('Default restoration, form state, rapid switching, page navigation and failed-import fallback passed');
+} finally {
+  await browser.close();
+}

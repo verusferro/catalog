@@ -1,7 +1,7 @@
 name: Mint Grid
 summary: A mint ground under a drifting white grid, with a twisting grey beam on a black stage.
 status: published
-version: 3
+version: 4
 tags:
   aesthetic: [console, low-poly-3d, grid, hard-shadow]
   mood: [crisp, playful, techno]
@@ -13,7 +13,7 @@ good_for:
 sources:
   - id: site-tsubi-club-20261211
     role: primary
-    note: The home page. Black intro stage with the drifting 120px grid and the twisting beam, mint backdrop, left-bar nav, hard white offset shadows, backdrop slide on nav hover.
+    note: Black intro stage with the drifting grid and twisting beam, mint backdrop, left-bar nav and hard white offset shadows. Room selection belongs to the catalog.
 coverage:
   scene: sourced
   motion: sourced
@@ -24,3 +24,6 @@ history:
   - version: 3
     date: 2026-12-12
     summary: Kept room colors paired during navigation and respected reduced motion on the drifting grid.
+  - version: 4
+    date: 2026-12-12
+    summary: Keep the mint backdrop on page and section link hover and keyboard focus.

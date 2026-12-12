@@ -1,6 +1,6 @@
 ---
 name: Hex Rooms
-description: "One chrome for five colour rooms: wide thin caps, hard offset shadows, left-bar controls with a cut corner, hexagon frames, a pill status bar, an edge vignette with flickering noise and a yellow sprite pointer."
+description: "One console for five colour rooms: wide thin caps, hard offset shadows, cut-corner controls and navigation, hexagon frames, an edge vignette with flickering noise and a yellow sprite pointer."
 colors:
   line: "#ffffff (per room: lilac #f3b4ff, ember #ff7912, orange #ff732d, blush #ffeeff)"
   ink: "#000000"
@@ -35,7 +35,7 @@ motion:
 components:
   button: "no border, 2px bar on the left edge that grows to 12px on hover, 10px cut bottom-right corner"
   card: "lit panel, 1px line-colour rim, 2px hard shadow that becomes 12px at 25% on hover"
-  nav: "pill outline holding the page links, each with the left bar"
+  nav: "independent cut-corner links, a left bar on hover and solid inverted current tile"
   wordmark: "heavy caps filled in the room colour with an outside stroke and a soft halo"
   dialog: "glow, a hatched strip after the title"
   cursor: "22px yellow face sprite trailing the pointer"
@@ -47,7 +47,7 @@ tsubi.club is one site that behaves like five rooms: the same console chrome, a 
 
 Why it feels this way:
 
-1. **Every room wears the same console.** A wordmark with a `//title`, a Go Back tile and a pill status bar, round music and sound icons on the right. Here the pill holds the page switch and the bar tile is the nav item's left bar. [src: site-tsubi-club-20261211]
+1. **Every room wears the same console.** The source separates its pill status display from its angular actions. Here the page links are actions, not a status display. The room supplies the ink and ground. [src: site-tsubi-club-20261211]
 2. **Controls announce the pointer with a bar.** A 2px bar on the left edge grows to 12px on hover and press; the bottom-right corner is cut at 45 degrees. [src: site-tsubi-club-20261211]
 3. **Hard, offset shadows, never blur.** Line colour at 50% 2px right and down, 12px at 25% on hover. Panels keep one square corner. [src: site-tsubi-club-20261211]
 4. **Archivo at its extremes on top, mono below.** Display and labels are the wide thin caps; reading text and data fall back to BIZ UDGothic and BIZ UDMincho. [src: site-tsubi-club-20261211]
@@ -67,7 +67,7 @@ Archivo variable (wght 100-900, wdth 62-125) self-hosted from the source's latin
 
 ## Layout
 
-Centered 76rem column; sections separated by line-colour hairlines with a small hatched tab above each title. Panels in even grids with 16-24px gaps. Below 480px the nav stacks and the pill wraps under the wordmark. [inference from the template, the source is one screen per room]
+Centered 76rem column; sections separated by line-colour hairlines with a small hatched tab above each title. Panels in even grids with 16-24px gaps. The switcher wraps below the wordmark on phones. [inference from the template, the source is one screen per room]
 
 ## Elevation & Depth
 
@@ -96,6 +96,7 @@ Friendly, third-person, caps for headings; lowercase descriptions; a version tag
 
 ## Components
 
+- **Page switcher**: the parent module supplies a list of angular tiles with the three original product links. Hover and focus widen the leading bar within the tile. The selected page inverts the room's ink and ground and uses a heavier label. [inference]
 - **Button**: left bar, cut corner. **Icon button**: round; in the nav it becomes a bare glowing glyph (the music and sound icons).
 - **Card, stat, chart, table**: lit panel, line-colour rim, hard shadow.
 - **Inputs**: translucent fill, 1px border, a 3px hard shadow on focus.

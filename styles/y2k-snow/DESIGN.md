@@ -91,6 +91,7 @@ Lowercase, friendly, a little cheeky: "get to know me!", "spend yo money!". Sub-
 - **Phone scroll focus**: stacked CRTs (hero, editions) only light up near the screen centre: the glass goes lavender with a soft saturate, the rest sit grey and dark, label included. `animation-timeline: view()` on a registered `--y-lit` property; all lit where unsupported or under reduced motion [src: site-lula-gg-20261210 mobile-02-home, mobile-03-carousel-scroll-*].
 - **Phone app page**: the launcher is one frosted white card (32px radius, white rim, sky ring) over a bolder blue blueprint grid; the page-switch's first link is the back link in mono caps with a `«` and letter-spacing. The library becomes a horizontal snap carousel of blue-rim cards (3px `#8fb0ff` rim and a glow); the card nearest the centre glows and is full size, the others shrink to 92% with a dim glow [src: site-lula-gg-20261210 mobile-10-about, mobile-13-branding-card-carousel]. Every card stays reachable by swiping.
 - **Card, stat, table, quote**: white glass with a double rim.
+- **Library actions**: the card owns the menu button's upper-right placement. Inset the glass button enough to keep the double rim and hover lift inside the card. [inference]
 - **Inputs**: white pill wells with a periwinkle border; focus thickens to cobalt with a soft halo and grows 1%.
 - **Switch / check / radio / range**: blue gloss fills with white rims; the thumb squashes on press.
 - **Player**: a rounded capsule with a round blue play button, after the source's audio control.

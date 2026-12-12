@@ -1558,7 +1558,7 @@ kbd {
 }
 
 /* ------------------------------------------------------------------ page switcher (Home / App / Specimen) */
-.page-switch {
+.page-switch:where(:not([data-presented])) {
   display: flex;
   gap: 2px;
   padding: 2px;
@@ -1570,15 +1570,15 @@ kbd {
   letter-spacing: var(--ls-label);
   text-transform: var(--tt-label);
 }
-.page-switch a {
+.page-switch:where(:not([data-presented])) a {
   padding: calc(var(--sp) * 1) calc(var(--sp) * 2.5);
   color: var(--c-fg-muted);
   border-radius: max(0px, var(--r-md) - 2px);
   text-decoration: none;
   transition: color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
 }
-.page-switch a:hover { color: var(--c-fg); }
-.page-switch a[aria-current="page"] { color: var(--c-fg); background: var(--c-surface); box-shadow: var(--shadow-1); }
+.page-switch:where(:not([data-presented])) a:hover { color: var(--c-fg); }
+.page-switch:where(:not([data-presented])) a[aria-current="page"] { color: var(--c-fg); background: var(--c-surface); box-shadow: var(--shadow-1); }
 
 /* ------------------------------------------------------------------ landing page (index.html) */
 .feature {

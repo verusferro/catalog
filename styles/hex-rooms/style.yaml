@@ -1,7 +1,7 @@
 name: Hex Rooms
 summary: "One chrome, five colour rooms: wide thin caps, hard offset shadows, hexagon frames and a yellow sprite pointer."
 status: published
-version: 4
+version: 5
 created: 2026-12-11
 updated: 2026-12-12
 default_variant: home
@@ -10,7 +10,7 @@ palette:
   - { name: Ink, hex: "#000000", role: "text and primary buttons on mint" }
   - { name: White, hex: "#ffffff", role: "grid lines, hard offset shadows, left bars, panel rims" }
   - { name: Violet, hex: "#402484", role: "shop backdrop" }
-  - { name: Leaf, hex: "#68bc64", role: "backdrop slide on blog hover in home" }
+  - { name: Leaf, hex: "#68bc64", role: "avatar and syntax highlight" }
   - { name: Ash, hex: "#bdc3c9", role: "blog backdrop before the vignette" }
   - { name: Orange, hex: "#ff8000", role: "files and blog accents" }
   - { name: Sprite yellow, hex: "#ffd93b", role: "the pointer sprite (inferred from the captures)" }
@@ -59,3 +59,6 @@ history:
   - version: 4
     date: 2026-12-12
     summary: Kept the yellow cursor centered on the pointer when hovering and pressing controls.
+  - version: 5
+    date: 2026-12-12
+    summary: Replaced the pill around the page links with a shared cut-corner console rail for all five rooms.

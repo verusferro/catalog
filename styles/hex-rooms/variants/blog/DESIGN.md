@@ -75,6 +75,7 @@ Plain and personal in the source ("Dear user"). The template's copy stays.
 - **List row (`a.card`, `.game`)**: transparent, white title, flips on hover.
 - **Primary button**: orange with black text. **Inputs**: dark translucent, white border, orange hard shadow on focus.
 - **Tabs, pagination, toc**: orange for the selected item.
+- **Page navigation**: the family's inverted tile marks the product page independently of the orange in-page selection.
 - **Progress, meter**: orange hatch on dark.
 
 ## Do's and Don'ts

@@ -12,7 +12,7 @@
 
 **Today:** the static build uses shared HTML and behavior in `template/`, then parent CSS, optional variant CSS and optional `style.js` modules. `catalog-ui/` is the surrounding catalog, not the game. Check the working tree and branch before editing. For what is live use [styles.json](https://catalog.verusferro.com/styles.json), [sources.json](https://catalog.verusferro.com/sources.json) and [llms.txt](https://catalog.verusferro.com/llms.txt), not an old style count. GitHub, the working tree and deployed files can differ.
 
-**Direction, not a shipped API:** let styles replace particular components or page compositions when CSS fights the markup. Keep shared data, actions, accessibility, navigation state and default fallbacks. Don't fork the product per style. First prove ownership with Hex Rooms navigation (page links are not palette previews) and Snow Y2K (floating controls and usable CRT screens, not just a 3D backdrop). Preserve reusable HTML/CSS/JS/assets in exports when adding this capability. A routine style edit is not authorization to rewrite the runtime.
+**Redesign branch:** the first optional component presentation is the Hex Rooms page switcher (contract §4). Whole-page overrides and the Snow Y2K workstation are still design goals, not shipped APIs. Keep shared data, actions, accessibility, navigation state and default fallbacks. Don't fork the product per style. Preserve reusable HTML/CSS/JS/assets in exports when adding capabilities. A routine style edit is not authorization to rewrite the runtime.
 
 ## Design decisions
 
@@ -27,6 +27,7 @@
 | Job | Where to work or look next |
 | --- | --- |
 | New style, refine, fork, cover | `styles/<slug>/` and `sources/<id>/`. [Style workflow](.omp/skills/style-extract/SKILL.md): §0 intake, §§1–3 capture and compare, §4 files and covers, §5 review. Generators live in `scripts/covers/`. |
+| Implement or resume the redesign | [Presentation roadmap and review gates](docs/ROADMAP.md). Work on `feat/style-presentations`; the checklist tracks the redesign, not the live release. |
 | Mix styles | [Mix recipe](.omp/skills/style-mix/SKILL.md). Record which parent supplies each part. |
 | Template, runtime or exports | [Contract](template/CONTRACT.md): §1 tokens and palettes, §2 markup, §§3–4 loading and teardown, §§5–6 coverage and CSS parts. Update it when interfaces change. `scripts/build.mjs` validates and publishes. |
 | Catalog shell or copy | `catalog-ui/`, `scripts/build.mjs`; [copy examples](docs/llm-ui-smells.md) only when writing UI text. |

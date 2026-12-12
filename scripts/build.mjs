@@ -760,7 +760,7 @@ const manifest = () => all.map(entry);
 
 const llms = () => `# Style catalog
 
-> A personal catalog of UI styles. Every style is one CSS file that re-skins the same showcase page (the template at ${BASE}/template/), so styles can be compared, mixed, and reused in other projects. Everything below is fetchable with plain HTTP GET; all of it is static except the inbox API.
+> A personal catalog of UI styles for one product, Halcyon Drift (${BASE}/template/). Compare, mix and reuse the CSS and optional component presentations. Everything below is fetchable with plain HTTP GET; all of it is static except the inbox API.
 
 How the CSS is organised:
 - A style redefines the template's CSS custom properties (tokens such as --c-bg, --c-accent, --font-display, --r-md, --dur-2) and targets the template's class names (.btn, .card, .field, .table, .chat, .player, ...). The template contract at ${BASE}/template/CONTRACT.md lists every token, class name, section id and category; read it before reusing a style's CSS on your own markup. The template's markup at ${BASE}/template/ shows those class names in use.
@@ -769,7 +769,7 @@ How the CSS is organised:
   Categories, grouped (key: what it covers):
 ${GROUPS.flatMap(([g, cs]) => cs.map(([c, def]) => `  - ${c} (${g}): ${def}`)).join('\n')}
 - url() paths inside a style are relative to the style folder (/styles/<slug>/); parts already point one level up (../assets/...). Mirror the files listed in style.json "files" to keep them working.
-- style.js (when present) is an ES module: export default function mount({ root, doc, reducedMotion, isStatic }) returning a teardown function. It adds behaviour only.
+- style.js may export a default mount({ root, doc, reducedMotion, isStatic, afterReveal }) returning a teardown function, and/or named presentations. Use the template runtime and the component hosts in CONTRACT.md §4 to preserve the original controls and their behavior.
 
 How to use a style in a project:
 1. Whole style: GET /styles/<slug>/style.json, download every entry in "files" (keep the paths), then link style.css (and import style.js if you want its behaviour). Map your markup to the template class names or copy the rules you need.

@@ -66,10 +66,45 @@ async function loadBehaviour(slug) {
   return mods;
 }
 
+// Validate the detached frame before moving any live product controls.
+function present(host, render) {
+  const controls = [...host.children];
+  const slots = controls.map(() => document.createElement('slot'));
+  const frame = render(slots.slice());
+  if (!(frame instanceof HTMLElement) || frame.isConnected ||
+      slots.some(slot => !frame.contains(slot) || !slot.parentElement || slot.parentElement.closest('slot'))) {
+    throw new Error(`Incomplete ${host.dataset.component} presentation`);
+  }
+  const move = (parent, node, before) => {
+    if (parent.moveBefore) return parent.moveBefore(node, before);
+    const focus = node.contains(document.activeElement) && document.activeElement;
+    parent.insertBefore(node, before);
+    if (focus) focus.focus({ preventScroll: true });
+  };
+  host.append(frame);
+  host.dataset.presented = '';
+  for (const [i, slot] of slots.entries()) {
+    move(slot.parentElement, controls[i], slot);
+    slot.remove();
+  }
+  return () => {
+    for (const control of controls) move(host, control, frame);
+    frame.remove();
+    delete host.dataset.presented;
+  };
+}
+
 // Runs loaded modules in order; teardown runs in reverse.
 function runBehaviour(mods, slug, afterReveal) {
   mounted = { mods, slug };
   const stops = [];
+  const presentations = Object.assign({}, ...mods.map(mod => mod.presentations));
+  for (const host of document.querySelectorAll('[data-component]')) {
+    const render = presentations[host.dataset.component];
+    if (!render) continue;
+    try { stops.push(present(host, render)); }
+    catch (err) { console.error(`Presentation failed for ${slug}`, err); }
+  }
   for (const mod of mods) {
     try {
       const result = mod.default?.({ root, doc: document, reducedMotion: reduceMotion.matches, isStatic, afterReveal });
@@ -574,5 +609,6 @@ document.addEventListener('DOMContentLoaded', () => {
 addEventListener('load', async () => {
   refreshTokens();
   await mountBehaviour(initialSlug);
+  root.dataset.presentationReady = '';
   if (inFrame) window.parent.postMessage({ type: 'catalog:ready', page: document.body.dataset.page }, '*');
 });
