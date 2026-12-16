@@ -64,9 +64,14 @@ function begin(id) {
   return dir;
 }
 
+// Private fields go to notes.json, which Git ignores (the repo is public); source.json holds the public record.
+const PRIVATE = ['submitted_by', 'note', 'capture_notes', 'links', 'posts'];
 function finish(dir, record) {
   const full = { captured_at: new Date().toISOString(), submitted_by: by, note, publish_media: true, ...record };
+  const notes = Object.fromEntries(PRIVATE.filter((k) => k in full).map((k) => [k, full[k]]));
+  for (const k of PRIVATE) delete full[k];
   writeFileSync(join(dir, 'source.json'), JSON.stringify(full, null, 2) + '\n');
+  writeFileSync(join(dir, 'notes.json'), JSON.stringify(notes, null, 2) + '\n');
   console.log(record.id);
 }
 

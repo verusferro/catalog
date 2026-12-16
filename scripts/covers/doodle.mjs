@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
-const CAT = '/workspace/catalog';
+const CAT = new URL('../..', import.meta.url).pathname.replace(/\/$/, ''); // repo root
 
 const F = 'https://github.com/google/fonts/raw/main/ofl/mplus1p/MPLUS1p-ExtraBold.ttf';
 const letters = (t, size, x, y, i0, anchor = 'start') =>

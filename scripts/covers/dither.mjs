@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
-const CAT = '/workspace/catalog';
+const CAT = new URL('../..', import.meta.url).pathname.replace(/\/$/, ''); // repo root
 
 const F = 'https://github.com/google/fonts/raw/main/ofl/intertight/InterTight%5Bwght%5D.ttf';
 const tp = (t, size, x, y, anchor = 'start') =>

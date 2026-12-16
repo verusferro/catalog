@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
-const CAT = '/workspace/catalog';
+const CAT = new URL('../..', import.meta.url).pathname.replace(/\/$/, ''); // repo root
 const OUT = `${CAT}/styles/y2k-snow`;
 
 

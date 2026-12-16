@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
-const CAT = '/workspace/catalog';
+const CAT = new URL('../..', import.meta.url).pathname.replace(/\/$/, ''); // repo root
 const OUT = join(CAT, 'styles/pixel-horizon/cover.svg');
 
 const sharp = createRequire(join(CAT, 'package.json'))('sharp');

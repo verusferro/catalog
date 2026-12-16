@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
-const CAT = '/workspace/catalog';
+const CAT = new URL('../..', import.meta.url).pathname.replace(/\/$/, ''); // repo root
 const F = `${CAT}/styles/hex-rooms/assets/fonts/archivo-latin-var.woff2`;
 const tpRaw = (t, size, x, y, anchor = 'start') =>
   execFileSync(`${CAT}/scripts/text-path.py`, [

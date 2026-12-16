@@ -51,8 +51,8 @@ CADDY
 | `catalog-ui/` | Shell, switcher, grid, style details and inbox UI |
 | `template/` | The three showcase pages and the [style contract](template/CONTRACT.md) |
 | `styles/` | Style metadata, CSS, JavaScript, variants, covers and design notes |
-| `sources/` | Reference metadata and captures used to build the styles |
+| `sources/` | Reference metadata (`source.json`). Captures and private notes stay off GitHub |
 | `scripts/` | Build, source ingest, cover generation and review |
 | `inbox-service/` | Optional inbox API |
 
-See the [PR checklist](CONTRIBUTING.md) or [Linux WebGPU setup](docs/webgpu.md) when needed. The reference archive is private. Do not mirror it publicly or assume its assets share a license with the code.
+See the [PR checklist](CONTRIBUTING.md) or [Linux WebGPU setup](docs/webgpu.md) when needed. The repository is public; the reference archive (captures, extraction notes, `notes.json`) lives only on the catalog server and is ignored by Git. Never commit it, and do not assume its assets share a license with the code.

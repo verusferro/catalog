@@ -1,5 +1,5 @@
 import { writeFileSync } from 'node:fs';
-const CAT = '/workspace/catalog';
+const CAT = new URL('../..', import.meta.url).pathname.replace(/\/$/, ''); // repo root
 
 // Crisp 5x7 pixel-art uppercase font (pure square rects, OneShot title-screen spirit)
 const GLYPHS = {
