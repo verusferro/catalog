@@ -1,0 +1,790 @@
+{
+  "colors": {
+    "all": [
+      {
+        "hex": "#43001d",
+        "rgb": {
+          "r": 67,
+          "g": 0,
+          "b": 29,
+          "a": 1
+        },
+        "hsl": {
+          "h": 334,
+          "s": 100,
+          "l": 13
+        },
+        "count": 561,
+        "areaShare": 0.025,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#ffffff",
+        "rgb": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 100
+        },
+        "count": 228,
+        "areaShare": 0.006,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#6f1a3d",
+        "rgb": {
+          "r": 111,
+          "g": 26,
+          "b": 61,
+          "a": 1
+        },
+        "hsl": {
+          "h": 335,
+          "s": 62,
+          "l": 27
+        },
+        "count": 80,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#000000",
+        "rgb": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 0
+        },
+        "count": 74,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#ffeee5",
+        "rgb": {
+          "r": 255,
+          "g": 238,
+          "b": 229,
+          "a": 1
+        },
+        "hsl": {
+          "h": 21,
+          "s": 100,
+          "l": 95
+        },
+        "count": 47,
+        "areaShare": 0.569,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#d6004e",
+        "rgb": {
+          "r": 214,
+          "g": 0,
+          "b": 78,
+          "a": 1
+        },
+        "hsl": {
+          "h": 338,
+          "s": 100,
+          "l": 42
+        },
+        "count": 40,
+        "areaShare": 0.092,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#e8ef00",
+        "rgb": {
+          "r": 232,
+          "g": 239,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 62,
+          "s": 100,
+          "l": 47
+        },
+        "count": 14,
+        "areaShare": 0.002,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#ffe9df",
+        "rgb": {
+          "r": 255,
+          "g": 233,
+          "b": 223,
+          "a": 1
+        },
+        "hsl": {
+          "h": 19,
+          "s": 100,
+          "l": 94
+        },
+        "count": 6,
+        "areaShare": 0.168,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#2f7a00",
+        "rgb": {
+          "r": 47,
+          "g": 122,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 97,
+          "s": 100,
+          "l": 24
+        },
+        "count": 6,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#e6edbd",
+        "rgb": {
+          "r": 230,
+          "g": 237,
+          "b": 189,
+          "a": 1
+        },
+        "hsl": {
+          "h": 69,
+          "s": 57,
+          "l": 84
+        },
+        "count": 3,
+        "areaShare": 0.11,
+        "contexts": [
+          "background"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#ff0a5e",
+        "rgb": {
+          "r": 255,
+          "g": 10,
+          "b": 94,
+          "a": 0.11
+        },
+        "hsl": {
+          "h": 339,
+          "s": 100,
+          "l": 52
+        },
+        "count": 2,
+        "areaShare": 0,
+        "contexts": [
+          "background"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#8c0037",
+        "rgb": {
+          "r": 140,
+          "g": 0,
+          "b": 55,
+          "a": 1
+        },
+        "hsl": {
+          "h": 336,
+          "s": 100,
+          "l": 27
+        },
+        "count": 1,
+        "areaShare": 0.028,
+        "contexts": [
+          "background"
+        ],
+        "clusterSize": 1
+      }
+    ]
+  },
+  "regions": [
+    {
+      "role": "nav",
+      "tag": "header",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 107.625
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "site-header site-header--overlay"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 683.234375,
+        "y": 33.453125,
+        "w": 376.21875,
+        "h": 40.71875
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "nav"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": null
+    },
+    {
+      "role": "pricing",
+      "tag": "main",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 7683.234375
+      },
+      "heading": "A Switch 2 emulator, still ripening.",
+      "buttonCount": 8,
+      "cardCount": 55,
+      "className": null
+    },
+    {
+      "role": "hero",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 1480
+      },
+      "heading": "A Switch 2 emulator, still ripening.",
+      "buttonCount": 3,
+      "cardCount": 3,
+      "className": "hero is-live is-peeling"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 1480,
+        "w": 1280,
+        "h": 943.671875
+      },
+      "heading": "Get the latest build",
+      "buttonCount": 3,
+      "cardCount": 21,
+      "className": "section get"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "heading": "Install on Windows",
+      "buttonCount": 0,
+      "cardCount": 5,
+      "className": "panel"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 64,
+        "y": 1965.875,
+        "w": 1152,
+        "h": 306.5625
+      },
+      "heading": "Install on Linux",
+      "buttonCount": 0,
+      "cardCount": 11,
+      "className": "panel"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "heading": "Install on macOS",
+      "buttonCount": 0,
+      "cardCount": 5,
+      "className": "panel"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 2460.671875,
+        "w": 1280,
+        "h": 1510.640625
+      },
+      "heading": "How ripe is each game?",
+      "buttonCount": 1,
+      "cardCount": 6,
+      "className": "section section--band games"
+    },
+    {
+      "role": "nav",
+      "tag": "header",
+      "bounds": {
+        "x": 64,
+        "y": 2537.46875,
+        "w": 1152,
+        "h": 145.46875
+      },
+      "heading": "How ripe is each game?",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "section-head"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 64,
+        "y": 2734.125,
+        "w": 1152,
+        "h": 115.1875
+      },
+      "heading": "Fully ripe",
+      "buttonCount": 0,
+      "cardCount": 1,
+      "className": "group"
+    },
+    {
+      "role": "nav",
+      "tag": "header",
+      "bounds": {
+        "x": 64,
+        "y": 2734.125,
+        "w": 349.875,
+        "h": 52
+      },
+      "heading": "Fully ripe",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "group__head"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 64,
+        "y": 2926.109375,
+        "w": 1152,
+        "h": 465.828125
+      },
+      "heading": "Getting sweet",
+      "buttonCount": 0,
+      "cardCount": 3,
+      "className": "group"
+    },
+    {
+      "role": "nav",
+      "tag": "header",
+      "bounds": {
+        "x": 64,
+        "y": 2926.109375,
+        "w": 349.875,
+        "h": 52
+      },
+      "heading": "Getting sweet",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "group__head"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 64,
+        "y": 3468.734375,
+        "w": 1152,
+        "h": 248.15625
+      },
+      "heading": "Still ripening",
+      "buttonCount": 0,
+      "cardCount": 2,
+      "className": "group"
+    },
+    {
+      "role": "nav",
+      "tag": "header",
+      "bounds": {
+        "x": 64,
+        "y": 3468.734375,
+        "w": 349.875,
+        "h": 52
+      },
+      "heading": "Still ripening",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "group__head"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 4008.3125,
+        "w": 1280,
+        "h": 1298.03125
+      },
+      "heading": "It changes fast",
+      "buttonCount": 1,
+      "cardCount": 15,
+      "className": "section section--band builds on-dark"
+    },
+    {
+      "role": "nav",
+      "tag": "header",
+      "bounds": {
+        "x": 64,
+        "y": 4085.109375,
+        "w": 1152,
+        "h": 145.46875
+      },
+      "heading": "It changes fast",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "section-head"
+    },
+    {
+      "role": "features",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 5343.34375,
+        "w": 1280,
+        "h": 1108.890625
+      },
+      "heading": "What's under the skin",
+      "buttonCount": 0,
+      "cardCount": 10,
+      "className": "section skin"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 6452.234375,
+        "w": 1280,
+        "h": 546.25
+      },
+      "heading": "Grown from good stock",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "section section--join"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 6998.484375,
+        "w": 1280,
+        "h": 684.75
+      },
+      "heading": "Before you download",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "section section--join"
+    },
+    {
+      "role": "footer",
+      "tag": "footer",
+      "bounds": {
+        "x": 0,
+        "y": 7720.234375,
+        "w": 1280,
+        "h": 405.578125
+      },
+      "heading": "Site",
+      "buttonCount": 0,
+      "cardCount": 8,
+      "className": "footer on-dark"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 465.0625,
+        "y": 7760.234375,
+        "w": 349.875,
+        "h": 258.390625
+      },
+      "heading": "Site",
+      "buttonCount": 0,
+      "cardCount": 4,
+      "className": null
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 866.125,
+        "y": 7760.234375,
+        "w": 349.875,
+        "h": 258.390625
+      },
+      "heading": "Project",
+      "buttonCount": 0,
+      "cardCount": 4,
+      "className": null
+    }
+  ],
+  "componentClusters": [
+    {
+      "kind": "button",
+      "structuralHash": "div>a>a",
+      "instanceCount": 1,
+      "variants": [
+        {
+          "css": {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(67, 0, 29)",
+            "padding": "0px 0px 0px 0px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(67, 0, 29)",
+            "fontSize": "17px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 1
+        }
+      ]
+    },
+    {
+      "kind": "button",
+      "structuralHash": "a>svg>span",
+      "instanceCount": 1,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(214, 0, 78)",
+            "color": "rgb(255, 255, 255)",
+            "padding": "11.2px 25.6px 11.2px 25.6px",
+            "borderRadius": "999px",
+            "border": "4px solid rgb(255, 255, 255)",
+            "fontSize": "18px",
+            "fontWeight": "800"
+          },
+          "instanceCount": 1
+        }
+      ]
+    },
+    {
+      "kind": "button",
+      "structuralHash": "a",
+      "instanceCount": 3,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(214, 0, 78)",
+            "padding": "11.2px 25.6px 11.2px 25.6px",
+            "borderRadius": "999px",
+            "border": "4px solid rgb(255, 255, 255)",
+            "fontSize": "18px",
+            "fontWeight": "800"
+          },
+          "instanceCount": 3
+        }
+      ]
+    },
+    {
+      "kind": "button",
+      "structuralHash": "button>svg",
+      "instanceCount": 3,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(255, 244, 236)",
+            "color": "rgb(67, 0, 29)",
+            "padding": "8px 21.6px 8px 21.6px",
+            "borderRadius": "999px",
+            "border": "3px solid rgba(0, 0, 0, 0)",
+            "fontSize": "18px",
+            "fontWeight": "800"
+          },
+          "instanceCount": 2
+        },
+        {
+          "css": {
+            "background": "rgb(214, 0, 78)",
+            "color": "rgb(255, 255, 255)",
+            "padding": "8px 21.6px 8px 21.6px",
+            "borderRadius": "999px",
+            "border": "3px solid rgb(255, 255, 255)",
+            "fontSize": "18px",
+            "fontWeight": "800"
+          },
+          "instanceCount": 1
+        }
+      ]
+    }
+  ],
+  "accessibility": {
+    "remediation": []
+  },
+  "cssHealth": {
+    "sheets": [
+      {
+        "url": "https://web.archive.org/web/20261107172650if_/https://lichii.org/",
+        "totalBytes": 2029,
+        "usedBytes": 1661,
+        "unusedBytes": 368,
+        "unusedPercent": 18
+      },
+      {
+        "url": "https://web.archive.org/web/20261107172652cs_/https://lichii.org/_astro/index.C1escbxZ.css",
+        "totalBytes": 10039,
+        "usedBytes": 7551,
+        "unusedBytes": 2488,
+        "unusedPercent": 25
+      },
+      {
+        "url": "https://web.archive.org/web/20261107172650if_/https://lichii.org/",
+        "totalBytes": 1999,
+        "usedBytes": 1821,
+        "unusedBytes": 178,
+        "unusedPercent": 9
+      },
+      {
+        "url": "https://web-static.archive.org/_static/css/banner-styles.css?v=1utQkbB3",
+        "totalBytes": 10252,
+        "usedBytes": 38,
+        "unusedBytes": 10214,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://web.archive.org/web/20261107172652cs_/https://lichii.org/_astro/Base.DHi9ocT3.css",
+        "totalBytes": 15248,
+        "usedBytes": 6436,
+        "unusedBytes": 8812,
+        "unusedPercent": 58
+      },
+      {
+        "url": "https://web-static.archive.org/_static/css/iconochive.css?v=3PDvdIFv",
+        "totalBytes": 5649,
+        "usedBytes": 0,
+        "unusedBytes": 5649,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://web.archive.org/web/20261107172652cs_/https://lichii.org/_astro/Downloads.x8Hp8NPQ.css",
+        "totalBytes": 5078,
+        "usedBytes": 4185,
+        "unusedBytes": 893,
+        "unusedPercent": 18
+      }
+    ],
+    "totalBytes": 50294,
+    "usedBytes": 21692,
+    "unusedBytes": 28602,
+    "unusedPercent": 57,
+    "importantCount": 54,
+    "duplicates": 304,
+    "vendorPrefixes": {
+      "webkit": 9,
+      "moz": 2,
+      "ms": 0,
+      "o": 0
+    },
+    "keyframes": [],
+    "specificity": {
+      "max": [
+        3,
+        4,
+        7
+      ],
+      "average": [
+        0.3,
+        1.8,
+        0.34
+      ],
+      "count": 444
+    },
+    "issues": [
+      "54 !important rules",
+      "304 duplicate declarations",
+      "57% unused CSS"
+    ]
+  }
+}

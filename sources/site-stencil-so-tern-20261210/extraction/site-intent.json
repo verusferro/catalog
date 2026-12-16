@@ -1,0 +1,595 @@
+{
+  "pageIntent": {
+    "type": "blog-post",
+    "confidence": 0.23,
+    "path": "/tern",
+    "title": "Tern · Stencil",
+    "description": "Tern is a native terminal from Stencil whose sessions outlive the window: shells, omp and browser panes keep running in a daemon, shared live across the Mac, iOS and a WebGPU browser tab, with git, SQ",
+    "signals": [
+      {
+        "kind": "dom",
+        "type": "blog-post",
+        "weight": 0.35,
+        "detail": "byline|min-read"
+      },
+      {
+        "kind": "shape",
+        "type": "landing",
+        "weight": 0.3,
+        "detail": "features+hero+footer"
+      }
+    ],
+    "alternates": [
+      {
+        "type": "landing",
+        "score": 0.3
+      }
+    ],
+    "needsSmart": true
+  },
+  "sectionRoles": {
+    "sections": [
+      {
+        "index": 0,
+        "tag": "main",
+        "role": "testimonials",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "A neoterminal\nfor the\nElectron-weary.",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 800
+        },
+        "buttonCount": 0,
+        "cardCount": 72,
+        "slots": {
+          "heading": "A neoterminal\nfor the\nElectron-weary.",
+          "subheadings": [
+            "Quit it. Reboot it. You never lose work.",
+            "Desktop, iPhone, browser tab. One session, exactly the same.",
+            "Diagrams, math, web pages. Faster than a TUI draws text.",
+            "Open anything. Never leave the terminal."
+          ],
+          "lede": "Tern\nPLUGIN SDK\nOMP ↗\nJoin the waitlist"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 1,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 76
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "Tern\nPLUGIN SDK\nOMP ↗\nJoin the waitlist"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 2,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 945.546875,
+          "y": 21,
+          "w": 293.5,
+          "h": 34
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "PLUGIN SDK\nOMP ↗\nJoin the waitlist"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 3,
+        "tag": "section",
+        "role": "hero",
+        "subrole": null,
+        "confidence": 0.85,
+        "heading": "A neoterminal\nfor the\nElectron-weary.",
+        "bounds": {
+          "x": 128,
+          "y": 0,
+          "w": 1024,
+          "h": 1325.84375
+        },
+        "buttonCount": 0,
+        "cardCount": 3,
+        "slots": {
+          "heading": "A neoterminal\nfor the\nElectron-weary.",
+          "lede": "CLOSED BETA"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 4,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Quit it. Reboot it. You never lose work.",
+        "bounds": {
+          "x": 128,
+          "y": 1325.84375,
+          "w": 1024,
+          "h": 847.078125
+        },
+        "buttonCount": 0,
+        "cardCount": 13,
+        "slots": {
+          "heading": "Quit it. Reboot it. You never lose work.",
+          "lede": "01\nDAEMON"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 5,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Quit it. Reboot it. You never lose work.",
+        "bounds": {
+          "x": 280,
+          "y": 1429.84375,
+          "w": 720,
+          "h": 146.953125
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Quit it. Reboot it. You never lose work.",
+          "lede": "01\nDAEMON"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 6,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Desktop, iPhone, browser tab. One session, exactly the same.",
+        "bounds": {
+          "x": 128,
+          "y": 2172.921875,
+          "w": 1024,
+          "h": 978.609375
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Desktop, iPhone, browser tab. One session, exactly the same.",
+          "lede": "02\nEVERYWHERE"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 7,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Desktop, iPhone, browser tab. One session, exactly the same.",
+        "bounds": {
+          "x": 280,
+          "y": 2276.921875,
+          "w": 720,
+          "h": 167.421875
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Desktop, iPhone, browser tab. One session, exactly the same.",
+          "lede": "02\nEVERYWHERE"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 8,
+        "tag": "section",
+        "role": "testimonial",
+        "subrole": null,
+        "confidence": 0.8,
+        "heading": "Diagrams, math, web pages. Faster than a TUI draws text.",
+        "bounds": {
+          "x": 128,
+          "y": 3151.53125,
+          "w": 1024,
+          "h": 1153.9375
+        },
+        "buttonCount": 0,
+        "cardCount": 1,
+        "slots": {
+          "heading": "Diagrams, math, web pages. Faster than a TUI draws text.",
+          "lede": "03\nGRAPHICS"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 9,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Diagrams, math, web pages. Faster than a TUI draws text.",
+        "bounds": {
+          "x": 280,
+          "y": 3255.53125,
+          "w": 720,
+          "h": 191.71875
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Diagrams, math, web pages. Faster than a TUI draws text.",
+          "lede": "03\nGRAPHICS"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 10,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 734.4195556640625,
+          "y": 4020.88525390625,
+          "w": 97.91998291015625,
+          "h": 6.36181640625
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "Tern\nomp ↗\nJoin the waitlist"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 11,
+        "tag": "section",
+        "role": "comparison",
+        "subrole": null,
+        "confidence": 0.7,
+        "heading": "Open anything. Never leave the terminal.",
+        "bounds": {
+          "x": 128,
+          "y": 4305.46875,
+          "w": 1024,
+          "h": 1079.71875
+        },
+        "buttonCount": 0,
+        "cardCount": 6,
+        "slots": {
+          "heading": "Open anything. Never leave the terminal.",
+          "lede": "04\nFILES"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 12,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Open anything. Never leave the terminal.",
+        "bounds": {
+          "x": 280,
+          "y": 4409.46875,
+          "w": 720,
+          "h": 191.71875
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Open anything. Never leave the terminal.",
+          "lede": "04\nFILES"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 13,
+        "tag": "section",
+        "role": "feature-grid",
+        "subrole": null,
+        "confidence": 0.8,
+        "heading": "Every app you ⌘-Tab to, a block beside your shell.",
+        "bounds": {
+          "x": 128,
+          "y": 5385.1875,
+          "w": 1024,
+          "h": 1366.171875
+        },
+        "buttonCount": 0,
+        "cardCount": 37,
+        "slots": {
+          "heading": "Every app you ⌘-Tab to, a block beside your shell.",
+          "lede": "05\nBLOCKS"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 14,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Every app you ⌘-Tab to, a block beside your shell.",
+        "bounds": {
+          "x": 280,
+          "y": 5489.1875,
+          "w": 720,
+          "h": 216.015625
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Every app you ⌘-Tab to, a block beside your shell.",
+          "lede": "05\nBLOCKS"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 15,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "If you can click it, you can script it.",
+        "bounds": {
+          "x": 128,
+          "y": 6751.359375,
+          "w": 1024,
+          "h": 749.84375
+        },
+        "buttonCount": 0,
+        "cardCount": 2,
+        "slots": {
+          "heading": "If you can click it, you can script it.",
+          "lede": "06\nSCRIPT"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 16,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "If you can click it, you can script it.",
+        "bounds": {
+          "x": 280,
+          "y": 6855.359375,
+          "w": 720,
+          "h": 122.65625
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "If you can click it, you can script it.",
+          "lede": "06\nSCRIPT"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 17,
+        "tag": "section",
+        "role": "testimonial",
+        "subrole": null,
+        "confidence": 0.8,
+        "heading": "Up before the Dock icon finishes half a bounce.",
+        "bounds": {
+          "x": 128,
+          "y": 7501.203125,
+          "w": 1024,
+          "h": 1076.75
+        },
+        "buttonCount": 0,
+        "cardCount": 2,
+        "slots": {
+          "heading": "Up before the Dock icon finishes half a bounce.",
+          "lede": "07\nSPEED"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 18,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Up before the Dock icon finishes half a bounce.",
+        "bounds": {
+          "x": 280,
+          "y": 7605.203125,
+          "w": 720,
+          "h": 167.421875
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Up before the Dock icon finishes half a bounce.",
+          "lede": "07\nSPEED"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 19,
+        "tag": "section",
+        "role": "testimonials",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Four layouts, all the omp themes. Your prompt, drawn natively.",
+        "bounds": {
+          "x": 128,
+          "y": 8577.953125,
+          "w": 1024,
+          "h": 1161.609375
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Four layouts, all the omp themes. Your prompt, drawn natively.",
+          "lede": "08\nYOURS"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 20,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Four layouts, all the omp themes. Your prompt, drawn natively.",
+        "bounds": {
+          "x": 280,
+          "y": 8681.953125,
+          "w": 720,
+          "h": 216.015625
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Four layouts, all the omp themes. Your prompt, drawn natively.",
+          "lede": "08\nYOURS"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 21,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 128,
+          "y": 9739.5625,
+          "w": 1024,
+          "h": 624
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "Tern is in closed beta. Join the waitlist with your Stencil account, or make one on the way. We let people in from the list as Tern opens up."
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 22,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 1206.84375,
+          "y": 289,
+          "w": 32.203125,
+          "h": 222
+        },
+        "buttonCount": 0,
+        "cardCount": 8,
+        "slots": {
+          "lede": "01\nDAEMON\n02\nEVERYWHERE\n03\nGRAPHICS\n04\nFILES\n05\nBLOCKS\n06\nSCRIPT\n07\nSPEED\n08\nYOURS"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 23,
+        "tag": "footer",
+        "role": "footer",
+        "subrole": null,
+        "confidence": 0.95,
+        "heading": null,
+        "bounds": {
+          "x": 846.09375,
+          "y": 743.609375,
+          "w": 392.953125,
+          "h": 30.390625
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "Stencil\n© 2026 STENCIL LABS, INC.\nTERMS\nPRIVACY"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 24,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 1141.4375,
+          "y": 750.796875,
+          "w": 97.609375,
+          "h": 16
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "TERMS\nPRIVACY"
+        },
+        "needsSmart": false
+      }
+    ],
+    "counts": {
+      "testimonials": 2,
+      "nav": 13,
+      "hero": 1,
+      "content": 4,
+      "testimonial": 2,
+      "comparison": 1,
+      "feature-grid": 1,
+      "footer": 1
+    },
+    "readingOrder": [
+      "testimonials",
+      "nav",
+      "hero",
+      "nav",
+      "nav",
+      "footer",
+      "nav",
+      "content",
+      "nav",
+      "content",
+      "nav",
+      "testimonial",
+      "nav",
+      "nav",
+      "comparison",
+      "nav",
+      "feature-grid",
+      "nav",
+      "content",
+      "nav",
+      "testimonial",
+      "nav",
+      "testimonials",
+      "nav",
+      "content"
+    ]
+  }
+}

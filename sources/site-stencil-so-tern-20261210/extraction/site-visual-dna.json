@@ -1,0 +1,102 @@
+{
+  "materialLanguage": {
+    "label": "mixed",
+    "confidence": 0.45,
+    "signals": [
+      {
+        "label": "material-you",
+        "weight": 0.45,
+        "detail": "pill shapes + soft shadows"
+      },
+      {
+        "label": "skeuomorphic",
+        "weight": 0.35,
+        "detail": "heavy gradient usage"
+      }
+    ],
+    "metrics": {
+      "saturation": 0.555,
+      "shadowProfile": "soft",
+      "avgShadowBlur": 0,
+      "maxShadowBlur": 0,
+      "insetShadows": 0,
+      "avgRadius": 1164.2,
+      "maxRadius": 12787,
+      "hasPill": true,
+      "hasBackdropBlur": false,
+      "gradientCount": 46
+    },
+    "alternates": [
+      {
+        "label": "skeuomorphic",
+        "score": 0.35
+      }
+    ]
+  },
+  "imageryStyle": {
+    "label": "mixed",
+    "confidence": 0,
+    "counts": {
+      "total": 4,
+      "svg": 0,
+      "icon": 0,
+      "hero": 0,
+      "screenshot": 0,
+      "photoLike": 0
+    },
+    "dominantAspect": "landscape",
+    "radiusProfile": "soft",
+    "alternates": [],
+    "signals": []
+  },
+  "backgroundPatterns": {
+    "labels": [
+      "gradient-mesh"
+    ],
+    "counts": {
+      "noise": 0,
+      "dotGrid": 0,
+      "lineGrid": 3,
+      "meshCount": 20,
+      "svgPattern": 0
+    },
+    "gradientTotals": {
+      "radial": 48,
+      "linear": 146
+    },
+    "samples": [
+      {
+        "tag": "gradient-mesh",
+        "value": "radial-gradient(85% 70% at 100% 0%, rgba(22, 60, 116, 0.42), rgba(0, 0, 0, 0) 70%), radial-gradient(70% 60% at 0% 100%, rgba(38, 30, 96, 0.22), rgba(0, 0, 0, 0) 70%), none"
+      },
+      {
+        "tag": "gradient-mesh",
+        "value": "radial-gradient(85% 70% at 100% 0%, rgba(22, 60, 116, 0.42), rgba(0, 0, 0, 0) 70%), radial-gradient(70% 60% at 0% 100%, rgba(38, 30, 96, 0.22), rgba(0, 0, 0, 0) 70%), none"
+      },
+      {
+        "tag": "gradient-mesh",
+        "value": "radial-gradient(85% 70% at 100% 0%, rgba(22, 60, 116, 0.42), rgba(0, 0, 0, 0) 70%), radial-gradient(70% 60% at 0% 100%, rgba(38, 30, 96, 0.22), rgba(0, 0, 0, 0) 70%), none"
+      },
+      {
+        "tag": "gradient-mesh",
+        "value": "radial-gradient(85% 70% at 100% 0%, rgba(22, 60, 116, 0.42), rgba(0, 0, 0, 0) 70%), radial-gradient(70% 60% at 0% 100%, rgba(38, 30, 96, 0.22), rgba(0, 0, 0, 0) 70%), none"
+      },
+      {
+        "tag": "gradient-mesh",
+        "value": "radial-gradient(85% 70% at 100% 0%, rgba(22, 60, 116, 0.42), rgba(0, 0, 0, 0) 70%), radial-gradient(70% 60% at 0% 100%, rgba(38, 30, 96, 0.22), rgba(0, 0, 0, 0) 70%), none"
+      },
+      {
+        "tag": "gradient-mesh",
+        "value": "radial-gradient(85% 70% at 100% 0%, rgba(22, 60, 116, 0.42), rgba(0, 0, 0, 0) 70%), radial-gradient(70% 60% at 0% 100%, rgba(38, 30, 96, 0.22), rgba(0, 0, 0, 0) 70%), none"
+      },
+      {
+        "tag": "gradient-mesh",
+        "value": "radial-gradient(circle at 12% 112%, rgb(5, 6, 10) 0px, rgb(5, 6, 10) 30%, rgba(5, 6, 10, 0) 31%), radial-gradient(circle at 12% 112%, rgba(52, 228, 201, 0.95) 0px, rgba(52, 228, 201, 0.95) 31.5%, rgba"
+      },
+      {
+        "tag": "gradient-mesh",
+        "value": "radial-gradient(85% 70% at 100% 0%, rgba(22, 60, 116, 0.42), rgba(0, 0, 0, 0) 70%), radial-gradient(70% 60% at 0% 100%, rgba(38, 30, 96, 0.22), rgba(0, 0, 0, 0) 70%), none"
+      }
+    ]
+  }
+}

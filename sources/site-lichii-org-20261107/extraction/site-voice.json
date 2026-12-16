@@ -1,0 +1,82 @@
+{
+  "tone": "neutral",
+  "pronoun": "you-only",
+  "headingStyle": "Sentence case",
+  "headingLengthClass": "tight",
+  "ctaVerbs": [
+    {
+      "value": "download",
+      "count": 2
+    },
+    {
+      "value": "see",
+      "count": 2
+    },
+    {
+      "value": "other",
+      "count": 1
+    },
+    {
+      "value": "windows",
+      "count": 1
+    },
+    {
+      "value": "linux",
+      "count": 1
+    },
+    {
+      "value": "macos",
+      "count": 1
+    }
+  ],
+  "buttonPatterns": [
+    {
+      "value": "download for linux\nother platforms",
+      "count": 1
+    },
+    {
+      "value": "download for linux",
+      "count": 1
+    },
+    {
+      "value": "other platforms",
+      "count": 1
+    },
+    {
+      "value": "windows",
+      "count": 1
+    },
+    {
+      "value": "linux",
+      "count": 1
+    },
+    {
+      "value": "macos",
+      "count": 1
+    },
+    {
+      "value": "see all 11 games",
+      "count": 1
+    },
+    {
+      "value": "see more builds",
+      "count": 1
+    }
+  ],
+  "sampleHeadings": [
+    "A Switch 2 emulator, still ripening.",
+    "Get the latest build",
+    "Install on Windows",
+    "Install on Linux",
+    "Install on macOS",
+    "A Switch 2 emulator, still ripening.",
+    "Get the latest build",
+    "Install on Windows",
+    "Install on Linux",
+    "Install on macOS"
+  ],
+  "stats": {
+    "buttons": 8,
+    "headings": 40
+  }
+}

@@ -5,17 +5,16 @@ site/
 /.env
 /.env.*
 releases/
-# The repo is public. Capture media, extraction notes and private capture notes
-# (sources/<id>/notes.json) stay on the owner's machine; only each source.json is tracked.
+# The repo is public. Capture media and private capture notes (sources/<id>/notes.json)
+# stay on the owner's machine; each source.json and its extraction/ are tracked.
 /sources/*/*
 !/sources/*/source.json
-# Local-only docs: handoffs, ops notes, the finished roadmap, copied third-party text
+!/sources/*/extraction/
+# Personal or finished docs: handoffs, plans, the redesign roadmap, server logs
 *HANDOFF*.md
 /PLAN.md
 /changes.log
 /docs/archive/
 /docs/ROADMAP.md
 /docs/presentations/
-/docs/llm-ui-smells.md
 /inbox-service/DEPLOYED.md
-/inbox-service/OPERATIONS.md

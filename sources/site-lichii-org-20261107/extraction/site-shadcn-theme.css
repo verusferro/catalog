@@ -1,0 +1,19 @@
+/* shadcn/ui Theme — extracted from https://web.archive.org/web/20261107172650if_/https://lichii.org/ */
+/* Paste into your globals.css */
+
+@layer base {
+  :root {
+    --background: 25 100% 96%;
+    --foreground: 338 100% 42%;
+    --primary: 338 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 334 100% 13%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 62 100% 47%;
+    --accent-foreground: 0 0% 0%;
+    --muted: 0 0% 0%;
+    --muted-foreground: 0 0% 100%;
+    --border: 0 0% 0%;
+    --radius: 11px;
+  }
+}

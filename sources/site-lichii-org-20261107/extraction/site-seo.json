@@ -1,0 +1,63 @@
+{
+  "openGraph": {
+    "type": "website",
+    "site_name": "Lichii",
+    "title": "Lichii: Nintendo Switch 2 Emulator | Official Website",
+    "description": "The official website of Lichii, a free, open-source Nintendo Switch and Switch 2 emulator for Windows, Linux and macOS. Games and keys not included.",
+    "url": "https://lichii.org/",
+    "image": "https://lichii.org/og.png",
+    "image:width": "1200",
+    "image:height": "630",
+    "image:alt": "The Lichii logo and its peeled lychee icon"
+  },
+  "twitter": {
+    "card": "summary_large_image"
+  },
+  "description": "The official website of Lichii, a free, open-source Nintendo Switch and Switch 2 emulator for Windows, Linux and macOS. Games and keys not included.",
+  "canonical": null,
+  "themeColor": "#ff0a5e",
+  "viewport": "width=device-width, initial-scale=1",
+  "favicons": [
+    {
+      "rel": "icon",
+      "href": "https://lichii.org/favicon.ico",
+      "sizes": "any",
+      "type": ""
+    },
+    {
+      "rel": "icon",
+      "href": "https://lichii.org/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "rel": "icon",
+      "href": "https://lichii.org/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "https://lichii.org/apple-touch-icon.png",
+      "sizes": "",
+      "type": ""
+    }
+  ],
+  "manifest": "https://lichii.org/site.webmanifest",
+  "structuredData": [
+    {
+      "type": "Thing",
+      "name": null,
+      "sample": "{\"@context\":\"https://web.archive.org/web/20261107172650/https://schema.org\",\"@graph\":[{\"@type\":\"SoftwareApplication\",\"name\":\"Lichii\",\"url\":\"https://web.archive.org/web/20261107172650/https://lichii.org/\",\"image\":\"https://web.archive.org/web/20261107172650/https://lichii.org/icon-512.png\",\"applicationCategory\":\"GameApplication\",\"applicationSubCategory\":\"Emulator\",\"operatingSystem\":\"Windows, Linux, "
+    }
+  ],
+  "score": {
+    "hasOg": true,
+    "hasTwitter": true,
+    "hasDescription": true,
+    "hasCanonical": false,
+    "hasStructuredData": true,
+    "hasFavicon": true,
+    "hasThemeColor": true
+  }
+}

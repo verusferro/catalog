@@ -1,0 +1,40 @@
+@layer base {
+  :root {
+    /* Brand */
+    --brand-1: #0000f2;
+    --brand-2: #000091;
+
+    /* Neutrals */
+    --gray-0: #f2f2f2;
+    --gray-1: #000000;
+    --gray-2: #ffffff;
+
+    /* Typography */
+    --font-sans: 'Rules Condensed', system-ui, sans-serif;
+
+    /* Spacing */
+    --size-1: 4px;
+    --size-2: 5px;
+    --size-3: 6px;
+    --size-4: 7px;
+    --size-5: 8px;
+    --size-6: 10px;
+    --size-7: 12px;
+    --size-8: 13px;
+    --size-9: 16px;
+    --size-10: 18px;
+    --size-11: 20px;
+    --size-12: 35px;
+    --size-13: 40px;
+    --size-14: 55px;
+    --size-15: 60px;
+
+    /* Radius */
+    --radius-1: 2px;
+    --radius-2: 5px;
+    --radius-3: 50px;
+
+    /* Shadows */
+    --shadow-3: rgba(0, 0, 0, 0.15) 0px 0px 50px 0px;
+  }
+}

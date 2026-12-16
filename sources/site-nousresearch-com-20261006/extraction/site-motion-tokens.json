@@ -1,0 +1,150 @@
+{
+  "$description": "Motion tokens extracted by designlang",
+  "duration": {
+    "xs": {
+      "$value": "150ms",
+      "$type": "duration",
+      "ms": 150
+    },
+    "sm": {
+      "$value": "220ms",
+      "$type": "duration",
+      "ms": 220,
+      "$extensions": {
+        "designlang.observed": true
+      }
+    },
+    "md": {
+      "$value": "300ms",
+      "$type": "duration",
+      "ms": 300
+    },
+    "lg": {
+      "$value": "600ms",
+      "$type": "duration",
+      "ms": 600
+    },
+    "xxl": {
+      "$value": "42s",
+      "$type": "duration",
+      "ms": 42000,
+      "$extensions": {
+        "designlang.observed": true
+      }
+    }
+  },
+  "easing": {
+    "ease-out-802": {
+      "$value": "cubic-bezier(0, 0, 0.2, 1)",
+      "$type": "cubicBezier",
+      "family": "ease-out"
+    },
+    "custom-900": {
+      "$value": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "$type": "cubicBezier",
+      "family": "custom"
+    },
+    "ease-in-out": {
+      "$value": "ease",
+      "$type": "cubicBezier",
+      "family": "ease-in-out"
+    }
+  },
+  "spring": {},
+  "$meta": {
+    "feel": "responsive",
+    "scrollLinked": true,
+    "runtime": {
+      "triggers": [
+        "load",
+        "hover",
+        "focus",
+        "scroll"
+      ],
+      "observed": 22
+    }
+  },
+  "choreography": {},
+  "scroll": {
+    "reveal-1": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 42000,
+      "easing": "linear",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)"
+    },
+    "parallax-2": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 14000,
+      "easing": "linear",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)"
+    },
+    "reveal-3": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 42000,
+      "easing": "linear",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)"
+    },
+    "parallax-4": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 14000,
+      "easing": "linear",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)"
+    },
+    "reveal-5": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 42000,
+      "easing": "linear",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(3)"
+    },
+    "parallax-6": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 14000,
+      "easing": "linear",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(3)"
+    },
+    "reveal-7": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 42000,
+      "easing": "linear",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(4)"
+    },
+    "parallax-8": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 14000,
+      "easing": "linear",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(4)"
+    }
+  }
+}

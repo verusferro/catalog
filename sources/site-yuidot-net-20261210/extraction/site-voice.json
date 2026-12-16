@@ -1,0 +1,55 @@
+{
+  "tone": "neutral",
+  "pronoun": "third-person",
+  "headingStyle": "unknown",
+  "headingLengthClass": "tight",
+  "ctaVerbs": [
+    {
+      "value": "motion",
+      "count": 1
+    },
+    {
+      "value": "web",
+      "count": 1
+    },
+    {
+      "value": "oss",
+      "count": 1
+    },
+    {
+      "value": "blog",
+      "count": 1
+    },
+    {
+      "value": "logo",
+      "count": 1
+    }
+  ],
+  "buttonPatterns": [
+    {
+      "value": "motion",
+      "count": 1
+    },
+    {
+      "value": "web",
+      "count": 1
+    },
+    {
+      "value": "oss",
+      "count": 1
+    },
+    {
+      "value": "blog",
+      "count": 1
+    },
+    {
+      "value": "logo",
+      "count": 1
+    }
+  ],
+  "sampleHeadings": [],
+  "stats": {
+    "buttons": 5,
+    "headings": 0
+  }
+}

@@ -1,0 +1,13 @@
+Clone the design language of this blog-post page and build a fresh equivalent.
+Visual feel: flat. Tone: friendly · Headings: Title Case · CTA verbs: [object Object], [object Object], [object Object], [object Object], [object Object], [object Object]
+Primary palette: #f2f2f2, #000091, #000000, #0000f2, #ffffff.
+Typography: [object Object], [object Object], [object Object], [object Object].
+Corner radius vocabulary: 2, 5, 50.
+Shadow vocabulary: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0 0 0.94902 / 0.15) 0px 1px 0px 0px | color(srgb 0 0 0.568627 / 0.12) 0px 1px 0px 0px, color(srgb 0 0 0.568627 / 0.07) 0px 1px 2px 0px | rgba(0, 0, 0, 0.15) 0px 0px 50px 0px.
+Use: Use plain Tailwind CSS without a component library.
+Page structure:
+- testimonial — heading: "NOUS RESEARCH"
+- pricing
+- footer
+- footer
+- footer

@@ -1,0 +1,765 @@
+{
+  "$description": "Motion tokens extracted by designlang",
+  "duration": {
+    "sm": {
+      "$value": "200ms",
+      "$type": "duration",
+      "ms": 200,
+      "$extensions": {
+        "designlang.observed": true
+      }
+    },
+    "md": {
+      "$value": "400ms",
+      "$type": "duration",
+      "ms": 400,
+      "$extensions": {
+        "designlang.observed": true
+      }
+    },
+    "lg": {
+      "$value": "700ms",
+      "$type": "duration",
+      "ms": 700,
+      "$extensions": {
+        "designlang.observed": true
+      }
+    },
+    "instant": {
+      "$value": "10ms",
+      "$type": "duration",
+      "ms": 10,
+      "$extensions": {
+        "designlang.observed": true
+      }
+    },
+    "xl": {
+      "$value": "1.2s",
+      "$type": "duration",
+      "ms": 1200,
+      "$extensions": {
+        "designlang.observed": true
+      }
+    },
+    "xxl": {
+      "$value": "3s",
+      "$type": "duration",
+      "ms": 3000,
+      "$extensions": {
+        "designlang.observed": true
+      }
+    }
+  },
+  "easing": {
+    "ease-in-out": {
+      "$value": "ease",
+      "$type": "cubicBezier",
+      "family": "ease-in-out"
+    },
+    "ease-out-858": {
+      "$value": "cubic-bezier(0, 0, 0.28, 1)",
+      "$type": "cubicBezier",
+      "family": "ease-out"
+    },
+    "ease-out-162": {
+      "$value": "cubic-bezier(0, 0.15, 0.25, 0.99)",
+      "$type": "cubicBezier",
+      "family": "ease-out"
+    }
+  },
+  "spring": {},
+  "$meta": {
+    "feel": "responsive",
+    "scrollLinked": true,
+    "runtime": {
+      "triggers": [
+        "load",
+        "scroll"
+      ],
+      "observed": 131
+    }
+  },
+  "choreography": {
+    "stagger-1": {
+      "$type": "designlang.choreography",
+      "trigger": "load",
+      "staggerMs": 60,
+      "count": 11,
+      "durationMs": 350,
+      "easing": "linear",
+      "properties": [
+        "transform"
+      ],
+      "selectorPattern": [
+        "div > div > div:nth-of-type(*) > div:nth-of-type(*)",
+        "div > div:nth-of-type(*) > svg > circle:nth-of-type(*)"
+      ]
+    },
+    "stagger-2": {
+      "$type": "designlang.choreography",
+      "trigger": "scroll",
+      "staggerMs": 60,
+      "count": 10,
+      "durationMs": 350,
+      "easing": "linear",
+      "properties": [
+        "transform"
+      ],
+      "selectorPattern": "div > div > div:nth-of-type(*) > div:nth-of-type(*)"
+    },
+    "stagger-3": {
+      "$type": "designlang.choreography",
+      "trigger": "load",
+      "staggerMs": 160,
+      "count": 6,
+      "durationMs": 1200,
+      "easing": "linear",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "selectorPattern": [
+        "mask#logo-hand-mask-orange > path:nth-of-type(*)",
+        "mask#logo-hand-mask > path:nth-of-type(*)"
+      ]
+    },
+    "stagger-4": {
+      "$type": "designlang.choreography",
+      "trigger": "scroll",
+      "staggerMs": 160,
+      "count": 6,
+      "durationMs": 1200,
+      "easing": "linear",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "selectorPattern": [
+        "mask#logo-hand-mask-orange > path:nth-of-type(*)",
+        "mask#logo-hand-mask > path:nth-of-type(*)"
+      ]
+    },
+    "stagger-5": {
+      "$type": "designlang.choreography",
+      "trigger": "load",
+      "staggerMs": 70,
+      "count": 4,
+      "durationMs": 600,
+      "easing": "linear",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "selectorPattern": "div > div > svg:nth-of-type(*) > path:nth-of-type(*)"
+    },
+    "stagger-6": {
+      "$type": "designlang.choreography",
+      "trigger": "scroll",
+      "staggerMs": 70,
+      "count": 4,
+      "durationMs": 600,
+      "easing": "linear",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "selectorPattern": "div > div > svg:nth-of-type(*) > path:nth-of-type(*)"
+    }
+  },
+  "scroll": {
+    "reveal-1": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 200,
+      "easing": "ease-out",
+      "selector": "div#__next > div:nth-of-type(1) > button"
+    },
+    "parallax-2": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 200,
+      "easing": "ease-out",
+      "selector": "div#__next > div:nth-of-type(1) > button"
+    },
+    "reveal-3": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "a:nth-of-type(2) > div:nth-of-type(1) > div > img"
+    },
+    "reveal-4": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "a:nth-of-type(3) > div:nth-of-type(1) > div > img"
+    },
+    "reveal-5": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "a:nth-of-type(4) > div:nth-of-type(1) > div > img"
+    },
+    "reveal-6": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 1500,
+      "easing": "linear",
+      "selector": "div#__next > div:nth-of-type(1)"
+    },
+    "parallax-7": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 700,
+      "easing": "linear",
+      "selector": "div:nth-of-type(1) > div > div > div:nth-of-type(1)"
+    },
+    "parallax-8": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div > div:nth-of-type(1) > div:nth-of-type(1)"
+    },
+    "parallax-9": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div:nth-of-type(1) > div:nth-of-type(1) > div"
+    },
+    "parallax-10": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div > div:nth-of-type(1) > div:nth-of-type(2)"
+    },
+    "parallax-11": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div:nth-of-type(1) > div:nth-of-type(2) > div"
+    },
+    "parallax-12": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div > div:nth-of-type(1) > div:nth-of-type(3)"
+    },
+    "parallax-13": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div:nth-of-type(1) > div:nth-of-type(3) > div"
+    },
+    "parallax-14": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div > div:nth-of-type(1) > div:nth-of-type(4)"
+    },
+    "parallax-15": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div:nth-of-type(1) > div:nth-of-type(4) > div"
+    },
+    "parallax-16": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div > div:nth-of-type(1) > div:nth-of-type(5)"
+    },
+    "parallax-17": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div:nth-of-type(1) > div:nth-of-type(5) > div"
+    },
+    "parallax-18": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div > div:nth-of-type(1) > div:nth-of-type(6)"
+    },
+    "parallax-19": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div:nth-of-type(1) > div:nth-of-type(6) > div"
+    },
+    "parallax-20": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div > div:nth-of-type(1) > div:nth-of-type(7)"
+    },
+    "parallax-21": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div:nth-of-type(1) > div:nth-of-type(7) > div"
+    },
+    "parallax-22": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div > div:nth-of-type(1) > div:nth-of-type(8)"
+    },
+    "parallax-23": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div:nth-of-type(1) > div:nth-of-type(8) > div"
+    },
+    "parallax-24": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div > div:nth-of-type(1) > div:nth-of-type(9)"
+    },
+    "parallax-25": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div:nth-of-type(1) > div:nth-of-type(9) > div"
+    },
+    "parallax-26": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 500,
+      "easing": "linear",
+      "selector": "div > div > div:nth-of-type(1) > div:nth-of-type(10)"
+    },
+    "reveal-27": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "durationMs": 600,
+      "easing": "linear",
+      "selector": "div > div > svg:nth-of-type(1) > path:nth-of-type(1)"
+    },
+    "parallax-28": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 600,
+      "easing": "linear",
+      "selector": "div > div > svg:nth-of-type(1) > path:nth-of-type(1)"
+    },
+    "reveal-29": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "durationMs": 600,
+      "easing": "linear",
+      "selector": "div > div > svg:nth-of-type(1) > path:nth-of-type(2)"
+    },
+    "parallax-30": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 600,
+      "easing": "linear",
+      "selector": "div > div > svg:nth-of-type(1) > path:nth-of-type(2)"
+    },
+    "reveal-31": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "durationMs": 600,
+      "easing": "linear",
+      "selector": "div > div > svg:nth-of-type(1) > path:nth-of-type(3)"
+    },
+    "parallax-32": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 600,
+      "easing": "linear",
+      "selector": "div > div > svg:nth-of-type(1) > path:nth-of-type(3)"
+    },
+    "reveal-33": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "durationMs": 600,
+      "easing": "linear",
+      "selector": "div > div > svg:nth-of-type(1) > path:nth-of-type(4)"
+    },
+    "parallax-34": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 600,
+      "easing": "linear",
+      "selector": "div > div > svg:nth-of-type(1) > path:nth-of-type(4)"
+    },
+    "parallax-35": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 1872,
+      "easing": "linear",
+      "selector": "div:nth-of-type(1) > div > div > div:nth-of-type(2)"
+    },
+    "parallax-36": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 2600,
+      "easing": "linear",
+      "selector": "div > div > div:nth-of-type(2) > div"
+    },
+    "reveal-37": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 2600,
+      "easing": "linear",
+      "selector": "div > div > div:nth-of-type(2) > div"
+    },
+    "parallax-38": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 2600,
+      "easing": "linear",
+      "selector": "div > div:nth-of-type(2) > div > div"
+    },
+    "reveal-39": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "height",
+        "rx",
+        "width",
+        "x",
+        "y"
+      ],
+      "durationMs": 850,
+      "easing": "linear",
+      "selector": "div > svg > g > rect:nth-of-type(1)"
+    },
+    "reveal-40": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "height",
+        "rx",
+        "width",
+        "x",
+        "y"
+      ],
+      "durationMs": 850,
+      "easing": "linear",
+      "selector": "div > svg > g > rect:nth-of-type(2)"
+    },
+    "parallax-41": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 900,
+      "easing": "linear",
+      "selector": "div:nth-of-type(1) > div > div > div:nth-of-type(3)"
+    },
+    "reveal-42": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "durationMs": 1200,
+      "easing": "linear",
+      "selector": "mask#logo-hand-mask-orange > path:nth-of-type(1)"
+    },
+    "reveal-43": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "durationMs": 1200,
+      "easing": "linear",
+      "selector": "mask#logo-hand-mask-orange > path:nth-of-type(2)"
+    },
+    "reveal-44": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "durationMs": 1200,
+      "easing": "linear",
+      "selector": "mask#logo-hand-mask-orange > path:nth-of-type(3)"
+    },
+    "reveal-45": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "durationMs": 1200,
+      "easing": "linear",
+      "selector": "mask#logo-hand-mask > path:nth-of-type(1)"
+    },
+    "reveal-46": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "durationMs": 1200,
+      "easing": "linear",
+      "selector": "mask#logo-hand-mask > path:nth-of-type(2)"
+    },
+    "reveal-47": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "durationMs": 1200,
+      "easing": "linear",
+      "selector": "mask#logo-hand-mask > path:nth-of-type(3)"
+    },
+    "reveal-48": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "visibility"
+      ],
+      "durationMs": 10,
+      "easing": "linear",
+      "selector": "div > div:nth-of-type(3) > svg > g:nth-of-type(1)"
+    },
+    "reveal-49": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "a:nth-of-type(1) > div:nth-of-type(1) > div > img"
+    },
+    "reveal-50": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "a:nth-of-type(27) > div:nth-of-type(1) > div > img"
+    },
+    "reveal-51": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "a:nth-of-type(28) > div:nth-of-type(1) > div > img"
+    },
+    "reveal-52": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "a:nth-of-type(29) > div:nth-of-type(1) > div > img"
+    },
+    "reveal-53": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "a:nth-of-type(30) > div:nth-of-type(1) > div > img"
+    },
+    "reveal-54": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "a:nth-of-type(31) > div:nth-of-type(1) > div > img"
+    },
+    "reveal-55": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "a:nth-of-type(32) > div:nth-of-type(1) > div > img"
+    },
+    "reveal-56": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "a:nth-of-type(33) > div:nth-of-type(1) > div > img"
+    },
+    "reveal-57": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "a:nth-of-type(34) > div:nth-of-type(1) > div > img"
+    },
+    "reveal-58": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "div > div:nth-of-type(1) > div > img"
+    },
+    "reveal-59": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 400,
+      "easing": "cubic-bezier(0, 0, 0.28, 1)",
+      "selector": "div > div:nth-of-type(2) > div > img"
+    }
+  }
+}

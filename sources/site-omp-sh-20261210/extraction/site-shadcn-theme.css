@@ -1,0 +1,14 @@
+/* shadcn/ui Theme — extracted from https://omp.sh/ */
+/* Paste into your globals.css */
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 96%;
+    --primary: 316 92% 64%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 240 10% 4%;
+    --muted-foreground: 0 0% 96%;
+    --border: 240 10% 4%;
+  }
+}

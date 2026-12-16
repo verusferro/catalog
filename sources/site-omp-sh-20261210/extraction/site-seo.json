@@ -1,0 +1,91 @@
+{
+  "openGraph": {
+    "title": "omp — a coding agent with the IDE wired in",
+    "description": "Subagents, plan mode, LSP, DAP, hindsight memory, hashline edits, time-traveling rules — with a native Rust engine doing the heavy lifting.",
+    "url": "https://omp.sh/",
+    "site_name": "omp",
+    "type": "website",
+    "image": "https://omp.sh/og-image.png",
+    "image:type": "image/png",
+    "image:width": "1200",
+    "image:height": "630",
+    "image:alt": "omp — a coding agent with the IDE wired in",
+    "locale": "en_US"
+  },
+  "twitter": {
+    "title": "omp — a coding agent with the IDE wired in",
+    "description": "Subagents, plan mode, LSP, DAP, hindsight memory, hashline edits, time-traveling rules — with a native Rust engine doing the heavy lifting.",
+    "card": "summary_large_image",
+    "image": "https://omp.sh/og-image.png",
+    "image:alt": "omp — a coding agent with the IDE wired in"
+  },
+  "description": "omp is a coding agent for the terminal: subagents, plan mode, LSP, DAP, hindsight memory, hashline edits, and time-traveling rules — with a native Rust engine doing the heavy lifting. Built by Stencil Labs.",
+  "canonical": null,
+  "themeColor": "#000000",
+  "viewport": "width=device-width, initial-scale=1.0, viewport-fit=cover",
+  "favicons": [
+    {
+      "rel": "icon",
+      "href": "https://omp.sh/favicon.svg",
+      "sizes": "",
+      "type": "image/svg+xml"
+    },
+    {
+      "rel": "icon",
+      "href": "https://omp.sh/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    },
+    {
+      "rel": "icon",
+      "href": "https://omp.sh/favicon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "rel": "icon",
+      "href": "https://omp.sh/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "rel": "icon",
+      "href": "https://omp.sh/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "https://omp.sh/favicon-180x180.png",
+      "sizes": "180x180",
+      "type": ""
+    }
+  ],
+  "manifest": "https://omp.sh/manifest.webmanifest",
+  "structuredData": [
+    {
+      "type": "SoftwareApplication",
+      "name": "omp",
+      "sample": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"omp\",\"url\":\"https://omp.sh/\",\"description\":\"A coding agent for the terminal with LSP, DAP, subagents, plan mode, hindsight memory, hashline edits, and time-traveling rules, powered by a native Rust engine.\",\"applicationCategory\":\"DeveloperApplication\",\"operatingSystem\":\"macOS, Linux, Windows\",\"license\":\"https://opensource.org/l"
+    },
+    {
+      "type": "WebSite",
+      "name": "omp",
+      "sample": "{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://omp.sh/#website\",\"name\":\"omp\",\"url\":\"https://omp.sh/\",\"inLanguage\":\"en\",\"publisher\":{\"@id\":\"https://stencil.so/#organization\"}}"
+    },
+    {
+      "type": "Organization",
+      "name": "Stencil",
+      "sample": "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"@id\":\"https://stencil.so/#organization\",\"name\":\"Stencil\",\"legalName\":\"Stencil Labs, Inc.\",\"alternateName\":\"Stencil Labs\",\"url\":\"https://stencil.so/\",\"logo\":\"https://stencil.so/icon-512.png\",\"sameAs\":[\"https://github.com/stencil-hq\",\"https://x.com/stencil_labs\"]}"
+    }
+  ],
+  "score": {
+    "hasOg": true,
+    "hasTwitter": true,
+    "hasDescription": true,
+    "hasCanonical": false,
+    "hasStructuredData": true,
+    "hasFavicon": true,
+    "hasThemeColor": true
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "openGraph": {
+    "description": "Tern is a native terminal from Stencil whose sessions outlive the window: shells, omp and browser panes keep running in a daemon, shared live across the Mac, iOS and a WebGPU browser tab, with git, SQLite, Jupyter, kanban, task-manager and screen-sharing blocks beside them.",
+    "site_name": "Stencil",
+    "type": "website",
+    "title": "Tern · Stencil",
+    "url": "https://stencil.so/tern",
+    "image": "https://stencil.so/og/tern.jpg",
+    "image:width": "1200",
+    "image:height": "630",
+    "image:alt": "Tern: a neoterminal for the Electron-weary. A Tern window shows omp drawing a Mermaid diagram, a diff, typeset math and a web page.",
+    "locale": "en_US"
+  },
+  "twitter": {
+    "site": "@stencil_labs",
+    "card": "summary_large_image",
+    "title": "Tern · Stencil",
+    "description": "Tern is a native terminal from Stencil whose sessions outlive the window: shells, omp and browser panes keep running in a daemon, shared live across the Mac, iOS and a WebGPU browser tab, with git, SQLite, Jupyter, kanban, task-manager and screen-sharing blocks beside them.",
+    "image": "https://stencil.so/og/tern.jpg"
+  },
+  "description": "Tern is a native terminal from Stencil whose sessions outlive the window: shells, omp and browser panes keep running in a daemon, shared live across the Mac, iOS and a WebGPU browser tab, with git, SQLite, Jupyter, kanban, task-manager and screen-sharing blocks beside them.",
+  "canonical": null,
+  "themeColor": "#000000",
+  "viewport": "width=device-width, initial-scale=1",
+  "favicons": [
+    {
+      "rel": "icon",
+      "href": "https://stencil.so/favicon.svg",
+      "sizes": "",
+      "type": "image/svg+xml"
+    },
+    {
+      "rel": "shortcut icon",
+      "href": "https://stencil.so/favicon.ico",
+      "sizes": "",
+      "type": "image/x-icon"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "https://stencil.so/apple-touch-icon.png",
+      "sizes": "",
+      "type": ""
+    }
+  ],
+  "manifest": "https://stencil.so/site.webmanifest",
+  "structuredData": [],
+  "score": {
+    "hasOg": true,
+    "hasTwitter": true,
+    "hasDescription": true,
+    "hasCanonical": false,
+    "hasStructuredData": false,
+    "hasFavicon": true,
+    "hasThemeColor": true
+  }
+}

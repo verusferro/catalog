@@ -1,0 +1,9 @@
+Clone the design language of this blog-post page and build a fresh equivalent.
+Visual feel: flat. Tone: friendly · Headings: Title Case · CTA verbs: [object Object], [object Object], [object Object]
+Primary palette: #a1a1a1, #757575, #ededed, #ffffff, #44cfff.
+Typography: [object Object], [object Object].
+Corner radius vocabulary: 6, 12.
+Shadow vocabulary: rgba(255, 255, 255, 0.13) 0px 0px 0px 1px inset.
+Page structure:
+- comparison — heading: "We improved 15 LLMs at coding in one afternoon. Only the harness changed."
+- footer

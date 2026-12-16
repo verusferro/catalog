@@ -1,0 +1,18 @@
+{
+  "tone": "friendly",
+  "pronoun": "third-person",
+  "headingStyle": "Title Case",
+  "headingLengthClass": "tight",
+  "ctaVerbs": [],
+  "buttonPatterns": [],
+  "sampleHeadings": [
+    "TRINKET OUT NOW!!",
+    "JOIN THE TSUBIHQ DISCORD!",
+    "TSUBI CLUB IS 5 YEARS OLD!",
+    "NO PLACE LIKE HOME  "
+  ],
+  "stats": {
+    "buttons": 0,
+    "headings": 4
+  }
+}

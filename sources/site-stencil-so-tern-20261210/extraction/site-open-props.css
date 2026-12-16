@@ -1,0 +1,61 @@
+@layer base {
+  :root {
+    /* Brand */
+    --brand-1: #1f9fdc;
+
+    /* Neutrals */
+    --gray-0: #c8cad0;
+    --gray-1: #979ca7;
+    --gray-2: #f5f6f8;
+    --gray-3: #e5e5e7;
+    --gray-4: #ffffff;
+    --gray-5: #5f646e;
+    --gray-6: #7b818e;
+    --gray-7: #b3b8c3;
+    --gray-8: #abacb0;
+    --gray-9: #151820;
+
+    /* Typography */
+    --font-sans: Geist, system-ui, sans-serif;
+    --font-mono: 'Ioskeley Mono Term', ui-monospace, monospace;
+
+    /* Spacing */
+    --size-1: 2px;
+    --size-2: 3px;
+    --size-3: 4px;
+    --size-4: 5px;
+    --size-5: 6px;
+    --size-6: 7px;
+    --size-7: 8px;
+    --size-8: 9px;
+    --size-9: 10px;
+    --size-10: 11px;
+    --size-11: 12px;
+    --size-12: 13px;
+    --size-13: 14px;
+    --size-14: 15px;
+    --size-15: 17px;
+
+    /* Radius */
+    --radius-1: 1px;
+    --radius-2: 4px;
+    --radius-3: 7px;
+    --radius-4: 10px;
+    --radius-5: 13px;
+    --radius-6: 18px;
+    --radius-7: 22px;
+    --radius-8: 27px;
+    --radius-9: 32px;
+    --radius-10: 50px;
+    --radius-11: 999px;
+    --radius-12: 12787px;
+
+    /* Shadows */
+    --shadow-1: rgba(0, 0, 0, 0) 0px 0px 0px 6.6px;
+    --shadow-2: rgba(0, 0, 0, 0.25) 0px 0px 0px 0.768px inset;
+    --shadow-3: rgba(27, 166, 224, 0.5) 0px 0px 0px 1px inset;
+    --shadow-4: rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset;
+    --shadow-5: rgba(255, 255, 255, 0.09) 0px 0px 0px 1px inset;
+    --shadow-6: rgba(255, 255, 255, 0.035) 0px 0px 0px 1px inset;
+  }
+}

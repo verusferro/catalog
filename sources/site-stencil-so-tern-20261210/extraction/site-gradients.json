@@ -1,0 +1,932 @@
+{
+  "$schema": "https://designlang.app/schemas/gradients.json",
+  "source": "https://stencil.so/tern",
+  "generated": "2026-12-10T23:10:43.687Z",
+  "count": 46,
+  "gradients": [
+    {
+      "raw": "linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0))",
+      "type": "linear",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgba(0, 0, 0, 0.55)",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "linear-gradient(100deg, rgb(52, 228, 201) 0%, rgb(143, 155, 255) 100%)",
+      "type": "linear",
+      "direction": "100deg",
+      "stops": [
+        {
+          "color": "rgb(52, 228, 201)",
+          "position": "0%"
+        },
+        {
+          "color": "rgb(143, 155, 255)",
+          "position": "100%"
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "radial-gradient(85% 70% at 100% 0%, rgba(22, 60, 116, 0.42), rgba(0, 0, 0, 0) 70%)",
+      "type": "radial",
+      "direction": null,
+      "stops": [
+        {
+          "color": "85% 7",
+          "position": "0%"
+        },
+        {
+          "color": "rgba(22, 60, 116, 0.42)",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "70%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "radial-gradient(70% 60% at 0% 100%, rgba(38, 30, 96, 0.22), rgba(0, 0, 0, 0) 70%)",
+      "type": "radial",
+      "direction": null,
+      "stops": [
+        {
+          "color": "70% 60% at 0%",
+          "position": "100%"
+        },
+        {
+          "color": "rgba(38, 30, 96, 0.22)",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "70%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "radial-gradient(120% 120% at 30% 0%, rgb(36, 48, 86), rgb(11, 14, 24) 70%)",
+      "type": "radial",
+      "direction": null,
+      "stops": [
+        {
+          "color": "12",
+          "position": "0%"
+        },
+        {
+          "color": "rgb(36, 48, 86)",
+          "position": null
+        },
+        {
+          "color": "rgb(11, 14, 24)",
+          "position": "70%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "linear-gradient(rgba(18, 22, 36, 0.94), rgba(8, 10, 17, 0.94))",
+      "type": "linear",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgba(18, 22, 36, 0.94)",
+          "position": null
+        },
+        {
+          "color": "rgba(8, 10, 17, 0.94)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "linear-gradient(145deg, rgb(90, 93, 102), rgb(37, 39, 45) 28%, rgb(26, 27, 32) 60%, rgb(74, 77, 85))",
+      "type": "linear",
+      "direction": "145deg",
+      "stops": [
+        {
+          "color": "rgb(90, 93, 102)",
+          "position": null
+        },
+        {
+          "color": "rgb(37, 39, 45)",
+          "position": "28%"
+        },
+        {
+          "color": "rgb(26, 27, 32)",
+          "position": "60%"
+        },
+        {
+          "color": "rgb(74, 77, 85)",
+          "position": null
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "linear-gradient(100deg, rgb(151, 156, 167) 0%, rgb(151, 156, 167) 38%, rgb(242, 255, 252) 50%, rgb(151, 156, 167) 62%, rgb(151, 156, 167) 100%)",
+      "type": "linear",
+      "direction": "100deg",
+      "stops": [
+        {
+          "color": "rgb(151, 156, 167)",
+          "position": "0%"
+        },
+        {
+          "color": "rgb(151, 156, 167)",
+          "position": "38%"
+        },
+        {
+          "color": "rgb(242, 255, 252)",
+          "position": "50%"
+        },
+        {
+          "color": "rgb(151, 156, 167)",
+          "position": "62%"
+        },
+        {
+          "color": "rgb(151, 156, 167)",
+          "position": "100%"
+        }
+      ],
+      "classification": "complex"
+    },
+    {
+      "raw": "radial-gradient(circle at 12% 112%, rgb(5, 6, 10) 0px, rgb(5, 6, 10) 30%, rgba(5, 6, 10, 0) 31%)",
+      "type": "radial",
+      "direction": "circle at 12% 112%",
+      "stops": [
+        {
+          "color": "rgb(5, 6, 10)",
+          "position": "0px"
+        },
+        {
+          "color": "rgb(5, 6, 10)",
+          "position": "30%"
+        },
+        {
+          "color": "rgba(5, 6, 10, 0)",
+          "position": "31%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "radial-gradient(circle at 12% 112%, rgba(52, 228, 201, 0.95) 0px, rgba(52, 228, 201, 0.95) 31.5%, rgba(52, 228, 201, 0) 35%)",
+      "type": "radial",
+      "direction": "circle at 12% 112%",
+      "stops": [
+        {
+          "color": "rgba(52, 228, 201, 0.95)",
+          "position": "0px"
+        },
+        {
+          "color": "rgba(52, 228, 201, 0.95)",
+          "position": "31.5%"
+        },
+        {
+          "color": "rgba(52, 228, 201, 0)",
+          "position": "35%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "radial-gradient(circle at 12% 112%, rgba(143, 155, 255, 0.85) 0px, rgba(143, 155, 255, 0.85) 34%, rgba(143, 155, 255, 0.25) 50%, rgba(143, 155, 255, 0) 70%)",
+      "type": "radial",
+      "direction": "circle at 12% 112%",
+      "stops": [
+        {
+          "color": "rgba(143, 155, 255, 0.85)",
+          "position": "0px"
+        },
+        {
+          "color": "rgba(143, 155, 255, 0.85)",
+          "position": "34%"
+        },
+        {
+          "color": "rgba(143, 155, 255, 0.25)",
+          "position": "50%"
+        },
+        {
+          "color": "rgba(143, 155, 255, 0)",
+          "position": "70%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "radial-gradient(60% 80% at 22% 100%, rgba(52, 228, 201, 0.55), rgba(0, 0, 0, 0) 70%)",
+      "type": "radial",
+      "direction": null,
+      "stops": [
+        {
+          "color": "60% 80% at 22%",
+          "position": "100%"
+        },
+        {
+          "color": "rgba(52, 228, 201, 0.55)",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "70%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "radial-gradient(70% 90% at 90% 0%, rgba(143, 155, 255, 0.6), rgba(0, 0, 0, 0) 70%)",
+      "type": "radial",
+      "direction": null,
+      "stops": [
+        {
+          "color": "7",
+          "position": "0%"
+        },
+        {
+          "color": "rgba(143, 155, 255, 0.6)",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "70%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "repeating-linear-gradient(rgba(200, 202, 208, 0.28) 0px, rgba(200, 202, 208, 0.28) 2.816px, rgba(0, 0, 0, 0) 2.816px, rgba(0, 0, 0, 0) 7.936px)",
+      "type": "repeating-linear",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgba(200, 202, 208, 0.28)",
+          "position": "0px"
+        },
+        {
+          "color": "rgba(200, 202, 208, 0.28)",
+          "position": "2.816px"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "2.816px"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "7.936px"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "conic-gradient(rgb(32, 36, 45) 25%, rgb(24, 27, 34) 0deg, rgb(24, 27, 34) 50%, rgb(32, 36, 45) 0deg, rgb(32, 36, 45) 75%, rgb(24, 27, 34) 0deg)",
+      "type": "conic",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgb(32, 36, 45)",
+          "position": "25%"
+        },
+        {
+          "color": "rgb(24, 27, 34) 0deg",
+          "position": null
+        },
+        {
+          "color": "rgb(24, 27, 34)",
+          "position": "50%"
+        },
+        {
+          "color": "rgb(32, 36, 45) 0deg",
+          "position": null
+        },
+        {
+          "color": "rgb(32, 36, 45)",
+          "position": "75%"
+        },
+        {
+          "color": "rgb(24, 27, 34) 0deg",
+          "position": null
+        }
+      ],
+      "classification": "complex"
+    },
+    {
+      "raw": "linear-gradient(135deg, rgb(143, 155, 255), rgb(107, 115, 240) 45%, rgb(52, 228, 201))",
+      "type": "linear",
+      "direction": "135deg",
+      "stops": [
+        {
+          "color": "rgb(143, 155, 255)",
+          "position": null
+        },
+        {
+          "color": "rgb(107, 115, 240)",
+          "position": "45%"
+        },
+        {
+          "color": "rgb(52, 228, 201)",
+          "position": null
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "linear-gradient(135deg, rgb(90, 219, 226), rgb(39, 120, 206))",
+      "type": "linear",
+      "direction": "135deg",
+      "stops": [
+        {
+          "color": "rgb(90, 219, 226)",
+          "position": null
+        },
+        {
+          "color": "rgb(39, 120, 206)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "linear-gradient(135deg, rgb(90, 226, 185), rgb(39, 178, 206))",
+      "type": "linear",
+      "direction": "135deg",
+      "stops": [
+        {
+          "color": "rgb(90, 226, 185)",
+          "position": null
+        },
+        {
+          "color": "rgb(39, 178, 206)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "linear-gradient(135deg, rgb(90, 226, 140), rgb(39, 206, 178))",
+      "type": "linear",
+      "direction": "135deg",
+      "stops": [
+        {
+          "color": "rgb(90, 226, 140)",
+          "position": null
+        },
+        {
+          "color": "rgb(39, 206, 178)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "linear-gradient(135deg, rgb(226, 90, 194), rgb(206, 39, 89))",
+      "type": "linear",
+      "direction": "135deg",
+      "stops": [
+        {
+          "color": "rgb(226, 90, 194)",
+          "position": null
+        },
+        {
+          "color": "rgb(206, 39, 89)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "radial-gradient(60% 75% at 88% 96%, rgba(240, 120, 86, 0.75), rgba(0, 0, 0, 0) 70%)",
+      "type": "radial",
+      "direction": null,
+      "stops": [
+        {
+          "color": "60% 75% at 88%",
+          "position": "96%"
+        },
+        {
+          "color": "rgba(240, 120, 86, 0.75)",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "70%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "radial-gradient(55% 70% at 8% 90%, rgba(132, 64, 196, 0.8), rgba(0, 0, 0, 0) 72%)",
+      "type": "radial",
+      "direction": null,
+      "stops": [
+        {
+          "color": "55% 70% at 8%",
+          "position": "90%"
+        },
+        {
+          "color": "rgba(132, 64, 196, 0.8)",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "72%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "radial-gradient(70% 60% at 55% 0%, rgba(40, 96, 220, 0.75), rgba(0, 0, 0, 0) 75%)",
+      "type": "radial",
+      "direction": null,
+      "stops": [
+        {
+          "color": "7",
+          "position": "0%"
+        },
+        {
+          "color": "rgba(40, 96, 220, 0.75)",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "75%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "linear-gradient(160deg, rgb(15, 28, 74), rgb(42, 22, 80) 60%, rgb(58, 26, 62))",
+      "type": "linear",
+      "direction": "160deg",
+      "stops": [
+        {
+          "color": "rgb(15, 28, 74)",
+          "position": null
+        },
+        {
+          "color": "rgb(42, 22, 80)",
+          "position": "60%"
+        },
+        {
+          "color": "rgb(58, 26, 62)",
+          "position": null
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "radial-gradient(60% 90% at 30% 100%, rgb(255, 159, 67), rgba(0, 0, 0, 0) 70%)",
+      "type": "radial",
+      "direction": null,
+      "stops": [
+        {
+          "color": "60% 90% at 30%",
+          "position": "100%"
+        },
+        {
+          "color": "rgb(255, 159, 67)",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "70%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "linear-gradient(120deg, rgb(91, 108, 255), rgb(176, 92, 255) 60%, rgb(255, 111, 160))",
+      "type": "linear",
+      "direction": "120deg",
+      "stops": [
+        {
+          "color": "rgb(91, 108, 255)",
+          "position": null
+        },
+        {
+          "color": "rgb(176, 92, 255)",
+          "position": "60%"
+        },
+        {
+          "color": "rgb(255, 111, 160)",
+          "position": null
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "linear-gradient(90deg, rgb(43, 140, 245) 50%, rgb(233, 242, 255) 50%)",
+      "type": "linear",
+      "direction": "90deg",
+      "stops": [
+        {
+          "color": "rgb(43, 140, 245)",
+          "position": "50%"
+        },
+        {
+          "color": "rgb(233, 242, 255)",
+          "position": "50%"
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "radial-gradient(circle, rgb(255, 59, 48) 0px, rgb(255, 59, 48) 8%, rgba(0, 0, 0, 0) 9%)",
+      "type": "radial",
+      "direction": "circle",
+      "stops": [
+        {
+          "color": "rgb(255, 59, 48)",
+          "position": "0px"
+        },
+        {
+          "color": "rgb(255, 59, 48)",
+          "position": "8%"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "9%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "radial-gradient(circle, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 46%, rgb(30, 140, 240) 48%)",
+      "type": "radial",
+      "direction": "circle",
+      "stops": [
+        {
+          "color": "rgb(255, 255, 255)",
+          "position": "0px"
+        },
+        {
+          "color": "rgb(255, 255, 255)",
+          "position": "46%"
+        },
+        {
+          "color": "rgb(30, 140, 240)",
+          "position": "48%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "linear-gradient(rgb(111, 240, 122), rgb(31, 191, 58))",
+      "type": "linear",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgb(111, 240, 122)",
+          "position": null
+        },
+        {
+          "color": "rgb(31, 191, 58)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "linear-gradient(rgb(95, 194, 255), rgb(26, 111, 242))",
+      "type": "linear",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgb(95, 194, 255)",
+          "position": null
+        },
+        {
+          "color": "rgb(26, 111, 242)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "linear-gradient(135deg, rgb(122, 216, 112) 0px, rgb(122, 216, 112) 45%, rgb(245, 215, 106) 45%, rgb(245, 215, 106) 55%, rgb(159, 215, 255) 55%)",
+      "type": "linear",
+      "direction": "135deg",
+      "stops": [
+        {
+          "color": "rgb(122, 216, 112)",
+          "position": "0px"
+        },
+        {
+          "color": "rgb(122, 216, 112)",
+          "position": "45%"
+        },
+        {
+          "color": "rgb(245, 215, 106)",
+          "position": "45%"
+        },
+        {
+          "color": "rgb(245, 215, 106)",
+          "position": "55%"
+        },
+        {
+          "color": "rgb(159, 215, 255)",
+          "position": "55%"
+        }
+      ],
+      "classification": "complex"
+    },
+    {
+      "raw": "radial-gradient(circle, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 18%, rgba(0, 0, 0, 0) 19%)",
+      "type": "radial",
+      "direction": "circle",
+      "stops": [
+        {
+          "color": "rgb(255, 255, 255)",
+          "position": "0px"
+        },
+        {
+          "color": "rgb(255, 255, 255)",
+          "position": "18%"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "19%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "conic-gradient(rgb(255, 159, 10), rgb(255, 214, 10), rgb(48, 209, 88), rgb(100, 210, 255), rgb(94, 92, 230), rgb(255, 55, 95), rgb(255, 159, 10))",
+      "type": "conic",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgb(255, 159, 10)",
+          "position": null
+        },
+        {
+          "color": "rgb(255, 214, 10)",
+          "position": null
+        },
+        {
+          "color": "rgb(48, 209, 88)",
+          "position": null
+        },
+        {
+          "color": "rgb(100, 210, 255)",
+          "position": null
+        },
+        {
+          "color": "rgb(94, 92, 230)",
+          "position": null
+        },
+        {
+          "color": "rgb(255, 55, 95)",
+          "position": null
+        },
+        {
+          "color": "rgb(255, 159, 10)",
+          "position": null
+        }
+      ],
+      "classification": "complex"
+    },
+    {
+      "raw": "linear-gradient(rgb(255, 106, 136), rgb(249, 50, 79))",
+      "type": "linear",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgb(255, 106, 136)",
+          "position": null
+        },
+        {
+          "color": "rgb(249, 50, 79)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "radial-gradient(circle, rgb(142, 142, 147) 0px, rgb(142, 142, 147) 22%, rgb(209, 209, 214) 24%, rgb(209, 209, 214) 44%, rgb(142, 142, 147) 46%)",
+      "type": "radial",
+      "direction": "circle",
+      "stops": [
+        {
+          "color": "rgb(142, 142, 147)",
+          "position": "0px"
+        },
+        {
+          "color": "rgb(142, 142, 147)",
+          "position": "22%"
+        },
+        {
+          "color": "rgb(209, 209, 214)",
+          "position": "24%"
+        },
+        {
+          "color": "rgb(209, 209, 214)",
+          "position": "44%"
+        },
+        {
+          "color": "rgb(142, 142, 147)",
+          "position": "46%"
+        }
+      ],
+      "classification": "complex"
+    },
+    {
+      "raw": "linear-gradient(rgba(0, 0, 0, 0), rgba(52, 228, 201, 0.1) 55%, rgba(52, 228, 201, 0.34) 96%, rgba(160, 245, 230, 0.95))",
+      "type": "linear",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": null
+        },
+        {
+          "color": "rgba(52, 228, 201, 0.1)",
+          "position": "55%"
+        },
+        {
+          "color": "rgba(52, 228, 201, 0.34)",
+          "position": "96%"
+        },
+        {
+          "color": "rgba(160, 245, 230, 0.95)",
+          "position": null
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "linear-gradient(to top, rgb(80, 240, 149), rgb(242, 226, 102) 55%, rgb(250, 30, 30))",
+      "type": "linear",
+      "direction": "to top",
+      "stops": [
+        {
+          "color": "rgb(80, 240, 149)",
+          "position": null
+        },
+        {
+          "color": "rgb(242, 226, 102)",
+          "position": "55%"
+        },
+        {
+          "color": "rgb(250, 30, 30)",
+          "position": null
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05))",
+      "type": "linear",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgba(255, 255, 255, 0.12)",
+          "position": null
+        },
+        {
+          "color": "rgba(255, 255, 255, 0.05)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "linear-gradient(160deg, rgba(120, 128, 150, 0.4), rgba(52, 56, 72, 0.5))",
+      "type": "linear",
+      "direction": "160deg",
+      "stops": [
+        {
+          "color": "rgba(120, 128, 150, 0.4)",
+          "position": null
+        },
+        {
+          "color": "rgba(52, 56, 72, 0.5)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "linear-gradient(160deg, rgba(100, 108, 136, 0.36), rgba(40, 44, 60, 0.5))",
+      "type": "linear",
+      "direction": "160deg",
+      "stops": [
+        {
+          "color": "rgba(100, 108, 136, 0.36)",
+          "position": null
+        },
+        {
+          "color": "rgba(40, 44, 60, 0.5)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "radial-gradient(120% 120% at 30% 0%, rgb(38, 52, 94), rgb(11, 14, 24) 70%)",
+      "type": "radial",
+      "direction": null,
+      "stops": [
+        {
+          "color": "12",
+          "position": "0%"
+        },
+        {
+          "color": "rgb(38, 52, 94)",
+          "position": null
+        },
+        {
+          "color": "rgb(11, 14, 24)",
+          "position": "70%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "radial-gradient(90% 70% at 0% 0%, color(srgb 0 0.705882 1 / 0.08), rgba(0, 0, 0, 0) 68%)",
+      "type": "radial",
+      "direction": null,
+      "stops": [
+        {
+          "color": "9",
+          "position": "0%"
+        },
+        {
+          "color": "color(srgb 0 0.705882 1 / 0.08)",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "68%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "radial-gradient(100% 80% at 100% 100%, color(srgb 0 0.705882 1 / 0.07), rgba(0, 0, 0, 0) 64%)",
+      "type": "radial",
+      "direction": null,
+      "stops": [
+        {
+          "color": "",
+          "position": "100%"
+        },
+        {
+          "color": "color(srgb 0 0.705882 1 / 0.07)",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "64%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "linear-gradient(160deg, rgb(242, 106, 61), rgb(217, 72, 31))",
+      "type": "linear",
+      "direction": "160deg",
+      "stops": [
+        {
+          "color": "rgb(242, 106, 61)",
+          "position": null
+        },
+        {
+          "color": "rgb(217, 72, 31)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "linear-gradient(rgb(52, 228, 201), rgb(143, 155, 255))",
+      "type": "linear",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgb(52, 228, 201)",
+          "position": null
+        },
+        {
+          "color": "rgb(143, 155, 255)",
+          "position": null
+        }
+      ],
+      "classification": "brand"
+    }
+  ]
+}

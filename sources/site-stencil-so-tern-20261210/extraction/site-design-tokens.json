@@ -1,0 +1,1379 @@
+{
+  "$metadata": {
+    "generator": "designlang",
+    "version": "7.0.0",
+    "spec": "https://design-tokens.github.io/community-group/format/",
+    "source": "https://stencil.so/tern",
+    "generatedAt": "2026-12-10T23:10:34.925Z"
+  },
+  "primitive": {
+    "color": {
+      "brand": {
+        "primary": {
+          "$value": "#1f9fdc",
+          "$type": "color"
+        }
+      },
+      "neutral": {
+        "n100": {
+          "$value": "#c8cad0",
+          "$type": "color"
+        },
+        "n200": {
+          "$value": "#979ca7",
+          "$type": "color"
+        },
+        "n300": {
+          "$value": "#f5f6f8",
+          "$type": "color"
+        },
+        "n400": {
+          "$value": "#e5e5e7",
+          "$type": "color"
+        },
+        "n500": {
+          "$value": "#ffffff",
+          "$type": "color"
+        },
+        "n600": {
+          "$value": "#5f646e",
+          "$type": "color"
+        },
+        "n700": {
+          "$value": "#7b818e",
+          "$type": "color"
+        },
+        "n800": {
+          "$value": "#b3b8c3",
+          "$type": "color"
+        },
+        "n900": {
+          "$value": "#abacb0",
+          "$type": "color"
+        },
+        "n1000": {
+          "$value": "#151820",
+          "$type": "color"
+        },
+        "n1100": {
+          "$value": "#6b7280",
+          "$type": "color"
+        },
+        "n1200": {
+          "$value": "#444444",
+          "$type": "color"
+        },
+        "n1300": {
+          "$value": "#383b43",
+          "$type": "color"
+        },
+        "n1400": {
+          "$value": "#d5d7dc",
+          "$type": "color"
+        },
+        "n1500": {
+          "$value": "#505561",
+          "$type": "color"
+        },
+        "n1600": {
+          "$value": "#5f8787",
+          "$type": "color"
+        },
+        "n1700": {
+          "$value": "#080808",
+          "$type": "color"
+        },
+        "n1800": {
+          "$value": "#22242e",
+          "$type": "color"
+        },
+        "n1900": {
+          "$value": "#757575",
+          "$type": "color"
+        },
+        "n2000": {
+          "$value": "#6c6c6c",
+          "$type": "color"
+        },
+        "n2100": {
+          "$value": "#2e2e31",
+          "$type": "color"
+        },
+        "n2200": {
+          "$value": "#5f5d82",
+          "$type": "color"
+        },
+        "n2300": {
+          "$value": "#85a882",
+          "$type": "color"
+        },
+        "n2400": {
+          "$value": "#181210",
+          "$type": "color"
+        },
+        "n2500": {
+          "$value": "#6a7c5d",
+          "$type": "color"
+        }
+      },
+      "background": {
+        "bg0": {
+          "$value": "#000000",
+          "$type": "color"
+        },
+        "bg1": {
+          "$value": "#0b0e16",
+          "$type": "color"
+        },
+        "bg2": {
+          "$value": "#151820",
+          "$type": "color"
+        },
+        "bg3": {
+          "$value": "#16181f",
+          "$type": "color"
+        },
+        "bg4": {
+          "$value": "#020204",
+          "$type": "color"
+        },
+        "bg5": {
+          "$value": "#0c0e16",
+          "$type": "color"
+        },
+        "bg6": {
+          "$value": "#22252b",
+          "$type": "color"
+        },
+        "bg7": {
+          "$value": "#1a1c3a",
+          "$type": "color"
+        },
+        "bg8": {
+          "$value": "#1d1e22",
+          "$type": "color"
+        },
+        "bg9": {
+          "$value": "#2a2b2f",
+          "$type": "color"
+        },
+        "bg10": {
+          "$value": "#1d2028",
+          "$type": "color"
+        },
+        "bg11": {
+          "$value": "#0f1218",
+          "$type": "color"
+        },
+        "bg12": {
+          "$value": "#ffffff",
+          "$type": "color"
+        },
+        "bg13": {
+          "$value": "#090a11",
+          "$type": "color"
+        },
+        "bg14": {
+          "$value": "#040509",
+          "$type": "color"
+        }
+      },
+      "text": {
+        "text0": {
+          "$value": "#f5f6f8",
+          "$type": "color"
+        },
+        "text1": {
+          "$value": "#c8cad0",
+          "$type": "color"
+        },
+        "text2": {
+          "$value": "#e5e5e7",
+          "$type": "color"
+        },
+        "text3": {
+          "$value": "#b3b8c3",
+          "$type": "color"
+        },
+        "text4": {
+          "$value": "#7b818e",
+          "$type": "color"
+        },
+        "text5": {
+          "$value": "#eef0f3",
+          "$type": "color"
+        },
+        "text6": {
+          "$value": "#979ca7",
+          "$type": "color"
+        },
+        "text7": {
+          "$value": "#6b7280",
+          "$type": "color"
+        },
+        "text8": {
+          "$value": "#5f646e",
+          "$type": "color"
+        },
+        "text9": {
+          "$value": "#c8cbd3",
+          "$type": "color"
+        }
+      },
+      "ramp": {
+        "primary": {
+          "50": {
+            "$value": "#c1ffff",
+            "$type": "color"
+          },
+          "100": {
+            "$value": "#aff4ff",
+            "$type": "color"
+          },
+          "200": {
+            "$value": "#96e4ff",
+            "$type": "color"
+          },
+          "300": {
+            "$value": "#70ccff",
+            "$type": "color"
+          },
+          "400": {
+            "$value": "#1f9fdc",
+            "$type": "color"
+          },
+          "500": {
+            "$value": "#008cc8",
+            "$type": "color"
+          },
+          "600": {
+            "$value": "#0075ad",
+            "$type": "color"
+          },
+          "700": {
+            "$value": "#005e90",
+            "$type": "color"
+          },
+          "800": {
+            "$value": "#004d79",
+            "$type": "color"
+          },
+          "900": {
+            "$value": "#003e64",
+            "$type": "color"
+          },
+          "950": {
+            "$value": "#00223c",
+            "$type": "color"
+          }
+        },
+        "neutral": {
+          "50": {
+            "$value": "#f4f5f9",
+            "$type": "color"
+          },
+          "100": {
+            "$value": "#e8eaee",
+            "$type": "color"
+          },
+          "200": {
+            "$value": "#d7d9dd",
+            "$type": "color"
+          },
+          "300": {
+            "$value": "#c8cad0",
+            "$type": "color"
+          },
+          "400": {
+            "$value": "#9e9fa5",
+            "$type": "color"
+          },
+          "500": {
+            "$value": "#808287",
+            "$type": "color"
+          },
+          "600": {
+            "$value": "#6a6c71",
+            "$type": "color"
+          },
+          "700": {
+            "$value": "#55565b",
+            "$type": "color"
+          },
+          "800": {
+            "$value": "#45464a",
+            "$type": "color"
+          },
+          "900": {
+            "$value": "#37393c",
+            "$type": "color"
+          },
+          "950": {
+            "$value": "#1e1f21",
+            "$type": "color"
+          }
+        }
+      }
+    },
+    "spacing": {
+      "s0": {
+        "$value": "2px",
+        "$type": "dimension"
+      },
+      "s1": {
+        "$value": "3px",
+        "$type": "dimension"
+      },
+      "s2": {
+        "$value": "4px",
+        "$type": "dimension"
+      },
+      "s3": {
+        "$value": "5px",
+        "$type": "dimension"
+      },
+      "s4": {
+        "$value": "6px",
+        "$type": "dimension"
+      },
+      "s5": {
+        "$value": "7px",
+        "$type": "dimension"
+      },
+      "s6": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "s7": {
+        "$value": "9px",
+        "$type": "dimension"
+      },
+      "s8": {
+        "$value": "10px",
+        "$type": "dimension"
+      },
+      "s9": {
+        "$value": "11px",
+        "$type": "dimension"
+      },
+      "s10": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "s11": {
+        "$value": "13px",
+        "$type": "dimension"
+      },
+      "s12": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "s13": {
+        "$value": "15px",
+        "$type": "dimension"
+      },
+      "s14": {
+        "$value": "17px",
+        "$type": "dimension"
+      },
+      "s15": {
+        "$value": "18px",
+        "$type": "dimension"
+      }
+    },
+    "radius": {
+      "r0": {
+        "$value": "1px",
+        "$type": "dimension"
+      },
+      "r1": {
+        "$value": "4px",
+        "$type": "dimension"
+      },
+      "r2": {
+        "$value": "7px",
+        "$type": "dimension"
+      },
+      "r3": {
+        "$value": "10px",
+        "$type": "dimension"
+      },
+      "r4": {
+        "$value": "13px",
+        "$type": "dimension"
+      },
+      "r5": {
+        "$value": "18px",
+        "$type": "dimension"
+      },
+      "r6": {
+        "$value": "22px",
+        "$type": "dimension"
+      },
+      "r7": {
+        "$value": "27px",
+        "$type": "dimension"
+      },
+      "r8": {
+        "$value": "32px",
+        "$type": "dimension"
+      },
+      "r9": {
+        "$value": "50px",
+        "$type": "dimension"
+      },
+      "r10": {
+        "$value": "999px",
+        "$type": "dimension"
+      },
+      "r11": {
+        "$value": "12787px",
+        "$type": "dimension"
+      }
+    },
+    "shadow": {
+      "sh0": {
+        "$value": "rgba(0, 0, 0, 0) 0px 0px 0px 6.6px",
+        "$type": "shadow"
+      },
+      "sh1": {
+        "$value": "rgba(0, 0, 0, 0.25) 0px 0px 0px 0.768px inset",
+        "$type": "shadow"
+      },
+      "sh2": {
+        "$value": "rgba(27, 166, 224, 0.5) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh3": {
+        "$value": "rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh4": {
+        "$value": "rgba(255, 255, 255, 0.09) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh5": {
+        "$value": "rgba(255, 255, 255, 0.035) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh6": {
+        "$value": "rgba(52, 228, 201, 0.03) 0px 0px 0px 11.237px",
+        "$type": "shadow"
+      },
+      "sh7": {
+        "$value": "rgba(255, 255, 255, 0.07) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh8": {
+        "$value": "rgba(0, 0, 0, 0.25) 0px 0px 0px 0.731429px inset",
+        "$type": "shadow"
+      },
+      "sh9": {
+        "$value": "rgb(166, 126, 245) 0px 0px 0px 1.46286px inset",
+        "$type": "shadow"
+      },
+      "sh10": {
+        "$value": "rgba(255, 255, 255, 0.12) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh11": {
+        "$value": "rgba(255, 255, 255, 0.06) 0px 0px 0px 1px",
+        "$type": "shadow"
+      },
+      "sh12": {
+        "$value": "rgba(255, 255, 255, 0.16) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh13": {
+        "$value": "rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh14": {
+        "$value": "rgba(255, 255, 255, 0.08) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh15": {
+        "$value": "rgba(52, 228, 201, 0.55) 0px 0px 0px 0px",
+        "$type": "shadow"
+      },
+      "sh16": {
+        "$value": "rgba(0, 0, 0, 0.25) 0px 0px 0px 0.50688px inset",
+        "$type": "shadow"
+      },
+      "sh17": {
+        "$value": "rgb(13, 16, 25) 0px 0px 0px 1.12358px",
+        "$type": "shadow"
+      },
+      "sh18": {
+        "$value": "rgba(0, 0, 0, 0.25) 0px 0px 0px 0.55296px inset",
+        "$type": "shadow"
+      },
+      "sh19": {
+        "$value": "rgb(13, 16, 25) 0px 0px 0px 1.22573px",
+        "$type": "shadow"
+      },
+      "sh20": {
+        "$value": "rgba(0, 0, 0, 0.25) 0px 0px 0px 0.384px inset",
+        "$type": "shadow"
+      },
+      "sh21": {
+        "$value": "rgb(13, 16, 25) 0px 0px 0px 0.8512px",
+        "$type": "shadow"
+      },
+      "sh22": {
+        "$value": "rgba(52, 228, 201, 0.55) 0px 0px 0px 1.536px",
+        "$type": "shadow"
+      },
+      "sh23": {
+        "$value": "rgba(255, 164, 72, 0.3) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh24": {
+        "$value": "rgba(52, 228, 201, 0.32) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh25": {
+        "$value": "rgba(52, 228, 201, 0.3) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh26": {
+        "$value": "rgb(27, 166, 224) 0px 0px 0px 1.29024px inset",
+        "$type": "shadow"
+      },
+      "sh27": {
+        "$value": "rgba(255, 255, 255, 0.3) 0px 0px 0px 1.29024px inset",
+        "$type": "shadow"
+      },
+      "sh28": {
+        "$value": "rgb(218, 221, 227) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh29": {
+        "$value": "rgb(27, 166, 224) 0px 0px 0px 1.8432px",
+        "$type": "shadow"
+      },
+      "sh30": {
+        "$value": "rgba(27, 166, 224, 0.7) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh31": {
+        "$value": "color(srgb 0.72549 0.54902 1 / 0.26) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh32": {
+        "$value": "rgb(185, 140, 255) 0px 0px 0px 1.8432px",
+        "$type": "shadow"
+      },
+      "sh33": {
+        "$value": "rgb(91, 141, 255) 0px 0px 0px 1.8432px",
+        "$type": "shadow"
+      },
+      "sh34": {
+        "$value": "rgba(245, 177, 61, 0.3) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh35": {
+        "$value": "rgba(62, 207, 142, 0.18) 0px 0px 0px 2.304px",
+        "$type": "shadow"
+      },
+      "sh36": {
+        "$value": "rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh37": {
+        "$value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "$type": "shadow"
+      },
+      "sh38": {
+        "$value": "rgba(27, 166, 224, 0.22) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh39": {
+        "$value": "rgba(255, 255, 255, 0.07) 0px 0px 0px 1px",
+        "$type": "shadow"
+      },
+      "sh40": {
+        "$value": "rgba(255, 255, 255, 0.28) 0px 0px 0px 1.408px inset",
+        "$type": "shadow"
+      },
+      "sh41": {
+        "$value": "rgba(255, 255, 255, 0.35) 0px 0px 0px 0.64px inset",
+        "$type": "shadow"
+      },
+      "sh42": {
+        "$value": "rgba(0, 0, 0, 0.25) 0px 0px 0px 0.64px inset",
+        "$type": "shadow"
+      },
+      "sh43": {
+        "$value": "rgba(143, 155, 255, 0.18) 0px 0px 0px 2.66667px",
+        "$type": "shadow"
+      },
+      "sh44": {
+        "$value": "color(srgb 0 0.705882 1 / 0.5) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh45": {
+        "$value": "color(srgb 0.898039 0.898039 0.905882 / 0.15) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh46": {
+        "$value": "color(srgb 0.898039 0.898039 0.905882 / 0.1) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      },
+      "sh47": {
+        "$value": "color(srgb 0.898039 0.898039 0.905882 / 0.15) 0px 0px 0px 1px inset, color(srgb 0 0.705882 1 / 0.3) 0px 0px 0px 1.57248px",
+        "$type": "shadow"
+      },
+      "sh48": {
+        "$value": "rgb(0, 180, 255) 0px 0px 0px 1.536px inset, color(srgb 0 0.705882 1 / 0.16) 0px 0px 0px 3.2px",
+        "$type": "shadow"
+      },
+      "sh49": {
+        "$value": "rgba(0, 0, 0, 0.55) 0px 0.768px 0px 0px",
+        "$type": "shadow"
+      },
+      "sh50": {
+        "$value": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset",
+        "$type": "shadow"
+      },
+      "sh51": {
+        "$value": "rgba(255, 255, 255, 0.05) 0px -1px 0px 0px inset",
+        "$type": "shadow"
+      },
+      "sh52": {
+        "$value": "rgba(255, 255, 255, 0.1) 0px -1px 0px 0px inset",
+        "$type": "shadow"
+      },
+      "sh53": {
+        "$value": "color(srgb 0.72549 0.54902 1 / 0.3) 1px 0px 0px 0px inset",
+        "$type": "shadow"
+      },
+      "sh54": {
+        "$value": "rgba(255, 255, 255, 0.07) 0px 1px 0px 0px inset",
+        "$type": "shadow"
+      },
+      "sh55": {
+        "$value": "rgba(255, 255, 255, 0.05) 0px 1px 0px 0px inset",
+        "$type": "shadow"
+      },
+      "sh56": {
+        "$value": "rgba(255, 255, 255, 0.06) 0px -1px 0px 0px inset",
+        "$type": "shadow"
+      },
+      "sh57": {
+        "$value": "color(srgb 0.898039 0.898039 0.905882 / 0.06) 0px -1px 0px 0px inset",
+        "$type": "shadow"
+      },
+      "sh58": {
+        "$value": "color(srgb 0.898039 0.898039 0.905882 / 0.1) -1px 0px 0px 0px inset",
+        "$type": "shadow"
+      },
+      "sh59": {
+        "$value": "color(srgb 0.898039 0.898039 0.905882 / 0.06) 0px 1px 0px 0px inset",
+        "$type": "shadow"
+      },
+      "sh60": {
+        "$value": "rgb(27, 166, 224) 1.84648px 0px 0px 0px inset",
+        "$type": "shadow"
+      },
+      "sh61": {
+        "$value": "rgba(255, 255, 255, 0.14) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.5) 0px 3.072px 0px 0px",
+        "$type": "shadow"
+      },
+      "sh62": {
+        "$value": "rgba(255, 255, 255, 0.2) 0px 1px 0px 0px inset, rgba(27, 166, 224, 0.35) 0px 1px 3px 0px",
+        "$type": "shadow"
+      },
+      "sh63": {
+        "$value": "rgba(255, 255, 255, 0.6) 0px 0px 6.4px 0px",
+        "$type": "shadow"
+      },
+      "sh64": {
+        "$value": "rgb(52, 228, 201) 0px 0px 7.31429px 0px",
+        "$type": "shadow"
+      },
+      "sh65": {
+        "$value": "rgb(143, 155, 255) 0px 0px 7.31429px 0px",
+        "$type": "shadow"
+      },
+      "sh66": {
+        "$value": "rgb(229, 138, 214) 0px 0px 7.31429px 0px",
+        "$type": "shadow"
+      },
+      "sh67": {
+        "$value": "rgb(0, 180, 255) 0px 0px 8px 0px",
+        "$type": "shadow"
+      },
+      "sh68": {
+        "$value": "rgba(52, 228, 201, 0.7) 0px 0px 8.58667px 0px",
+        "$type": "shadow"
+      },
+      "sh69": {
+        "$value": "rgba(255, 255, 255, 0.22) 0px 0px 0px 0.512px inset, rgba(0, 0, 0, 0.3) 0px 2.56px 7.68px 0px",
+        "$type": "shadow"
+      },
+      "sh70": {
+        "$value": "rgba(0, 0, 0, 0.55) 0px 0px 0px 0.512px, rgba(255, 255, 255, 0.12) 0px 0px 0px 0.512px inset, rgba(0, 0, 0, 0.5) 0px 3.84px 11.52px 0px",
+        "$type": "shadow"
+      },
+      "sh71": {
+        "$value": "rgba(255, 255, 255, 0.16) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.7) 0px 5.33333px 10.6667px -4.26667px",
+        "$type": "shadow"
+      },
+      "sh72": {
+        "$value": "rgba(0, 0, 0, 0.45) 0px 3.84px 12.8px 0px",
+        "$type": "shadow"
+      },
+      "sh73": {
+        "$value": "rgba(255, 255, 255, 0.14) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.7) 0px 6.09524px 12.1905px -4.87619px",
+        "$type": "shadow"
+      },
+      "sh74": {
+        "$value": "rgba(0, 0, 0, 0.7) 0px 4.1984px 14.6944px -4.1984px",
+        "$type": "shadow"
+      },
+      "sh75": {
+        "$value": "rgba(255, 255, 255, 0.14) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.7) 0px 6.4px 12.8px -5.12px",
+        "$type": "shadow"
+      },
+      "sh76": {
+        "$value": "rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.1) 0px -1px 0px 0px inset, rgba(143, 155, 255, 0.3) 0px 0px 19.5048px -4.87619px",
+        "$type": "shadow"
+      },
+      "sh77": {
+        "$value": "rgba(255, 122, 133, 0.55) 0px 0px 0px 1px inset, rgba(255, 122, 133, 0.55) 0px 0px 19.5048px -2.4381px",
+        "$type": "shadow"
+      },
+      "sh78": {
+        "$value": "rgba(255, 255, 255, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.8) 0px 9.26476px 18.5295px -6.94857px",
+        "$type": "shadow"
+      },
+      "sh79": {
+        "$value": "color(srgb 0.898039 0.898039 0.905882 / 0.1) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.6) 0px 7.68px 20.48px -7.68px",
+        "$type": "shadow"
+      },
+      "sh80": {
+        "$value": "rgba(52, 228, 201, 0.35) 0px 0px 0px 1px, rgba(0, 0, 0, 0.8) 0px 11.264px 28.16px -8.448px",
+        "$type": "shadow"
+      },
+      "sh81": {
+        "$value": "rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.7) 0px -15.36px 25.6px -12.8px",
+        "$type": "shadow"
+      },
+      "sh82": {
+        "$value": "rgba(255, 255, 255, 0.12) 0px 0px 0px 1px, rgba(0, 0, 0, 0.8) 0px 12.1905px 30.4762px -9.75238px",
+        "$type": "shadow"
+      },
+      "sh83": {
+        "$value": "rgba(52, 228, 201, 0.35) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.8) 0px 12.8px 30.72px -7.68px",
+        "$type": "shadow"
+      },
+      "sh84": {
+        "$value": "rgba(0, 0, 0, 0.7) 0px 12.8px 30.72px -7.68px",
+        "$type": "shadow"
+      },
+      "sh85": {
+        "$value": "rgba(255, 255, 255, 0.22) 0px 0px 0px 1px inset, rgba(52, 228, 201, 0.6) 0px 12px 32px -12px",
+        "$type": "shadow"
+      },
+      "sh86": {
+        "$value": "rgba(255, 255, 255, 0.12) 0px 0px 0px 1px, rgba(0, 0, 0, 0.8) 0px 12.8px 32px -10.24px",
+        "$type": "shadow"
+      },
+      "sh87": {
+        "$value": "rgba(255, 255, 255, 0.14) 0px 0px 0px 1px, rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.85) 0px 12.8px 32px -8.53333px",
+        "$type": "shadow"
+      },
+      "sh88": {
+        "$value": "rgba(255, 255, 255, 0.09) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.75) 0px 15.8269px 39.5674px -7.91347px",
+        "$type": "shadow"
+      },
+      "sh89": {
+        "$value": "rgba(255, 255, 255, 0.16) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.8) 0px 19.2px 38.4px -12.8px",
+        "$type": "shadow"
+      },
+      "sh90": {
+        "$value": "color(srgb 0.898039 0.898039 0.905882 / 0.1) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.6) -19.2px 0px 38.4px -12.8px",
+        "$type": "shadow"
+      },
+      "sh91": {
+        "$value": "rgba(255, 255, 255, 0.14) 0px 0px 0px 1px, rgba(0, 0, 0, 0.9) 0px 19.0171px 41.2038px -12.6781px",
+        "$type": "shadow"
+      },
+      "sh92": {
+        "$value": "rgba(255, 255, 255, 0.14) 0px 0px 0px 1px, rgba(0, 0, 0, 0.6) 0px 0px 0px 1px, rgba(255, 255, 255, 0.08) 0px 0px 39.68px -9.6px, rgba(0, 0, 0, 0.62) 0px 17.28px 47.36px -11.52px",
+        "$type": "shadow"
+      },
+      "sh93": {
+        "$value": "rgba(255, 255, 255, 0.1) 0px 0px 0px 1px, rgba(255, 255, 255, 0.05) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.9) 0px 21.9429px 48.7619px -12.1905px",
+        "$type": "shadow"
+      },
+      "sh94": {
+        "$value": "rgba(255, 255, 255, 0.1) 0px 0px 0px 1px, rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(52, 228, 201, 0.3) 0px 0px 36.5714px -12.1905px, rgba(0, 0, 0, 0.85) 0px 24.381px 48.7619px -12.1905px",
+        "$type": "shadow"
+      },
+      "sh95": {
+        "$value": "color(srgb 0.898039 0.898039 0.905882 / 0.1) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.75) 0px 25.6px 51.2px -12.8px",
+        "$type": "shadow"
+      },
+      "sh96": {
+        "$value": "rgba(255, 255, 255, 0.16) 0px 0px 0px 1px, rgba(0, 0, 0, 0.85) 0px 26.6667px 53.3333px -16px",
+        "$type": "shadow"
+      },
+      "sh97": {
+        "$value": "rgba(255, 255, 255, 0.09) 0px 0px 0px 1px, rgba(255, 255, 255, 0.05) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.9) 0px 24px 60px -24px",
+        "$type": "shadow"
+      },
+      "sh98": {
+        "$value": "rgba(255, 255, 255, 0.3) 0px 0px 0px 0.768px inset, rgba(0, 0, 0, 0.9) 0px 30.72px 57.6px -12.8px",
+        "$type": "shadow"
+      },
+      "sh99": {
+        "$value": "rgba(255, 255, 255, 0.1) 0px 0px 0px 1px, rgba(52, 228, 201, 0.35) 0px 0px 59.52px -11.904px, rgba(0, 0, 0, 0.85) 0px 31.744px 59.52px -19.84px",
+        "$type": "shadow"
+      },
+      "sh100": {
+        "$value": "rgba(255, 255, 255, 0.09) 0px 0px 0px 1px, rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.9) 0px 27.648px 64.512px -13.824px",
+        "$type": "shadow"
+      },
+      "sh101": {
+        "$value": "rgba(255, 255, 255, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.85) 0px 30.72px 64px -12.8px",
+        "$type": "shadow"
+      },
+      "sh102": {
+        "$value": "rgba(255, 255, 255, 0.09) 0px 0px 0px 1px, rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.9) 0px 32px 74.6667px -16px",
+        "$type": "shadow"
+      },
+      "sh103": {
+        "$value": "rgba(255, 255, 255, 0.09) 0px 0px 0px 1px, rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.9) 0px 36.5714px 85.3333px -18.2857px",
+        "$type": "shadow"
+      },
+      "sh104": {
+        "$value": "rgba(255, 255, 255, 0.09) 0px 0px 0px 1px, rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.9) 0px 38.4px 89.6px -19.2px",
+        "$type": "shadow"
+      }
+    },
+    "fontFamily": {
+      "f0": {
+        "$value": "Geist",
+        "$type": "fontFamily"
+      },
+      "f1": {
+        "$value": "Instrument Sans",
+        "$type": "fontFamily"
+      },
+      "f2": {
+        "$value": "Ioskeley Mono Term",
+        "$type": "fontFamily"
+      }
+    },
+    "fontSize": {
+      "display": {
+        "$value": "112px",
+        "$type": "dimension"
+      },
+      "h1": {
+        "$value": "80.64px",
+        "$type": "dimension"
+      },
+      "h2": {
+        "$value": "42.24px",
+        "$type": "dimension"
+      },
+      "title-1": {
+        "$value": "30.08px",
+        "$type": "dimension"
+      },
+      "h4": {
+        "$value": "28.672px",
+        "$type": "dimension"
+      },
+      "title-2": {
+        "$value": "25.6px",
+        "$type": "dimension"
+      },
+      "title-3": {
+        "$value": "24.32px",
+        "$type": "dimension"
+      },
+      "title-4": {
+        "$value": "22px",
+        "$type": "dimension"
+      },
+      "title-5": {
+        "$value": "19.84px",
+        "$type": "dimension"
+      },
+      "title-6": {
+        "$value": "19px",
+        "$type": "dimension"
+      },
+      "title-7": {
+        "$value": "18.56px",
+        "$type": "dimension"
+      },
+      "title-8": {
+        "$value": "18px",
+        "$type": "dimension"
+      },
+      "h5": {
+        "$value": "17.4899px",
+        "$type": "dimension"
+      },
+      "title-9": {
+        "$value": "16.896px",
+        "$type": "dimension"
+      },
+      "title-10": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "title-11": {
+        "$value": "15.8476px",
+        "$type": "dimension"
+      },
+      "title-12": {
+        "$value": "15px",
+        "$type": "dimension"
+      },
+      "title-13": {
+        "$value": "14.72px",
+        "$type": "dimension"
+      },
+      "title-14": {
+        "$value": "14.3848px",
+        "$type": "dimension"
+      },
+      "title-15": {
+        "$value": "14.336px",
+        "$type": "dimension"
+      },
+      "title-16": {
+        "$value": "14.08px",
+        "$type": "dimension"
+      },
+      "title-17": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "title-18": {
+        "$value": "13.824px",
+        "$type": "dimension"
+      },
+      "title-19": {
+        "$value": "13.6192px",
+        "$type": "dimension"
+      },
+      "title-20": {
+        "$value": "13.5px",
+        "$type": "dimension"
+      },
+      "title-21": {
+        "$value": "13.4705px",
+        "$type": "dimension"
+      },
+      "title-22": {
+        "$value": "13.44px",
+        "$type": "dimension"
+      },
+      "title-23": {
+        "$value": "13.248px",
+        "$type": "dimension"
+      },
+      "title-24": {
+        "$value": "13.1891px",
+        "$type": "dimension"
+      },
+      "title-25": {
+        "$value": "13.1657px",
+        "$type": "dimension"
+      },
+      "title-26": {
+        "$value": "13.056px",
+        "$type": "dimension"
+      },
+      "title-27": {
+        "$value": "13px",
+        "$type": "dimension"
+      },
+      "title-28": {
+        "$value": "12.9px",
+        "$type": "dimension"
+      },
+      "title-29": {
+        "$value": "12.8742px",
+        "$type": "dimension"
+      },
+      "title-30": {
+        "$value": "12.8px",
+        "$type": "dimension"
+      },
+      "title-31": {
+        "$value": "12.6157px",
+        "$type": "dimension"
+      },
+      "title-32": {
+        "$value": "12.544px",
+        "$type": "dimension"
+      },
+      "title-33": {
+        "$value": "12.4343px",
+        "$type": "dimension"
+      },
+      "title-34": {
+        "$value": "12.4032px",
+        "$type": "dimension"
+      },
+      "title-35": {
+        "$value": "12.2667px",
+        "$type": "dimension"
+      },
+      "title-36": {
+        "$value": "12.1905px",
+        "$type": "dimension"
+      },
+      "title-37": {
+        "$value": "12.16px",
+        "$type": "dimension"
+      },
+      "title-38": {
+        "$value": "12.032px",
+        "$type": "dimension"
+      },
+      "title-39": {
+        "$value": "12.0115px",
+        "$type": "dimension"
+      },
+      "title-40": {
+        "$value": "11.8886px",
+        "$type": "dimension"
+      },
+      "title-41": {
+        "$value": "11.8491px",
+        "$type": "dimension"
+      },
+      "title-42": {
+        "$value": "11.776px",
+        "$type": "dimension"
+      },
+      "title-43": {
+        "$value": "11.581px",
+        "$type": "dimension"
+      },
+      "title-44": {
+        "$value": "11.52px",
+        "$type": "dimension"
+      },
+      "title-45": {
+        "$value": "11.4893px",
+        "$type": "dimension"
+      },
+      "title-46": {
+        "$value": "11.424px",
+        "$type": "dimension"
+      },
+      "title-47": {
+        "$value": "11.264px",
+        "$type": "dimension"
+      },
+      "title-48": {
+        "$value": "11.2152px",
+        "$type": "dimension"
+      },
+      "title-49": {
+        "$value": "11.2px",
+        "$type": "dimension"
+      },
+      "title-50": {
+        "$value": "11.1909px",
+        "$type": "dimension"
+      },
+      "title-51": {
+        "$value": "11.0387px",
+        "$type": "dimension"
+      },
+      "title-52": {
+        "$value": "11.008px",
+        "$type": "dimension"
+      },
+      "title-53": {
+        "$value": "11px",
+        "$type": "dimension"
+      },
+      "title-54": {
+        "$value": "10.9714px",
+        "$type": "dimension"
+      },
+      "title-55": {
+        "$value": "10.944px",
+        "$type": "dimension"
+      },
+      "title-56": {
+        "$value": "10.88px",
+        "$type": "dimension"
+      },
+      "title-57": {
+        "$value": "10.7959px",
+        "$type": "dimension"
+      },
+      "title-58": {
+        "$value": "10.7008px",
+        "$type": "dimension"
+      },
+      "title-59": {
+        "$value": "10.6667px",
+        "$type": "dimension"
+      },
+      "title-60": {
+        "$value": "10.5px",
+        "$type": "dimension"
+      },
+      "title-61": {
+        "$value": "10.496px",
+        "$type": "dimension"
+      },
+      "title-62": {
+        "$value": "10.4838px",
+        "$type": "dimension"
+      },
+      "title-63": {
+        "$value": "10.4832px",
+        "$type": "dimension"
+      },
+      "title-64": {
+        "$value": "10.368px",
+        "$type": "dimension"
+      },
+      "title-65": {
+        "$value": "10.3619px",
+        "$type": "dimension"
+      },
+      "body": {
+        "$value": "10.24px",
+        "$type": "dimension"
+      },
+      "body-sm": {
+        "$value": "10.1376px",
+        "$type": "dimension"
+      },
+      "micro": {
+        "$value": "10.0937px",
+        "$type": "dimension"
+      },
+      "sm-3": {
+        "$value": "10.0096px",
+        "$type": "dimension"
+      },
+      "sm-4": {
+        "$value": "10px",
+        "$type": "dimension"
+      },
+      "sm-5": {
+        "$value": "9.99619px",
+        "$type": "dimension"
+      },
+      "sm-6": {
+        "$value": "9.984px",
+        "$type": "dimension"
+      },
+      "sm-7": {
+        "$value": "9.95328px",
+        "$type": "dimension"
+      },
+      "sm-8": {
+        "$value": "9.87429px",
+        "$type": "dimension"
+      },
+      "sm-9": {
+        "$value": "9.792px",
+        "$type": "dimension"
+      },
+      "sm-10": {
+        "$value": "9.75995px",
+        "$type": "dimension"
+      },
+      "sm-11": {
+        "$value": "9.75238px",
+        "$type": "dimension"
+      },
+      "sm-12": {
+        "$value": "9.728px",
+        "$type": "dimension"
+      },
+      "sm-13": {
+        "$value": "9.6768px",
+        "$type": "dimension"
+      },
+      "sm-14": {
+        "$value": "9.6px",
+        "$type": "dimension"
+      },
+      "sm-15": {
+        "$value": "9.5744px",
+        "$type": "dimension"
+      },
+      "sm-16": {
+        "$value": "9.53295px",
+        "$type": "dimension"
+      },
+      "sm-17": {
+        "$value": "9.50857px",
+        "$type": "dimension"
+      },
+      "sm-18": {
+        "$value": "9.4848px",
+        "$type": "dimension"
+      },
+      "sm-19": {
+        "$value": "9.43543px",
+        "$type": "dimension"
+      },
+      "sm-20": {
+        "$value": "9.32571px",
+        "$type": "dimension"
+      },
+      "sm-21": {
+        "$value": "9.216px",
+        "$type": "dimension"
+      },
+      "sm-22": {
+        "$value": "9.12384px",
+        "$type": "dimension"
+      },
+      "sm-23": {
+        "$value": "9.0112px",
+        "$type": "dimension"
+      },
+      "sm-24": {
+        "$value": "8.8704px",
+        "$type": "dimension"
+      },
+      "sm-25": {
+        "$value": "8.77714px",
+        "$type": "dimension"
+      },
+      "sm-26": {
+        "$value": "8.7552px",
+        "$type": "dimension"
+      },
+      "sm-27": {
+        "$value": "8.704px",
+        "$type": "dimension"
+      },
+      "sm-28": {
+        "$value": "8.512px",
+        "$type": "dimension"
+      },
+      "sm-29": {
+        "$value": "8.448px",
+        "$type": "dimension"
+      },
+      "sm-30": {
+        "$value": "8.32px",
+        "$type": "dimension"
+      },
+      "sm-31": {
+        "$value": "7.04px",
+        "$type": "dimension"
+      },
+      "sm-32": {
+        "$value": "6.912px",
+        "$type": "dimension"
+      },
+      "sm-33": {
+        "$value": "6.72px",
+        "$type": "dimension"
+      },
+      "sm-34": {
+        "$value": "6.4512px",
+        "$type": "dimension"
+      },
+      "sm-35": {
+        "$value": "6.4px",
+        "$type": "dimension"
+      },
+      "sm-36": {
+        "$value": "5.9136px",
+        "$type": "dimension"
+      },
+      "sm-37": {
+        "$value": "4.48px",
+        "$type": "dimension"
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "action": {
+        "primary": {
+          "$value": "{primitive.color.brand.primary}",
+          "$type": "color"
+        },
+        "onPrimary": {
+          "$value": "#000000",
+          "$type": "color"
+        }
+      },
+      "surface": {
+        "default": {
+          "$value": "{primitive.color.background.bg0}",
+          "$type": "color"
+        },
+        "page": {
+          "$value": "#000000",
+          "$type": "color"
+        },
+        "onPage": {
+          "$value": "#f5f6f8",
+          "$type": "color"
+        },
+        "raised": {
+          "$value": "#0b0e16",
+          "$type": "color"
+        },
+        "onRaised": {
+          "$value": "#f5f6f8",
+          "$type": "color"
+        }
+      },
+      "text": {
+        "body": {
+          "$value": "{primitive.color.text.text0}",
+          "$type": "color"
+        }
+      }
+    },
+    "typography": {
+      "body": {
+        "$value": {
+          "fontFamily": "Geist",
+          "fontSize": "10.24px",
+          "fontWeight": "400",
+          "lineHeight": "16.384px"
+        },
+        "$type": "typography"
+      },
+      "heading": {
+        "$value": {
+          "fontFamily": "Geist",
+          "fontSize": "80.64px",
+          "fontWeight": "500",
+          "lineHeight": "78.2208px"
+        },
+        "$type": "typography"
+      }
+    },
+    "radius": {
+      "control": {
+        "$value": "{primitive.radius.r0}",
+        "$type": "dimension"
+      }
+    },
+    "shadow": {
+      "elevated": {
+        "$value": "{primitive.shadow.sh52}",
+        "$type": "shadow"
+      }
+    }
+  }
+}

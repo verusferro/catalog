@@ -1,0 +1,46 @@
+{
+  "tone": "friendly",
+  "pronoun": "we→you",
+  "headingStyle": "Title Case",
+  "headingLengthClass": "balanced",
+  "ctaVerbs": [
+    {
+      "value": "patch",
+      "count": 1
+    },
+    {
+      "value": "replace",
+      "count": 1
+    },
+    {
+      "value": "hashline",
+      "count": 1
+    }
+  ],
+  "buttonPatterns": [
+    {
+      "value": "δ patch",
+      "count": 1
+    },
+    {
+      "value": "δ replace",
+      "count": 1
+    },
+    {
+      "value": "hashline %",
+      "count": 1
+    }
+  ],
+  "sampleHeadings": [
+    "We improved 15 LLMs at coding in one afternoon. Only the harness changed.",
+    "The Wrong Question",
+    "Edit Tool!",
+    "Hashline!",
+    "The Benchmark",
+    "We improved 15 LLMs at coding in one afternoon. Only the harness changed."
+  ],
+  "stats": {
+    "buttons": 3,
+    "headings": 6
+  }
+}

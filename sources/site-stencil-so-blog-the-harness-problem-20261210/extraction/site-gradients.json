@@ -1,0 +1,80 @@
+{
+  "$schema": "https://designlang.app/schemas/gradients.json",
+  "source": "https://stencil.so/blog/the-harness-problem",
+  "generated": "2026-12-10T23:15:21.541Z",
+  "count": 3,
+  "gradients": [
+    {
+      "raw": "conic-gradient(rgba(68, 207, 255, 0.25) 90deg, rgba(0, 0, 0, 0) 90deg, rgba(0, 0, 0, 0) 180deg, rgba(68, 207, 255, 0.25) 180deg, rgba(68, 207, 255, 0.25) 270deg, rgba(0, 0, 0, 0) 270deg)",
+      "type": "conic",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgba(68, 207, 255, 0.25) 90deg",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0) 90deg",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0) 180deg",
+          "position": null
+        },
+        {
+          "color": "rgba(68, 207, 255, 0.25) 180deg",
+          "position": null
+        },
+        {
+          "color": "rgba(68, 207, 255, 0.25) 270deg",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0) 270deg",
+          "position": null
+        }
+      ],
+      "classification": "complex"
+    },
+    {
+      "raw": "linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, rgba(0, 0, 0, 0) 1px)",
+      "type": "linear",
+      "direction": "to right",
+      "stops": [
+        {
+          "color": "rgba(255, 255, 255, 0.06)",
+          "position": "1px"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "1px"
+        }
+      ],
+      "classification": "brand"
+    },
+    {
+      "raw": "repeating-linear-gradient(to right, rgba(255, 255, 255, 0.09) 0px, rgba(255, 255, 255, 0.09) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 50px)",
+      "type": "repeating-linear",
+      "direction": "to right",
+      "stops": [
+        {
+          "color": "rgba(255, 255, 255, 0.09)",
+          "position": "0px"
+        },
+        {
+          "color": "rgba(255, 255, 255, 0.09)",
+          "position": "1px"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "1px"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "50px"
+        }
+      ],
+      "classification": "bold"
+    }
+  ]
+}

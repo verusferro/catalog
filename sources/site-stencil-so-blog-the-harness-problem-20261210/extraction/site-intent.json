@@ -1,0 +1,202 @@
+{
+  "pageIntent": {
+    "type": "blog-post",
+    "confidence": 1,
+    "path": "/blog/the-harness-problem",
+    "title": "We improved 15 LLMs at coding in one afternoon. Only the harness changed. · Stencil",
+    "description": "Across 16 coding models, hashline’s content-hash line anchors beat patch for 14 models; the weakest models gained the most.",
+    "signals": [
+      {
+        "kind": "url",
+        "type": "blog-post",
+        "weight": 0.9
+      },
+      {
+        "kind": "url",
+        "type": "blog",
+        "weight": 0.85
+      },
+      {
+        "kind": "meta",
+        "type": "blog-post",
+        "weight": 0.6,
+        "detail": "og:type=article"
+      }
+    ],
+    "alternates": [
+      {
+        "type": "blog",
+        "score": 0.85
+      }
+    ],
+    "needsSmart": false
+  },
+  "sectionRoles": {
+    "sections": [
+      {
+        "index": 0,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": null,
+        "bounds": {
+          "x": 32.5,
+          "y": 0,
+          "w": 1200,
+          "h": 58.59375
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "Stencil\nBLOG\nABOUT"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 1,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 64.5,
+          "y": 0,
+          "w": 1136,
+          "h": 58.59375
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "Stencil\nBLOG\nABOUT"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 2,
+        "tag": "main",
+        "role": "comparison",
+        "subrole": null,
+        "confidence": 0.7,
+        "heading": "We improved 15 LLMs at coding in one afternoon. Only the harness changed.",
+        "bounds": {
+          "x": 32.5,
+          "y": 58.59375,
+          "w": 1200,
+          "h": 6639.984375
+        },
+        "buttonCount": 4,
+        "cardCount": 14,
+        "slots": {
+          "heading": "We improved 15 LLMs at coding in one afternoon. Only the harness changed.",
+          "subheadings": [
+            "The Wrong Question",
+            "Edit Tool!",
+            "Hashline!",
+            "The Benchmark"
+          ],
+          "ctaCount": 4,
+          "lede": "RESEARCH"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 3,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "We improved 15 LLMs at coding in one afternoon. Only the harness changed.",
+        "bounds": {
+          "x": 64.5,
+          "y": 154.59375,
+          "w": 760,
+          "h": 299.234375
+        },
+        "buttonCount": 1,
+        "cardCount": 4,
+        "slots": {
+          "heading": "We improved 15 LLMs at coding in one afternoon. Only the harness changed.",
+          "ctaCount": 1,
+          "lede": "RESEARCH"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 4,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 936.5,
+          "y": 140,
+          "w": 300,
+          "h": 233.21875
+        },
+        "buttonCount": 0,
+        "cardCount": 6,
+        "slots": {
+          "lede": "ON THIS PAGE"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 5,
+        "tag": "footer",
+        "role": "footer",
+        "subrole": null,
+        "confidence": 0.95,
+        "heading": null,
+        "bounds": {
+          "x": 32.5,
+          "y": 6698.578125,
+          "w": 1200,
+          "h": 49
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "© 2026 STENCIL LABS, INC.\nTERMS\nPRIVACY"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 6,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 646.703125,
+          "y": 6715.578125,
+          "w": 97.609375,
+          "h": 16
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "TERMS\nPRIVACY"
+        },
+        "needsSmart": false
+      }
+    ],
+    "counts": {
+      "nav": 5,
+      "comparison": 1,
+      "footer": 1
+    },
+    "readingOrder": [
+      "nav",
+      "nav",
+      "comparison",
+      "nav",
+      "nav",
+      "footer",
+      "nav"
+    ]
+  }
+}

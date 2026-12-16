@@ -1,0 +1,198 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "primary",
+          "color": "#d6004e",
+          "name": "Primary"
+        },
+        {
+          "slug": "secondary",
+          "color": "#43001d",
+          "name": "Secondary"
+        },
+        {
+          "slug": "accent",
+          "color": "#e8ef00",
+          "name": "Accent"
+        },
+        {
+          "slug": "neutral-1",
+          "color": "#ffffff",
+          "name": "Neutral 1"
+        },
+        {
+          "slug": "neutral-2",
+          "color": "#000000",
+          "name": "Neutral 2"
+        },
+        {
+          "slug": "bg-fff4ec",
+          "color": "#fff4ec",
+          "name": "Background #fff4ec"
+        },
+        {
+          "slug": "bg-ffeadd",
+          "color": "#ffeadd",
+          "name": "Background #ffeadd"
+        },
+        {
+          "slug": "bg-e6edbd",
+          "color": "#e6edbd",
+          "name": "Background #e6edbd"
+        }
+      ],
+      "gradients": [
+        {
+          "slug": "gradient-1",
+          "gradient": "radial-gradient(70vmax 34vmax at 100% -6%, rgb(230, 237, 189) 0px, rgb(230, 237, 189) 62%, rgba(0, 0, 0, 0) 62.4%)",
+          "name": "Gradient 1"
+        },
+        {
+          "slug": "gradient-2",
+          "gradient": "radial-gradient(88vmax 44vmax at 106% -10%, rgba(230, 237, 189, 0.5) 0px, rgba(230, 237, 189, 0.5) 66%, rgba(0, 0, 0, 0) 66.4%)",
+          "name": "Gradient 2"
+        },
+        {
+          "slug": "gradient-3",
+          "gradient": "radial-gradient(70vmax 46vmax at 10% 8%, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 28%, rgba(0, 0, 0, 0) 78%)",
+          "name": "Gradient 3"
+        },
+        {
+          "slug": "gradient-4",
+          "gradient": "linear-gradient(165deg, rgb(255, 244, 236), rgb(255, 234, 221) 62%)",
+          "name": "Gradient 4"
+        },
+        {
+          "slug": "gradient-5",
+          "gradient": "radial-gradient(circle at 50% 30%, rgb(255, 58, 114) 0px, rgb(255, 58, 114) 56%, rgb(217, 0, 76) 57%, rgb(217, 0, 76) 60%, rgba(0, 0, 0, 0) 61%)",
+          "name": "Gradient 5"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "Figtree Variable",
+          "slug": "figtree-variable",
+          "name": "Figtree Variable"
+        },
+        {
+          "fontFamily": "Bagel Fat One",
+          "slug": "bagel-fat-one",
+          "name": "Bagel Fat One"
+        },
+        {
+          "fontFamily": "JetBrains Mono Variable",
+          "slug": "jetbrains-mono-variable",
+          "name": "JetBrains Mono Variable"
+        }
+      ],
+      "fontSizes": [
+        {
+          "size": "84.48px",
+          "slug": "size-84.48",
+          "name": "84.48px"
+        },
+        {
+          "size": "69.12px",
+          "slug": "size-69.12",
+          "name": "69.12px"
+        },
+        {
+          "size": "33.28px",
+          "slug": "size-33.28",
+          "name": "33.28px"
+        },
+        {
+          "size": "20.48px",
+          "slug": "size-20.48",
+          "name": "20.48px"
+        },
+        {
+          "size": "19.2px",
+          "slug": "size-19.2",
+          "name": "19.2px"
+        },
+        {
+          "size": "18px",
+          "slug": "size-18",
+          "name": "18px"
+        },
+        {
+          "size": "17px",
+          "slug": "size-17",
+          "name": "17px"
+        },
+        {
+          "size": "16px",
+          "slug": "size-16",
+          "name": "16px"
+        }
+      ]
+    },
+    "spacing": {
+      "spacingSizes": [
+        {
+          "size": "2px",
+          "slug": "spacing-2",
+          "name": "2px"
+        },
+        {
+          "size": "6px",
+          "slug": "spacing-6",
+          "name": "6px"
+        },
+        {
+          "size": "7px",
+          "slug": "spacing-7",
+          "name": "7px"
+        },
+        {
+          "size": "8px",
+          "slug": "spacing-8",
+          "name": "8px"
+        },
+        {
+          "size": "10px",
+          "slug": "spacing-10",
+          "name": "10px"
+        },
+        {
+          "size": "11px",
+          "slug": "spacing-11",
+          "name": "11px"
+        },
+        {
+          "size": "14px",
+          "slug": "spacing-14",
+          "name": "14px"
+        },
+        {
+          "size": "16px",
+          "slug": "spacing-16",
+          "name": "16px"
+        }
+      ]
+    },
+    "layout": {
+      "contentSize": "100%",
+      "wideSize": "1400px"
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#fff4ec",
+      "text": "#d6004e"
+    },
+    "typography": {
+      "fontSize": "17px",
+      "lineHeight": "26.35px",
+      "fontFamily": "Figtree Variable"
+    },
+    "spacing": {}
+  }
+}

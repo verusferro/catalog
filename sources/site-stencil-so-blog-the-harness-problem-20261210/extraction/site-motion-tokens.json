@@ -1,0 +1,148 @@
+{
+  "$description": "Motion tokens extracted by designlang",
+  "duration": {
+    "xs": {
+      "$value": "150ms",
+      "$type": "duration",
+      "ms": 150,
+      "$extensions": {
+        "designlang.observed": true
+      }
+    },
+    "sm": {
+      "$value": "250ms",
+      "$type": "duration",
+      "ms": 250,
+      "$extensions": {
+        "designlang.observed": true
+      }
+    },
+    "xl": {
+      "$value": "800ms",
+      "$type": "duration",
+      "ms": 800
+    }
+  },
+  "easing": {
+    "ease-out-999": {
+      "$value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+      "$type": "cubicBezier",
+      "family": "ease-out"
+    }
+  },
+  "spring": {},
+  "$meta": {
+    "feel": "responsive",
+    "scrollLinked": true,
+    "runtime": {
+      "triggers": [
+        "hover",
+        "scroll"
+      ],
+      "observed": 22
+    }
+  },
+  "choreography": {},
+  "scroll": {
+    "reveal-1": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 250,
+      "easing": "ease",
+      "selector": "div > main > article > nav"
+    },
+    "parallax-2": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "parallax",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 250,
+      "easing": "ease",
+      "selector": "div > main > article > nav"
+    },
+    "reveal-3": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "background-color"
+      ],
+      "durationMs": 120,
+      "easing": "ease",
+      "selector": "article > nav > div:nth-of-type(1) > span:nth-of-type(1)"
+    },
+    "reveal-4": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "background-color"
+      ],
+      "durationMs": 120,
+      "easing": "ease",
+      "selector": "article > nav > div:nth-of-type(1) > span:nth-of-type(2)"
+    },
+    "reveal-5": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "color"
+      ],
+      "durationMs": 120,
+      "easing": "ease",
+      "selector": "div:nth-of-type(2) > ol > li:nth-of-type(1) > a"
+    },
+    "reveal-6": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "color"
+      ],
+      "durationMs": 120,
+      "easing": "ease",
+      "selector": "div:nth-of-type(2) > ol > li:nth-of-type(2) > a"
+    },
+    "reveal-7": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "background-color"
+      ],
+      "durationMs": 120,
+      "easing": "ease",
+      "selector": "article > nav > div:nth-of-type(1) > span:nth-of-type(3)"
+    },
+    "reveal-8": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "color"
+      ],
+      "durationMs": 120,
+      "easing": "ease",
+      "selector": "div:nth-of-type(2) > ol > li:nth-of-type(3) > a"
+    },
+    "reveal-9": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "background-color"
+      ],
+      "durationMs": 120,
+      "easing": "ease",
+      "selector": "article > nav > div:nth-of-type(1) > span:nth-of-type(4)"
+    },
+    "reveal-10": {
+      "$type": "designlang.scrollRecipe",
+      "kind": "reveal",
+      "properties": [
+        "color"
+      ],
+      "durationMs": 120,
+      "easing": "ease",
+      "selector": "div:nth-of-type(2) > ol > li:nth-of-type(4) > a"
+    }
+  }
+}

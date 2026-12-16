@@ -1,0 +1,19 @@
+Clone the design language of this blog-post page and build a fresh equivalent.
+Visual feel: mixed. Tone: neutral · Headings: Title Case
+Primary palette: #d5d7dc, #7b818e, #1f9fdc, #22242e, #5cc43a.
+Typography: [object Object], [object Object], [object Object].
+Corner radius vocabulary: 1, 4, 7, 10, 13, 18.
+Shadow vocabulary: rgba(0, 0, 0, 0) 0px 0px 0px 6.6px | rgba(0, 0, 0, 0.25) 0px 0px 0px 0.768px inset | rgba(27, 166, 224, 0.5) 0px 0px 0px 1px inset.
+Page structure:
+- testimonials — heading: "A neoterminal
+for the
+Electron-weary."
+- hero — heading: "A neoterminal
+for the
+Electron-weary."
+- testimonial — heading: "Diagrams, math, web pages. Faster than a TUI draws text."
+- comparison — heading: "Open anything. Never leave the terminal."
+- feature-grid — heading: "Every app you ⌘-Tab to, a block beside your shell."
+- testimonial — heading: "Up before the Dock icon finishes half a bounce."
+- testimonials — heading: "Four layouts, all the omp themes. Your prompt, drawn natively."
+- footer

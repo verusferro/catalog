@@ -1,0 +1,21 @@
+Build a blog-post page with this exact visual language.
+COLORS:
+  #f2f2f2
+  #000091
+  #000000
+  #0000f2
+  #ffffff
+FONTS: [object Object], [object Object], [object Object], [object Object]
+SPACING: 4, 5, 6, 7, 8, 10, 12, 13
+RADIUS: 2, 5, 50
+SHADOWS: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0 0 0.94902 / 0.15) 0px 1px 0px 0px | color(srgb 0 0 0.568627 / 0.12) 0px 1px 0px 0px, color(srgb 0 0 0.568627 / 0.07) 0px 1px 2px 0px | rgba(0, 0, 0, 0.15) 0px 0px 50px 0px
+MATERIAL LANGUAGE: flat
+VOICE: Tone: friendly · Headings: Title Case · CTA verbs: [object Object], [object Object], [object Object], [object Object], [object Object], [object Object]
+LIBRARY: Use plain Tailwind CSS without a component library.
+SECTIONS (in order):
+- testimonial — heading: "NOUS RESEARCH"
+- pricing
+- footer
+- footer
+- footer
+Use Tailwind. Match these tokens exactly. Keep the material language consistent.

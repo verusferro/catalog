@@ -1,0 +1,24 @@
+{
+  "tone": "neutral",
+  "pronoun": "you-only",
+  "headingStyle": "Title Case",
+  "headingLengthClass": "verbose",
+  "ctaVerbs": [],
+  "buttonPatterns": [],
+  "sampleHeadings": [
+    "A neoterminal\nfor the\nElectron-weary.",
+    "Quit it. Reboot it. You never lose work.",
+    "Desktop, iPhone, browser tab. One session, exactly the same.",
+    "Diagrams, math, web pages. Faster than a TUI draws text.",
+    "Open anything. Never leave the terminal.",
+    "A neoterminal\nfor the\nElectron-weary.",
+    "Quit it. Reboot it. You never lose work.",
+    "Quit it. Reboot it. You never lose work.",
+    "Desktop, iPhone, browser tab. One session, exactly the same.",
+    "Desktop, iPhone, browser tab. One session, exactly the same."
+  ],
+  "stats": {
+    "buttons": 0,
+    "headings": 22
+  }
+}

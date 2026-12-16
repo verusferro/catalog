@@ -1,0 +1,81 @@
+{
+  "library": "heroicons-solid",
+  "confidence": 0.55,
+  "alternates": [
+    {
+      "id": "material",
+      "score": 0.4
+    }
+  ],
+  "stats": {
+    "count": 9,
+    "strokeOnly": 0,
+    "fillOnly": 8,
+    "mixed": 0,
+    "avgStrokeWidth": 4.01,
+    "gridDistribution": {
+      "24": 8
+    },
+    "roundedCapsFraction": 0
+  },
+  "signals": [
+    "fillDominant",
+    "grid24"
+  ],
+  "icons": [
+    {
+      "class": "home_socialSymbolSVG__ZFBBw home_pfp__JVpY7",
+      "grid": null,
+      "strokeWidth": 4.014,
+      "style": "mixed"
+    },
+    {
+      "class": "home_socialSymbolSVG__ZFBBw",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "home_socialSymbolSVG__ZFBBw",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "home_socialSymbolSVG__ZFBBw",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "home_socialSymbolSVG__ZFBBw",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "home_socialSymbolSVG__ZFBBw",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "home_socialSymbolSVG__ZFBBw",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "home_socialSymbolSVG__ZFBBw",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "home_socialSymbolSVG__ZFBBw",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    }
+  ]
+}

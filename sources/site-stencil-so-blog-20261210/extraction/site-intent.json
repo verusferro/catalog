@@ -1,0 +1,162 @@
+{
+  "pageIntent": {
+    "type": "blog",
+    "confidence": 1,
+    "path": "/blog",
+    "title": "Blog · Stencil",
+    "description": "Research and engineering notes from Stencil Labs on coding agents, LLM harnesses, edit formats, and context compaction.",
+    "signals": [
+      {
+        "kind": "url",
+        "type": "blog",
+        "weight": 0.85
+      },
+      {
+        "kind": "title",
+        "type": "blog",
+        "weight": 0.3
+      }
+    ],
+    "alternates": [],
+    "needsSmart": false
+  },
+  "sectionRoles": {
+    "sections": [
+      {
+        "index": 0,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": null,
+        "bounds": {
+          "x": 32.5,
+          "y": 0,
+          "w": 1200,
+          "h": 58.59375
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "Stencil\nBLOG\nABOUT"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 1,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 64.5,
+          "y": 0,
+          "w": 1136,
+          "h": 58.59375
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "Stencil\nBLOG\nABOUT"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 2,
+        "tag": "main",
+        "role": "pricing",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Blog",
+        "bounds": {
+          "x": 32.5,
+          "y": 58.59375,
+          "w": 1200,
+          "h": 821.640625
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Blog",
+          "lede": "RESEARCH"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 3,
+        "tag": "section",
+        "role": "pricing",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Blog",
+        "bounds": {
+          "x": 64.5,
+          "y": 154.59375,
+          "w": 760,
+          "h": 565.640625
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Blog",
+          "lede": "RESEARCH"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 4,
+        "tag": "footer",
+        "role": "footer",
+        "subrole": null,
+        "confidence": 0.95,
+        "heading": null,
+        "bounds": {
+          "x": 32.5,
+          "y": 880.234375,
+          "w": 1200,
+          "h": 49
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "© 2026 STENCIL LABS, INC.\nTERMS\nPRIVACY"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 5,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 646.703125,
+          "y": 897.234375,
+          "w": 97.609375,
+          "h": 16
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "TERMS\nPRIVACY"
+        },
+        "needsSmart": false
+      }
+    ],
+    "counts": {
+      "nav": 3,
+      "pricing": 2,
+      "footer": 1
+    },
+    "readingOrder": [
+      "nav",
+      "nav",
+      "pricing",
+      "pricing",
+      "footer",
+      "nav"
+    ]
+  }
+}

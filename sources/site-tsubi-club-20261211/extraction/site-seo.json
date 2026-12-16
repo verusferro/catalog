@@ -1,0 +1,49 @@
+{
+  "openGraph": {
+    "title": "tsubi.club",
+    "description": "tsubi club",
+    "url": "https://tsubi.club",
+    "site_name": "tsubi.club",
+    "locale": "en_US",
+    "image": "https://tsubi.club/opengraph.webp",
+    "image:width": "1200",
+    "image:height": "630",
+    "image:alt": "tsubi.club",
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "tsubi.club",
+    "description": "tsubi club",
+    "image": "https://tsubi.club/opengraph.webp"
+  },
+  "description": "tsubi club",
+  "canonical": null,
+  "themeColor": "#ff732d",
+  "viewport": "width=device-width, initial-scale=1",
+  "favicons": [
+    {
+      "rel": "icon",
+      "href": "https://tsubi.club/favicon.ico?50c3b2bab804fbb8",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    },
+    {
+      "rel": "icon",
+      "href": "https://tsubi.club/favicon.ico",
+      "sizes": "",
+      "type": ""
+    }
+  ],
+  "manifest": "https://tsubi.club/manifest.webmanifest",
+  "structuredData": [],
+  "score": {
+    "hasOg": true,
+    "hasTwitter": true,
+    "hasDescription": true,
+    "hasCanonical": false,
+    "hasStructuredData": false,
+    "hasFavicon": true,
+    "hasThemeColor": true
+  }
+}

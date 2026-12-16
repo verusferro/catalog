@@ -1,0 +1,1576 @@
+{
+  "colors": {
+    "all": [
+      {
+        "hex": "#000000",
+        "rgb": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 0
+        },
+        "count": 1541,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#ffffff",
+        "rgb": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 100
+        },
+        "count": 826,
+        "areaShare": 1,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#333333",
+        "rgb": {
+          "r": 51,
+          "g": 51,
+          "b": 51,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 20
+        },
+        "count": 735,
+        "areaShare": 0,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#97785a",
+        "rgb": {
+          "r": 151,
+          "g": 120,
+          "b": 90,
+          "a": 1
+        },
+        "hsl": {
+          "h": 30,
+          "s": 25,
+          "l": 47
+        },
+        "count": 156,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#999999",
+        "rgb": {
+          "r": 153,
+          "g": 153,
+          "b": 153,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 60
+        },
+        "count": 12,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#aaaaaa",
+        "rgb": {
+          "r": 170,
+          "g": 170,
+          "b": 170,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 67
+        },
+        "count": 12,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#eeeeee",
+        "rgb": {
+          "r": 238,
+          "g": 238,
+          "b": 238,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 93
+        },
+        "count": 5,
+        "areaShare": 0,
+        "contexts": [
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#cccccc",
+        "rgb": {
+          "r": 204,
+          "g": 204,
+          "b": 204,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 80
+        },
+        "count": 2,
+        "areaShare": 0,
+        "contexts": [
+          "border"
+        ],
+        "clusterSize": 1
+      }
+    ]
+  },
+  "regions": [],
+  "componentClusters": [
+    {
+      "kind": "button",
+      "structuralHash": "button",
+      "instanceCount": 6,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(51, 51, 51)",
+            "color": "rgb(0, 0, 0)",
+            "padding": "0px 0px 0px 0px",
+            "borderRadius": "50%",
+            "border": "0px none rgb(0, 0, 0)",
+            "fontSize": "16px",
+            "fontWeight": "800"
+          },
+          "instanceCount": 1
+        },
+        {
+          "css": {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(0, 0, 0)",
+            "padding": "0px 0px 0px 0px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(0, 0, 0)",
+            "fontSize": "14px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 5
+        }
+      ]
+    }
+  ],
+  "accessibility": {
+    "remediation": []
+  },
+  "cssHealth": {
+    "sheets": [
+      {
+        "url": "https://yuidot.net/_next/static/css/4b68c3ecc86a055f.css",
+        "totalBytes": 2270,
+        "usedBytes": 793,
+        "unusedBytes": 1477,
+        "unusedPercent": 65
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 916863,
+        "usedBytes": 0,
+        "unusedBytes": 916863,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 25,
+        "usedBytes": 0,
+        "unusedBytes": 25,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 31,
+        "usedBytes": 0,
+        "unusedBytes": 31,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 40,
+        "usedBytes": 0,
+        "unusedBytes": 40,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 832,
+        "usedBytes": 0,
+        "unusedBytes": 832,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 827,
+        "usedBytes": 0,
+        "unusedBytes": 827,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 202,
+        "usedBytes": 0,
+        "unusedBytes": 202,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 743,
+        "usedBytes": 0,
+        "unusedBytes": 743,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 137,
+        "usedBytes": 0,
+        "unusedBytes": 137,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 127,
+        "usedBytes": 0,
+        "unusedBytes": 127,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 470,
+        "usedBytes": 0,
+        "unusedBytes": 470,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 125,
+        "usedBytes": 0,
+        "unusedBytes": 125,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 30,
+        "usedBytes": 0,
+        "unusedBytes": 30,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 415,
+        "usedBytes": 0,
+        "unusedBytes": 415,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 257,
+        "usedBytes": 0,
+        "unusedBytes": 257,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 116,
+        "usedBytes": 0,
+        "unusedBytes": 116,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 280,
+        "usedBytes": 0,
+        "unusedBytes": 280,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 60,
+        "usedBytes": 0,
+        "unusedBytes": 60,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 255,
+        "usedBytes": 0,
+        "unusedBytes": 255,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 290,
+        "usedBytes": 0,
+        "unusedBytes": 290,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 740,
+        "usedBytes": 0,
+        "unusedBytes": 740,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 1455,
+        "usedBytes": 0,
+        "unusedBytes": 1455,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 75,
+        "usedBytes": 0,
+        "unusedBytes": 75,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 281,
+        "usedBytes": 0,
+        "unusedBytes": 281,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 800,
+        "usedBytes": 0,
+        "unusedBytes": 800,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 687,
+        "usedBytes": 0,
+        "unusedBytes": 687,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 86,
+        "usedBytes": 0,
+        "unusedBytes": 86,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 259,
+        "usedBytes": 0,
+        "unusedBytes": 259,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 199,
+        "usedBytes": 0,
+        "unusedBytes": 199,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 894,
+        "usedBytes": 0,
+        "unusedBytes": 894,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 166,
+        "usedBytes": 0,
+        "unusedBytes": 166,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 1246,
+        "usedBytes": 0,
+        "unusedBytes": 1246,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 294,
+        "usedBytes": 0,
+        "unusedBytes": 294,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 910,
+        "usedBytes": 0,
+        "unusedBytes": 910,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 367,
+        "usedBytes": 0,
+        "unusedBytes": 367,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 900,
+        "usedBytes": 0,
+        "unusedBytes": 900,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 285,
+        "usedBytes": 0,
+        "unusedBytes": 285,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 188,
+        "usedBytes": 0,
+        "unusedBytes": 188,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 800,
+        "usedBytes": 0,
+        "unusedBytes": 800,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 59,
+        "usedBytes": 0,
+        "unusedBytes": 59,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 26,
+        "usedBytes": 0,
+        "unusedBytes": 26,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 580,
+        "usedBytes": 0,
+        "unusedBytes": 580,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 39,
+        "usedBytes": 0,
+        "unusedBytes": 39,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 43,
+        "usedBytes": 0,
+        "unusedBytes": 43,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 129,
+        "usedBytes": 0,
+        "unusedBytes": 129,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 45,
+        "usedBytes": 0,
+        "unusedBytes": 45,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 257,
+        "usedBytes": 0,
+        "unusedBytes": 257,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 433,
+        "usedBytes": 0,
+        "unusedBytes": 433,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 1186,
+        "usedBytes": 0,
+        "unusedBytes": 1186,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 52,
+        "usedBytes": 0,
+        "unusedBytes": 52,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 458,
+        "usedBytes": 0,
+        "unusedBytes": 458,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 147,
+        "usedBytes": 0,
+        "unusedBytes": 147,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 93,
+        "usedBytes": 0,
+        "unusedBytes": 93,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 898,
+        "usedBytes": 0,
+        "unusedBytes": 898,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 81,
+        "usedBytes": 0,
+        "unusedBytes": 81,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 164,
+        "usedBytes": 0,
+        "unusedBytes": 164,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 149,
+        "usedBytes": 0,
+        "unusedBytes": 149,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 320,
+        "usedBytes": 0,
+        "unusedBytes": 320,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 376,
+        "usedBytes": 0,
+        "unusedBytes": 376,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 43,
+        "usedBytes": 0,
+        "unusedBytes": 43,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 151,
+        "usedBytes": 0,
+        "unusedBytes": 151,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 172,
+        "usedBytes": 0,
+        "unusedBytes": 172,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 112,
+        "usedBytes": 0,
+        "unusedBytes": 112,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 76,
+        "usedBytes": 0,
+        "unusedBytes": 76,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 171,
+        "usedBytes": 0,
+        "unusedBytes": 171,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 298,
+        "usedBytes": 0,
+        "unusedBytes": 298,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 345,
+        "usedBytes": 0,
+        "unusedBytes": 345,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 458,
+        "usedBytes": 0,
+        "unusedBytes": 458,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 299,
+        "usedBytes": 0,
+        "unusedBytes": 299,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 195,
+        "usedBytes": 0,
+        "unusedBytes": 195,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 248,
+        "usedBytes": 0,
+        "unusedBytes": 248,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 376,
+        "usedBytes": 0,
+        "unusedBytes": 376,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 157,
+        "usedBytes": 0,
+        "unusedBytes": 157,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 324,
+        "usedBytes": 0,
+        "unusedBytes": 324,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 219,
+        "usedBytes": 0,
+        "unusedBytes": 219,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 185,
+        "usedBytes": 0,
+        "unusedBytes": 185,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 205,
+        "usedBytes": 0,
+        "unusedBytes": 205,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 424,
+        "usedBytes": 0,
+        "unusedBytes": 424,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 57,
+        "usedBytes": 0,
+        "unusedBytes": 57,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 222,
+        "usedBytes": 0,
+        "unusedBytes": 222,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 184,
+        "usedBytes": 0,
+        "unusedBytes": 184,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 45,
+        "usedBytes": 45,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 458,
+        "usedBytes": 458,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 285,
+        "usedBytes": 285,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 587,
+        "usedBytes": 364,
+        "unusedBytes": 223,
+        "unusedPercent": 38
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 25,
+        "usedBytes": 25,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 149,
+        "usedBytes": 94,
+        "unusedBytes": 55,
+        "unusedPercent": 37
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 166,
+        "usedBytes": 111,
+        "unusedBytes": 55,
+        "unusedPercent": 33
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 406,
+        "usedBytes": 174,
+        "unusedBytes": 232,
+        "unusedPercent": 57
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 320,
+        "usedBytes": 208,
+        "unusedBytes": 112,
+        "unusedPercent": 35
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 185,
+        "usedBytes": 185,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 188,
+        "usedBytes": 113,
+        "unusedBytes": 75,
+        "unusedPercent": 40
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 463,
+        "usedBytes": 463,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 740,
+        "usedBytes": 0,
+        "unusedBytes": 740,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 57,
+        "usedBytes": 57,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 30,
+        "usedBytes": 30,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 60,
+        "usedBytes": 60,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 98,
+        "usedBytes": 98,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 40,
+        "usedBytes": 40,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 205,
+        "usedBytes": 150,
+        "unusedBytes": 55,
+        "unusedPercent": 27
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 230,
+        "usedBytes": 230,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 203,
+        "usedBytes": 147,
+        "unusedBytes": 56,
+        "unusedPercent": 28
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 147,
+        "usedBytes": 78,
+        "unusedBytes": 69,
+        "unusedPercent": 47
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 76,
+        "usedBytes": 76,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 290,
+        "usedBytes": 222,
+        "unusedBytes": 68,
+        "unusedPercent": 23
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 1455,
+        "usedBytes": 383,
+        "unusedBytes": 1072,
+        "unusedPercent": 74
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 31,
+        "usedBytes": 31,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 580,
+        "usedBytes": 294,
+        "unusedBytes": 286,
+        "unusedPercent": 49
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 39,
+        "usedBytes": 39,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 199,
+        "usedBytes": 199,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 753,
+        "usedBytes": 484,
+        "unusedBytes": 269,
+        "unusedPercent": 36
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 1246,
+        "usedBytes": 174,
+        "unusedBytes": 1072,
+        "unusedPercent": 86
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 894,
+        "usedBytes": 346,
+        "unusedBytes": 548,
+        "unusedPercent": 61
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 59,
+        "usedBytes": 59,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 362,
+        "usedBytes": 281,
+        "unusedBytes": 81,
+        "unusedPercent": 22
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 827,
+        "usedBytes": 329,
+        "unusedBytes": 498,
+        "unusedPercent": 60
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 81,
+        "usedBytes": 81,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 2710,
+        "usedBytes": 1156,
+        "unusedBytes": 1554,
+        "unusedPercent": 57
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 257,
+        "usedBytes": 257,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 415,
+        "usedBytes": 323,
+        "unusedBytes": 92,
+        "unusedPercent": 22
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 438,
+        "usedBytes": 0,
+        "unusedBytes": 438,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 202,
+        "usedBytes": 40,
+        "unusedBytes": 162,
+        "unusedPercent": 80
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 281,
+        "usedBytes": 281,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 222,
+        "usedBytes": 222,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 298,
+        "usedBytes": 206,
+        "unusedBytes": 92,
+        "unusedPercent": 31
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 458,
+        "usedBytes": 458,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 299,
+        "usedBytes": 243,
+        "unusedBytes": 56,
+        "unusedPercent": 19
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 164,
+        "usedBytes": 61,
+        "unusedBytes": 103,
+        "unusedPercent": 63
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 393,
+        "usedBytes": 393,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 171,
+        "usedBytes": 116,
+        "unusedBytes": 55,
+        "unusedPercent": 32
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 127,
+        "usedBytes": 127,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 125,
+        "usedBytes": 125,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 687,
+        "usedBytes": 632,
+        "unusedBytes": 55,
+        "unusedPercent": 8
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 345,
+        "usedBytes": 291,
+        "unusedBytes": 54,
+        "unusedPercent": 16
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 470,
+        "usedBytes": 265,
+        "unusedBytes": 205,
+        "unusedPercent": 44
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 43,
+        "usedBytes": 43,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 1289,
+        "usedBytes": 445,
+        "unusedBytes": 844,
+        "unusedPercent": 65
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 195,
+        "usedBytes": 195,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 280,
+        "usedBytes": 280,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 910,
+        "usedBytes": 266,
+        "unusedBytes": 644,
+        "unusedPercent": 71
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 141,
+        "usedBytes": 74,
+        "unusedBytes": 67,
+        "unusedPercent": 48
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 137,
+        "usedBytes": 137,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 661,
+        "usedBytes": 661,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 800,
+        "usedBytes": 528,
+        "unusedBytes": 272,
+        "unusedPercent": 34
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 548,
+        "usedBytes": 493,
+        "unusedBytes": 55,
+        "unusedPercent": 10
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 87,
+        "usedBytes": 87,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 900,
+        "usedBytes": 266,
+        "unusedBytes": 634,
+        "unusedPercent": 70
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 172,
+        "usedBytes": 103,
+        "unusedBytes": 69,
+        "unusedPercent": 40
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 376,
+        "usedBytes": 320,
+        "unusedBytes": 56,
+        "unusedPercent": 15
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 424,
+        "usedBytes": 247,
+        "unusedBytes": 177,
+        "unusedPercent": 42
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 408,
+        "usedBytes": 353,
+        "unusedBytes": 55,
+        "unusedPercent": 13
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 733,
+        "usedBytes": 464,
+        "unusedBytes": 269,
+        "unusedPercent": 37
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 151,
+        "usedBytes": 96,
+        "unusedBytes": 55,
+        "unusedPercent": 36
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 358,
+        "usedBytes": 302,
+        "unusedBytes": 56,
+        "unusedPercent": 16
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 351,
+        "usedBytes": 351,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 219,
+        "usedBytes": 219,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 93,
+        "usedBytes": 93,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 127,
+        "usedBytes": 71,
+        "unusedBytes": 56,
+        "unusedPercent": 44
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 743,
+        "usedBytes": 179,
+        "unusedBytes": 564,
+        "unusedPercent": 76
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 257,
+        "usedBytes": 257,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 171,
+        "usedBytes": 116,
+        "unusedBytes": 55,
+        "unusedPercent": 32
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 131,
+        "usedBytes": 131,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 433,
+        "usedBytes": 377,
+        "unusedBytes": 56,
+        "unusedPercent": 13
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 116,
+        "usedBytes": 116,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 898,
+        "usedBytes": 0,
+        "unusedBytes": 898,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 86,
+        "usedBytes": 86,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 248,
+        "usedBytes": 248,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 296,
+        "usedBytes": 92,
+        "unusedBytes": 204,
+        "unusedPercent": 69
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 1162,
+        "usedBytes": 610,
+        "unusedBytes": 552,
+        "unusedPercent": 48
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 294,
+        "usedBytes": 219,
+        "unusedBytes": 75,
+        "unusedPercent": 26
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 129,
+        "usedBytes": 74,
+        "unusedBytes": 55,
+        "unusedPercent": 43
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 157,
+        "usedBytes": 0,
+        "unusedBytes": 157,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 800,
+        "usedBytes": 483,
+        "unusedBytes": 317,
+        "unusedPercent": 40
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 832,
+        "usedBytes": 334,
+        "unusedBytes": 498,
+        "unusedPercent": 60
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 364,
+        "usedBytes": 262,
+        "unusedBytes": 102,
+        "unusedPercent": 28
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 52,
+        "usedBytes": 0,
+        "unusedBytes": 52,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 259,
+        "usedBytes": 209,
+        "unusedBytes": 50,
+        "unusedPercent": 19
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 184,
+        "usedBytes": 184,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 43,
+        "usedBytes": 43,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 112,
+        "usedBytes": 112,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 75,
+        "usedBytes": 75,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 342,
+        "usedBytes": 281,
+        "unusedBytes": 61,
+        "unusedPercent": 18
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 324,
+        "usedBytes": 324,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 255,
+        "usedBytes": 129,
+        "unusedBytes": 126,
+        "unusedPercent": 49
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 376,
+        "usedBytes": 320,
+        "unusedBytes": 56,
+        "unusedPercent": 15
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 367,
+        "usedBytes": 265,
+        "unusedBytes": 102,
+        "unusedPercent": 28
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 1186,
+        "usedBytes": 943,
+        "unusedBytes": 243,
+        "unusedPercent": 20
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 26,
+        "usedBytes": 26,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      },
+      {
+        "url": "https://yuidot.net/",
+        "totalBytes": 740,
+        "usedBytes": 740,
+        "unusedBytes": 0,
+        "unusedPercent": 0
+      }
+    ],
+    "totalBytes": 986385,
+    "usedBytes": 25731,
+    "unusedBytes": 960654,
+    "unusedPercent": 97,
+    "importantCount": 8,
+    "duplicates": 5895,
+    "vendorPrefixes": {
+      "webkit": 386,
+      "moz": 186,
+      "ms": 200,
+      "o": 0
+    },
+    "keyframes": [],
+    "specificity": {
+      "max": [
+        0,
+        5,
+        5
+      ],
+      "average": [
+        0,
+        0.82,
+        0.35
+      ],
+      "count": 441
+    },
+    "issues": [
+      "8 !important rules",
+      "5895 duplicate declarations",
+      "97% unused CSS"
+    ]
+  }
+}

@@ -1,0 +1,511 @@
+{
+  "colors": {
+    "all": [
+      {
+        "hex": "#a1a1a1",
+        "rgb": {
+          "r": 161,
+          "g": 161,
+          "b": 161,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 63
+        },
+        "count": 391,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1,
+        "clusterMembers": [
+          "#a1a1a1"
+        ]
+      },
+      {
+        "hex": "#757575",
+        "rgb": {
+          "r": 117,
+          "g": 117,
+          "b": 117,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 46
+        },
+        "count": 193,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ],
+        "clusterSize": 2,
+        "clusterMembers": [
+          "#757575",
+          "#808080"
+        ]
+      },
+      {
+        "hex": "#ededed",
+        "rgb": {
+          "r": 237,
+          "g": 237,
+          "b": 237,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 93
+        },
+        "count": 161,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1,
+        "clusterMembers": [
+          "#ededed"
+        ]
+      },
+      {
+        "hex": "#ffffff",
+        "rgb": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 100
+        },
+        "count": 146,
+        "areaShare": 0.001,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ],
+        "clusterSize": 1,
+        "clusterMembers": [
+          "#ffffff"
+        ]
+      },
+      {
+        "hex": "#44cfff",
+        "rgb": {
+          "r": 68,
+          "g": 207,
+          "b": 255,
+          "a": 1
+        },
+        "hsl": {
+          "h": 195,
+          "s": 100,
+          "l": 63
+        },
+        "count": 65,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ],
+        "clusterSize": 1,
+        "clusterMembers": [
+          "#44cfff"
+        ]
+      },
+      {
+        "hex": "#4ade80",
+        "rgb": {
+          "r": 74,
+          "g": 222,
+          "b": 128,
+          "a": 1
+        },
+        "hsl": {
+          "h": 142,
+          "s": 69,
+          "l": 58
+        },
+        "count": 54,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1,
+        "clusterMembers": [
+          "#4ade80"
+        ]
+      },
+      {
+        "hex": "#f4644a",
+        "rgb": {
+          "r": 244,
+          "g": 100,
+          "b": 74,
+          "a": 1
+        },
+        "hsl": {
+          "h": 9,
+          "s": 89,
+          "l": 62
+        },
+        "count": 27,
+        "areaShare": 0,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ],
+        "clusterSize": 1,
+        "clusterMembers": [
+          "#f4644a"
+        ]
+      },
+      {
+        "hex": "#7bdaff",
+        "rgb": {
+          "r": 123,
+          "g": 218,
+          "b": 255,
+          "a": 1
+        },
+        "hsl": {
+          "h": 197,
+          "s": 100,
+          "l": 74
+        },
+        "count": 13,
+        "areaShare": 0,
+        "contexts": [
+          "background"
+        ],
+        "clusterSize": 1,
+        "clusterMembers": [
+          "#7bdaff"
+        ]
+      },
+      {
+        "hex": "#cfd4dc",
+        "rgb": {
+          "r": 207,
+          "g": 212,
+          "b": 220,
+          "a": 1
+        },
+        "hsl": {
+          "h": 217,
+          "s": 16,
+          "l": 84
+        },
+        "count": 11,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1,
+        "clusterMembers": [
+          "#cfd4dc"
+        ]
+      },
+      {
+        "hex": "#000000",
+        "rgb": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 0
+        },
+        "count": 5,
+        "areaShare": 0.988,
+        "contexts": [
+          "background"
+        ],
+        "clusterSize": 2,
+        "clusterMembers": [
+          "#000000",
+          "#0c0c0d"
+        ]
+      },
+      {
+        "hex": "#b99aff",
+        "rgb": {
+          "r": 185,
+          "g": 154,
+          "b": 255,
+          "a": 1
+        },
+        "hsl": {
+          "h": 258,
+          "s": 100,
+          "l": 80
+        },
+        "count": 4,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1,
+        "clusterMembers": [
+          "#b99aff"
+        ]
+      },
+      {
+        "hex": "#9be8ff",
+        "rgb": {
+          "r": 155,
+          "g": 232,
+          "b": 255,
+          "a": 1
+        },
+        "hsl": {
+          "h": 194,
+          "s": 100,
+          "l": 80
+        },
+        "count": 2,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1,
+        "clusterMembers": [
+          "#9be8ff"
+        ]
+      }
+    ]
+  },
+  "regions": [
+    {
+      "role": "nav",
+      "tag": "header",
+      "bounds": {
+        "x": 32.5,
+        "y": 0,
+        "w": 1200,
+        "h": 58.59375
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "site-header"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 64.5,
+        "y": 0,
+        "w": 1136,
+        "h": 58.59375
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "navbar"
+    },
+    {
+      "role": "testimonials",
+      "tag": "main",
+      "bounds": {
+        "x": 32.5,
+        "y": 58.59375,
+        "w": 1200,
+        "h": 6639.984375
+      },
+      "heading": "We improved 15 LLMs at coding in one afternoon. Only the harness changed.",
+      "buttonCount": 4,
+      "cardCount": 14,
+      "className": "site-main"
+    },
+    {
+      "role": "nav",
+      "tag": "header",
+      "bounds": {
+        "x": 64.5,
+        "y": 154.59375,
+        "w": 760,
+        "h": 299.234375
+      },
+      "heading": "We improved 15 LLMs at coding in one afternoon. Only the harness changed.",
+      "buttonCount": 1,
+      "cardCount": 4,
+      "className": "post-header"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 936.5,
+        "y": 140,
+        "w": 300,
+        "h": 233.21875
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 6,
+      "className": "post-toc"
+    },
+    {
+      "role": "footer",
+      "tag": "footer",
+      "bounds": {
+        "x": 32.5,
+        "y": 6698.578125,
+        "w": 1200,
+        "h": 49
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "site-footer"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 646.703125,
+        "y": 6715.578125,
+        "w": 97.609375,
+        "h": 16
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "legal-links footer-legal"
+    }
+  ],
+  "componentClusters": [
+    {
+      "kind": "button",
+      "structuralHash": "button>svg",
+      "instanceCount": 1,
+      "variants": [
+        {
+          "css": {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(117, 117, 117)",
+            "padding": "0px 0px 0px 0px",
+            "borderRadius": "0px",
+            "border": "1px solid rgba(255, 255, 255, 0.09)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 1
+        }
+      ]
+    },
+    {
+      "kind": "button",
+      "structuralHash": "button",
+      "instanceCount": 3,
+      "variants": [
+        {
+          "css": {
+            "background": "oklab(0.800529 -0.0934209 -0.0956842 / 0.1)",
+            "color": "rgb(68, 207, 255)",
+            "padding": "3px 8px 3px 8px",
+            "borderRadius": "6px",
+            "border": "1px solid rgb(68, 207, 255)",
+            "fontSize": "10px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 3
+        }
+      ]
+    }
+  ],
+  "accessibility": {
+    "remediation": []
+  },
+  "cssHealth": {
+    "sheets": [
+      {
+        "url": "https://stencil.so/_build/assets/client-EMCUwco7.css",
+        "totalBytes": 79217,
+        "usedBytes": 0,
+        "unusedBytes": 79217,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://stencil.so/_build/assets/client-EMCUwco7.css",
+        "totalBytes": 79217,
+        "usedBytes": 17710,
+        "unusedBytes": 61507,
+        "unusedPercent": 78
+      },
+      {
+        "url": "https://stencil.so/_build/assets/the-harness-problem-z-GW1cQJ.css",
+        "totalBytes": 3343,
+        "usedBytes": 2938,
+        "unusedBytes": 405,
+        "unusedPercent": 12
+      },
+      {
+        "url": "https://stencil.so/_build/assets/PostStats-D3tDRfsM.css",
+        "totalBytes": 7796,
+        "usedBytes": 4404,
+        "unusedBytes": 3392,
+        "unusedPercent": 44
+      },
+      {
+        "url": "https://stencil.so/_build/assets/client-EMCUwco7.css",
+        "totalBytes": 79217,
+        "usedBytes": 17710,
+        "unusedBytes": 61507,
+        "unusedPercent": 78
+      }
+    ],
+    "totalBytes": 248790,
+    "usedBytes": 42762,
+    "unusedBytes": 206028,
+    "unusedPercent": 83,
+    "importantCount": 33,
+    "duplicates": 4468,
+    "vendorPrefixes": {
+      "webkit": 118,
+      "moz": 18,
+      "ms": 1,
+      "o": 0
+    },
+    "keyframes": [],
+    "specificity": {
+      "max": [
+        0,
+        5,
+        3
+      ],
+      "average": [
+        0,
+        1.47,
+        0.2
+      ],
+      "count": 2092
+    },
+    "issues": [
+      "33 !important rules",
+      "4468 duplicate declarations",
+      "83% unused CSS"
+    ]
+  }
+}

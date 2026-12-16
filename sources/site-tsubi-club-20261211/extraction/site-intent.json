@@ -1,0 +1,77 @@
+{
+  "pageIntent": {
+    "type": "landing",
+    "confidence": 0.45,
+    "path": "/",
+    "title": "tsubi.club",
+    "description": "tsubi club",
+    "signals": [
+      {
+        "kind": "url",
+        "type": "landing",
+        "weight": 0.45,
+        "detail": "root-path"
+      }
+    ],
+    "alternates": [],
+    "needsSmart": true
+  },
+  "sectionRoles": {
+    "sections": [
+      {
+        "index": 0,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "TRINKET OUT NOW!!",
+        "bounds": {
+          "x": 888,
+          "y": 32,
+          "w": 368,
+          "h": 132
+        },
+        "buttonCount": 0,
+        "cardCount": 4,
+        "slots": {
+          "heading": "TRINKET OUT NOW!!",
+          "subheadings": [
+            "JOIN THE TSUBIHQ DISCORD!",
+            "TSUBI CLUB IS 5 YEARS OLD!",
+            "NO PLACE LIKE HOME  "
+          ],
+          "lede": "updates\nTRINKET OUT NOW!!"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 1,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 57.59375,
+          "y": 604.40625,
+          "w": 1164.8125,
+          "h": 123.59375
+        },
+        "buttonCount": 0,
+        "cardCount": 13,
+        "slots": {
+          "lede": "BLOG\nSHOP\nFILES\nNETWORK"
+        },
+        "needsSmart": false
+      }
+    ],
+    "counts": {
+      "content": 1,
+      "nav": 1
+    },
+    "readingOrder": [
+      "content",
+      "nav"
+    ]
+  }
+}

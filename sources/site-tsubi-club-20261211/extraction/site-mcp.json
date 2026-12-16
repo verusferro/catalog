@@ -1,0 +1,226 @@
+{
+  "colors": {
+    "all": [
+      {
+        "hex": "#ffffff",
+        "rgb": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 100
+        },
+        "count": 265,
+        "areaShare": 0.078,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#000000",
+        "rgb": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 0
+        },
+        "count": 100,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#a1c8bc",
+        "rgb": {
+          "r": 161,
+          "g": 200,
+          "b": 188,
+          "a": 1
+        },
+        "hsl": {
+          "h": 162,
+          "s": 26,
+          "l": 71
+        },
+        "count": 7,
+        "areaShare": 0.922,
+        "contexts": [
+          "background"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#b1b1b1",
+        "rgb": {
+          "r": 177,
+          "g": 177,
+          "b": 177,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 69
+        },
+        "count": 2,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      }
+    ]
+  },
+  "regions": [
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 888,
+        "y": 32,
+        "w": 368,
+        "h": 132
+      },
+      "heading": "TRINKET OUT NOW!!",
+      "buttonCount": 0,
+      "cardCount": 4,
+      "className": "style_updatesPanel__k3jqd IntroReveal_slamIn__0BoUv"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 57.59375,
+        "y": 604.40625,
+        "w": 1164.8125,
+        "h": 123.59375
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 13,
+      "className": "home_homeNav__Sc4cY"
+    }
+  ],
+  "componentClusters": [
+    {
+      "kind": "button",
+      "structuralHash": "div>button>button",
+      "instanceCount": 1,
+      "variants": [
+        {
+          "css": {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "padding": "0px 0px 0px 0px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(255, 255, 255)",
+            "fontSize": "14.4px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 1
+        }
+      ]
+    },
+    {
+      "kind": "button",
+      "structuralHash": "button>div",
+      "instanceCount": 2,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "padding": "1px 6px 1px 6px",
+            "borderRadius": "50%",
+            "border": "0px none rgb(0, 0, 0)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 2
+        }
+      ]
+    }
+  ],
+  "accessibility": {
+    "remediation": []
+  },
+  "cssHealth": {
+    "sheets": [
+      {
+        "url": "https://tsubi.club/",
+        "totalBytes": 254,
+        "usedBytes": 234,
+        "unusedBytes": 20,
+        "unusedPercent": 8
+      },
+      {
+        "url": "https://tsubi.club/_next/static/css/f581c5e3c4f44f04.css",
+        "totalBytes": 64044,
+        "usedBytes": 13265,
+        "unusedBytes": 50779,
+        "unusedPercent": 79
+      },
+      {
+        "url": "https://tsubi.club/_next/static/css/6d0d6671c8ca98e9.css",
+        "totalBytes": 7964,
+        "usedBytes": 2932,
+        "unusedBytes": 5032,
+        "unusedPercent": 63
+      },
+      {
+        "url": "https://tsubi.club/_next/static/css/d76bb8aa5d4193a8.css",
+        "totalBytes": 5426,
+        "usedBytes": 1496,
+        "unusedBytes": 3930,
+        "unusedPercent": 72
+      }
+    ],
+    "totalBytes": 77688,
+    "usedBytes": 17927,
+    "unusedBytes": 59761,
+    "unusedPercent": 77,
+    "importantCount": 6,
+    "duplicates": 1199,
+    "vendorPrefixes": {
+      "webkit": 119,
+      "moz": 1,
+      "ms": 1,
+      "o": 1
+    },
+    "keyframes": [],
+    "specificity": {
+      "max": [
+        0,
+        5,
+        1
+      ],
+      "average": [
+        0,
+        1.2,
+        0.1
+      ],
+      "count": 540
+    },
+    "issues": [
+      "6 !important rules",
+      "1199 duplicate declarations",
+      "77% unused CSS"
+    ]
+  }
+}

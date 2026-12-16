@@ -1,0 +1,62 @@
+{
+  "openGraph": {
+    "description": "Across 16 coding models, hashline’s content-hash line anchors beat patch for 14 models; the weakest models gained the most.",
+    "site_name": "Stencil",
+    "type": "article",
+    "title": "We improved 15 LLMs at coding in one afternoon. Only the harness changed. · Stencil",
+    "url": "https://stencil.so/blog/the-harness-problem",
+    "image": "https://stencil.so/og/the-harness-problem.png",
+    "image:width": "1200",
+    "image:height": "630",
+    "image:alt": "We improved 15 LLMs at coding in one afternoon. Only the harness changed. — Stencil blog cover",
+    "locale": "en_US"
+  },
+  "twitter": {
+    "site": "@stencil_labs",
+    "card": "summary_large_image",
+    "title": "We improved 15 LLMs at coding in one afternoon. Only the harness changed. · Stencil",
+    "description": "Across 16 coding models, hashline’s content-hash line anchors beat patch for 14 models; the weakest models gained the most.",
+    "image": "https://stencil.so/og/the-harness-problem.png"
+  },
+  "description": "Across 16 coding models, hashline’s content-hash line anchors beat patch for 14 models; the weakest models gained the most.",
+  "canonical": null,
+  "themeColor": "#000000",
+  "viewport": "width=device-width, initial-scale=1",
+  "favicons": [
+    {
+      "rel": "icon",
+      "href": "https://stencil.so/favicon.svg",
+      "sizes": "",
+      "type": "image/svg+xml"
+    },
+    {
+      "rel": "shortcut icon",
+      "href": "https://stencil.so/favicon.ico",
+      "sizes": "",
+      "type": "image/x-icon"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "https://stencil.so/apple-touch-icon.png",
+      "sizes": "",
+      "type": ""
+    }
+  ],
+  "manifest": "https://stencil.so/site.webmanifest",
+  "structuredData": [
+    {
+      "type": "BlogPosting",
+      "name": "We improved 15 LLMs at coding in one afternoon. Only the harness changed.",
+      "sample": "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"We improved 15 LLMs at coding in one afternoon. Only the harness changed.\",\"description\":\"Across 16 coding models, hashline’s content-hash line anchors beat patch for 14 models; the weakest models gained the most.\",\"image\":\"https://stencil.so/og/the-harness-problem.png\",\"datePublished\":\"2026-02-12\",\"mainEntityOfPage\":{\"@type\":\"WebP"
+    }
+  ],
+  "score": {
+    "hasOg": true,
+    "hasTwitter": true,
+    "hasDescription": true,
+    "hasCanonical": false,
+    "hasStructuredData": true,
+    "hasFavicon": true,
+    "hasThemeColor": true
+  }
+}

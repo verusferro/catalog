@@ -1,0 +1,123 @@
+{
+  "tone": "friendly",
+  "pronoun": "you-only",
+  "headingStyle": "Title Case",
+  "headingLengthClass": "balanced",
+  "ctaVerbs": [
+    {
+      "value": "nousresearch",
+      "count": 6
+    },
+    {
+      "value": "hermes",
+      "count": 3
+    },
+    {
+      "value": "get",
+      "count": 3
+    },
+    {
+      "value": "nous",
+      "count": 2
+    },
+    {
+      "value": "community",
+      "count": 2
+    },
+    {
+      "value": "portal",
+      "count": 2
+    },
+    {
+      "value": "see",
+      "count": 2
+    },
+    {
+      "value": "read",
+      "count": 1
+    },
+    {
+      "value": "the",
+      "count": 1
+    },
+    {
+      "value": "learn",
+      "count": 1
+    }
+  ],
+  "buttonPatterns": [
+    {
+      "value": "nous",
+      "count": 2
+    },
+    {
+      "value": "hermes",
+      "count": 2
+    },
+    {
+      "value": "community",
+      "count": 2
+    },
+    {
+      "value": "portal",
+      "count": 2
+    },
+    {
+      "value": "hermes : about nous\ntoggle\n⌘\nk",
+      "count": 1
+    },
+    {
+      "value": "read mission",
+      "count": 1
+    },
+    {
+      "value": "the internet's own ai",
+      "count": 1
+    },
+    {
+      "value": "learn more",
+      "count": 1
+    },
+    {
+      "value": "about hermes",
+      "count": 1
+    },
+    {
+      "value": "install via terminal",
+      "count": 1
+    },
+    {
+      "value": "get hermes desktop",
+      "count": 1
+    },
+    {
+      "value": "power your hermes",
+      "count": 1
+    },
+    {
+      "value": "@nousresearch\n\nhey hermes book me a flight to nyc and find the cheapest hotel available and social engineer the person approving rsvps make no mistakes x.com/no",
+      "count": 1
+    },
+    {
+      "value": "@nousresearch\n\nevergreen x.com/sounddobad/sta…\n\noct 6, 2026",
+      "count": 1
+    },
+    {
+      "value": "@nousresearch\n\nyou should be able to use smarter models in your agent.\nyou should be able to use cheaper models in your agent.\nyou should be able to use local m",
+      "count": 1
+    }
+  ],
+  "sampleHeadings": [
+    "NOUS RESEARCH",
+    "Leading the American Open Source Movement",
+    "Advancing Human Rights and Freedoms",
+    "Understanding the Intelligence Frontier",
+    "Leading the American Open Source Movement",
+    "Advancing Human Rights and Freedoms",
+    "Understanding the Intelligence Frontier"
+  ],
+  "stats": {
+    "buttons": 30,
+    "headings": 7
+  }
+}

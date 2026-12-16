@@ -1,0 +1,20 @@
+Build a blog page with this exact visual language.
+COLORS:
+  #ededed
+  #ffffff
+  #757575
+  #a1a1a1
+  #000000
+  #44cfff
+  #0a0a0a
+FONTS: [object Object], [object Object]
+SPACING: 4, 12, 16, 24, 32
+RADIUS: (none)
+SHADOWS: rgb(68, 207, 255) 0px 0px 0px 1px, oklab(0.800529 -0.0934209 -0.0956842 / 0.2) 0px 0px 0px 4px
+MATERIAL LANGUAGE: flat
+VOICE: Tone: friendly · Headings: Sentence case
+SECTIONS (in order):
+- pricing — heading: "Blog"
+- pricing — heading: "Blog"
+- footer
+Use Tailwind. Match these tokens exactly. Keep the material language consistent.

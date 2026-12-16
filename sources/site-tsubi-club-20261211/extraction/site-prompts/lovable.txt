@@ -1,0 +1,12 @@
+Clone the design language of this landing page and build a fresh equivalent.
+Visual feel: flat. Tone: friendly · Headings: Title Case
+Primary palette: #ffffff, #000000, #a1c8bc, #b1b1b1.
+Typography: [object Object], [object Object], [object Object].
+Corner radius vocabulary: 3, 50.
+Shadow vocabulary: rgb(255, 255, 255) 2px 0px 0px 0px inset | rgba(255, 255, 255, 0.5) 2px 2px 0px 0px.
+Page structure:
+- hero
+- features
+- social proof
+- cta
+- footer

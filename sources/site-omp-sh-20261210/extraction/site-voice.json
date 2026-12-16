@@ -1,0 +1,98 @@
+{
+  "tone": "friendly",
+  "pronoun": "you-only",
+  "headingStyle": "Title Case",
+  "headingLengthClass": "balanced",
+  "ctaVerbs": [
+    {
+      "value": "curl",
+      "count": 1
+    },
+    {
+      "value": "brew",
+      "count": 1
+    },
+    {
+      "value": "bun",
+      "count": 1
+    },
+    {
+      "value": "ps",
+      "count": 1
+    },
+    {
+      "value": "mise",
+      "count": 1
+    },
+    {
+      "value": "copy",
+      "count": 1
+    }
+  ],
+  "buttonPatterns": [
+    {
+      "value": "curl",
+      "count": 1
+    },
+    {
+      "value": "brew",
+      "count": 1
+    },
+    {
+      "value": "bun",
+      "count": 1
+    },
+    {
+      "value": "ps1",
+      "count": 1
+    },
+    {
+      "value": "mise",
+      "count": 1
+    },
+    {
+      "value": "copy\n✓ copied",
+      "count": 1
+    },
+    {
+      "value": "01",
+      "count": 1
+    },
+    {
+      "value": "02",
+      "count": 1
+    },
+    {
+      "value": "03",
+      "count": 1
+    },
+    {
+      "value": "04",
+      "count": 1
+    },
+    {
+      "value": "05",
+      "count": 1
+    },
+    {
+      "value": "06",
+      "count": 1
+    },
+    {
+      "value": "07",
+      "count": 1
+    },
+    {
+      "value": "08",
+      "count": 1
+    }
+  ],
+  "sampleHeadings": [
+    "A coding agent\nwith the\nIDE wired in.",
+    "A coding agent\nwith the\nIDE wired in."
+  ],
+  "stats": {
+    "buttons": 14,
+    "headings": 2
+  }
+}

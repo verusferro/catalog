@@ -1,0 +1,304 @@
+{
+  "colors": {
+    "all": [
+      {
+        "hex": "#ededed",
+        "rgb": {
+          "r": 237,
+          "g": 237,
+          "b": 237,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 93
+        },
+        "count": 101,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#ffffff",
+        "rgb": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 100
+        },
+        "count": 98,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#757575",
+        "rgb": {
+          "r": 117,
+          "g": 117,
+          "b": 117,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 46
+        },
+        "count": 41,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#a1a1a1",
+        "rgb": {
+          "r": 161,
+          "g": 161,
+          "b": 161,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 63
+        },
+        "count": 8,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#000000",
+        "rgb": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 0
+        },
+        "count": 2,
+        "areaShare": 0.97,
+        "contexts": [
+          "background"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#44cfff",
+        "rgb": {
+          "r": 68,
+          "g": 207,
+          "b": 255,
+          "a": 1
+        },
+        "hsl": {
+          "h": 195,
+          "s": 100,
+          "l": 63
+        },
+        "count": 2,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ],
+        "clusterSize": 1
+      },
+      {
+        "hex": "#0a0a0a",
+        "rgb": {
+          "r": 10,
+          "g": 10,
+          "b": 10,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 4
+        },
+        "count": 1,
+        "areaShare": 0.03,
+        "contexts": [
+          "background"
+        ],
+        "clusterSize": 1
+      }
+    ]
+  },
+  "regions": [
+    {
+      "role": "nav",
+      "tag": "header",
+      "bounds": {
+        "x": 32.5,
+        "y": 0,
+        "w": 1200,
+        "h": 58.59375
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "site-header"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 64.5,
+        "y": 0,
+        "w": 1136,
+        "h": 58.59375
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "navbar"
+    },
+    {
+      "role": "pricing",
+      "tag": "main",
+      "bounds": {
+        "x": 32.5,
+        "y": 58.59375,
+        "w": 1200,
+        "h": 821.640625
+      },
+      "heading": "Blog",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "site-main"
+    },
+    {
+      "role": "pricing",
+      "tag": "section",
+      "bounds": {
+        "x": 64.5,
+        "y": 154.59375,
+        "w": 760,
+        "h": 565.640625
+      },
+      "heading": "Blog",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "blog-index page-section"
+    },
+    {
+      "role": "footer",
+      "tag": "footer",
+      "bounds": {
+        "x": 32.5,
+        "y": 880.234375,
+        "w": 1200,
+        "h": 49
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "site-footer"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 646.703125,
+        "y": 897.234375,
+        "w": 97.609375,
+        "h": 16
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "legal-links footer-legal"
+    }
+  ],
+  "componentClusters": [],
+  "accessibility": {
+    "remediation": []
+  },
+  "cssHealth": {
+    "sheets": [
+      {
+        "url": "https://stencil.so/_build/assets/client-EMCUwco7.css",
+        "totalBytes": 79217,
+        "usedBytes": 0,
+        "unusedBytes": 79217,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://stencil.so/_build/assets/client-EMCUwco7.css",
+        "totalBytes": 79217,
+        "usedBytes": 13563,
+        "unusedBytes": 65654,
+        "unusedPercent": 83
+      },
+      {
+        "url": "https://stencil.so/_build/assets/client-EMCUwco7.css",
+        "totalBytes": 79217,
+        "usedBytes": 13563,
+        "unusedBytes": 65654,
+        "unusedPercent": 83
+      },
+      {
+        "url": "https://stencil.so/_build/assets/index-DdHcMo5p.css",
+        "totalBytes": 1065,
+        "usedBytes": 840,
+        "unusedBytes": 225,
+        "unusedPercent": 21
+      }
+    ],
+    "totalBytes": 238716,
+    "usedBytes": 27966,
+    "unusedBytes": 210750,
+    "unusedPercent": 88,
+    "importantCount": 33,
+    "duplicates": 4333,
+    "vendorPrefixes": {
+      "webkit": 117,
+      "moz": 18,
+      "ms": 0,
+      "o": 0
+    },
+    "keyframes": [],
+    "specificity": {
+      "max": [
+        0,
+        5,
+        3
+      ],
+      "average": [
+        0,
+        1.47,
+        0.2
+      ],
+      "count": 1997
+    },
+    "issues": [
+      "33 !important rules",
+      "4333 duplicate declarations",
+      "88% unused CSS"
+    ]
+  }
+}

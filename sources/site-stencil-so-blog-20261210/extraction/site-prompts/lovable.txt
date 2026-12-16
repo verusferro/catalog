@@ -1,0 +1,10 @@
+Clone the design language of this blog page and build a fresh equivalent.
+Visual feel: flat. Tone: friendly · Headings: Sentence case
+Primary palette: #ededed, #ffffff, #757575, #a1a1a1, #000000.
+Typography: [object Object], [object Object].
+Corner radius vocabulary: (none).
+Shadow vocabulary: rgb(68, 207, 255) 0px 0px 0px 1px, oklab(0.800529 -0.0934209 -0.0956842 / 0.2) 0px 0px 0px 4px.
+Page structure:
+- pricing — heading: "Blog"
+- pricing — heading: "Blog"
+- footer

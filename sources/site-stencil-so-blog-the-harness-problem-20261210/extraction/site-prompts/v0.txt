@@ -1,0 +1,24 @@
+Build a blog-post page with this exact visual language.
+COLORS:
+  #a1a1a1
+  #757575
+  #ededed
+  #ffffff
+  #44cfff
+  #4ade80
+  #f4644a
+  #7bdaff
+  #cfd4dc
+  #000000
+  #b99aff
+  #9be8ff
+FONTS: [object Object], [object Object]
+SPACING: 4, 8, 12, 16, 24, 32, 48, 64
+RADIUS: 6, 12
+SHADOWS: rgba(255, 255, 255, 0.13) 0px 0px 0px 1px inset
+MATERIAL LANGUAGE: flat
+VOICE: Tone: friendly · Headings: Title Case · CTA verbs: [object Object], [object Object], [object Object]
+SECTIONS (in order):
+- comparison — heading: "We improved 15 LLMs at coding in one afternoon. Only the harness changed."
+- footer
+Use Tailwind. Match these tokens exactly. Keep the material language consistent.

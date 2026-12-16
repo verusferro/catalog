@@ -1,0 +1,49 @@
+@layer base {
+  :root {
+    /* Brand */
+    --brand-1: #d6004e;
+    --brand-2: #43001d;
+    --brand-3: #e8ef00;
+
+    /* Neutrals */
+    --gray-0: #ffffff;
+    --gray-1: #000000;
+
+    /* Typography */
+    --font-sans: 'Figtree Variable', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+    /* Spacing */
+    --size-1: 2px;
+    --size-2: 6px;
+    --size-3: 7px;
+    --size-4: 8px;
+    --size-5: 10px;
+    --size-6: 11px;
+    --size-7: 14px;
+    --size-8: 16px;
+    --size-9: 17px;
+    --size-10: 18px;
+    --size-11: 20px;
+    --size-12: 26px;
+    --size-13: 50px;
+    --size-14: 51px;
+    --size-15: 64px;
+
+    /* Radius */
+    --radius-1: 11px;
+    --radius-2: 16px;
+    --radius-3: 19px;
+    --radius-4: 24px;
+    --radius-5: 51px;
+    --radius-6: 999px;
+
+    /* Shadows */
+    --shadow-1: rgb(255, 205, 188) 0px 0px 0px 1px;
+    --shadow-2: rgb(255, 205, 188) 0px 0px 0px 1px, rgb(140, 0, 55) 0px 6px 0px 1px;
+    --shadow-3: rgb(255, 205, 188) 0px 0px 0px 2px, rgb(255, 205, 188) 0px 6px 0px 2px;
+    --shadow-4: rgba(67, 0, 29, 0.45) 0px 6px 0px 1px;
+    --shadow-5: rgba(67, 0, 29, 0.2) 0px 8px 16px 0px;
+    --shadow-6: rgba(67, 0, 29, 0.28) 0px 16px 40px 0px;
+  }
+}

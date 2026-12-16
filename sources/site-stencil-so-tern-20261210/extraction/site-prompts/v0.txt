@@ -1,0 +1,34 @@
+Build a blog-post page with this exact visual language.
+COLORS:
+  #d5d7dc
+  #7b818e
+  #1f9fdc
+  #22242e
+  #5cc43a
+  #e8a33d
+  #34e4c9
+  #b98cff
+  #f0524f
+  #00ff88
+  #ff8db2
+  #db55d3
+FONTS: [object Object], [object Object], [object Object]
+SPACING: 2, 3, 4, 5, 6, 7, 8, 9
+RADIUS: 1, 4, 7, 10, 13, 18
+SHADOWS: rgba(0, 0, 0, 0) 0px 0px 0px 6.6px | rgba(0, 0, 0, 0.25) 0px 0px 0px 0.768px inset | rgba(27, 166, 224, 0.5) 0px 0px 0px 1px inset
+MATERIAL LANGUAGE: mixed
+VOICE: Tone: neutral · Headings: Title Case
+SECTIONS (in order):
+- testimonials — heading: "A neoterminal
+for the
+Electron-weary."
+- hero — heading: "A neoterminal
+for the
+Electron-weary."
+- testimonial — heading: "Diagrams, math, web pages. Faster than a TUI draws text."
+- comparison — heading: "Open anything. Never leave the terminal."
+- feature-grid — heading: "Every app you ⌘-Tab to, a block beside your shell."
+- testimonial — heading: "Up before the Dock icon finishes half a bounce."
+- testimonials — heading: "Four layouts, all the omp themes. Your prompt, drawn natively."
+- footer
+Use Tailwind. Match these tokens exactly. Keep the material language consistent.

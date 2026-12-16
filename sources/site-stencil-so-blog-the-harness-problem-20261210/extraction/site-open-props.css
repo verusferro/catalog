@@ -1,0 +1,37 @@
+@layer base {
+  :root {
+    /* Brand */
+    --brand-1: #44cfff;
+
+    /* Neutrals */
+    --gray-0: #a1a1a1;
+    --gray-1: #757575;
+    --gray-2: #ededed;
+    --gray-3: #ffffff;
+    --gray-4: #cfd4dc;
+    --gray-5: #000000;
+    --gray-6: #0c0c0d;
+    --gray-7: #808080;
+
+    /* Typography */
+    --font-sans: Geist, system-ui, sans-serif;
+    --font-mono: 'Ioskeley Mono Term', ui-monospace, monospace;
+
+    /* Spacing */
+    --size-1: 4px;
+    --size-2: 8px;
+    --size-3: 12px;
+    --size-4: 16px;
+    --size-5: 24px;
+    --size-6: 32px;
+    --size-7: 48px;
+    --size-8: 64px;
+
+    /* Radius */
+    --radius-1: 6px;
+    --radius-2: 12px;
+
+    /* Shadows */
+    --shadow-1: rgba(255, 255, 255, 0.13) 0px 0px 0px 1px inset;
+  }
+}

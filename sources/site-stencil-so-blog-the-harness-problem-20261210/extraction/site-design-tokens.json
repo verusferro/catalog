@@ -1,0 +1,387 @@
+{
+  "$metadata": {
+    "generator": "designlang",
+    "version": "7.0.0",
+    "spec": "https://design-tokens.github.io/community-group/format/",
+    "source": "https://stencil.so/blog/the-harness-problem",
+    "generatedAt": "2026-12-10T23:15:16.111Z"
+  },
+  "primitive": {
+    "color": {
+      "brand": {
+        "primary": {
+          "$value": "#44cfff",
+          "$type": "color"
+        }
+      },
+      "neutral": {
+        "n100": {
+          "$value": "#a1a1a1",
+          "$type": "color"
+        },
+        "n200": {
+          "$value": "#757575",
+          "$type": "color"
+        },
+        "n300": {
+          "$value": "#ededed",
+          "$type": "color"
+        },
+        "n400": {
+          "$value": "#ffffff",
+          "$type": "color"
+        },
+        "n500": {
+          "$value": "#cfd4dc",
+          "$type": "color"
+        },
+        "n600": {
+          "$value": "#000000",
+          "$type": "color"
+        },
+        "n700": {
+          "$value": "#0c0c0d",
+          "$type": "color"
+        },
+        "n800": {
+          "$value": "#808080",
+          "$type": "color"
+        }
+      },
+      "background": {
+        "bg0": {
+          "$value": "#000000",
+          "$type": "color"
+        },
+        "bg1": {
+          "$value": "#0c0c0d",
+          "$type": "color"
+        },
+        "bg2": {
+          "$value": "#0a0a0a",
+          "$type": "color"
+        }
+      },
+      "text": {
+        "text0": {
+          "$value": "#ededed",
+          "$type": "color"
+        },
+        "text1": {
+          "$value": "#a1a1a1",
+          "$type": "color"
+        },
+        "text2": {
+          "$value": "#757575",
+          "$type": "color"
+        },
+        "text3": {
+          "$value": "#d4d4d4",
+          "$type": "color"
+        },
+        "text4": {
+          "$value": "#44cfff",
+          "$type": "color"
+        },
+        "text5": {
+          "$value": "#4ade80",
+          "$type": "color"
+        },
+        "text6": {
+          "$value": "#cfd4dc",
+          "$type": "color"
+        },
+        "text7": {
+          "$value": "#b99aff",
+          "$type": "color"
+        },
+        "text8": {
+          "$value": "#f4644a",
+          "$type": "color"
+        },
+        "text9": {
+          "$value": "#9be8ff",
+          "$type": "color"
+        }
+      },
+      "ramp": {
+        "primary": {
+          "50": {
+            "$value": "#bbffff",
+            "$type": "color"
+          },
+          "100": {
+            "$value": "#a8f7ff",
+            "$type": "color"
+          },
+          "200": {
+            "$value": "#8de7ff",
+            "$type": "color"
+          },
+          "300": {
+            "$value": "#44cfff",
+            "$type": "color"
+          },
+          "400": {
+            "$value": "#1fafdc",
+            "$type": "color"
+          },
+          "500": {
+            "$value": "#0091be",
+            "$type": "color"
+          },
+          "600": {
+            "$value": "#0079a4",
+            "$type": "color"
+          },
+          "700": {
+            "$value": "#006288",
+            "$type": "color"
+          },
+          "800": {
+            "$value": "#005072",
+            "$type": "color"
+          },
+          "900": {
+            "$value": "#00415e",
+            "$type": "color"
+          },
+          "950": {
+            "$value": "#002438",
+            "$type": "color"
+          }
+        },
+        "neutral": {
+          "50": {
+            "$value": "#f5f5f5",
+            "$type": "color"
+          },
+          "100": {
+            "$value": "#eaeaea",
+            "$type": "color"
+          },
+          "200": {
+            "$value": "#d9d9d9",
+            "$type": "color"
+          },
+          "300": {
+            "$value": "#c0c0c0",
+            "$type": "color"
+          },
+          "400": {
+            "$value": "#a1a1a1",
+            "$type": "color"
+          },
+          "500": {
+            "$value": "#828282",
+            "$type": "color"
+          },
+          "600": {
+            "$value": "#6c6c6c",
+            "$type": "color"
+          },
+          "700": {
+            "$value": "#575757",
+            "$type": "color"
+          },
+          "800": {
+            "$value": "#464646",
+            "$type": "color"
+          },
+          "900": {
+            "$value": "#393939",
+            "$type": "color"
+          },
+          "950": {
+            "$value": "#1f1f1f",
+            "$type": "color"
+          }
+        }
+      }
+    },
+    "spacing": {
+      "s0": {
+        "$value": "4px",
+        "$type": "dimension"
+      },
+      "s1": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "s2": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "s3": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "s4": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "s5": {
+        "$value": "32px",
+        "$type": "dimension"
+      },
+      "s6": {
+        "$value": "48px",
+        "$type": "dimension"
+      },
+      "s7": {
+        "$value": "64px",
+        "$type": "dimension"
+      }
+    },
+    "radius": {
+      "r0": {
+        "$value": "6px",
+        "$type": "dimension"
+      },
+      "r1": {
+        "$value": "12px",
+        "$type": "dimension"
+      }
+    },
+    "shadow": {
+      "sh0": {
+        "$value": "rgba(255, 255, 255, 0.13) 0px 0px 0px 1px inset",
+        "$type": "shadow"
+      }
+    },
+    "fontFamily": {
+      "f0": {
+        "$value": "Geist",
+        "$type": "fontFamily"
+      },
+      "f1": {
+        "$value": "Ioskeley Mono Term",
+        "$type": "fontFamily"
+      }
+    },
+    "fontSize": {
+      "h1": {
+        "$value": "52px",
+        "$type": "dimension"
+      },
+      "title-1": {
+        "$value": "32px",
+        "$type": "dimension"
+      },
+      "h2": {
+        "$value": "28px",
+        "$type": "dimension"
+      },
+      "body": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "body-sm": {
+        "$value": "15px",
+        "$type": "dimension"
+      },
+      "micro": {
+        "$value": "14.08px",
+        "$type": "dimension"
+      },
+      "sm-3": {
+        "$value": "13.3333px",
+        "$type": "dimension"
+      },
+      "sm-4": {
+        "$value": "13px",
+        "$type": "dimension"
+      },
+      "sm-5": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "sm-6": {
+        "$value": "11px",
+        "$type": "dimension"
+      },
+      "sm-7": {
+        "$value": "10px",
+        "$type": "dimension"
+      },
+      "sm-8": {
+        "$value": "9px",
+        "$type": "dimension"
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "action": {
+        "primary": {
+          "$value": "{primitive.color.brand.primary}",
+          "$type": "color"
+        },
+        "onPrimary": {
+          "$value": "#000000",
+          "$type": "color"
+        }
+      },
+      "surface": {
+        "default": {
+          "$value": "{primitive.color.background.bg0}",
+          "$type": "color"
+        },
+        "page": {
+          "$value": "#000000",
+          "$type": "color"
+        },
+        "onPage": {
+          "$value": "#ededed",
+          "$type": "color"
+        },
+        "raised": {
+          "$value": "#0c0c0d",
+          "$type": "color"
+        },
+        "onRaised": {
+          "$value": "#ededed",
+          "$type": "color"
+        }
+      },
+      "text": {
+        "body": {
+          "$value": "{primitive.color.text.text0}",
+          "$type": "color"
+        }
+      }
+    },
+    "typography": {
+      "body": {
+        "$value": {
+          "fontFamily": "Geist",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal"
+        },
+        "$type": "typography"
+      },
+      "heading": {
+        "$value": {
+          "fontFamily": "Geist",
+          "fontSize": "52px",
+          "fontWeight": "600",
+          "lineHeight": "54.08px"
+        },
+        "$type": "typography"
+      }
+    },
+    "radius": {
+      "control": {
+        "$value": "{primitive.radius.r0}",
+        "$type": "dimension"
+      }
+    },
+    "shadow": {
+      "elevated": {
+        "$value": "{primitive.shadow.sh0}",
+        "$type": "shadow"
+      }
+    }
+  }
+}

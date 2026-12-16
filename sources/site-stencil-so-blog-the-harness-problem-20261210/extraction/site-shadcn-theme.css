@@ -1,0 +1,15 @@
+/* shadcn/ui Theme — extracted from https://stencil.so/blog/the-harness-problem */
+/* Paste into your globals.css */
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 93%;
+    --primary: 195 100% 63%;
+    --primary-foreground: 0 0% 0%;
+    --muted: 0 0% 50%;
+    --muted-foreground: 0 0% 63%;
+    --border: 217 16% 84%;
+    --radius: 6px;
+  }
+}

@@ -1,0 +1,30 @@
+@layer base {
+  :root {
+    /* Brand */
+    --brand-1: #a1c8bc;
+
+    /* Neutrals */
+    --gray-0: #ffffff;
+    --gray-1: #000000;
+    --gray-2: #b1b1b1;
+
+    /* Typography */
+    --font-sans: Archivo, system-ui, sans-serif;
+    --font-mono: font_mono, ui-monospace, monospace;
+
+    /* Spacing */
+    --size-1: 4px;
+    --size-2: 8px;
+    --size-3: 12px;
+    --size-4: 20px;
+    --size-5: 24px;
+
+    /* Radius */
+    --radius-1: 3px;
+    --radius-2: 50px;
+
+    /* Shadows */
+    --shadow-1: rgb(255, 255, 255) 2px 0px 0px 0px inset;
+    --shadow-2: rgba(255, 255, 255, 0.5) 2px 2px 0px 0px;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "flags": [
+    "modal"
+  ],
+  "forms": {
+    "count": 0,
+    "families": {}
+  },
+  "inputTypesSeen": {},
+  "modals": [
+    {
+      "role": null,
+      "className": "site-header site-header--overlay",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 107.625
+      }
+    }
+  ],
+  "toastLibraries": [],
+  "loading": {
+    "skeleton": 0,
+    "spinner": 0
+  },
+  "empty": {
+    "count": 0
+  },
+  "error": {
+    "count": 0
+  }
+}

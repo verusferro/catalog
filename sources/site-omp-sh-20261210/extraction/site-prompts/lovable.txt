@@ -1,0 +1,15 @@
+Clone the design language of this landing page and build a fresh equivalent.
+Visual feel: flat. Tone: friendly · Headings: Title Case · CTA verbs: [object Object], [object Object], [object Object], [object Object], [object Object], [object Object]
+Primary palette: #f5f5f5, #626368, #050507, #c3c4c7, #ffffff.
+Typography: [object Object], [object Object].
+Corner radius vocabulary: (none).
+Shadow vocabulary: (none).
+Use: Use plain Tailwind CSS without a component library.
+Page structure:
+- hero — heading: "A coding agent
+with the
+IDE wired in."
+- hero — heading: "A coding agent
+with the
+IDE wired in."
+- footer

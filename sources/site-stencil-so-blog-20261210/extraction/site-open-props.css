@@ -1,0 +1,27 @@
+@layer base {
+  :root {
+    /* Brand */
+    --brand-1: #44cfff;
+
+    /* Neutrals */
+    --gray-0: #ededed;
+    --gray-1: #ffffff;
+    --gray-2: #757575;
+    --gray-3: #a1a1a1;
+    --gray-4: #000000;
+    --gray-5: #0a0a0a;
+
+    /* Typography */
+    --font-sans: Geist, system-ui, sans-serif;
+    --font-mono: 'Ioskeley Mono Term', ui-monospace, monospace;
+
+    /* Spacing */
+    --size-1: 4px;
+    --size-2: 12px;
+    --size-3: 16px;
+    --size-4: 24px;
+    --size-5: 32px;
+
+    /* Shadows */
+  }
+}

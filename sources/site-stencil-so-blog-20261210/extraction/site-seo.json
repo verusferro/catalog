@@ -1,0 +1,56 @@
+{
+  "openGraph": {
+    "description": "Research and engineering notes from Stencil Labs on coding agents, LLM harnesses, edit formats, and context compaction.",
+    "site_name": "Stencil",
+    "type": "website",
+    "title": "Blog · Stencil",
+    "url": "https://stencil.so/blog",
+    "image": "https://stencil.so/og/default.png",
+    "image:width": "1200",
+    "image:height": "630",
+    "image:alt": "Blog · Stencil",
+    "locale": "en_US"
+  },
+  "twitter": {
+    "site": "@stencil_labs",
+    "card": "summary_large_image",
+    "title": "Blog · Stencil",
+    "description": "Research and engineering notes from Stencil Labs on coding agents, LLM harnesses, edit formats, and context compaction.",
+    "image": "https://stencil.so/og/default.png"
+  },
+  "description": "Research and engineering notes from Stencil Labs on coding agents, LLM harnesses, edit formats, and context compaction.",
+  "canonical": null,
+  "themeColor": "#000000",
+  "viewport": "width=device-width, initial-scale=1",
+  "favicons": [
+    {
+      "rel": "icon",
+      "href": "https://stencil.so/favicon.svg",
+      "sizes": "",
+      "type": "image/svg+xml"
+    },
+    {
+      "rel": "shortcut icon",
+      "href": "https://stencil.so/favicon.ico",
+      "sizes": "",
+      "type": "image/x-icon"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "https://stencil.so/apple-touch-icon.png",
+      "sizes": "",
+      "type": ""
+    }
+  ],
+  "manifest": "https://stencil.so/site.webmanifest",
+  "structuredData": [],
+  "score": {
+    "hasOg": true,
+    "hasTwitter": true,
+    "hasDescription": true,
+    "hasCanonical": false,
+    "hasStructuredData": false,
+    "hasFavicon": true,
+    "hasThemeColor": true
+  }
+}

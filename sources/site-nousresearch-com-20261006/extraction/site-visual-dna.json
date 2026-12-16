@@ -1,0 +1,74 @@
+{
+  "materialLanguage": {
+    "label": "flat",
+    "confidence": 0,
+    "signals": [],
+    "metrics": {
+      "saturation": 0.4,
+      "shadowProfile": "soft",
+      "avgShadowBlur": 0,
+      "maxShadowBlur": 0,
+      "insetShadows": 0,
+      "avgRadius": 19,
+      "maxRadius": 50,
+      "hasPill": false,
+      "hasBackdropBlur": false,
+      "gradientCount": 5
+    },
+    "alternates": []
+  },
+  "imageryStyle": {
+    "label": "photography",
+    "confidence": 0.34,
+    "counts": {
+      "total": 54,
+      "svg": 15,
+      "icon": 4,
+      "hero": 3,
+      "screenshot": 0,
+      "photoLike": 34
+    },
+    "dominantAspect": "square-ish",
+    "radiusProfile": "square",
+    "alternates": [
+      {
+        "label": "flat-illustration",
+        "score": 1.05
+      }
+    ],
+    "signals": [
+      "raster photo-ext",
+      "raster photo-ext",
+      "raster photo-ext",
+      "raster photo-ext",
+      "raster photo-ext",
+      "raster photo-ext",
+      "raster photo-ext",
+      "raster photo-ext",
+      "raster photo-ext",
+      "raster photo-ext"
+    ]
+  },
+  "backgroundPatterns": {
+    "labels": [
+      "gradient-mesh"
+    ],
+    "counts": {
+      "noise": 0,
+      "dotGrid": 0,
+      "lineGrid": 0,
+      "meshCount": 1,
+      "svgPattern": 0
+    },
+    "gradientTotals": {
+      "radial": 3,
+      "linear": 2
+    },
+    "samples": [
+      {
+        "tag": "gradient-mesh",
+        "value": "radial-gradient(120px 240px at 0% 65.3881%, rgb(242, 242, 242), rgba(0, 0, 0, 0)), radial-gradient(120px 240px at 100% 65.3881%, rgb(242, 242, 242), rgba(0, 0, 0, 0))"
+      }
+    ]
+  }
+}

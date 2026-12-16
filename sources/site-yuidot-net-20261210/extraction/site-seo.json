@@ -1,0 +1,42 @@
+{
+  "openGraph": {
+    "url": "https://yuidot.net",
+    "type": "website",
+    "title": "ゆいどっと",
+    "image": "https://yuidot.net/ogimg.jpg",
+    "description": "yui.のポートフォリオサイトです。",
+    "site_name": "ゆいどっと",
+    "locale": "ja_JP"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "site": "@yu1dot",
+    "url": "https://yuidot.net",
+    "title": "ゆいどっと",
+    "description": "yui.のポートフォリオサイトです。",
+    "image": "https://yuidot.net/ogimg.jpg"
+  },
+  "description": "yui.のポートフォリオサイトです。",
+  "canonical": null,
+  "themeColor": "#fff",
+  "viewport": "width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no",
+  "favicons": [
+    {
+      "rel": "icon",
+      "href": "https://yuidot.net/favicon4.ico",
+      "sizes": "",
+      "type": ""
+    }
+  ],
+  "manifest": null,
+  "structuredData": [],
+  "score": {
+    "hasOg": true,
+    "hasTwitter": true,
+    "hasDescription": true,
+    "hasCanonical": false,
+    "hasStructuredData": false,
+    "hasFavicon": true,
+    "hasThemeColor": true
+  }
+}

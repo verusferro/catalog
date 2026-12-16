@@ -1,0 +1,15 @@
+/* shadcn/ui Theme — extracted from https://stencil.so/tern */
+/* Paste into your globals.css */
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 220 18% 97%;
+    --primary: 199 75% 49%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 95 14% 43%;
+    --muted-foreground: 225 8% 80%;
+    --border: 0 0% 100%;
+    --radius: 7px;
+  }
+}

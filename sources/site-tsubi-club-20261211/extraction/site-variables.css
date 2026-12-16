@@ -1,0 +1,106 @@
+:root {
+  /* Colors — Primary */
+  --color-primary: #a1c8bc;
+
+  /* Ramp — primary (base is 300) */
+  --color-primary-50: #e4fcf4;
+  --color-primary-100: #d7f1e8;
+  --color-primary-200: #c4e1d7;
+  --color-primary-300: #a1c8bc;
+  --color-primary-400: #84a99e;
+  --color-primary-500: #668b80;
+  --color-primary-600: #52746a;
+  --color-primary-700: #3f5e55;
+  --color-primary-800: #324d45;
+  --color-primary-900: #263e37;
+  --color-primary-950: #12231e;
+
+  /* Ramp — neutral (base is 300) */
+  --color-neutral-50: #f5f5f5;
+  --color-neutral-100: #eaeaea;
+  --color-neutral-200: #d9d9d9;
+  --color-neutral-300: #b1b1b1;
+  --color-neutral-400: #9f9f9f;
+  --color-neutral-500: #828282;
+  --color-neutral-600: #6c6c6c;
+  --color-neutral-700: #575757;
+  --color-neutral-800: #464646;
+  --color-neutral-900: #393939;
+  --color-neutral-950: #1f1f1f;
+
+  /* Colors — Neutrals */
+  --color-neutral-50: #ffffff;
+  --color-neutral-100: #000000;
+  --color-neutral-200: #b1b1b1;
+
+  /* Colors — Backgrounds */
+  --color-bg: #a1c8bc;
+
+  /* Colors — Text */
+  --color-text: #ffffff;
+  --color-text-1: #000000;
+  --color-text-2: #b1b1b1;
+
+  /* Semantic pairs */
+  --surface-page-bg: #a1c8bc;
+  --surface-page-fg: #000000; /* 11.5:1 AAA */
+  --action-primary-bg: #a1c8bc;
+  --action-primary-fg: #000000; /* 11.5:1 AAA */
+
+  /* Typography — Families */
+  --font-heading: 'Archivo', sans-serif;
+  --font-heading: 'font_biz_ud_mincho', sans-serif;
+  --font-mono: 'font_mono', sans-serif;
+
+  /* Typography — Named scale */
+  --font-size-display: 36px;
+  --font-size-h1: 28.8px;
+  --font-size-h3: 16.848px;
+  --font-size-body: 14.4px;
+  --font-size-body-sm: 13.3333px;
+  --font-size-micro: 12.96px;
+  --font-size-sm-3: 11.52px;
+  --font-size-sm-4: 10px;
+
+  /* Layout */
+  --container-width: 600px;
+
+  /* Spacing */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+
+  /* Border Radius */
+  --radius-sm: 3px;
+  --radius-full: 50px;
+
+  /* Box Shadows */
+  --shadow-xs: rgba(255, 255, 255, 0.5) 2px 2px 0px 0px;
+
+  /* Original Site Variables */
+  /* — colors — */
+  --font-primary: var(--font-biz-ud-mincho);
+  /* — spacing — */
+  --font-monospace: var(--font-mono);
+  /* — typography — */
+  --font-dot-gothic12: "font_dot_gothic12","font_dot_gothic12 Fallback";
+  --font-rodin-ntlg: "font_rodin_ntlg","font_rodin_ntlg Fallback";
+  --font-basis33: "font_basis33","font_basis33 Fallback";
+  --font-archivo: "Archivo","Archivo Fallback";
+  --font-biz-ud-mincho: "font_biz_ud_mincho","font_biz_ud_mincho Fallback";
+  --font-mono: "font_mono","font_mono Fallback";
+  --font-club-system: "font_club_system","font_club_system Fallback";
+  /* — other — */
+  --native-scale: 12px;
+  /* — dependencies — */
+  --font-primary: --font-biz-ud-mincho;
+  --font-monospace: --font-mono;
+  /* — semantic — */
+  success: [object Object];
+  warning: [object Object];
+  error: [object Object];
+  info: [object Object];
+
+}

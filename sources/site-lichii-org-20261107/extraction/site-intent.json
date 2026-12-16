@@ -1,0 +1,615 @@
+{
+  "pageIntent": {
+    "type": "blog-post",
+    "confidence": 0.23,
+    "path": "/web/20261107172650if_/https://lichii.org",
+    "title": "Lichii: Nintendo Switch 2 Emulator | Official Website",
+    "description": "The official website of Lichii, a free, open-source Nintendo Switch and Switch 2 emulator for Windows, Linux and macOS. Games and keys not included.",
+    "signals": [
+      {
+        "kind": "dom",
+        "type": "blog-post",
+        "weight": 0.35,
+        "detail": "byline|min-read"
+      },
+      {
+        "kind": "shape",
+        "type": "landing",
+        "weight": 0.3,
+        "detail": "features+hero+footer"
+      }
+    ],
+    "alternates": [
+      {
+        "type": "landing",
+        "score": 0.3
+      }
+    ],
+    "needsSmart": true
+  },
+  "sectionRoles": {
+    "sections": [
+      {
+        "index": 0,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 107.625
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "Download\nGames\nBuilds\nGuides\nLichii on GitHub, stars:\n3.9k"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 1,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 683.234375,
+          "y": 33.453125,
+          "w": 376.21875,
+          "h": 40.71875
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "Download\nGames\nBuilds\nGuides"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 2,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "DownloadGamesBuildsGuidesGitHub"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 3,
+        "tag": "main",
+        "role": "steps",
+        "subrole": null,
+        "confidence": 0.75,
+        "heading": "A Switch 2 emulator, still ripening.",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 7683.234375
+        },
+        "buttonCount": 8,
+        "cardCount": 55,
+        "slots": {
+          "heading": "A Switch 2 emulator, still ripening.",
+          "subheadings": [
+            "Get the latest build",
+            "Install on Windows",
+            "Install on Linux",
+            "Install on macOS"
+          ],
+          "ctaCount": 8
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 4,
+        "tag": "section",
+        "role": "hero",
+        "subrole": null,
+        "confidence": 0.85,
+        "heading": "A Switch 2 emulator, still ripening.",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 1480
+        },
+        "buttonCount": 3,
+        "cardCount": 3,
+        "slots": {
+          "heading": "A Switch 2 emulator, still ripening.",
+          "ctaCount": 3
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 5,
+        "tag": "section",
+        "role": "steps",
+        "subrole": null,
+        "confidence": 0.75,
+        "heading": "Get the latest build",
+        "bounds": {
+          "x": 0,
+          "y": 1480,
+          "w": 1280,
+          "h": 943.671875
+        },
+        "buttonCount": 3,
+        "cardCount": 21,
+        "slots": {
+          "heading": "Get the latest build",
+          "subheadings": [
+            "Install on Windows",
+            "Install on Linux",
+            "Install on macOS"
+          ],
+          "ctaCount": 3
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 6,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Install on Windows",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "buttonCount": 0,
+        "cardCount": 5,
+        "slots": {
+          "heading": "Install on Windows"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 7,
+        "tag": "section",
+        "role": "steps",
+        "subrole": null,
+        "confidence": 0.75,
+        "heading": "Install on Linux",
+        "bounds": {
+          "x": 64,
+          "y": 1965.875,
+          "w": 1152,
+          "h": 306.5625
+        },
+        "buttonCount": 0,
+        "cardCount": 11,
+        "slots": {
+          "heading": "Install on Linux",
+          "lede": "Install on Linux\nDownload an AppImage. It needs glibc 2.39 or newer, so Ubuntu 24.04, Fedora 40, Debian 13 or Arch.\nMake it executable.\nchmod +x lichii-linux-x86_64.AppImage\nRun it. Prefer your system libraries? The tarball uses them, including Qt 6.\nx86-64\nAppImage\n111 MB"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 8,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Install on macOS",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "buttonCount": 0,
+        "cardCount": 5,
+        "slots": {
+          "heading": "Install on macOS",
+          "lede": "Install on macOSDownload the zip. You need Apple silicon and macOS 15 or newer.Unzip it and move lichii.app to Applications.The app isn't notarized, so the first time, right-click it and choose Open. Or run:xattr -dr com.apple.quarantine lichii.appApple siliconZip75 MBmacOS 15 or newer.Disk image83 MBmacOS 15 or newer."
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 9,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "How ripe is each game?",
+        "bounds": {
+          "x": 0,
+          "y": 2460.671875,
+          "w": 1280,
+          "h": 1510.640625
+        },
+        "buttonCount": 1,
+        "cardCount": 6,
+        "slots": {
+          "heading": "How ripe is each game?",
+          "subheadings": [
+            "Fully ripe",
+            "Getting sweet",
+            "Still ripening"
+          ],
+          "ctaCount": 1
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 10,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "How ripe is each game?",
+        "bounds": {
+          "x": 64,
+          "y": 2537.46875,
+          "w": 1152,
+          "h": 145.46875
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "How ripe is each game?"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 11,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Fully ripe",
+        "bounds": {
+          "x": 64,
+          "y": 2734.125,
+          "w": 1152,
+          "h": 115.1875
+        },
+        "buttonCount": 0,
+        "cardCount": 1,
+        "slots": {
+          "heading": "Fully ripe",
+          "lede": "Fully ripe\nZelda: Ocarina of Time"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 12,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Fully ripe",
+        "bounds": {
+          "x": 64,
+          "y": 2734.125,
+          "w": 349.875,
+          "h": 52
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Fully ripe"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 13,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Getting sweet",
+        "bounds": {
+          "x": 64,
+          "y": 2926.109375,
+          "w": 1152,
+          "h": 465.828125
+        },
+        "buttonCount": 0,
+        "cardCount": 3,
+        "slots": {
+          "heading": "Getting sweet",
+          "lede": "Getting sweet\nDonkey Kong Bananza"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 14,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Getting sweet",
+        "bounds": {
+          "x": 64,
+          "y": 2926.109375,
+          "w": 349.875,
+          "h": 52
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Getting sweet"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 15,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Still ripening",
+        "bounds": {
+          "x": 64,
+          "y": 3468.734375,
+          "w": 1152,
+          "h": 248.15625
+        },
+        "buttonCount": 0,
+        "cardCount": 2,
+        "slots": {
+          "heading": "Still ripening",
+          "lede": "Still ripening\nKirby Air Riders"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 16,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Still ripening",
+        "bounds": {
+          "x": 64,
+          "y": 3468.734375,
+          "w": 349.875,
+          "h": 52
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Still ripening"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 17,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "It changes fast",
+        "bounds": {
+          "x": 0,
+          "y": 4008.3125,
+          "w": 1280,
+          "h": 1298.03125
+        },
+        "buttonCount": 1,
+        "cardCount": 15,
+        "slots": {
+          "heading": "It changes fast",
+          "subheadings": [
+            "Build 93",
+            "Build 88",
+            "Build 83"
+          ],
+          "ctaCount": 1
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 18,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "It changes fast",
+        "bounds": {
+          "x": 64,
+          "y": 4085.109375,
+          "w": 1152,
+          "h": 145.46875
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "It changes fast"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 19,
+        "tag": "section",
+        "role": "feature-grid",
+        "subrole": null,
+        "confidence": 0.8,
+        "heading": "What's under the skin",
+        "bounds": {
+          "x": 0,
+          "y": 5343.34375,
+          "w": 1280,
+          "h": 1108.890625
+        },
+        "buttonCount": 0,
+        "cardCount": 10,
+        "slots": {
+          "heading": "What's under the skin",
+          "subheadings": [
+            "Upscaling and frame generation",
+            "Less waiting on shaders",
+            "Add-ons per game",
+            "Updates from inside the app"
+          ],
+          "lede": "What's under the skin\nUpscaling and frame generation"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 20,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Grown from good stock",
+        "bounds": {
+          "x": 0,
+          "y": 6452.234375,
+          "w": 1280,
+          "h": 546.25
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Grown from good stock"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 21,
+        "tag": "section",
+        "role": "faq",
+        "subrole": null,
+        "confidence": 0.85,
+        "heading": "Before you download",
+        "bounds": {
+          "x": 0,
+          "y": 6998.484375,
+          "w": 1280,
+          "h": 684.75
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Before you download",
+          "lede": "Before you download\nWhat is Lichii?\nDoes Lichii work on AMD graphics cards?\nDoes Lichii come with games?\nWill my game run at full speed?\nWhat happens to my Eden or Eglantine saves?\nWhy do some files and folders mention Eglantine or Eden?\nIs there an Android build?\nIs Lichii connected to Nintendo?"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 22,
+        "tag": "footer",
+        "role": "footer",
+        "subrole": null,
+        "confidence": 0.95,
+        "heading": "Site",
+        "bounds": {
+          "x": 0,
+          "y": 7720.234375,
+          "w": 1280,
+          "h": 405.578125
+        },
+        "buttonCount": 0,
+        "cardCount": 8,
+        "slots": {
+          "heading": "Site",
+          "subheadings": [
+            "Project"
+          ],
+          "lede": "This is the official Lichii website. Lichii is an independent open-source project. It isn't affiliated with Nintendo and isn't an official release of Eglantine, Eden, yuzu or Sudachi. Games, keys and firmware are not included."
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 23,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": "Site",
+        "bounds": {
+          "x": 465.0625,
+          "y": 7760.234375,
+          "w": 349.875,
+          "h": 258.390625
+        },
+        "buttonCount": 0,
+        "cardCount": 4,
+        "slots": {
+          "heading": "Site",
+          "lede": "Site\nDownload\nGames\nBuilds\nGuides"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 24,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": "Project",
+        "bounds": {
+          "x": 866.125,
+          "y": 7760.234375,
+          "w": 349.875,
+          "h": 258.390625
+        },
+        "buttonCount": 0,
+        "cardCount": 4,
+        "slots": {
+          "heading": "Project",
+          "lede": "Project\nSource code\nAll releases\nIssues\nLicense (GPL-3.0)"
+        },
+        "needsSmart": false
+      }
+    ],
+    "counts": {
+      "nav": 10,
+      "steps": 3,
+      "hero": 1,
+      "content": 8,
+      "feature-grid": 1,
+      "faq": 1,
+      "footer": 1
+    },
+    "readingOrder": [
+      "nav",
+      "nav",
+      "steps",
+      "hero",
+      "content",
+      "content",
+      "nav",
+      "steps",
+      "steps",
+      "content",
+      "nav",
+      "content",
+      "nav",
+      "content",
+      "nav",
+      "content",
+      "nav",
+      "content",
+      "nav",
+      "feature-grid",
+      "content",
+      "faq",
+      "footer",
+      "nav",
+      "nav"
+    ]
+  }
+}

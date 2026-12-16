@@ -1,0 +1,104 @@
+{
+  "$schema": "https://designlang.app/schemas/gradients.json",
+  "source": "https://omp.sh/",
+  "generated": "2026-12-10T23:13:47.996Z",
+  "count": 4,
+  "gradients": [
+    {
+      "raw": "conic-gradient(oklch(1 0 0 / 0.03) 90deg, rgba(0, 0, 0, 0) 90deg, rgba(0, 0, 0, 0) 180deg, oklch(1 0 0 / 0.03) 180deg, oklch(1 0 0 / 0.03) 270deg, rgba(0, 0, 0, 0) 270deg)",
+      "type": "conic",
+      "direction": null,
+      "stops": [
+        {
+          "color": "oklch(1 0 0 / 0.03) 90deg",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0) 90deg",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0) 180deg",
+          "position": null
+        },
+        {
+          "color": "oklch(1 0 0 / 0.03) 180deg",
+          "position": null
+        },
+        {
+          "color": "oklch(1 0 0 / 0.03) 270deg",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0) 270deg",
+          "position": null
+        }
+      ],
+      "classification": "complex"
+    },
+    {
+      "raw": "repeating-linear-gradient(rgba(0, 0, 0, 0.4) 0px, rgba(0, 0, 0, 0.4) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 3px)",
+      "type": "repeating-linear",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgba(0, 0, 0, 0.4)",
+          "position": "0px"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0.4)",
+          "position": "1px"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "1px"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "3px"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "linear-gradient(105deg, oklch(0.81 0.14 200 / 0.42) 38%, oklch(0.97 0 0) 50%, oklch(0.81 0.14 200 / 0.42) 62%)",
+      "type": "linear",
+      "direction": "105deg",
+      "stops": [
+        {
+          "color": "oklch(0.81 0.14 200 / 0.42)",
+          "position": "38%"
+        },
+        {
+          "color": "oklch(0.97 0 0)",
+          "position": "50%"
+        },
+        {
+          "color": "oklch(0.81 0.14 200 / 0.42)",
+          "position": "62%"
+        }
+      ],
+      "classification": "bold"
+    },
+    {
+      "raw": "linear-gradient(to top, rgb(9, 9, 11) 0%, oklab(0.140765 0.00119585 -0.00421971 / 0.55) 50%, rgba(0, 0, 0, 0) 100%)",
+      "type": "linear",
+      "direction": "to top",
+      "stops": [
+        {
+          "color": "rgb(9, 9, 11)",
+          "position": "0%"
+        },
+        {
+          "color": "oklab(0.140765 0.00119585 -0.00421971 / 0.55)",
+          "position": "50%"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0)",
+          "position": "100%"
+        }
+      ],
+      "classification": "bold"
+    }
+  ]
+}

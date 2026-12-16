@@ -1,0 +1,310 @@
+{
+  "$metadata": {
+    "generator": "designlang",
+    "version": "7.0.0",
+    "spec": "https://design-tokens.github.io/community-group/format/",
+    "source": "https://stencil.so/blog",
+    "generatedAt": "2026-12-10T23:14:09.872Z"
+  },
+  "primitive": {
+    "color": {
+      "brand": {
+        "primary": {
+          "$value": "#44cfff",
+          "$type": "color"
+        }
+      },
+      "neutral": {
+        "n100": {
+          "$value": "#ededed",
+          "$type": "color"
+        },
+        "n200": {
+          "$value": "#ffffff",
+          "$type": "color"
+        },
+        "n300": {
+          "$value": "#757575",
+          "$type": "color"
+        },
+        "n400": {
+          "$value": "#a1a1a1",
+          "$type": "color"
+        },
+        "n500": {
+          "$value": "#000000",
+          "$type": "color"
+        },
+        "n600": {
+          "$value": "#0a0a0a",
+          "$type": "color"
+        }
+      },
+      "background": {
+        "bg0": {
+          "$value": "#000000",
+          "$type": "color"
+        },
+        "bg1": {
+          "$value": "#0a0a0a",
+          "$type": "color"
+        }
+      },
+      "text": {
+        "text0": {
+          "$value": "#ededed",
+          "$type": "color"
+        },
+        "text1": {
+          "$value": "#a1a1a1",
+          "$type": "color"
+        },
+        "text2": {
+          "$value": "#757575",
+          "$type": "color"
+        },
+        "text3": {
+          "$value": "#44cfff",
+          "$type": "color"
+        },
+        "text4": {
+          "$value": "#ffffff",
+          "$type": "color"
+        }
+      },
+      "ramp": {
+        "primary": {
+          "50": {
+            "$value": "#bbffff",
+            "$type": "color"
+          },
+          "100": {
+            "$value": "#a8f7ff",
+            "$type": "color"
+          },
+          "200": {
+            "$value": "#8de7ff",
+            "$type": "color"
+          },
+          "300": {
+            "$value": "#44cfff",
+            "$type": "color"
+          },
+          "400": {
+            "$value": "#1fafdc",
+            "$type": "color"
+          },
+          "500": {
+            "$value": "#0091be",
+            "$type": "color"
+          },
+          "600": {
+            "$value": "#0079a4",
+            "$type": "color"
+          },
+          "700": {
+            "$value": "#006288",
+            "$type": "color"
+          },
+          "800": {
+            "$value": "#005072",
+            "$type": "color"
+          },
+          "900": {
+            "$value": "#00415e",
+            "$type": "color"
+          },
+          "950": {
+            "$value": "#002438",
+            "$type": "color"
+          }
+        },
+        "neutral": {
+          "50": {
+            "$value": "#f5f5f5",
+            "$type": "color"
+          },
+          "100": {
+            "$value": "#eaeaea",
+            "$type": "color"
+          },
+          "200": {
+            "$value": "#d9d9d9",
+            "$type": "color"
+          },
+          "300": {
+            "$value": "#c0c0c0",
+            "$type": "color"
+          },
+          "400": {
+            "$value": "#9f9f9f",
+            "$type": "color"
+          },
+          "500": {
+            "$value": "#828282",
+            "$type": "color"
+          },
+          "600": {
+            "$value": "#757575",
+            "$type": "color"
+          },
+          "700": {
+            "$value": "#575757",
+            "$type": "color"
+          },
+          "800": {
+            "$value": "#464646",
+            "$type": "color"
+          },
+          "900": {
+            "$value": "#393939",
+            "$type": "color"
+          },
+          "950": {
+            "$value": "#1f1f1f",
+            "$type": "color"
+          }
+        }
+      }
+    },
+    "spacing": {
+      "s0": {
+        "$value": "4px",
+        "$type": "dimension"
+      },
+      "s1": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "s2": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "s3": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "s4": {
+        "$value": "32px",
+        "$type": "dimension"
+      }
+    },
+    "radius": {},
+    "shadow": {
+      "sh0": {
+        "$value": "rgb(68, 207, 255) 0px 0px 0px 1px, oklab(0.800529 -0.0934209 -0.0956842 / 0.2) 0px 0px 0px 4px",
+        "$type": "shadow"
+      }
+    },
+    "fontFamily": {
+      "f0": {
+        "$value": "Geist",
+        "$type": "fontFamily"
+      },
+      "f1": {
+        "$value": "Ioskeley Mono Term",
+        "$type": "fontFamily"
+      }
+    },
+    "fontSize": {
+      "h1": {
+        "$value": "52px",
+        "$type": "dimension"
+      },
+      "title-1": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "title-2": {
+        "$value": "15px",
+        "$type": "dimension"
+      },
+      "title-3": {
+        "$value": "13px",
+        "$type": "dimension"
+      },
+      "body": {
+        "$value": "11px",
+        "$type": "dimension"
+      },
+      "body-sm": {
+        "$value": "10px",
+        "$type": "dimension"
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "action": {
+        "primary": {
+          "$value": "{primitive.color.brand.primary}",
+          "$type": "color"
+        },
+        "onPrimary": {
+          "$value": "#000000",
+          "$type": "color"
+        }
+      },
+      "surface": {
+        "default": {
+          "$value": "{primitive.color.background.bg0}",
+          "$type": "color"
+        },
+        "page": {
+          "$value": "#000000",
+          "$type": "color"
+        },
+        "onPage": {
+          "$value": "#ffffff",
+          "$type": "color"
+        },
+        "raised": {
+          "$value": "#0a0a0a",
+          "$type": "color"
+        },
+        "onRaised": {
+          "$value": "#ffffff",
+          "$type": "color"
+        }
+      },
+      "text": {
+        "body": {
+          "$value": "{primitive.color.text.text0}",
+          "$type": "color"
+        }
+      }
+    },
+    "typography": {
+      "body": {
+        "$value": {
+          "fontFamily": "Geist",
+          "fontSize": "11px",
+          "fontWeight": "400",
+          "lineHeight": "17.6px"
+        },
+        "$type": "typography"
+      },
+      "heading": {
+        "$value": {
+          "fontFamily": "Geist",
+          "fontSize": "52px",
+          "fontWeight": "600",
+          "lineHeight": "54.08px"
+        },
+        "$type": "typography"
+      }
+    },
+    "radius": {
+      "control": {
+        "$value": "{primitive.radius.r0}",
+        "$type": "dimension"
+      }
+    },
+    "shadow": {
+      "elevated": {
+        "$value": "{primitive.shadow.sh0}",
+        "$type": "shadow"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://designlang.app/schemas/gradients.json",
+  "source": "https://stencil.so/blog",
+  "generated": "2026-12-10T23:14:14.290Z",
+  "count": 1,
+  "gradients": [
+    {
+      "raw": "conic-gradient(rgba(68, 207, 255, 0.25) 90deg, rgba(0, 0, 0, 0) 90deg, rgba(0, 0, 0, 0) 180deg, rgba(68, 207, 255, 0.25) 180deg, rgba(68, 207, 255, 0.25) 270deg, rgba(0, 0, 0, 0) 270deg)",
+      "type": "conic",
+      "direction": null,
+      "stops": [
+        {
+          "color": "rgba(68, 207, 255, 0.25) 90deg",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0) 90deg",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0) 180deg",
+          "position": null
+        },
+        {
+          "color": "rgba(68, 207, 255, 0.25) 180deg",
+          "position": null
+        },
+        {
+          "color": "rgba(68, 207, 255, 0.25) 270deg",
+          "position": null
+        },
+        {
+          "color": "rgba(0, 0, 0, 0) 270deg",
+          "position": null
+        }
+      ],
+      "classification": "complex"
+    }
+  ]
+}

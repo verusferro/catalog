@@ -1,0 +1,17 @@
+/* shadcn/ui Theme — extracted from https://web.archive.org/web/20261006195825if_/https://nousresearch.com/ */
+/* Paste into your globals.css */
+
+@layer base {
+  :root {
+    --background: 240 100% 47%;
+    --foreground: 240 100% 47%;
+    --primary: 240 100% 47%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 100% 28%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 100%;
+    --muted-foreground: 0 0% 95%;
+    --border: 0 0% 100%;
+    --radius: 2px;
+  }
+}

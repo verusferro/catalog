@@ -1,0 +1,15 @@
+/* shadcn/ui Theme — extracted from https://tsubi.club/ */
+/* Paste into your globals.css */
+
+@layer base {
+  :root {
+    --background: 162 26% 71%;
+    --foreground: 0 0% 100%;
+    --primary: 162 26% 71%;
+    --primary-foreground: 0 0% 0%;
+    --muted: 0 0% 69%;
+    --muted-foreground: 0 0% 100%;
+    --border: 0 0% 69%;
+    --radius: 3px;
+  }
+}

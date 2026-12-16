@@ -1,0 +1,12 @@
+Clone the design language of this landing page and build a fresh equivalent.
+Visual feel: flat. Tone: neutral · Headings: unknown · CTA verbs: [object Object], [object Object], [object Object], [object Object], [object Object]
+Primary palette: #000000, #ffffff, #333333, #97785a, #999999.
+Typography: [object Object].
+Corner radius vocabulary: 10, 16, 24, 50, 999.
+Shadow vocabulary: rgba(0, 0, 0, 0.1) 0px 2px 6px 0px | rgba(0, 0, 0, 0.2) 0px 2px 6px 0px | rgba(0, 0, 0, 0.1) 0px 6px 16px 0px.
+Page structure:
+- hero
+- features
+- social proof
+- cta
+- footer

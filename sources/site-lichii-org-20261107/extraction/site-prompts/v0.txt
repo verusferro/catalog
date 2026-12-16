@@ -1,0 +1,29 @@
+Build a blog-post page with this exact visual language.
+COLORS:
+  #43001d
+  #ffffff
+  #6f1a3d
+  #000000
+  #ffeee5
+  #d6004e
+  #e8ef00
+  #ffe9df
+  #2f7a00
+  #e6edbd
+  #ff0a5e
+  #8c0037
+FONTS: [object Object], [object Object], [object Object]
+SPACING: 2, 6, 7, 8, 10, 11, 14, 16
+RADIUS: 11, 16, 19, 24, 51, 999
+SHADOWS: rgb(255, 205, 188) 0px 0px 0px 1px | rgb(255, 205, 188) 0px 0px 0px 1px, rgb(140, 0, 55) 0px 6px 0px 1px | rgb(255, 205, 188) 0px 0px 0px 2px, rgb(255, 205, 188) 0px 6px 0px 2px
+MATERIAL LANGUAGE: mixed
+VOICE: Tone: neutral · Headings: Sentence case · CTA verbs: [object Object], [object Object], [object Object], [object Object], [object Object], [object Object]
+SECTIONS (in order):
+- steps — heading: "A Switch 2 emulator, still ripening."
+- hero — heading: "A Switch 2 emulator, still ripening."
+- steps — heading: "Get the latest build"
+- steps — heading: "Install on Linux"
+- feature-grid — heading: "What's under the skin"
+- faq — heading: "Before you download"
+- footer — heading: "Site"
+Use Tailwind. Match these tokens exactly. Keep the material language consistent.

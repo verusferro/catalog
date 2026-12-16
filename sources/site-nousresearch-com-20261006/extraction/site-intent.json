@@ -1,0 +1,315 @@
+{
+  "pageIntent": {
+    "type": "blog-post",
+    "confidence": 0.35,
+    "path": "/web/20261006195825if_/https://nousresearch.com",
+    "title": "Nous Research",
+    "description": "Nous Research is a pioneer in open AI training and research. We created Hermes Agent, the most widely used open source agent harness in the world. We are on a mission to create and proliferate open ac",
+    "signals": [
+      {
+        "kind": "dom",
+        "type": "blog-post",
+        "weight": 0.35,
+        "detail": "byline|min-read"
+      }
+    ],
+    "alternates": [],
+    "needsSmart": true
+  },
+  "sectionRoles": {
+    "sections": [
+      {
+        "index": 0,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": -4870,
+          "w": 1270,
+          "h": 142.5
+        },
+        "buttonCount": 5,
+        "cardCount": 5,
+        "slots": {
+          "ctaCount": 5,
+          "lede": "NOUS\nHERMES\nCOMMUNITY\nPORTAL"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 1,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 18.203125,
+          "y": -4870,
+          "w": 1233.59375,
+          "h": 142.5
+        },
+        "buttonCount": 5,
+        "cardCount": 4,
+        "slots": {
+          "ctaCount": 5,
+          "lede": "NOUS\nHERMES\nCOMMUNITY\nPORTAL"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 2,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 18.203125,
+          "y": 3.3245673179626465,
+          "w": 1233.59375,
+          "h": 100.5
+        },
+        "buttonCount": 5,
+        "cardCount": 5,
+        "slots": {
+          "ctaCount": 5,
+          "lede": "NOUS\nHERMES\nCOMMUNITY\nPORTAL"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 3,
+        "tag": "main",
+        "role": "testimonial",
+        "subrole": null,
+        "confidence": 0.8,
+        "heading": "NOUS RESEARCH",
+        "bounds": {
+          "x": 0,
+          "y": -4727.5,
+          "w": 1270,
+          "h": 6364.296875
+        },
+        "buttonCount": 23,
+        "cardCount": 44,
+        "slots": {
+          "heading": "NOUS RESEARCH",
+          "subheadings": [
+            "",
+            "Leading the American Open Source Movement",
+            "Advancing Human Rights and Freedoms",
+            "Understanding the Intelligence Frontier"
+          ],
+          "ctaCount": 23,
+          "lede": "Hermes : About Nous\nTOGGLE\n⌘\nK"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 4,
+        "tag": "section",
+        "role": "pricing",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": -4034.6875,
+          "w": 1270,
+          "h": 2000
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "",
+          "subheadings": [
+            "Leading the American Open Source Movement",
+            "Advancing Human Rights and Freedoms",
+            "Understanding the Intelligence Frontier"
+          ],
+          "lede": "OPEN SOURCE\nLeading the American Open Source Movement"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 5,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 814.875,
+          "w": 1270,
+          "h": 585.390625
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": true
+      },
+      {
+        "index": 6,
+        "tag": "footer",
+        "role": "footer",
+        "subrole": null,
+        "confidence": 0.95,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 1459.796875,
+          "w": 1270,
+          "h": 177
+        },
+        "buttonCount": 0,
+        "cardCount": 3,
+        "slots": {
+          "lede": "THE INTERNET'S OWN AI"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 7,
+        "tag": "footer",
+        "role": "footer",
+        "subrole": null,
+        "confidence": 0.95,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 1076.596923828125,
+          "w": 1270,
+          "h": 1327.609375
+        },
+        "buttonCount": 0,
+        "cardCount": 43,
+        "slots": {
+          "lede": "NOUS RESEARCH"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 8,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 87.58000946044922,
+          "y": 67.47999572753906,
+          "w": 708.8400268554688,
+          "h": 275.22003173828125
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": false
+      },
+      {
+        "index": 9,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 87.58000946044922,
+          "y": 67.47999572753906,
+          "w": 708.8400268554688,
+          "h": 128.70001220703125
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": true
+      },
+      {
+        "index": 10,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 87.58000946044922,
+          "y": 196.1800079345703,
+          "w": 708.8400268554688,
+          "h": 146.52000427246094
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": true
+      },
+      {
+        "index": 11,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": -3.600006103515625,
+          "y": 7885.43798828125,
+          "w": 727.199951171875,
+          "h": 227.25
+        },
+        "buttonCount": 5,
+        "cardCount": 0,
+        "slots": {
+          "heading": "",
+          "ctaCount": 5
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 12,
+        "tag": "footer",
+        "role": "footer",
+        "subrole": null,
+        "confidence": 0.95,
+        "heading": null,
+        "bounds": {
+          "x": 4.47999382019043,
+          "y": 8042.998046875,
+          "w": 711.0400390625,
+          "h": 53.52978515625
+        },
+        "buttonCount": 2,
+        "cardCount": 0,
+        "slots": {
+          "ctaCount": 2
+        },
+        "needsSmart": false
+      }
+    ],
+    "counts": {
+      "nav": 4,
+      "testimonial": 1,
+      "pricing": 1,
+      "content": 4,
+      "footer": 3
+    },
+    "readingOrder": [
+      "nav",
+      "nav",
+      "testimonial",
+      "pricing",
+      "nav",
+      "nav",
+      "content",
+      "content",
+      "content",
+      "footer",
+      "footer",
+      "content",
+      "footer"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "tone": "friendly",
+  "pronoun": "you-only",
+  "headingStyle": "Sentence case",
+  "headingLengthClass": "tight",
+  "ctaVerbs": [],
+  "buttonPatterns": [],
+  "sampleHeadings": [
+    "Blog",
+    "Blog"
+  ],
+  "stats": {
+    "buttons": 0,
+    "headings": 2
+  }
+}
