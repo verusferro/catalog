@@ -1,9 +1,9 @@
 name: Pixel Horizon
 summary: Near-black dev-tool pages with a dithered planet horizon, three-tone grotesk headlines and a tick-mark reading rail.
 status: published
-version: 5
+version: 6
 created: 2026-12-11
-updated: 2026-12-13
+updated: 2026-12-16
 dark: true
 palette:
   - { name: Void, hex: "#050507", role: "page background (with grain)" }
@@ -87,3 +87,6 @@ history:
   - version: 5
     date: 2026-12-13
     summary: The animated horizon now also runs as the dim fixed backdrop on app and specimen; the still poster remains the fallback.
+  - version: 6
+    date: 2026-12-16
+    summary: "The hero planet keeps animating after you scroll past the hero; the renderer watched the hero section instead of the fixed canvas."

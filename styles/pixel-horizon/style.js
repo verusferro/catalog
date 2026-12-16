@@ -16,7 +16,8 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
   const targets = new Map();
   const visible = new Set();
   const hero = doc.querySelector('canvas.scene');
-  if (hero) targets.set(hero.parentElement, { canvas: hero, hue: root.dataset.palette === 'omp' ? 41 : 329 });
+  // Watch the canvas, not the hero: where scroll-driven animation is supported the canvas stays fixed behind the page
+  if (hero) targets.set(hero, { canvas: hero, hue: root.dataset.palette === 'omp' ? 41 : 329 });
   else if (doc.body.dataset.page !== 'index') {
     // App and specimen have no scene canvas: draw the same horizon as a dim fixed backdrop of our own.
     const canvas = doc.createElement('canvas');
@@ -109,7 +110,7 @@ export default function mount({ root, doc, reducedMotion, isStatic, afterReveal 
       for (const scene of visible) scene.last = null;
     }
   }
-  // The hero planet can stay fixed while the page scrolls, so keep drawing until the hero is well past the top.
+  // A fixed hero canvas stays in view, so it keeps drawing however far the page scrolls.
   const intersection = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       const scene = targets.get(entry.target);
