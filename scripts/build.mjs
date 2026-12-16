@@ -366,24 +366,27 @@ function mediaCaption(path, kind) {
   return cleaned || (kind === 'contact-sheet' ? 'Contact sheet' : stem);
 }
 
-// Media a source publishes: [{ kind, path, img|video, href, width, height, label }] plus the file list to copy.
+// Media a source publishes: [{ kind, path, img, href, width, height, label }] plus the file list to copy.
+// Public copy is a small reference sample: up to 8 screenshots as thumbnails and 4 contact sheets.
+// Full-size captures and videos stay in the private repo for agents and the owner.
+const MAX_SHOTS = 8, MAX_SHEETS = 4;
 function media(src) {
   if (!src.publish_media) return { items: [], copy: [] };
   const dir = join(SOURCES, src.id);
   const files = src.files ?? [];
   const has = (p) => files.some((f) => f.path === p) && existsSync(join(dir, p));
   const items = [];
+  let shots = 0, sheets = 0;
   for (const f of files) {
     if (!existsSync(join(dir, f.path))) continue;
-    if (f.kind === 'original' && IMG.test(f.path)) {
+    if (f.kind === 'original' && IMG.test(f.path) && shots < MAX_SHOTS) {
       const thumb = `thumb-${basename(f.path, extname(f.path))}.webp`;
-      const t = has(thumb) ? thumb : null;
-      const big = statSync(join(dir, f.path)).size > BIG;
-      if (big && !t) continue;
-      items.push({ kind: 'screenshot', path: f.path, img: t ?? f.path, href: big ? t : f.path, width: f.width, height: f.height, label: mediaCaption(f.path, 'screenshot') });
-    } else if (f.kind === 'video' && basename(f.path) !== 'scroll.webm') {
-      items.push({ kind: 'video', path: f.path, video: f.path, label: mediaCaption(f.path, 'video') });
-    } else if (f.kind === 'contact-sheet') {
+      const img = has(thumb) ? thumb : statSync(join(dir, f.path)).size <= BIG ? f.path : null;
+      if (!img) continue;
+      shots++;
+      items.push({ kind: 'screenshot', path: f.path, img, href: img, width: f.width, height: f.height, label: mediaCaption(f.path, 'screenshot') });
+    } else if (f.kind === 'contact-sheet' && sheets < MAX_SHEETS) {
+      sheets++;
       items.push({ kind: 'contact-sheet', path: f.path, img: f.path, href: f.path, label: mediaCaption(f.path, 'contact-sheet') });
     }
   }
