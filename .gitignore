@@ -10,11 +10,6 @@ releases/
 /sources/*/*
 !/sources/*/source.json
 !/sources/*/extraction/
-# Personal or finished docs: handoffs, plans, the redesign roadmap, server logs
+# Personal working notes: handoffs and plans
 *HANDOFF*.md
 /PLAN.md
-/changes.log
-/docs/archive/
-/docs/ROADMAP.md
-/docs/presentations/
-/inbox-service/DEPLOYED.md

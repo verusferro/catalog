@@ -27,7 +27,6 @@
 | Job | Where to work or look next |
 | --- | --- |
 | New style, refine, fork, cover | `styles/<slug>/` and `sources/<id>/`. [Style workflow](.omp/skills/style-extract/SKILL.md): §0 intake, §§1–3 capture and compare, §4 files and covers, §5 review. Generators live in `scripts/covers/`. |
-| Presentation redesign history | Finished. The roadmap, review gates and evidence are on the owner's machine (`docs/ROADMAP.md`, ignored by Git). |
 | Mix styles | [Mix recipe](.omp/skills/style-mix/SKILL.md). Record which parent supplies each part. |
 | Template, runtime or exports | [Contract](template/CONTRACT.md): §1 tokens and palettes, §2 markup, §§3–4 loading and teardown, §§5–6 coverage and CSS parts. Update it when interfaces change. `scripts/build.mjs` validates and publishes. |
 | Catalog shell or copy | `catalog-ui/`, `scripts/build.mjs`; [copy examples](docs/llm-ui-smells.md) only when writing UI text. |
