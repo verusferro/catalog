@@ -45,6 +45,6 @@
    ( set -e; tag=release-YYYY-MM-DD; test -z "$(git status --porcelain --untracked-files=no)"; git checkout -q "$tag"
    out=$(mktemp -d); trap 'rm -rf "$out"; git checkout -q main' EXIT
    npm run check -- --out "$out/web"; echo "$tag" > "$out/web/release.txt"
-   rsync -rct --delete --delay-updates --chmod=D755,F644 "$out/web/" sora:/opt/paseo-bots/workspace/catalog/site/ )
+   rsync -rct --delete --delay-updates --chmod=D755,F644 "$out/web/" sora:/opt/catalog/site/ )
    ```
    **Rollback**: run the same with the previous tag, then verify the live URL and `/release.txt`. The server keeps no rollback copies.

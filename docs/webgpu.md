@@ -31,6 +31,6 @@ const browser = await chromium.launch({
 });
 ```
 
-Playwright already passes `--disable-dev-shm-usage`. Chromium's own sandbox could not start in a container (`chromiumSandbox: true` failed), so the in-container test used a localhost-only fixture. The public Tern test used a disposable container with no bot home, credentials, or workspace mounted. **Paseo can reproduce the rendering setup itself, but cannot launch that isolated container:** it has no Docker socket. For untrusted sites, ask the host operator for an isolated run or use the owner's Chrome through the browser relay. Do not expose the Docker socket to the bot.
+Playwright already passes `--disable-dev-shm-usage`. Chromium's own sandbox could not start in a container (`chromiumSandbox: true` failed), so the in-container test used a localhost-only fixture. The public Tern test used a disposable container with no bot home, credentials, or workspace mounted. For untrusted sites, use an isolated container or the owner's Chrome through the browser relay.
 
 Reference: [Chromium WebGPU test docs](https://chromium.googlesource.com/experimental/external/gob/dawn/dawn/+/HEAD/webgpu-cts/README.md).
