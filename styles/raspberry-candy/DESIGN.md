@@ -172,4 +172,4 @@ Don't:
 - add blurred drop shadows to buttons
 - set body copy in the display face or in raspberry on blush
 - use the yellow for text on cream (1.2:1)
-- copy the source's fruit illustration; the cover's bonbon is original
+- copy the source's fruit illustration; the cover's raspberry lollipop is original

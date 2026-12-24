@@ -31,15 +31,6 @@ function plaqueText(line1, line2, maxW = 136) {
 }
 
 const HX = 128, HY = 114, HR = 88;
-// Classic arrow cursor, 2px pixels: O outline, Y fill
-const CURSOR = ['O', 'OO', 'OYO', 'OYYO', 'OYYYO', 'OYYYYO', 'OYYYYYO', 'OYYYYYYO', 'OYYYOOOO', 'OYOOYO', 'OO OYO', 'O   OYO', '    OO'];
-const SPRITE = { o: '', y: '' };
-CURSOR.forEach((row, j) =>
-  [...row].forEach((ch, i) => {
-    if (ch === 'O') SPRITE.o += `M${i * 2} ${j * 2}h2v2h-2z`;
-    if (ch === 'Y') SPRITE.y += `M${i * 2} ${j * 2}h2v2h-2z`;
-  })
-);
 
 const hexPts = (cx, cy, r, rot = 0) =>
   Array.from({ length: 6 }, (_, k) => {
@@ -84,94 +75,7 @@ ${bg}
 
 const rooms = {};
 
-// ---- parent / Hex Rooms: connected 5-room honeycomb cluster + system hub ----
-{
-  const R = 36, DX = 68, DY = 59, cx0 = 148, cy0 = 104;
-  const cells = [
-    {
-      id: 'r0', x: cx0 - DX / 2, y: cy0 - DY, fill: '#10211d', stroke: '#a1c8bc', glow: '#a1c8bc',
-      inner: (x, y) => `<line x1="${x - 16}" y1="${y + 12}" x2="${x + 16}" y2="${y - 12}" stroke="#a1c8bc" stroke-width="5" stroke-linecap="square"/><line x1="${x - 16}" y1="${y + 12}" x2="${x + 16}" y2="${y - 12}" stroke="#ffffff" stroke-width="1.5"/>`,
-    },
-    {
-      id: 'r1', x: cx0 + DX / 2, y: cy0 - DY, fill: '#351d70', stroke: '#f3b4ff', glow: '#f3b4ff',
-      inner: (x, y) => `<polygon points="${x},${y - 16} ${x + 11},${y} ${x},${y + 16} ${x - 11},${y}" fill="#f3b4ff" fill-opacity="0.3" stroke="#ffffff" stroke-width="1.8"/><line x1="${x - 11}" y1="${y}" x2="${x + 11}" y2="${y}" stroke="#ffffff" stroke-width="1"/>`,
-    },
-    {
-      id: 'r2', x: cx0 - DX, y: cy0, fill: '#2a2d33', stroke: '#bdc3c9', glow: '#ffffff',
-      inner: (x, y) => `<rect x="${x - 14}" y="${y - 11}" width="28" height="6" fill="#bdc3c9"/><rect x="${x - 14}" y="${y - 1}" width="20" height="4" fill="#ff8000"/><rect x="${x - 14}" y="${y + 7}" width="24" height="4" fill="#bdc3c9" opacity="0.65"/>`,
-    },
-    {
-      id: 'r3', x: cx0, y: cy0, fill: '#08090c', stroke: '#ffffff', glow: '#ffd93b',
-      inner: (x, y) => `<polygon points="${hexPts(x, y, 18)}" fill="none" stroke="#a1c8bc" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="5.5" fill="#ffd93b"/>`,
-    },
-    {
-      id: 'r4', x: cx0 + DX, y: cy0, fill: '#261309', stroke: '#ff7912', glow: '#ff7912',
-      inner: (x, y) => `<polygon points="${hexPts(x - 7, y - 4, 8)}" fill="#ff7912"/><polygon points="${hexPts(x + 8, y + 4, 8)}" fill="#ff7912" opacity="0.55"/><polygon points="${hexPts(x + 7, y - 9, 6)}" fill="#ffc27a"/>`,
-    },
-    {
-      id: 'r5', x: cx0 + DX / 2, y: cy0 + DY, fill: '#e6e6e6', stroke: '#ff732d', glow: '#ff732d',
-      inner: (x, y) => {
-        let dots = '';
-        for (let dy = -12; dy <= 12; dy += 8) {
-          for (let dx = -12; dx <= 12; dx += 8) {
-            const r = 2.6 - (Math.abs(dx) + Math.abs(dy)) * 0.05;
-            dots += `<circle cx="${x + dx}" cy="${y + dy}" r="${r.toFixed(1)}" fill="#ff732d"/>`;
-          }
-        }
-        return dots;
-      },
-    },
-  ];
-  const links = cells
-    .filter((rm) => rm.id !== 'r3')
-    .map((rm) => `<line x1="${cx0}" y1="${cy0}" x2="${rm.x.toFixed(1)}" y2="${rm.y.toFixed(1)}" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.45"/>`)
-    .join('\n  ');
-  const roomSvg = cells
-    .map((rm, idx) => `
-  <g class="rm" style="--i:${idx}">
-    <polygon points="${hexPts(rm.x + 3, rm.y + 3, R)}" fill="#000000" opacity="0.7"/>
-    <polygon class="rm-bg" points="${hexPts(rm.x, rm.y, R)}" fill="${rm.fill}" stroke="${rm.stroke}" stroke-width="2.5" stroke-linejoin="round"/>
-    ${rm.inner(rm.x, rm.y)}
-    <polygon class="rm-hi" points="${hexPts(rm.x, rm.y, R - 3)}" fill="none" stroke="${rm.glow}" stroke-width="2.5" opacity="0"/>
-  </g>`)
-    .join('');
-
-  rooms.parent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-<defs>
-  <radialGradient id="vig" cx=".55" cy=".42" r=".78">
-    <stop offset=".5" stop-color="#000000" stop-opacity="0"/>
-    <stop offset="1" stop-color="#000000" stop-opacity=".65"/>
-  </radialGradient>
-</defs>
-<style>
-  @media (prefers-reduced-motion: no-preference) {
-    .sprite { animation: bob 1.6s steps(2) infinite; }
-    .rm-hi { animation: scan 4.8s steps(3, end) infinite; animation-delay: calc(var(--i) * 0.8s - 4.8s); }
-    .rm { animation: lift 4.8s steps(3, end) infinite; animation-delay: calc(var(--i) * 0.8s - 4.8s); }
-  }
-  @keyframes bob { 50% { transform: translate(0, -3px); } }
-  @keyframes scan { 0%, 24%, 100% { opacity: 0; } 8%, 16% { opacity: 0.95; } }
-  @keyframes lift { 0%, 24%, 100% { transform: translateY(0); } 10% { transform: translateY(-3px); } }
-</style>
-<rect width="256" height="256" fill="#060708"/>
-<path d="${grid(32, 8)}" stroke="#a1c8bc" stroke-opacity=".2"/>
-<rect width="256" height="256" fill="url(#vig)"/>
-<g>${links}</g>
-<g>${roomSvg}</g>
-<path d="M20 162h166v58l-12 12H20z" fill="#ffffff" transform="translate(4 4)"/>
-<path d="M16 158h166v58l-12 12H16z" fill="#a1c8bc" stroke="#000000" stroke-width="2"/>
-<rect x="16" y="158" width="7" height="70" fill="#000000"/>
-<path d="${plaqueText('HEX', 'ROOMS')}" fill="#000000"/>
-<g transform="translate(174 206)" shape-rendering="crispEdges">
-  <g class="sprite">
-    <path d="${SPRITE.o}" fill="#000000"/>
-    <path d="${SPRITE.y}" fill="#ffd93b"/>
-  </g>
-</g>
-</svg>
-`;
-}
-
+// The parent cover has its own generator: hex-rooms.mjs
 // ---- home / Mint Grid ----
 {
   let beam = '';
@@ -289,7 +193,6 @@ const rooms = {};
 }
 
 const out = {
-  parent: 'styles/hex-rooms/cover.svg',
   home: 'styles/hex-rooms/variants/home/cover.svg',
   blog: 'styles/hex-rooms/variants/blog/cover.svg',
   shop: 'styles/hex-rooms/variants/shop/cover.svg',

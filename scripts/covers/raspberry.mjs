@@ -1,260 +1,86 @@
+// Raspberry Candy cover: a glossy raspberry lollipop as a die-cut sticker over the fruit-skin scales.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
-
-const CAT = new URL('../..', import.meta.url).pathname.replace(/\/$/, ''); // repo root
-const OUT = `${CAT}/styles/raspberry-candy`;
-
-
+import { writeFileSync } from 'node:fs';
+const CAT = process.env.CAT ?? new URL('../..', import.meta.url).pathname.replace(/\/$/, '');
+const OUT = process.argv[2] ?? `${CAT}/styles/raspberry-candy/cover.svg`;
 const F = 'https://github.com/google/fonts/raw/main/ofl/bagelfatone/BagelFatOne-Regular.ttf';
-const tp = (t, size, x, y, anchor = 'start') =>
-  execFileSync(`${CAT}/scripts/text-path.py`, [
-    F, t, '--size', String(size), '--x', String(x), '--y', String(y), '--anchor', anchor,
-  ])
-    .toString()
-    .match(/d="([^"]+)"/)[1];
+const tp = (t, size, x, y) => execFileSync(`${CAT}/scripts/text-path.py`, [F, t, '--size', String(size), '--x', String(x), '--y', String(y)]).toString().match(/d="([^"]+)"/)[1];
+const f1 = (n) => Math.round(n);
 
-// Overlapping staggered scalloped raspberry scales (bottom-right wave)
+// fruit-skin scales below the diagonal edge
 let scales = '';
-for (let r = 10; r >= 0; r--) {
-  for (let c = -1; c <= 10; c++) {
-    const cx = c * 28 + (r % 2 ? 14 : 0);
-    const cy = 66 + r * 20;
-    if (cy < 212 - cx * 0.68) continue;
-    scales += `<circle cx="${cx}" cy="${cy + 2.5}" r="16.5" fill="#7a002d" opacity=".24"/>`;
-    scales += `<circle cx="${cx}" cy="${cy}" r="16.5" fill="url(#scaleGrad)"/>`;
-  }
+// lowest row first, so each scale hangs over the one below
+for (let r = 0; r <= 11; r++) for (let c = 0; c <= 9; c++) {
+  const x = c * 28 + (r % 2 ? 14 : 0), y = 266 - r * 19;
+  if (y > 184 - x * 0.62) scales += `<use href="#sc" x="${x}" y="${y}"/>`;
 }
 
-// Sculpted ruffled candy wrapper tails (local coords around bonbon center 0,0, candy rx=41, ry=30)
-// Left tail: tight crimp at (-39, 0) fanning out to pinked zigzag edge at x=-78
-const leftTail = `M -37,-7 C -50,-14 -64,-24 -75,-27 L -72,-18 L -79,-12 L -73,-4 L -80,4 L -73,12 L -78,20 L -70,26 C -60,22 -48,14 -37,7 Z`;
-// Right tail: tight crimp at (+39, 0) fanning out to pinked zigzag edge at x=+78
-const rightTail = `M 37,-7 C 50,-14 64,-24 75,-27 L 72,-18 L 79,-12 L 73,-4 L 80,4 L 73,12 L 78,20 L 70,26 C 60,22 48,14 37,7 Z`;
+// Raspberry: rows of drupelets around a tapering body, drawn from the silhouette toward the viewer.
+const W = 57, TOP = -40, BOT = 66;
+const prof = (t) => W * Math.sin(Math.PI * Math.min(1, 0.27 + t * 0.62)) ** 0.8 * (1 - 0.3 * t ** 3); // half width at height t (0 top .. 1 tip)
+const beads = [];
+const ROWS = 7;
+for (let r = 0; r < ROWS; r++) {
+  const t = (r + 0.35) / ROWS, y = TOP + t * (BOT - TOP), w = prof(t);
+  const n = Math.max(3, Math.round((2 * Math.PI * w) / 25));
+  for (let k = 0; k < n; k++) {
+    const a = ((k + (r % 2) / 2) / n) * 2 * Math.PI;
+    const z = Math.cos(a);
+    if (z < -0.12) continue;
+    beads.push({ x: w * 0.88 * Math.sin(a), y: y + 3 * z, z, s: (0.72 + 0.28 * z) * 14.4 });
+  }
+}
+beads.push({ x: 0, y: BOT - 3, z: 0.6, s: 12.5 });
+beads.sort((p, q) => p.z - q.z);
+const tone = (b) => { const l = -b.x / 60 * 0.5 - b.y / 66 * 0.5 + b.z * 0.35; return l > 0.42 ? 'a' : l > 0.02 ? 'b' : 'c'; };
+const fruit = beads.map((b) => `<use href="#d${tone(b)}" transform="translate(${f1(b.x)} ${f1(b.y)}) scale(${+(b.s / 10).toFixed(1)})"/>`).join('');
+const backing = beads.filter((b) => b.z < 0.55 || b.y > 40 || b.y < -28).map((b) => `<circle cx="${f1(b.x)}" cy="${f1(b.y)}" r="${f1(b.s)}"/>`).join('');
 
-// Typography paths (Bagel Fat One)
-const pRasp = tp('Raspberry', 36, 13, 52, 'start');
-const pCandy = tp('Candy', 42, 14, 94, 'start');
-const pPop = tp('SWEET', 12.5, 53, 132, 'middle');
+const leaf = (a, l, w) => `<g transform="translate(0 -40) rotate(${a})"><path d="M0 4C${-w} ${-l * 0.25} ${-w * 0.9} ${-l * 0.72} 0 ${-l}C${w * 0.9} ${-l * 0.72} ${w} ${-l * 0.25} 0 4Z" fill="url(#leaf)"/><path d="M0 0Q${w * 0.18} ${-l * 0.5} 0 ${-l * 0.84}" fill="none" stroke="#e8ef00" stroke-width="2.4" stroke-linecap="round"/></g>`;
+const leaves = [[-74, 40, 13], [70, 40, 13], [-34, 45, 14], [32, 45, 14]].map((v) => leaf(...v)).join('');
+const leafShape = leaves.replace(/ fill="url\(#leaf\)"/g, '').replace(/<path d="M0 0Q[^>]*>/g, '');
 
+const w1 = tp('Raspberry', 42, 14, 55), w2 = tp('Candy', 42, 14, 97);
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
 <defs>
-  <!-- Warm cream background -->
-  <linearGradient id="creamBg" x1="0" y1="0" x2=".8" y2="1">
-    <stop offset="0" stop-color="#fff8f3"/>
-    <stop offset=".65" stop-color="#fff0e5"/>
-    <stop offset="1" stop-color="#ffe2d1"/>
-  </linearGradient>
-
-  <!-- Soft pale-leaf organic curve top-right -->
-  <radialGradient id="leafArc" cx=".85" cy=".05" r=".75">
-    <stop offset="0" stop-color="#dce7a3"/>
-    <stop offset="1" stop-color="#ebf0c7"/>
-  </radialGradient>
-
-  <!-- Overlapping scalloped scale gradient -->
-  <radialGradient id="scaleGrad" cx=".48" cy=".25" r=".78">
-    <stop offset="0" stop-color="#ff6ca0"/>
-    <stop offset=".48" stop-color="#e80057"/>
-    <stop offset="1" stop-color="#a8003f"/>
-  </radialGradient>
-
-  <!-- Translucent ruby-raspberry hard candy dome -->
-  <radialGradient id="bonbonBody" cx=".36" cy=".26" r=".76">
-    <stop offset="0" stop-color="#ff8a6b"/>
-    <stop offset=".28" stop-color="#ff1a68"/>
-    <stop offset=".68" stop-color="#d6004e"/>
-    <stop offset="1" stop-color="#870031"/>
-  </radialGradient>
-
-  <!-- Sculpted pleated highlighter-yellow wrapper tail gradient -->
-  <linearGradient id="wrapYel" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#f7ff85"/>
-    <stop offset=".42" stop-color="#e8ef00"/>
-    <stop offset=".8" stop-color="#cbd400"/>
-    <stop offset="1" stop-color="#a8b500"/>
-  </linearGradient>
-
-  <!-- Pinched twist-collar shading -->
-  <linearGradient id="crimpShade" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#ffffff" stop-opacity=".6"/>
-    <stop offset=".5" stop-color="#c4cc00" stop-opacity=".35"/>
-    <stop offset="1" stop-color="#6e7500" stop-opacity=".4"/>
-  </linearGradient>
-
-  <!-- Creamy translucent candy swirl stripe -->
-  <linearGradient id="swirlRibbon" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#fff4ec" stop-opacity=".9"/>
-    <stop offset=".55" stop-color="#ffc2d6" stop-opacity=".75"/>
-    <stop offset="1" stop-color="#ff5c93" stop-opacity=".35"/>
-  </linearGradient>
-
-  <!-- Ember-to-Raspberry headline gradients -->
-  <linearGradient id="raspGrad" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#ff7438"/>
-    <stop offset=".55" stop-color="#ff2263"/>
-    <stop offset="1" stop-color="#d6004e"/>
-  </linearGradient>
-  <linearGradient id="candyGrad" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#ff1a66"/>
-    <stop offset=".62" stop-color="#c90049"/>
-    <stop offset="1" stop-color="#8f0034"/>
-  </linearGradient>
-
-  <!-- Soft warm drop shadows -->
-  <filter id="stickerSh" x="-16%" y="-16%" width="136%" height="136%">
-    <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#6b0029" flood-opacity=".28"/>
-  </filter>
-  <filter id="typeSh" x="-10%" y="-10%" width="125%" height="135%">
-    <feDropShadow dx="0" dy="3" stdDeviation="1.8" flood-color="#7a002d" flood-opacity=".22"/>
-  </filter>
-
-  <!-- Clips -->
-  <clipPath id="waveClip">
-    <path d="M -8,238 C 84,216 168,160 264,72 L 264,264 L -8,264 Z"/>
-  </clipPath>
-  <clipPath id="candyClip">
-    <ellipse cx="0" cy="0" rx="41" ry="30"/>
-  </clipPath>
-
-  <!-- Text paths -->
-  <path id="tRasp" d="${pRasp}"/>
-  <path id="tCandy" d="${pCandy}"/>
-  <path id="tPop" d="${pPop}"/>
+  <linearGradient id="bg" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fffaf6"/><stop offset="1" stop-color="#ffe2d1"/></linearGradient>
+  <radialGradient id="scg" cx=".5" cy=".3" r=".85"><stop offset="0" stop-color="#ff5f97"/><stop offset=".5" stop-color="#e80057"/><stop offset="1" stop-color="#a8003f"/></radialGradient>
+  <path id="w1" d="${w1}"/><path id="w2" d="${w2}"/>
+  <g id="sc"><circle cy="2.5" r="17" fill="#7a002d" opacity=".28"/><circle r="17" fill="url(#scg)"/></g>
+  <radialGradient id="ga" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#ff9ab0"/><stop offset=".45" stop-color="#ff2f72"/><stop offset="1" stop-color="#d6004e"/></radialGradient>
+  <radialGradient id="gb" cx=".38" cy=".3" r=".78"><stop offset="0" stop-color="#ff5c8d"/><stop offset=".45" stop-color="#ee0a5a"/><stop offset="1" stop-color="#a8003f"/></radialGradient>
+  <radialGradient id="gc" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#f22767"/><stop offset=".5" stop-color="#c00047"/><stop offset="1" stop-color="#6d0029"/></radialGradient>
+  ${['a', 'b', 'c'].map((k) => `<g id="d${k}"><circle r="10" fill="url(#g${k})"/><ellipse cx="-3.4" cy="-4.4" rx="2.7" ry="1.7" transform="rotate(-35 -3.4 -4.4)" fill="#fff" opacity="${{ a: 0.95, b: 0.75, c: 0.4 }[k]}"/></g>`).join('\n  ')}
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9cf1b"/><stop offset="1" stop-color="#2c7400"/></linearGradient>
+  <linearGradient id="stick" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff0e6"/><stop offset="1" stop-color="#ffbfa6"/></linearGradient>
+  <linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7438"/><stop offset="1" stop-color="#ff0a5e"/></linearGradient>
+  <linearGradient id="t2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff0a5e"/><stop offset="1" stop-color="#c00047"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#6b0029" flood-opacity=".38"/></filter>
+  <clipPath id="edge"><path d="M-8 208C84 192 176 128 264 44V264H-8Z"/></clipPath>
 </defs>
-
 <style>
-  .bonbon { transform-origin: 0px 0px; transform: rotate(-22deg); }
-  .pop-pill { transform-origin: 53px 128px; }
-  .pearl1, .pearl2, .sp1, .sp2 { transform-box: fill-box; transform-origin: center; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .bonbon { animation: candyRock 4.2s ease-in-out infinite; }
-    .pop-pill { animation: pillPop 4.2s cubic-bezier(.34, 1.56, .64, 1) infinite; }
-    .pearl1 { animation: hop 3.2s ease-in-out infinite; }
-    .pearl2 { animation: hop 3.7s ease-in-out -1.4s infinite; }
-    .sp1 { animation: twk 2.8s ease-in-out infinite; }
-    .sp2 { animation: twk 3.4s ease-in-out -1.3s infinite; }
-  }
-
-  @keyframes candyRock {
-    0%, 100% { transform: rotate(-22deg) translateY(0px); }
-    50% { transform: rotate(-17deg) translateY(-6px); }
-  }
-  @keyframes pillPop {
-    0%, 58%, 100% { transform: rotate(-6deg) translateY(0px); }
-    70% { transform: rotate(-6deg) translateY(3.5px); }
-    82% { transform: rotate(-6deg) translateY(-1px); }
-  }
-  @keyframes hop {
-    0%, 100% { transform: translateY(0px) scale(1); }
-    50% { transform: translateY(-4px) scale(1.1); }
-  }
-  @keyframes twk {
-    0%, 100% { transform: scale(.82) rotate(0deg); }
-    50% { transform: scale(1.22) rotate(20deg); }
-  }
+  .pop { transform: rotate(16deg) }
+  @media (prefers-reduced-motion: no-preference) { .pop { animation: kfSway 4.4s ease-in-out infinite } }
+  @keyframes kfSway { 0%, 100% { transform: rotate(16deg) } 50% { transform: rotate(9deg) } }
 </style>
-
-<!-- 1. Warm Cream Background -->
-<rect width="256" height="256" fill="url(#creamBg)"/>
-
-<!-- 2. Soft Pale-Leaf Organic Curve (top-right) -->
-<path d="M 134,-8 C 154,36 200,66 264,74 L 264,-8 Z" fill="url(#leafArc)" opacity=".78"/>
-
-<!-- 3. Sweeping Diagonal Overlapping Raspberry Scale Wave -->
-<g clip-path="url(#waveClip)">
-  <rect x="0" y="64" width="256" height="192" fill="#c40047"/>
-  <g>${scales}</g>
+<rect width="256" height="256" fill="url(#bg)"/>
+<path d="M150-8C166 26 206 50 264 54V-8Z" fill="#e6edbd"/>
+<g clip-path="url(#edge)"><rect y="40" width="256" height="216" fill="#c40047"/>${scales}</g>
+<path d="M-8 208C84 192 176 128 264 44" fill="none" stroke="#ffd8c7" stroke-width="7"/>
+<path d="M-8 205.500C84 189.500 176 125.500 264 41.500" fill="none" stroke="#fff" stroke-width="2.5"/>
+<g transform="translate(134 274)"><g class="pop"><g transform="translate(0 -127) scale(.87)">
+  <g fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round" filter="url(#sh)"><rect x="-6" y="50" width="12" height="130" rx="6"/>${backing}<ellipse cx="0" cy="8" rx="50" ry="46"/>${leafShape}</g>
+  <rect x="-6" y="50" width="12" height="130" rx="6" fill="url(#stick)"/>
+  <ellipse cx="0" cy="8" rx="50" ry="48" fill="#8a0034"/>
+  ${fruit}
+  ${leaves}
+</g></g></g>
+<g stroke-linejoin="round">
+  <g fill="none" stroke="#ffb9a3" stroke-width="10" transform="translate(0 3.500)"><use href="#w1"/><use href="#w2"/></g>
+  <g fill="none" stroke="#fff" stroke-width="9"><use href="#w1"/><use href="#w2"/></g>
+  <use href="#w1" fill="url(#t1)"/><use href="#w2" fill="url(#t2)"/>
 </g>
-<!-- Luminous peach-cream diagonal wave rim -->
-<path d="M -8,238 C 84,216 168,160 264,72" fill="none" stroke="#ffd8c7" stroke-width="6" stroke-linecap="round"/>
-<path d="M -8,235.5 C 84,213.5 168,157.5 264,69.5" fill="none" stroke="#ffffff" stroke-width="2" opacity=".85" stroke-linecap="round"/>
-
-<!-- 4. Hero Sculpted Glossy Twisted-Wrapper Raspberry Bonbon Sticker (zero thick dark outlines!) -->
-<g transform="translate(160, 172)">
-<g class="bonbon">
-  <!-- Pure-white die-cut sticker backing silhouette + soft berry drop shadow -->
-  <g fill="#ffffff" stroke="#ffffff" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" filter="url(#stickerSh)">
-    <path d="${leftTail}"/>
-    <path d="${rightTail}"/>
-    <ellipse cx="0" cy="0" rx="41" ry="30"/>
-  </g>
-
-  <!-- Left pleated highlighter-yellow wrapper tail -->
-  <g>
-    <path d="${leftTail}" fill="url(#wrapYel)"/>
-    <!-- Sculpted fan-fold crease shadows & specular ridges -->
-    <path d="M -39,-4 L -74,-16" stroke="#9ea800" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
-    <path d="M -39,0 L -76,0" stroke="#9ea800" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>
-    <path d="M -39,4 L -74,15" stroke="#9ea800" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
-    <path d="M -42,-7 L -70,-21" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".65"/>
-    <path d="M -42,-2 L -71,-7" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
-    <path d="M -42,3 L -70,8" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity=".45"/>
-    <!-- Pinched twist collar highlight -->
-    <ellipse cx="-41" cy="0" rx="5.5" ry="11" fill="url(#crimpShade)"/>
-  </g>
-
-  <!-- Right pleated highlighter-yellow wrapper tail -->
-  <g>
-    <path d="${rightTail}" fill="url(#wrapYel)"/>
-    <!-- Sculpted fan-fold crease shadows & specular ridges -->
-    <path d="M 39,-4 L 74,-16" stroke="#9ea800" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
-    <path d="M 39,0 L 76,0" stroke="#9ea800" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>
-    <path d="M 39,4 L 74,15" stroke="#9ea800" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
-    <path d="M 42,-7 L 70,-21" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".65"/>
-    <path d="M 42,-2 L 71,-7" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
-    <path d="M 42,3 L 70,8" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity=".45"/>
-    <!-- Pinched twist collar highlight -->
-    <ellipse cx="41" cy="0" rx="5.5" ry="11" fill="url(#crimpShade)"/>
-  </g>
-
-  <!-- Translucent glossy ruby-raspberry hard candy pillow center -->
-  <ellipse cx="0" cy="0" rx="41" ry="30" fill="url(#bonbonBody)"/>
-
-  <!-- Clipped 3D glossy swirl ribbons & wet-glass reflections inside the bonbon -->
-  <g clip-path="url(#candyClip)">
-    <!-- Sweeping creamy blush candy swirl bands -->
-    <path d="M -26,-34 C -10,-14 -8,14 -24,34 L -10,34 C 6,14 4,-14 -12,-34 Z" fill="url(#swirlRibbon)"/>
-    <path d="M 4,-34 C 20,-14 22,14 6,34 L 20,34 C 36,14 34,-14 18,-34 Z" fill="url(#swirlRibbon)"/>
-    <!-- Warm bottom-right bounce rim -->
-    <ellipse cx="0" cy="0" rx="38.5" ry="27.5" fill="none" stroke="#ff94b8" stroke-width="2" opacity=".45"/>
-    <!-- Juicy wet-glass specular crescent + round drop -->
-    <path d="M -22,-16 C -11,-23 8,-24 20,-18" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" opacity=".88"/>
-    <circle cx="-28" cy="-8" r="3.4" fill="#ffffff" opacity=".88"/>
-  </g>
-</g>
-</g>
-
-<!-- 5. Tilted Highlighter-Yellow Tactile Sticker Pill ("SWEET" on hard #43001d wine press-shadow) -->
-<g>
-  <g transform="rotate(-6 53 128) translate(0, 4.5)">
-    <rect x="17" y="114" width="72" height="27" rx="13.5" fill="#43001d"/>
-  </g>
-  <g class="pop-pill" transform="rotate(-6 53 128)">
-    <rect x="17" y="114" width="72" height="27" rx="13.5" fill="#e8ef00" stroke="#ffffff" stroke-width="2.4"/>
-    <rect x="25" y="117.5" width="56" height="5.5" rx="2.75" fill="#ffffff" opacity=".5"/>
-    <use href="#tPop" fill="#43001d"/>
-  </g>
-</g>
-
-<!-- 6. Puffy Bagel Fat One Sticker Typography -->
-<g stroke-linejoin="round" filter="url(#typeSh)">
-  <use href="#tRasp" transform="translate(0, 2.5)" fill="none" stroke="#ffcdbc" stroke-width="8.5"/>
-  <use href="#tCandy" transform="translate(0, 2.5)" fill="none" stroke="#ffcdbc" stroke-width="9"/>
-  <use href="#tRasp" fill="none" stroke="#ffffff" stroke-width="7"/>
-  <use href="#tCandy" fill="none" stroke="#ffffff" stroke-width="7.5"/>
-  <use href="#tRasp" fill="url(#raspGrad)"/>
-  <use href="#tCandy" fill="url(#candyGrad)"/>
-</g>
-
-<!-- 7. Floating Sugar Pearls & Highlighter Sparkles -->
-<g>
-  <circle class="pearl1" cx="62" cy="182" r="5" fill="#ff5a8f" stroke="#ffffff" stroke-width="2"/>
-  <circle class="pearl2" cx="212" cy="100" r="4.5" fill="#ff6a34" stroke="#ffffff" stroke-width="1.8"/>
-  <path class="sp1" d="M 116,118 L 118.5,124.5 L 125,127 L 118.5,129.5 L 116,136 L 113.5,129.5 L 107,127 L 113.5,124.5 Z" fill="#e8ef00" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
-  <path class="sp2" d="M 232,54 L 234,59 L 239,61 L 234,63 L 232,68 L 230,63 L 225,61 L 230,59 Z" fill="#e8ef00" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
-</g>
-</svg>`;
-
-writeFileSync(`${OUT}/cover.svg`, svg);
-console.log(`wrote cover.svg (${svg.length} bytes)`);
+</svg>
+`;
+writeFileSync(OUT, svg);
+console.log(`wrote ${OUT} (${(svg.length / 1024).toFixed(1)} KB)`);
