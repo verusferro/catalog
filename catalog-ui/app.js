@@ -17,161 +17,11 @@ async function copy(text, status, message = 'Copied') {
   }
 }
 
-// ---------- inbox API (/api, same origin): reads are public, posts need the passcode ----------
-const KEY = 'catalog-passcode';
-let keyDialog;
-// Ask for the passcode; resolves to it, or null when the dialog is dismissed.
-function askKey(wrong) {
-  if (!keyDialog) {
-    document.body.insertAdjacentHTML('beforeend', `<dialog id="key-dialog" closedby="any" aria-labelledby="key-title">
-  <form method="dialog">
-    <div class="dialog-head"><h1 id="key-title">Passcode</h1></div>
-    <p class="error" id="key-wrong" hidden>Wrong passcode</p>
-    <div class="field"><label for="key-input" class="visually-hidden">Passcode</label><input type="password" id="key-input" required autocomplete="current-password" aria-describedby="key-wrong"></div>
-    <div class="actions"><button value="ok">Continue</button><button value="cancel" formnovalidate>Cancel</button></div>
-  </form>
-</dialog>`);
-    keyDialog = $('#key-dialog');
-  }
-  const input = $('#key-input', keyDialog);
-  input.value = '';
-  $('#key-wrong', keyDialog).hidden = !wrong;
-  input.setAttribute('aria-invalid', String(wrong));
-  keyDialog.returnValue = '';
-  keyDialog.showModal();
-  return new Promise((done) => keyDialog.addEventListener('close', () => done(keyDialog.returnValue === 'ok' && input.value.trim() || null), { once: true }));
-}
-
-// POST an item; asks for the passcode first time and again after a 401. Resolves to the item, or null if the user cancelled.
-async function postItem(body) {
-  let key = localStorage.getItem(KEY);
-  for (let wrong = false; ; wrong = true) {
-    key ??= await askKey(wrong);
-    if (!key) return null;
-    const res = await fetch('/api/items', { method: 'POST', headers: { 'content-type': 'application/json', 'x-catalog-key': key }, body: JSON.stringify(body) });
-    if (res.status === 401) { localStorage.removeItem(KEY); key = null; continue; }
-    if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? `error ${res.status}`);
-    localStorage.setItem(KEY, key);
-    return res.json();
-  }
-}
-async function getJson(path) {
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`error ${res.status}`);
-  return res.json();
-}
-
-async function sendFrom(button, status, body) {
-  button.disabled = true;
-  try {
-    const item = await postItem(body);
-    if (item) say(status, 'Sent');
-    return item;
-  } catch (e) {
-    say(status, `Send failed: ${e.message}`);
-  } finally {
-    button.disabled = false;
-  }
-}
-
-// ---------- posts (comments, submissions) ----------
 const h = (tag, props, ...kids) => {
   const el = Object.assign(document.createElement(tag), props);
   el.append(...kids.flat().filter((k) => k instanceof Node || (typeof k === 'string' && k)));
   return el;
 };
-const VIDEO = /\.(mp4|webm|mov)$/i;
-const fileUrl = (item, f) => `/api/files/${encodeURIComponent(item.id)}/${encodeURIComponent(f.name)}`;
-const when = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-const time = (iso) => h('time', { dateTime: iso, textContent: when.format(new Date(iso)) });
-const doneChip = (item) => item.status === 'done' && h('span', { className: 'chip done', textContent: 'Done' });
-const media = (item) => (item.files?.length ? h('ul', { className: 'thumbs' }, item.files.map((f) => h('li', {},
-  VIDEO.test(f.name)
-    ? h('video', { src: fileUrl(item, f), controls: true, preload: 'metadata' })
-    : h('a', { href: fileUrl(item, f) }, h('img', { src: fileUrl(item, f), alt: f.name, loading: 'lazy' }))))) : null);
-
-// One item as a post: by · date, text, links, thumbnails.
-function post(item) {
-  return h('article', { className: 'post' },
-    h('p', { className: 'byline' }, h('span', { textContent: item.by }), ' · ', time(item.created_at), doneChip(item) && [' ', doneChip(item)]),
-    item.text && h('p', { className: 'text', textContent: item.text }),
-    item.links?.length && h('ul', { className: 'links' }, item.links.map((l) => h('li', {}, h('a', { href: l, textContent: l, rel: 'noopener noreferrer nofollow ugc' })))),
-    media(item));
-}
-function fill(list, items, empty) {
-  list.replaceChildren(...items.map((i) => h('li', {}, post(i))));
-  if (!items.length) list.append(h('li', { className: 'muted', textContent: empty }));
-}
-
-// A build.mjs composer form: text, links, files -> payload. onPosted(item) after a successful post.
-const MAX_FILE = 15 * 1024 * 1024;
-const MAX_FILES = 12;
-const FILE_EXT = /\.(png|jpe?g|webp|gif|avif|mp4|webm|mov)$/i;
-const dataUrl = (file) => new Promise((ok, fail) => {
-  const r = new FileReader();
-  r.onload = () => ok(r.result);
-  r.onerror = () => fail(r.error);
-  r.readAsDataURL(file);
-});
-function composer(form, extra, onPosted) {
-  const input = form.elements.files;
-  const previews = $('.previews', form);
-  const status = $('[role=status]', form);
-  const button = $('[type=submit]', form);
-  let files = [];
-  const show = () => {
-    for (const img of $$('img, video', previews)) URL.revokeObjectURL(img.src);
-    previews.replaceChildren(...files.map((f, i) => h('li', {},
-      h(f.type.startsWith('video/') ? 'video' : 'img', { src: URL.createObjectURL(f), alt: f.name }),
-      h('button', { type: 'button', className: 'remove', textContent: 'Remove', ariaLabel: `Remove ${f.name}`, onclick: () => { files.splice(i, 1); show(); } }))));
-    previews.hidden = !files.length;
-  };
-  input.addEventListener('change', () => {
-    const skipped = [];
-    for (const f of input.files) {
-      if (!FILE_EXT.test(f.name)) skipped.push(`${f.name} (type)`);
-      else if (f.size > MAX_FILE) skipped.push(`${f.name} (over 15 MB)`);
-      else if (files.length >= MAX_FILES) skipped.push(`${f.name} (${MAX_FILES} files max)`);
-      else files.push(f);
-    }
-    input.value = '';
-    status.textContent = skipped.length ? `Skipped: ${skipped.join(', ')}` : '';
-    show();
-  });
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const name = form.elements.style_name;
-    const text = form.elements.text.value.trim();
-    const lines = form.elements.links.value.split('\n').map((l) => l.trim()).filter(Boolean);
-    const bad = lines.find((l) => !/^https?:\/\/\S+$/.test(l));
-    const problem = bad ? [form.elements.links, `Not a link: ${bad}`]
-      : !text && !lines.length && !files.length ? [form.elements.text, 'Nothing to post'] : null;
-    if (problem) {
-      problem[0].setAttribute('aria-invalid', 'true');
-      problem[0].focus();
-      status.textContent = problem[1];
-      return;
-    }
-    for (const el of $$('[aria-invalid]', form)) el.removeAttribute('aria-invalid');
-    button.disabled = true;
-    status.textContent = files.length ? 'Uploading' : 'Posting';
-    try {
-      // empty name = the style session picks one; the inbox needs a name or a parent, so send a marker
-      const item = await postItem({ ...extra(), ...(name && { style_name: name.value.trim() || 'Unnamed' }), text, links: lines,
-        files: await Promise.all(files.map(async (f) => ({ name: f.name, data: await dataUrl(f) }))) });
-      if (!item) { status.textContent = ''; return; }
-      form.reset();
-      files = [];
-      show();
-      status.textContent = 'Posted';
-      onPosted(item);
-    } catch (err) {
-      status.textContent = `Post failed: ${err.message}`;
-    } finally {
-      button.disabled = false;
-    }
-  });
-}
 
 // Keep the enlarged art outside the horizontally scrolling dock's clip.
 function setupCoverPreview(dock, variants) {
@@ -312,9 +162,6 @@ function catalog() {
       else b.removeAttribute('aria-current');
     }
     renderPicker();
-    const feedback = $('#style-feedback');
-    feedback.hidden = current === 'default';
-    feedback.href = `/board/?style=${encodeURIComponent(current)}`;
     const name = lookOf(current).dataset.name;
     document.title = `${name} - Style catalog`;
     const list = $('#list');
@@ -445,7 +292,7 @@ function catalog() {
   };
   const render = () => { promptEl.textContent = mixText(); };
 
-  // Mix mode: checkboxes appear on the covers; the Mix button sends once 2-3 are picked.
+  // Mix mode: checkboxes appear on the covers; the Mix button opens the prompt once 2-3 are picked.
   let mixing = false;
   const cancelMix = $('#mix-cancel');
   function updateMix() {
@@ -469,7 +316,7 @@ function catalog() {
     $('#mix-title').textContent = m === 'mix' ? 'Mix styles' : 'Suggest a mix';
     $('#mix-list').textContent = m === 'mix' ? picked().map((r) => r.dataset.name).join(' + ') : '';
     $('#mix-list').hidden = m !== 'mix';
-    $('#mix-notes-field').hidden = sendBtn.hidden = m !== 'mix';
+    $('#mix-notes-field').hidden = m !== 'mix';
     status.textContent = '';
     render();
     dialog.showModal();
@@ -486,8 +333,6 @@ function catalog() {
   $('#suggest').addEventListener('click', () => openMix('suggest'));
   notes.addEventListener('input', render);
   $('#mix-copy').addEventListener('click', () => copy(mixText(), status));
-  const sendBtn = $('#mix-send');
-  sendBtn.addEventListener('click', () => sendFrom(sendBtn, status, { kind: 'mix', slugs: picked().map((r) => r.dataset.slug), notes: notes.value.trim() }));
 }
 
 function detail() {
@@ -495,103 +340,6 @@ function detail() {
   for (const b of $$('.swatch')) b.addEventListener('click', () => copy(b.dataset.hex, hexStatus, `Copied ${b.dataset.hex}`));
 }
 
-function discussion(slug) {
-  const fb = $('#feedback');
-  const out = $('#fb-prompt');
-  const copyBtn = $('#fb-copy');
-  const sendBtn = $('#fb-send');
-  const status = $('#fb-status');
-  const text = () => `Use the style-extract skill to refine ${slug}: ${fb.value.trim()}`;
-  const render = () => {
-    out.textContent = text();
-    copyBtn.disabled = sendBtn.disabled = !fb.value.trim();
-  };
-  fb.addEventListener('input', render);
-  render();
-  copyBtn.addEventListener('click', () => copy(text(), status));
-  sendBtn.addEventListener('click', async () => {
-    if (await sendFrom(sendBtn, status, { kind: 'feedback', slug, text: fb.value.trim() })) {
-      fb.value = '';
-      render();
-    }
-  });
-
-  const list = $('#comments');
-  const load = () => getJson(`/api/items?kind=comment&slug=${encodeURIComponent(slug)}`)
-    .then((items) => fill(list, items.reverse(), 'No comments'), () => fill(list, [], 'Comments could not be loaded'));
-  load();
-  composer($('#comment-form'), () => ({ kind: 'comment', slug }), load);
-}
-
-async function board() {
-  const params = new URLSearchParams(location.search);
-  const id = params.get('id');
-  const slug = params.get('style');
-  const status = $('#board-status');
-  if (slug && !id) {
-    $('#board-list').hidden = true;
-    $('.crumb').hidden = false;
-    const styles = await getJson('/styles.json').catch(() => null);
-    if (!styles) { status.textContent = 'Styles could not be loaded'; return; }
-    const style = styles.flatMap(s => [s, ...(s.variants ?? [])]).find(s => s.slug === slug);
-    if (!style || slug === 'default') { status.textContent = 'Style not found'; return; }
-    $('#board-title').textContent = style.name;
-    document.title = `${style.name} feedback - Board`;
-    $('#style-thread').hidden = false;
-    discussion(slug);
-    return;
-  }
-  let items;
-  try {
-    items = await getJson('/api/items');
-  } catch {
-    status.textContent = 'The board could not be loaded';
-    return;
-  }
-  const subs = items.filter((i) => i.kind === 'submission');
-  const childrenOf = (pid) => ({
-    additions: subs.filter((i) => i.parent === pid).reverse(),
-    comments: items.filter((i) => i.kind === 'comment' && i.parent === pid).reverse(),
-  });
-  const reload = () => location.reload();
-
-  if (!id) {
-    const threads = subs.filter((i) => !i.parent);
-    $('#threads').replaceChildren(...threads.map((t) => {
-      const { additions, comments } = childrenOf(t.id);
-      const owner = [t, ...additions].find((i) => i.files?.some((f) => !VIDEO.test(f.name)));
-      const img = owner?.files.find((f) => !VIDEO.test(f.name));
-      return h('li', { className: 'thread' },
-        h('a', { href: `?id=${encodeURIComponent(t.id)}`, className: 'thread-thumb', tabIndex: -1, ariaHidden: 'true' }, img && h('img', { src: fileUrl(owner, img), alt: '', loading: 'lazy' })),
-        h('div', {},
-          h('h2', {}, h('a', { href: `?id=${encodeURIComponent(t.id)}`, textContent: t.style_name }), ' ', doneChip(t)),
-          h('p', { className: 'byline' }, t.by, ' · ', time(t.created_at)),
-          h('p', { className: 'muted', textContent: `${additions.length} ${additions.length === 1 ? 'addition' : 'additions'} · ${comments.length} ${comments.length === 1 ? 'comment' : 'comments'}` })));
-    }));
-    if (!threads.length) status.textContent = 'No submissions';
-    composer($('#submission-form'), () => ({ kind: 'submission' }), (item) => { location.search = `?id=${encodeURIComponent(item.id)}`; });
-    return;
-  }
-
-  const t = subs.find((i) => i.id === id && !i.parent);
-  $('#board-list').hidden = true;
-  $('.crumb').hidden = false;
-  if (!t) {
-    status.textContent = 'Submission not found';
-    return;
-  }
-  document.title = `${t.style_name} - Board - Style catalog`;
-  $('#board-title').textContent = t.style_name;
-  $('#thread').hidden = false;
-  $('#thread-post').replaceChildren(post(t));
-  const { additions, comments } = childrenOf(id);
-  fill($('#additions'), additions, 'No additions');
-  fill($('#thread-comments'), comments, 'No comments');
-  composer($('#addition-form'), () => ({ kind: 'submission', parent: id }), reload);
-  composer($('#thread-comment-form'), () => ({ kind: 'comment', parent: id }), reload);
-}
-
 if (new URLSearchParams(location.search).get('drafts') === '1') for (const el of $$('[data-draft]')) el.hidden = false;
 if (document.body.id === 'catalog') catalog();
 if (document.body.id === 'detail') detail();
-if (document.body.id === 'board') board();

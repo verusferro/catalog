@@ -1,6 +1,6 @@
 ---
 name: style-extract
-description: Turn the owner's references (images, websites, x.com posts, videos, notes) into a style in the catalog, or update/fork/refine an existing one. Use when the owner sends links or images "for the catalog", says "new style", "add to <style>", "refine <style>", "fork <style>", "process the inbox", or pastes a refine prompt from the catalog site.
+description: Turn the owner's references (images, websites, x.com posts, videos, notes) into a style in the catalog, or update/fork/refine an existing one. Use when the owner sends links or images "for the catalog", says "new style", "add to <style>", "refine <style>", or "fork <style>".
 ---
 
 # style-extract
@@ -14,8 +14,7 @@ Use the [project brief](../../../AGENTS.md) for design decisions and release pol
 | new references, no target | **Intake**: ingest → similarity check → new style (or ask) |
 | "add to <slug>" | ingest → re-synthesize `<slug>` → bump version |
 | "fork <slug>" / chose fork after a similarity hit | copy `<slug>` to a new slug, `forked_from: <slug>`, then apply the differences |
-| "refine <slug>: <feedback>" (also from the site's feedback box) | apply feedback → bump version |
-| "process the inbox" | read `inbox/*/item.json` with `"status": "new"`. Kinds: `mix` → style-mix skill; `feedback` → refine; `submission` → intake (items with `parent` add to that submission; `style_name` "Unnamed" or empty means you name the style yourself, §4 naming); `comment` → read, and act if it asks for a change. Uploaded files sit next to `item.json`: ingest them by path, and ingest the `links` too. When handled, set `"status": "done"` and `"handled_by": "<slug or note>"`. Never delete or move items: the public board reads them. |
+| "refine <slug>: <feedback>" | apply feedback → bump version |
 
 ## 1. Ingest
 

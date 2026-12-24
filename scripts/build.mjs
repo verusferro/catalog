@@ -315,8 +315,6 @@ const ICONS = {
   target: '<circle class="ring" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle class="ac f" cx="12" cy="12" r="1.8"/>',
   sparkle: '<path class="ac f big" d="M10 3c.7 4.3 2.2 5.8 6.5 6.5-4.3.7-5.8 2.2-6.5 6.5-.7-4.3-2.2-5.8-6.5-6.5C7.8 8.8 9.3 7.3 10 3z"/><path class="tw" d="M18.5 14.5v5M16 17h5"/><path class="tw tw2" d="M19 3.5v3M17.5 5h3"/>',
   mix: '<circle class="l" cx="9" cy="12" r="5.5"/><circle class="ac f r" cx="15" cy="12" r="5.5" fill-opacity=".6"/>',
-  feedback: '<path d="M5 4.5h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-7.5L7 20.5v-3.5H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><g class="dots"><circle class="f" cx="8" cy="10.75" r="1.5"/><circle class="ac f" cx="12" cy="10.75" r="1.5"/><circle class="f" cx="16" cy="10.75" r="1.5"/></g>',
-  pin: '<g class="pin"><path class="ac f" d="M8.5 3h7l-1.2 5.2L17.5 11h-11l3.2-2.8z"/><path d="M12 11v9.5"/></g>',
   matrix: '<g class="dots"><circle class="f" cx="6" cy="6" r="1.7"/><circle class="f" cx="12" cy="6" r="1.7"/><circle class="ac f" cx="18" cy="6" r="1.7"/><circle class="f" cx="6" cy="12" r="1.7"/><circle class="ac f" cx="12" cy="12" r="1.7"/><circle class="f" cx="18" cy="12" r="1.7"/><circle class="ac f" cx="6" cy="18" r="1.7"/><circle class="f" cx="12" cy="18" r="1.7"/><circle class="f" cx="18" cy="18" r="1.7"/></g>',
   picture: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 16.5 5-5 4 4 2.5-2.5 5.5 5"/><circle class="ac f sun" cx="16" cy="9.5" r="1.8"/>',
   up: '<path d="M4 4.5h16"/><path class="ac chev" d="m6 15 6-5.5 6 5.5"/>',
@@ -340,20 +338,9 @@ const ic = (name) => `<svg class="i i-${name}" viewBox="0 0 24 24" aria-hidden="
 const catIcon = (c) => ic(c === 'imagery' ? 'picture' : c === 'mobile' ? 'phone' : c);
 
 const topbar = (here) => `<header class="topbar">
-  ${[['catalog', '/', 'Style catalog', 'switch'], ['coverage', '/coverage/', 'Coverage', 'matrix'], ['sources', '/sources/', 'Sources', 'picture'], ['board', '/board/', 'Board', 'pin']]
-    .filter(([key]) => key === 'catalog' || (here === 'board' ? key === 'board' : key !== 'board'))
+  ${[['catalog', '/', 'Style catalog', 'switch'], ['coverage', '/coverage/', 'Coverage', 'matrix'], ['sources', '/sources/', 'Sources', 'picture']]
     .map(([key, href, label, i]) => `<a href="${href}"${here === key ? ' aria-current="page"' : ''}>${ic(i)}${label}</a>`).join('\n  ')}
 </header>`;
-
-// Post form for the inbox API (wired by app.js). title: show a style name field (new board submission).
-const composer = (id, label, { title = false, button = 'Post' } = {}) => `<form class="composer" id="${id}" aria-label="${esc(label)}" novalidate>
-  ${title ? `<div class="field"><label for="${id}-name">Style name</label><input id="${id}-name" name="style_name" maxlength="120" autocomplete="off" placeholder="Empty: agent picks"></div>` : ''}
-  <div class="field"><label for="${id}-text">Text</label><textarea id="${id}-text" name="text" rows="3" maxlength="4000"></textarea></div>
-  <div class="field"><label for="${id}-links">Links, one per line</label><textarea id="${id}-links" name="links" rows="2" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea></div>
-  <div class="field"><label for="${id}-files">Images or videos</label><input type="file" id="${id}-files" name="files" multiple accept="image/png,image/jpeg,image/webp,image/gif,image/avif,video/mp4,video/webm,video/quicktime"></div>
-  <ul class="thumbs previews" hidden></ul>
-  <div class="actions"><button type="submit">${button}</button><span role="status"></span></div>
-</form>`;
 
 // Clean human caption from a capture filename.
 function mediaCaption(path, kind) {
@@ -469,7 +456,6 @@ function renderCatalog() {
         <button type="button" id="mix-cancel" hidden>${ic('close')}Cancel</button>
       </div>
       <button type="button" id="suggest">${ic('sparkle')}Suggest</button>
-      <nav class="tool-links" aria-label="Pages"><a href="/board/">${ic('pin')}Board</a><a id="style-feedback" href="/board/" hidden>${ic('feedback')}Feedback</a></nav>
       <button type="button" id="bar-hide" aria-controls="catbar">${ic('up')}Hide bar</button>
     </div>
     <button type="button" id="menu-btn" popovertarget="tools">${ic('dots')}Menu</button>
@@ -494,7 +480,7 @@ function renderCatalog() {
   <p id="mix-list"></p>
   <div id="mix-notes-field" class="field"><label for="mix-notes">Notes</label><textarea id="mix-notes" rows="3"></textarea></div>
   <div class="field"><span class="label" id="mix-prompt-label">Prompt</span><pre class="prompt" id="mix-prompt" aria-labelledby="mix-prompt-label"></pre></div>
-  <div class="actions"><button type="button" id="mix-copy" autofocus>Copy prompt</button><button type="button" id="mix-send">Send</button><span id="mix-status" role="status"></span></div>
+  <div class="actions"><button type="button" id="mix-copy" autofocus>Copy prompt</button><span id="mix-status" role="status"></span></div>
 </dialog>`,
   });
 }
@@ -578,20 +564,6 @@ function renderDetail(s) {
 </main>`,
   });
 }
-
-const discussion = `
-  <section class="feedback" aria-labelledby="h-feedback"><h2 id="h-feedback">Feedback</h2>
-    <textarea id="feedback" rows="3" aria-labelledby="h-feedback"></textarea>
-    <div class="field"><span class="label" id="fb-prompt-label">Prompt</span><pre class="prompt" id="fb-prompt" aria-labelledby="fb-prompt-label"></pre></div>
-    <div class="actions"><button type="button" id="fb-copy" disabled>Copy prompt</button><button type="button" id="fb-send" disabled>Send</button><span id="fb-status" role="status"></span></div>
-  </section>
-
-  <section class="comments" aria-labelledby="h-comments"><h2 id="h-comments">Comments</h2>
-    <ul class="posts" id="comments"></ul>
-    ${composer('comment-form', 'New comment')}
-  </section>
-
-`;
 
 // ---------- coverage matrix ----------
 function renderCoverage() {
@@ -682,30 +654,6 @@ function renderSources() {
 </main>`,
   });
 }
-
-// ---------- board (friend submissions; filled in by app.js from /api) ----------
-const renderBoard = () => page({
-  title: 'Board - Style catalog',
-  bodyAttrs: 'id="board"',
-  body: `${topbar('board')}
-<main class="detail board">
-  <p class="crumb" hidden><a href="/board/">All submissions</a></p>
-  <h1 id="board-title">Board</h1>
-  <p id="board-status" class="muted" role="status"></p>
-  <div id="board-list">
-    <ul class="threads" id="threads"></ul>
-    <section aria-labelledby="h-new"><h2 id="h-new">New submission</h2>${composer('submission-form', 'New submission', { title: true })}</section>
-  </div>
-  <div id="thread" hidden>
-    <div id="thread-post"></div>
-    <section aria-labelledby="h-additions"><h2 id="h-additions">Additions</h2><ul class="posts" id="additions"></ul>
-      ${composer('addition-form', 'Add to this', { button: 'Add to this' })}</section>
-    <section aria-labelledby="h-thread-comments"><h2 id="h-thread-comments">Comments</h2><ul class="posts" id="thread-comments"></ul>
-      ${composer('thread-comment-form', 'New comment')}</section>
-  </div>
-  <div id="style-thread" hidden>${discussion}</div>
-</main>`,
-});
 
 // ---------- agent endpoints ----------
 // Public reference data only. NEVER copy src.note, capture_notes, submitted_by, links or posts: those are private capture notes and raw submissions.
@@ -914,7 +862,7 @@ Worked example, resolved from live data: the "${exCat}" of ${ex.slug}${ex.parent
   };
   return `# Style catalog
 
-> UI styles for one product, Halcyon Drift (${BASE}/template/), as reusable CSS, assets and optional behavior. Static files over plain HTTP GET; /api is the only live part. No login. This file and /styles.json are linked in the <head> of ${BASE}/ (rel=alternate); nothing requires the visitor UI.
+> UI styles for one product, Halcyon Drift (${BASE}/template/), as reusable CSS, assets and optional behavior. Static files over plain HTTP GET. No login. This file and /styles.json are linked in the <head> of ${BASE}/ (rel=alternate); nothing requires the visitor UI.
 
 ## Start here
 
@@ -943,13 +891,7 @@ ${GROUPS.flatMap(([g, cs]) => cs.map(([c, def]) => `  - ${c} (${g}): ${def}`)).j
 - ${BASE}/sources.json: one record per reference: id, type, title, url, archived_from, author, captured_at, page (/sources/#<id>), evidence {kind, screenshots, videos, contact_sheets}, limits, used_by [{slug, role, used_for, json}], media.
 - Reference pages (not in the visitor navigation): /s/<slug>/ and /s/<parent>/<variant>/, /s/<slug>/#coverage-<category>, ${BASE}/coverage/, /sources/#<source-id>.
 - /template/?style=<slug>: the showcase with a style applied (&style=<parent>/<variant> for a variant, &palette=<id>, &static=1 freezes animations); also ${PAGES.slice(1).map(([, path]) => path).join(', ')}.
-- Visitor pages: ${BASE}/ (catalog) and ${BASE}/board/ (submitted ideas and comments).
-
-## Inbox API (live, read-only without a passcode)
-
-People's mix requests, feedback, submissions and comments, newest first.
-- ${BASE}/api/items: filters ?kind=mix|feedback|submission|comment and ?slug=<slug>. Item: id, kind, by, created_at, status (new|done), files [{name, size}], plus mix {slugs, notes}; feedback {slug, text}; submission {style_name, text, links, parent} (style_name "Unnamed": the sender left naming to you); comment {slug or parent, text, links}.
-- /api/items/<id> one item; /api/files/<id>/<name> its image or video.
+- Visitor page: ${BASE}/ (catalog).
 
 ## Styles
 
@@ -1003,7 +945,6 @@ write('llms.txt', llms());
 write('index.html', renderCatalog());
 write('coverage/index.html', renderCoverage());
 write('sources/index.html', renderSources());
-write('board/index.html', renderBoard());
 write('robots.txt', 'User-agent: *\nDisallow: /\n');
 
 console.log(`Built ${styles.length} style(s) (${every.length - styles.length} variant(s)) + default, ${sources.size} source(s) into ${OUT}`);

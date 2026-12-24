@@ -41,7 +41,7 @@ const rel = (href) => new RegExp(`<link[^>]+rel="alternate"[^>]+href="${href}"`)
 ok(rel('/styles.json'), 'root <head> has no rel=alternate /styles.json');
 ok(rel('/llms.txt'), 'root <head> has no rel=alternate /llms.txt');
 const app = (await get(/<script[^>]+src="(\/catalog-ui\/app\.js[^"]*)"/.exec(root)?.[1] ?? '/catalog-ui/app.js')).body;
-for (const [where, text] of [['/', root], ['/board/', (await get('/board/')).body], ['app.js', app]]) {
+for (const [where, text] of [['/', root], ['app.js', app]]) {
   ok(!/>\s*Details\s*</.test(text) && !/['"`]Details['"`]/.test(text), `${where}: a Details control is exposed`);
   ok(!/href=["'`]\/s\//.test(text), `${where}: links to a /s/ reference page`);
 }

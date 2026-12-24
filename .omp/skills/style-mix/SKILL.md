@@ -46,4 +46,4 @@ Name and slug follow style-extract §4 naming: describe the result, not `a-x-b` 
 
 ## 5. Iterate
 
-Mixes rarely land first time. Feedback arrives as "refine <slug>: …" (site feedback box or chat). For each round: save `versions/v<N>.css`, change only what the feedback targets (and say which axis it moved), bump `version`, add a `history` line, verify, publish, and show the before/after screenshots.
+Mixes rarely land first time. Feedback arrives as "refine <slug>: …". For each round: save `versions/v<N>.css`, change only what the feedback targets (and say which axis it moved), bump `version`, add a `history` line, verify, publish, and show the before/after screenshots.

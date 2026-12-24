@@ -1,11 +1,10 @@
 node_modules/
 /tmp/
-inbox/
 site/
 /.env
 /.env.*
 releases/
-# The repo is public. Capture media and private capture notes (sources/<id>/notes.json)
+# Treat the repo as public, even while it is private. Capture media and private capture notes (sources/<id>/notes.json)
 # stay on the owner's machine; each source.json and its extraction/ are tracked.
 /sources/*/*
 !/sources/*/source.json
