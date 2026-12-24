@@ -164,9 +164,13 @@ function catalog() {
     renderPicker();
     const name = lookOf(current).dataset.name;
     document.title = `${name} - Style catalog`;
+    centerRow(ready ? 'smooth' : 'instant');
+  }
+
+  function centerRow(behavior) {
     const list = $('#list');
     const li = rowOf(current);
-    list.scrollTo({ left: li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2, behavior: ready ? 'smooth' : 'instant' });
+    list.scrollTo({ left: li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2, behavior });
   }
 
   function select(slug) {
@@ -182,10 +186,12 @@ function catalog() {
 
   function setView(view) {
     closePreview();
+    const changed = document.body.dataset.view !== view;
     document.body.dataset.view = view;
     for (const b of $$('.views button')) b.setAttribute('aria-pressed', String(b.dataset.view === view));
     $('#grid').hidden = view !== 'grid';
     frame.hidden = mobile.hidden = view !== 'switch';
+    if (changed && view === 'switch') centerRow('instant'); // the strip loses its scroll position while the grid hides it
     sync();
   }
 

@@ -90,6 +90,12 @@ img.art { box-shadow: none; outline: 1px solid rgb(0 0 0 / .1); outline-offset: 
   block-size: 100dvh;
   overflow: hidden;
 }
+/* Grid: the cards replace the cover strip, except while mixing (its checkboxes are on the covers). */
+#catalog[data-view=grid]:not([data-mixing]) {
+  --bar-h: 48px;
+  & .list { display: none; }
+  & #list-empty { inset: calc(100% + 16px) auto auto 16px; }
+}
 #catalog[data-bar=hidden] { grid-template-rows: 0 minmax(0, 1fr); }
 #catalog[data-ready], #catalog[data-ready] .catbar { transition: grid-template-rows .25s ease, transform .25s ease, visibility .25s; }
 .catbar {
@@ -233,7 +239,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); overflow: hidden; overscroll-be
   #catalog { --cover-size: 88px; --bar-h: calc(var(--cover-size) + 44px); }
   .catbar { flex-direction: row; align-items: center; }
   .list { order: -1; flex: 1; block-size: 100%; padding-inline: 8px; scrollbar-width: none; }
-  .toolrow { block-size: 100%; gap: 6px; padding: 0 8px 0 4px; border-inline-start: 1px solid var(--line); }
+  .toolrow { block-size: 100%; gap: 6px; padding: 0 8px 0 4px; margin-inline-start: auto; border-inline-start: 1px solid var(--line); }
   #menu-btn { display: inline-flex; align-items: center; gap: 6px; min-block-size: 40px; }
   .mixgroup { margin: 0; }
   .mixgroup button { flex: 1; }
